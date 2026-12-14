@@ -6,6 +6,7 @@ This branch records the evidence for the Mission C row in the [canonical master 
 | --- | --- |
 | Status | REVIEW. Awaiting Dot acceptance. |
 | Branch and base | `feature/apart-mission-c-tourism-data` from verified Apart `main` at `34b403a32a2dccdf159f692f2252c99636d1339e`. |
+| Implementation and review | [`13ef1a03b8aa107e8c8ac1478a2291ca974dc4bc`](https://github.com/antibes-apart/apart/commit/13ef1a03b8aa107e8c8ac1478a2291ca974dc4bc) · [Draft PR #4](https://github.com/antibes-apart/apart/pull/4) against `main`. |
 | 17 | Seven entity types with stable identifiers and validated relationships. |
 | 18 | Source register records evidence, licence, attribution, cadence and field allowlists. Public observations are distinguished from release-eligible fields. |
 | 19 | Working offline snapshot and Insee COG CSV import with optional conditional fetch, cache, retry and pacing. Cloud proxy 403 prevented a live Insee CSV proof. SNCF and Envibus structured sources remain pending. |
