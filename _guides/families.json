@@ -23,8 +23,8 @@
         ]
       },
       "approval": {
-        "content_reviewed": false,
-        "index_release": false
+        "content_reviewed": true,
+        "index_release": true
       },
       "locales": {
         "en": {
@@ -47,7 +47,14 @@
         "shower_count",
         "access_listed",
         "access_label"
-      ]
+      ],
+      "visitor_notes": {
+        "place:antibes-beaches:juan-les-pins-plage-de-la-garoupe": {
+          "source": "https://www.antibes-juanlespins.com/information/actualites/le-stationnement-ameliore-a-la-garoupe",
+          "en": "La Garoupe is on the Cap d’Antibes. The municipal worksheet lists this entry under Juan-les-Pins.",
+          "fr": "La Garoupe se trouve au Cap d’Antibes. Le fichier municipal classe cette fiche dans le secteur Juan-les-Pins."
+        }
+      }
     }
   ]
 }

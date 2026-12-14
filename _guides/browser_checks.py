@@ -32,7 +32,7 @@ def serve(directory):
             server.shutdown()
 
 
-def check(browser, origin, width, locale, use_js, screenshots):
+def check(browser, origin, width, locale, use_js, screenshots, release):
     with browser.new_context(viewport={"width": width, "height": 750}, java_script_enabled=use_js,
                              is_mobile=width < 500, has_touch=width < 500) as context:
         context.route("**/*", lambda route: route.continue_()
@@ -47,13 +47,26 @@ def check(browser, origin, width, locale, use_js, screenshots):
         page.keyboard.press("Enter")
         expect(page.locator("html")).to_have_attribute("lang", locale)
         expect(page.get_by_role("heading", level=1)).to_have_count(1)
-        expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
-        expect(page.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
+        if release:
+            live = "https://www.apartantibes.com"
+            expected = {"en": "/guides/antibes-public-beach-facilities.html",
+                        "fr": "/fr/guides/plages-publiques-antibes-equipements.html"}
+            expect(page.locator('meta[name="robots"][content*="noindex"]')).to_have_count(0)
+            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", live + expected[locale])
+            expect(page.locator('link[rel="alternate"][hreflang]')).to_have_count(2)
+            for lang, path in expected.items():
+                expect(page.locator(f'link[rel="alternate"][hreflang="{lang}"]')).to_have_attribute("href", live + path)
+        else:
+            expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
+            expect(page.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
         main = page.get_by_role("main")
         expect(main.locator(".comparison-cards > li")).to_have_count(18)
         expect(main.get_by_role("heading", name="PLAGE DU PONTEIL", exact=True)).to_have_count(1)
         expect(main.get_by_role("heading", name="PLAGE DE LA SALIS 2", exact=True)).to_have_count(1)
         expect(main.get_by_role("link", name="Antibes (7)", exact=True)).to_have_count(1)
+        garoupe = main.get_by_role("listitem").filter(has=page.get_by_role(
+            "heading", name="PLAGE DE LA GAROUPE", exact=True))
+        expect(garoupe).to_contain_text("Cap d’Antibes")
         jump = main.get_by_role("link", name="Juan-les-Pins (11)", exact=True)
         jump.press("Enter")
         page.wait_for_url("**#comparison-group-2")
@@ -89,6 +102,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("preview", type=Path)
     parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--release", action="store_true")
     args = parser.parse_args()
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
@@ -96,9 +110,9 @@ def main():
         browser = play.chromium.launch(executable_path=shutil.which("chromium"))
         for width in (320, 390, 1280):
             for locale in ("en", "fr"):
-                check(browser, origin, width, locale, True, args.screenshots)
+                check(browser, origin, width, locale, True, args.screenshots, args.release)
         for locale in ("en", "fr"):
-            check(browser, origin, 320, locale, False, None)
+            check(browser, origin, 320, locale, False, None, args.release)
         browser.close()
     print("Eight beach comparator journeys passed: EN/FR, keyboard sector navigation, three widths, enquiry and no-JS fallbacks.")
 

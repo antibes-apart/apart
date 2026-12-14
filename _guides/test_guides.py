@@ -8,7 +8,7 @@ import unittest
 from xml.etree import ElementTree as XML
 from zipfile import ZipFile
 
-from build import DATA, ORIGIN, ROOT, SITE, base_files, build, eligible_data, read_json, validate_manifest
+from build import DATA, ORIGIN, ROOT, SITE, base_files, baseline_content, build, eligible_data, read_json, validate_manifest
 from beaches import beach_records, read_workbook_projection, validate_archive
 
 AS_OF = date(2026, 12, 14)
@@ -31,10 +31,13 @@ class GuidesTests(unittest.TestCase):
         self.output = Path(self.temp.name)
 
     def test_default_and_unapproved_release_are_byte_for_byte_the_live_site(self):
-        expected = {name: (SITE / name).read_bytes() for name in base_files()}
+        expected = {name: baseline_content(name) for name in base_files()}
         for release in (False, True):
             target = self.output / str(release)
-            report = build(target, self.manifest, self.data, release_requested=release)
+            manifest = deepcopy(self.manifest)
+            if release:
+                manifest["families"][0]["approval"]["index_release"] = False
+            report = build(target, manifest, self.data, release_requested=release)
             self.assertEqual(tree(target), expected)
             self.assertFalse(any(family["emitted"] for family in report.values()))
 
@@ -45,7 +48,7 @@ class GuidesTests(unittest.TestCase):
         self.assertEqual(run["public-beach-comparison"]["groups"], 2)
         self.assertFalse((target / CULTURE).exists())
         self.assertEqual({name for name in tree(target) if "/guides/" in "/" + name}, {EN, FR})
-        self.assertEqual((target / "sitemap.xml").read_bytes(), (SITE / "sitemap.xml").read_bytes())
+        self.assertEqual((target / "sitemap.xml").read_bytes(), baseline_content("sitemap.xml"))
         self.assertEqual((target / "scripts/enquiry.js").read_bytes(), (SITE / "scripts/enquiry.js").read_bytes())
         for name, locale, locale_link, opposite, blank, caveat in [
             (EN, "en", "/contact.html#enquiry", FR, "Unreported", "does not guarantee access"),
@@ -72,7 +75,7 @@ class GuidesTests(unittest.TestCase):
     def test_release_needs_two_approvals_and_command_flag_and_emits_reciprocal_urls(self):
         family = self.manifest["families"][0]
         family["locales"]["en"]["aliases"] = ["/guides/antibes-beach-comparison.html"]
-        family["approval"]["content_reviewed"] = True
+        family["approval"] = {"content_reviewed": True, "index_release": False}
         build(self.output / "content-only", self.manifest, self.data, release_requested=True)
         self.assertFalse((self.output / "content-only" / EN).exists())
         family["approval"]["index_release"] = True
@@ -92,6 +95,19 @@ class GuidesTests(unittest.TestCase):
         self.assertEqual({n.text for n in sitemap.findall(".//{*}loc")},
                          {ORIGIN + "/" + name for name in ("", "about.html", "contact.html", EN, FR)})
         self.assertIn(f'href="/{EN}"', (target / "about.html").read_text())
+
+    def test_checked_in_release_is_reproducible_with_the_garoupe_note(self):
+        target = self.output / "release"
+        build(target, self.manifest, self.data, release_requested=True)
+        for path in ("about.html", "sitemap.xml", EN, FR):
+            self.assertEqual((target / path).read_bytes(), (SITE / path).read_bytes())
+        for path, sector_sentence in [(EN, "under Juan-les-Pins"), (FR, "dans le secteur Juan-les-Pins")]:
+            html = (target / path).read_text()
+            group = html.split('id="comparison-group-2"', 1)[1]
+            self.assertIn("PLAGE DE LA GAROUPE", group)
+            self.assertIn("Cap d’Antibes", group)
+            self.assertIn(sector_sentence, group)
+            self.assertIn("le-stationnement-ameliore-a-la-garoupe", group)
 
     def test_rejects_collisions_duplicates_locale_gaps_and_unreviewed_routes(self):
         mutations = [

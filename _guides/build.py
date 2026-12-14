@@ -4,7 +4,6 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 import re
-import shutil
 import sys
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as XML
@@ -13,7 +12,7 @@ SITE = Path(__file__).resolve().parents[1]
 DATA = SITE / "_tourism"
 sys.path.insert(0, str(DATA))
 from pipeline import check, dump, parse_date, read_json, snapshot  # noqa: E402
-from pipeline import load_sources  # noqa: E402
+from pipeline import entity_id, https, load_sources  # noqa: E402
 from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +22,8 @@ LEGACY_INTENTS = {"/": "find-apartment", "/about.html": "apartment-details",
                   "/contact.html": "contact-and-booking"}
 ROUTE = re.compile(r"/(?:fr/)?guides/[a-z0-9]+(?:-[a-z0-9]+)*\.html")
 KEY = re.compile(r"[a-z]+(?:-[a-z0-9]+)*")
+GUIDE_START = b"<!-- generated guides:start -->"
+GUIDE_END = b"<!-- generated guides:end -->"
 FACILITIES = {"toilet_type", "shower_count", "access_listed", "access_label"}
 COPY = {
     "en": {"home": "Home", "about": "About the apartment", "booking": "Contact & Booking",
@@ -78,6 +79,11 @@ def validate_manifest(manifest):
               and len(facilities) == len(set(facilities))
               and set(evidence["require_documented"]) <= set(facilities) <= FACILITIES,
               f"{key}: invalid evidence threshold")
+        for key, note in family.get("visitor_notes", {}).items():
+            entity_id(key)
+            check(set(note) == {"en", "fr", "source"} and https(note["source"])
+                  and all(isinstance(note[locale], str) and note[locale].strip() for locale in LOCALES),
+                  f"{family['id']}: invalid visitor note")
         approval = family["approval"]
         check(set(approval) == {"content_reviewed", "index_release"}
               and all(type(value) is bool for value in approval.values()), f"{key}: invalid approvals")
@@ -164,7 +170,7 @@ def shell(locale):
     menu = fragment(about, r'<script src="(/?scripts/menu\.[a-f0-9]+\.js)"></script>')
     navbar = fragment(about, r'<nav class="navbar">.*?</nav>')
     dock = fragment(about, r'<nav class="contact-shortcuts".*?</nav>')
-    dock = re.sub(r"<noscript>.*?</noscript>", "", dock, flags=re.S)
+    dock = re.sub(r"^[ \t]*<noscript>.*?</noscript>\n", "", dock, flags=re.M | re.S)
     commerce = fragment(about, r'<div class="enquiry-cta" data-enquiry-surface="guide">.*?</div>')
     cta = fragment(fragment(commerce, rf'<p lang="{locale}">.*?</p>'), r"<a .*?</a>")
     enquiry = fragment(cta, r'<a href="([^"]+)"')
@@ -189,10 +195,12 @@ def record_sources(fields):
             for fact in fields.values() for p in fact["provenance"] if p["source"] != "insee-cog"}
 
 
-def record_markup(fields, locale, facility_fields, *, shared_source=False):
+def record_markup(fields, locale, facility_fields, *, shared_source=False, note=None):
     t = COPY[locale]
     name = escape(fields["name.fr"]["value"])
     lines = [f'<li><h3>{name}</h3>']
+    if note:
+        lines.append(f'<p>{escape(note[locale])} <a href="{escape(note["source"])}">{t["source"]}</a></p>')
     if "address" in fields:
         lines.append(f'<p>{t["address"]} · {escape(fields["address"]["value"])}</p>')
     if facility_fields:
@@ -241,8 +249,10 @@ def render(family, locale, groups, related, preview):
         group_id = f"comparison-group-{number}"
         heading = fmt(t.get(group, group))
         jump_links.append(f'<li><a href="#{group_id}">{heading} ({len(rows)})</a></li>')
-        records = "\n".join(record_markup(fields, locale, facilities, shared_source=shared_source)
-                            for _, fields in rows)
+        notes = family.get("visitor_notes", {})
+        records = "\n".join(
+            record_markup(fields, locale, facilities, shared_source=shared_source, note=notes.get(key))
+            for key, fields in rows)
         list_class = ' class="comparison-cards"' if facilities else ''
         rendered_groups.append(
             f'<section aria-labelledby="{group_id}"><h2 id="{group_id}" tabindex="-1">{heading}</h2>'
@@ -316,6 +326,28 @@ def base_files():
     return names
 
 
+def baseline_content(name):
+    data = (SITE / name).read_bytes()
+    if name not in ("index.html", "about.html", "contact.html", "sitemap.xml"):
+        return data
+    if GUIDE_START not in data and GUIDE_END not in data:
+        return data
+    check(data.count(GUIDE_START) == data.count(GUIDE_END) == 1,
+          f"{name}: invalid generated guide block")
+    start = data.index(GUIDE_START)
+    end = data.index(GUIDE_END, start) + len(GUIDE_END)
+    suffix = data[end:]
+    check(suffix.startswith((b"\r\n", b"\n")), f"{name}: invalid generated guide boundary")
+    return data[:start] + suffix.removeprefix(b"\r\n" if suffix.startswith(b"\r\n") else b"\n")
+
+
+def add_guide_block(source, anchor, content):
+    check(source.count(anchor) == 1 and GUIDE_START not in source, "Review the guide insertion point")
+    newline = b"\r\n" if b"\r\n" in source else b"\n"
+    block = newline.join([GUIDE_START, content.encode().replace(b"\n", newline), GUIDE_END, b""])
+    return source.replace(anchor, block + anchor, 1)
+
+
 def build(output, manifest, data, *, preview=False, release_requested=False):
     check(not (preview and release_requested), "Choose preview or release")
     families = validate_manifest(manifest)
@@ -344,7 +376,7 @@ def write_site(output, selected, preview):
     for name in base_files():
         path = output / name
         path.parent.mkdir(exist_ok=True)
-        shutil.copyfile(SITE / name, path)
+        path.write_bytes(baseline_content(name))
     if preview:
         for name in ("index.html", "about.html", "contact.html"):
             path = output / name
@@ -379,16 +411,14 @@ def write_site(output, selected, preview):
         source = target.read_bytes()
         links = "\n".join(f'<li lang="{locale}"><a href="{route}">{escape(title)}</a></li>'
                           for locale, route, title in entries)
-        section = f'<nav class="container" aria-label="Guides"><ul>\n{links}\n</ul></nav>\n'
-        check(source.count(b"<footer>") == 1, f"{parent}: guide insertion point changed")
-        target.write_bytes(source.replace(b"<footer>", section.encode() + b"<footer>", 1))
+        section = f'<nav class="container" aria-label="Guides"><ul>\n{links}\n</ul></nav>'
+        target.write_bytes(add_guide_block(source, b"<footer>", section))
     if public_routes:
         target = output / "sitemap.xml"
-        original = target.read_text(encoding="utf-8")
+        original = target.read_bytes()
         XML.fromstring(original)
         new = "\n".join(f"   <url><loc>{ORIGIN}{route}</loc></url>" for route in sorted(public_routes))
-        check(original.count("</urlset>") == 1, "Review sitemap insertion point")
-        target.write_text(original.replace("</urlset>", f"{new}\n</urlset>"), encoding="utf-8")
+        target.write_bytes(add_guide_block(original, b"</urlset>", new))
 
 
 def main():
