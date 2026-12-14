@@ -9,7 +9,9 @@ Repository: [antibes-apart/apart](https://github.com/antibes-apart/apart). Site:
 - The current sitemap lists 3 canonical candidates: home, About and Contact. Robots allows crawling and references it. The existing verified Search Console property is the `https://www.apartantibes.com/` URL-prefix property; no new property is needed for this host. See the baseline below.
 - Existing Contact page links to WhatsApp and email; it does not contain a structured enquiry form. Current tariff information is not a live availability calendar.
 
-## Roadmap and acceptance
+## Kickoff baseline and acceptance
+
+The permanent execution queue is [MASTER-PLAN.md](MASTER-PLAN.md), which supersedes this short kickoff overview.
 
 | Step | Work | Acceptance |
 |---|---|---|
@@ -23,7 +25,7 @@ Repository: [antibes-apart/apart](https://github.com/antibes-apart/apart). Site:
 
 ## Independent operation
 
-Use only this repository in the proposed Apart Antibes Codex Cloud environment. Set up separate worktree/branch, tests, production controls, secrets and a clearly scoped Search Console property. No environment provisioning or usage-consuming Codex task has been run. Codex is optional for complex engineering and shares the account's usage allowance; direct read-only work should proceed without it. Keep one active Codex job across projects and preserve Cook & Collect's independent schedule. Never write secrets, raw enquiries, search-console exports, private contacts or booking data into this public repository.
+Use only this repository in the proposed Apart Antibes Codex Cloud environment. Set up separate worktree/branch, tests, production controls, secrets and a clearly scoped Search Console property. No environment provisioning or usage-consuming Codex task has been run. Codex Cloud is the primary Apart Antibes implementation agent for complete feature missions, with Dot supervising strategy, evidence and acceptance. The shared account allowance still applies; lightweight read-only work can proceed directly. Preserve Cook & Collect's existing methodology and schedules. Never write secrets, raw enquiries, search-console exports, private contacts or booking data into this public repository.
 
 At session start read this index, verify current repo/production state and continue the first executable step. Keep separate Markdown files for decisions, verified metrics and execution logs as work warrants. Commit evidence with implementation; no main merge just to persist docs. No new spend or production publication without the agreed workflow.
 
