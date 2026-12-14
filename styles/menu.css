@@ -52,3 +52,10 @@
         display: block;
     }
 }
+
+@media (max-width: 768px) {
+    .navbar { flex-wrap: wrap; }
+    .nav-links { max-height: none; padding: 0; order: 3; }
+    .menu-toggle, .interactive .nav-links:not(.open) { display: none; }
+    .interactive .menu-toggle { display: block; }
+}

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles/menu.css">
   <link rel="stylesheet" href="styles/style.css" />
 
+  <noscript><style>#cookie-banner { display: none !important; }</style></noscript>
 </head>
 
 <body>
@@ -19,13 +20,13 @@
   <div>
     <nav class="navbar">
       <div class="logo">Antibes Apartment</div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-links">
         <li><a href="/">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="contact.html">Contact & Booking</a></li>
       </ul>
-      <button class="menu-toggle" aria-label="Toggle menu">
-        <i class="fas fa-bars"></i>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-controls="site-links" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
       </button>
     </nav>
   </div>
@@ -37,12 +38,15 @@
 
   <div class="container">
 
-    <section class="section contact">
-      <h2>Contact & Booking</h2>
+    <section class="section contact" id="enquiry">
+      <!-- enquiry-form -->
+      <h2 id="direct">Contact the host / <span lang="fr">Contacter l’hôte</span></h2>
       <p><b>Address:</b> 3 rue Directeur Chaudon, Antibes, France</p>
-      <p>To check availability or ask any questions:</p>
-      <a href="https://wa.me/33627335434" target="_blank">📱 Message on WhatsApp</a>
-      <a href="mailto:antibescharmingapartment@gmail.com">📧 Send an Email</a>
+      <p>Ask about your dates by email or WhatsApp. <span lang="fr">Pour toute demande de séjour, écrivez par e-mail ou WhatsApp.</span></p>
+      <!-- enquiry-fallback:start -->
+      <a href="https://wa.me/33627335434" target="_blank" rel="noopener noreferrer">📱 Message on WhatsApp / <span lang="fr">Écrire sur WhatsApp</span></a>
+      <a href="mailto:antibescharmingapartment@gmail.com">📧 Send an Email / <span lang="fr">Envoyer un e-mail</span></a>
+      <!-- enquiry-fallback:end -->
       <p><em>📞 Call Us: +33627335434</em></p>
     </section>
 
