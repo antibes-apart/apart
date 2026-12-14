@@ -7,3 +7,8 @@ if (toggle && navLinks) {
     toggle.setAttribute('aria-expanded', String(navLinks.classList.toggle('open')));
   });
 }
+
+const brand = document.querySelector('.navbar .logo');
+if (brand && new URLSearchParams(window.location.search).get('lang') === 'fr') {
+  brand.href = '/?lang=fr';
+}

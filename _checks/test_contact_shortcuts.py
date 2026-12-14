@@ -101,6 +101,32 @@ def check_sitewide(browser, origin, width, height):
         assert not requests
 
 
+def check_brand_navigation(browser, origin, width, height):
+    with browser.new_context(viewport={'width': width, 'height': height},
+                             is_mobile=width < 500, has_touch=width < 500) as context:
+        routes(context, origin)
+        page = context.new_page()
+        for entry in ('/about.html', '/contact.html'):
+            for locale in ('en', 'fr'):
+                expected = '/?lang=fr' if locale == 'fr' else '/'
+                page.goto(f'{origin}{entry}?lang={locale}')
+                brand = page.get_by_role('link', name='Antibes Apartment', exact=True)
+                expect(brand).to_have_count(1)
+                expect(brand).to_have_attribute('href', expected)
+                brand.click()
+                page.wait_for_url(origin + expected)
+                expect(brand).to_have_attribute('href', expected)
+                assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://www.apartantibes.com/'
+
+        page.goto(origin + '/contact.html?lang=fr')
+        page.locator('.contact-dock-page').focus()
+        page.keyboard.press('Tab')
+        expect(brand).to_be_focused()
+        assert brand.evaluate("link => link.matches(':focus-visible') && getComputedStyle(link).outlineStyle !== 'none'")
+        page.keyboard.press('Enter')
+        page.wait_for_url(origin + '/?lang=fr')
+
+
 def check(browser, origin, entry, width, height, locale, screenshot_dir):
     with browser.new_context(viewport={'width': width, 'height': height},
                              is_mobile=width < 500, has_touch=width < 500) as context:
@@ -200,6 +226,10 @@ def check_no_script(browser, origin):
         dock.get_by_role('link', name='Demander un séjour', exact=True).click()
         page.wait_for_url(f'{origin}/contact.html?lang=fr#enquiry')
         expect(page.locator(f'#enquiry a[href="{EMAIL}"]')).to_be_visible()
+        brand = page.get_by_role('link', name='Antibes Apartment', exact=True)
+        expect(brand).to_have_attribute('href', '/')
+        brand.click()
+        page.wait_for_url(origin + '/')
 
 
 def main():
@@ -227,10 +257,11 @@ def main():
                         page.screenshot(path=args.screenshots / f'before-{width}.png', animations='disabled')
         for entry, width, height, locale in viewports:
             check_sitewide(browser, origin, width, height)
+            check_brand_navigation(browser, origin, width, height)
             check(browser, origin, entry, width, height, locale, args.screenshots)
         check_no_script(browser, origin)
         browser.close()
-    print('Passed Chromium at 320, 390 and 1280 px. Three-link EN/FR dock on all three pages, keyboard popups, no-JS, form recovery and consent.')
+    print('Passed Chromium at 320, 390 and 1280 px: EN/FR brand and dock navigation, keyboard activation, no-JS fallback, form recovery and consent.')
 
 
 if __name__ == '__main__':
