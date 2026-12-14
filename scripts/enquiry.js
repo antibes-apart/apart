@@ -1,5 +1,5 @@
 (() => {
-    const fields = ['arrival', 'departure', 'guests', 'email', 'note', 'website'];
+    const fields = ['arrival', 'departure', 'guests', 'full_name', 'email', 'note'];
     const locale = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
     const section = document.querySelector('#enquiry-form');
     const template = document.querySelector(`template[data-enquiry-locale="${locale}"]`);
@@ -34,19 +34,19 @@
         }
     }
 
-    const visibleFields = fields.slice(0, -1);
+    const visibleFields = fields.filter(name => form.elements.namedItem(name));
     for (const name of visibleFields) {
         form.elements.namedItem(name).addEventListener('input', () => markField(name, false));
     }
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (sending || accepted) {
+        if (sending || accepted || !form.reportValidity()) {
             return;
         }
         const values = new FormData(form);
-        const payload = { locale };
-        for (const name of fields) {
+        const payload = { locale, website: values.get('website') };
+        for (const name of visibleFields) {
             payload[name] = values.get(name);
         }
         for (const name of visibleFields) {

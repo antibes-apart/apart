@@ -90,7 +90,7 @@ To roll back immediately, remove the Worker’s exact route in **Settings → Do
 
 ## Privacy and verification scope
 
-The form asks for dates, guest count, a reply address and an optional 500-character note. Its French and English notices explain Cloudflare delivery to the host’s Gmail, the purpose, and how to contact the host about the data. The owner should confirm mailbox access and retention and reflect those practices in the site privacy information before launch. The app has no storage or analytics for enquiries. Rate limiting uses short-lived counters with a derived per-client key and a location-wide budget. Cloudflare processes email and retains delivery metadata in its Activity log even with email-content preview disabled.
+The updated form asks for dates, guest count, a full name, a reply address and an optional 500-character note. Its French and English notices explain Cloudflare delivery to the host’s Gmail, the purpose, and how to contact the host about the data. The owner should confirm mailbox access and retention and reflect those practices in the site privacy information before launch. The app has no storage or analytics for enquiries. Rate limiting uses short-lived counters with a derived per-client key and a location-wide budget. Cloudflare processes email and retains delivery metadata in its Activity log even with email-content preview disabled.
 
 A successful provider call indicates acceptance for delivery. The client blocks overlapping submissions in the same form and makes no automatic retries. A visitor can still resubmit after an ambiguous network failure or from a fresh page. The rate limits are approximate and per Cloudflare location. The verified destination, domain, route and inbox delivery require the owner’s account-side check.
 
@@ -99,3 +99,13 @@ The implementation branches from approved live main `34b403a32a2dccdf159f692f225
 ### Rollout checkpoint, 14 December 2026
 
 The owner connected the dedicated `apart` Worker build to `antibes-apart/apart`. The launch check uses the smoke-only deploy command and the reviewed feature branch; no production site attachment beyond the separately scoped `/api/enquiry` test route. Do not enable the public form until delivery is confirmed. Cloudflare’s Email Sending destination is verified and email content previews are disabled for the Apart Antibes sending domain. No test receipt confirmed yet.
+
+## Release update: required name and a maximum of five guests
+
+The owner confirmed the previous test email arrived. Use the existing result as delivery evidence. This update keeps the same route and fixed delivery binding. The initial-launch commands above record the original setup.
+
+1. Review the exact revision on `feature/apart-enquiry-party-name`, based on deployed Worker source `b91fade6ce090904109bae11a5dcd0d452971735`. For the update only, deploy `_enquiry/worker/wrangler.dashboard-transition.json` through the approved Workers Builds release process. This version enforces 1–5 guests. It accepts the old form payload when the name field is absent and requires a valid name when it is present.
+2. From the green **Booking enquiry checks** run for that revision, download and unpack `apart-contact-frontend`. Run `sha256sum -c SHA256SUMS` in the extracted directory. In a static-only review branch based on live main `9185f9924f160853869a73121ff612f930571866`, replace only `contact.html` and `scripts/enquiry.js` with the verified files at those same paths. Approve and publish those two files through the existing static release process. The optional local equivalent is `python3 -B _enquiry/build_public.py --output /path/to/new-directory --enable-enquiry` at the reviewed Worker-source revision, then copy those two files from the resulting directory. Check that the static diff contains only those two files.
+3. Verify both public languages show the required name and the estimated 1–5 guest range, and that Contact loads `/scripts/enquiry.js?v=2`. Confirm the direct contact links on both pages. Let cached copies of the prior Contact page expire before deploying the strict `_enquiry/worker/wrangler.dashboard-live.json` from the same reviewed revision. Check rendering and client validation without submitting another real enquiry.
+
+To roll back only the frontend after the strict deploy, restore the transition config before republishing the prior static files. The five-person limit remains enforced during the transition.

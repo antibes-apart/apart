@@ -19,7 +19,7 @@ from test_public_browser import QuietStaticHandler
 def check_form(browser, origin, locale, width):
     with browser.new_context(viewport={'width': width, 'height': 800}) as context:
         responses = [
-            (422, {'ok': False, 'code': 'invalid', 'fields': ['departure']}),
+            (422, {'ok': False, 'code': 'invalid', 'fields': ['departure', 'full_name']}),
             (503, {'ok': False, 'code': 'unavailable'}),
             (429, {'ok': False, 'code': 'limit'}),
             (200, {'ok': False}),
@@ -49,21 +49,50 @@ def check_form(browser, origin, locale, width):
         # The existing consent banner can be dismissed without making an external request.
         page.locator('#accept-cookies').click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        is_french = locale == 'fr'
         departure = form.locator('[name=departure]')
-        for name, value in {'arrival': str(today()), 'departure': str(today()),
-                            'guests': '2', 'email': 'visitor@example.com', 'note': 'Synthetic'}.items():
-            form.locator(f'[name={name}]').fill(value)
+        guest_label = 'Nombre de personnes (indicatif, 1–5)' if is_french else 'Number of guests (estimated, 1–5)'
+        guests = form.get_by_role('spinbutton', name=guest_label, exact=True)
+        expect(guests).to_have_attribute('min', '1')
+        expect(guests).to_have_attribute('max', '5')
+        name = form.get_by_label('Nom et prénom' if is_french else 'Full name', exact=True)
+        expect(name).to_have_attribute('maxlength', '100')
+        expect(name).to_have_attribute('autocomplete', 'name')
+        expect(page.locator('#enquiry-form')).to_contain_text(
+            'vos nom et prénom' if is_french else 'full name')
+        expect(page.locator('#enquiry-form')).to_contain_text(
+            'ne réserve pas' if is_french else 'does not check availability, make a booking or take payment')
+        for field, value in {'arrival': str(today()), 'departure': str(today()),
+                             'email': 'visitor@example.com', 'note': 'Synthetic'}.items():
+            form.locator(f'[name={field}]').fill(value)
         status = page.locator('#enquiry-form [role=status]')
         button = form.get_by_role('button')
+        guests.fill('5')
+        button.press('Enter')
+        assert name.evaluate('input => input.validity.valueMissing')
+        assert not seen
+        name.fill('Synthetic\u202eName')
+        guests.fill('6')
+        button.press('Enter')
+        assert guests.evaluate('input => input.validity.rangeOverflow')
+        assert not seen
+        count = '5' if is_french else '1'
+        guests.fill(count)
         button.press('Enter')
         expect(departure).to_have_attribute('aria-invalid', 'true')
         expect(departure).to_have_attribute('aria-describedby', 'departure-error')
+        expect(name).to_have_attribute('aria-invalid', 'true')
+        expect(name).to_have_attribute('aria-describedby', 'full_name-error')
+        full_name = 'Maya D’Arcy-López 李'
+        name.fill(full_name)
+        expect(name).not_to_have_attribute('aria-invalid', 'true')
         departure.fill(str(today() + timedelta(days=2)))
         expect(departure).not_to_have_attribute('aria-invalid', 'true')
 
         button.press('Enter')
         expect(status).to_contain_text('pas pu confirmer' if locale == 'fr' else 'couldn’t confirm')
         expect(form.locator('[name=email]')).to_have_value('visitor@example.com')
+        expect(name).to_have_value(full_name)
         for href in (EMAIL, WHATSAPP):
             expect(page.locator(f'#enquiry a[href="{href}"]')).to_be_visible()
 
@@ -78,7 +107,7 @@ def check_form(browser, origin, locale, width):
         assert [payload['locale'] for payload in seen] == [locale] * 5
         assert seen[-1] == {
             'locale': locale, 'arrival': str(today()), 'departure': str(today() + timedelta(days=2)),
-            'guests': '2', 'email': 'visitor@example.com', 'note': 'Synthetic', 'website': '',
+            'guests': count, 'full_name': full_name, 'email': 'visitor@example.com', 'note': 'Synthetic', 'website': '',
         }
 
 

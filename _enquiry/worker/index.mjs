@@ -3,7 +3,9 @@ const PATH = '/api/enquiry';
 const DESTINATION = 'antibescharmingapartment@gmail.com';
 const SENDER = 'enquiries@apartantibes.com';
 const MAX_BYTES = 4096;
-const FIELDS = ['locale', 'arrival', 'departure', 'guests', 'email', 'note', 'website'];
+const REQUIRED_FIELDS = ['locale', 'arrival', 'departure', 'guests', 'email', 'note', 'website'];
+const FIELDS = [...REQUIRED_FIELDS, 'full_name'];
+const MAX_NAME_LENGTH = 100;
 export const DAY = 86_400_000;
 const parisDate = new Intl.DateTimeFormat('fr-CA', {
     timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -63,7 +65,7 @@ function dateValue(value) {
         : NaN;
 }
 
-function invalidFields(fields, today) {
+function invalidFields(fields, today, requireFullName) {
     const errors = [];
     const arrival = dateValue(fields.arrival);
     const departure = dateValue(fields.departure);
@@ -74,8 +76,16 @@ function invalidFields(fields, today) {
     if (!(departure > arrival && departure <= latest)) {
         errors.push('departure');
     }
-    if (!/^[1-9][0-9]?$/.test(fields.guests) || /\s/.test(fields.guests)) {
+    if (fields.guests.length !== 1 || !/^[1-5]$/.test(fields.guests)) {
         errors.push('guests');
+    }
+    const name = fields.full_name ?? '';
+    // Keep joiners used in some scripts; reject other control characters and line separators.
+    const nameWithoutJoiners = name.replace(/[\u200c\u200d]/gu, '');
+    if ((requireFullName || Object.hasOwn(fields, 'full_name'))
+        && (!nameWithoutJoiners.trim() || name.length > MAX_NAME_LENGTH
+            || /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(nameWithoutJoiners))) {
+        errors.push('full_name');
     }
     if (fields.email.length > 254 || fields.email.split('@')[0].length > 64
         || /\s/.test(fields.email) || !emailPattern.test(fields.email)) {
@@ -104,6 +114,7 @@ async function checkRate(request, env, today) {
 }
 
 function emailFor(fields) {
+    const name = fields.full_name?.trim();
     const note = fields.note.trim().replace(/\r\n?/g, '\n');
     const lines = [
         'Booking enquiry from www.apartantibes.com',
@@ -111,9 +122,14 @@ function emailFor(fields) {
         `Arrival: ${fields.arrival}`,
         `Departure: ${fields.departure}`,
         `Guests: ${fields.guests}`,
+    ];
+    if (name) {
+        lines.push(`Full name: ${name}`);
+    }
+    lines.push(
         `Reply email (visitor supplied): ${fields.email}`,
         `Form language: ${fields.locale}`,
-    ];
+    );
     if (note) {
         lines.push('', 'Visitor note:', ...note.split('\n').map(line => `  ${line}`));
     }
@@ -132,7 +148,7 @@ function unavailable(event) {
     return respond(503, { ok: false, code: 'unavailable' });
 }
 
-export async function handleEnquiry(request, env, { authorize, matchPayload } = {}) {
+export async function handleEnquiry(request, env, { authorize, matchPayload, requireFullName = true } = {}) {
     const url = new URL(request.url);
     if (url.origin !== ORIGIN || url.pathname !== PATH || url.search) {
         return respond(404, { ok: false });
@@ -167,15 +183,16 @@ export async function handleEnquiry(request, env, { authorize, matchPayload } = 
     if (status) {
         return respond(status, { ok: false });
     }
-    if (!payload || typeof payload !== 'object' || Object.keys(payload).length !== FIELDS.length
-        || FIELDS.some(field => !Object.hasOwn(payload, field) || typeof payload[field] !== 'string')
+    if (!payload || typeof payload !== 'object'
+        || REQUIRED_FIELDS.some(field => !Object.hasOwn(payload, field))
+        || Object.entries(payload).some(([field, value]) => !FIELDS.includes(field) || typeof value !== 'string')
         || !['en', 'fr'].includes(payload.locale) || payload.website !== '') {
         return respond(400, { ok: false });
     }
     if (matchPayload && !matchPayload(payload, today)) {
         return respond(400, { ok: false });
     }
-    const fields = invalidFields(payload, dateValue(today));
+    const fields = invalidFields(payload, dateValue(today), requireFullName);
     if (fields.length) {
         return respond(422, { ok: false, code: 'invalid', fields });
     }

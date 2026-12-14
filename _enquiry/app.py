@@ -7,11 +7,12 @@ import mimetypes
 import re
 import secrets
 import time
+from unicodedata import category
 from urllib.parse import parse_qs, urlencode
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 from zoneinfo import ZoneInfo
 
-from presentation import CONTACT_ROUTE, FIELDS, contact_page, render_form
+from presentation import CONTACT_ROUTE, FIELDS, MAX_GUESTS, MAX_NAME_LENGTH, contact_page, render_form
 from site_contract import PUBLIC_FILES, ROOT
 
 TTL = 1800
@@ -36,8 +37,14 @@ def validate(values):
         errors.add('arrival')
     if 'arrival' in dates and dates.get('departure', date.max) <= dates['arrival']:
         errors.add('departure')
-    if not re.fullmatch(r'[1-9][0-9]?', values['guests']):
+    if not re.fullmatch(rf'[1-{MAX_GUESTS}]', values['guests']):
         errors.add('guests')
+    name = values['full_name']
+    name_without_joiners = name.replace('\u200c', '').replace('\u200d', '')
+    if not name_without_joiners.strip() or len(name.encode('utf-16-le')) // 2 > MAX_NAME_LENGTH or any(
+        category(char) in {'Cc', 'Cf', 'Cs', 'Zl', 'Zp'} and char not in '\u200c\u200d' for char in name
+    ):
+        errors.add('full_name')
     if not re.fullmatch(r'[a-zA-Z0-9_+%-]+(?:\.[a-zA-Z0-9_+%-]+)*@example\.invalid', values['email']) or len(values['email'].split('@')[0]) > 64:
         errors.add('email')
     if len(values['note']) > 500:
@@ -97,7 +104,8 @@ class Preview:
         except (UnicodeError, ValueError):
             return '400 Bad Request', ''
         token = fields.get('token', [''])[0]
-        values = {k: fields.get(k, [''])[0].strip() for k in FIELDS}
+        values = {k: fields.get(k, [''])[0] for k in FIELDS}
+        values = {k: value if k == 'full_name' else value.strip() for k, value in values.items()}
         if fields.get('website', [''])[0]:
             return '400 Bad Request', ''
         if not self.valid_token(token):

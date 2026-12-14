@@ -118,7 +118,7 @@ class ReleaseTests(unittest.TestCase):
         def submit(guests):
             body = urlencode({
                 'token': token, 'arrival': today(), 'departure': today() + timedelta(days=1),
-                'guests': guests, 'email': 'fixture@example.invalid',
+                'guests': guests, 'full_name': 'Fictional Name', 'email': 'fixture@example.invalid',
             }).encode()
             status, _ = app.submit({
                 'CONTENT_TYPE': 'application/x-www-form-urlencoded',

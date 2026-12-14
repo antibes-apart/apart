@@ -44,6 +44,7 @@ with sync_playwright() as play:
         arrival.fill(str(today()))
         form.locator('[name=departure]').fill(str(today()))
         form.get_by_role('spinbutton').fill('2')
+        form.locator('[name=full_name]').fill('Zoë D’Arcy-Lee')
         email.fill('fiction@example.invalid')
         form.get_by_role('button').press('Enter')
         expect(page.locator('[name=departure]')).to_have_attribute('aria-invalid','true')

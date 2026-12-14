@@ -1,6 +1,8 @@
 name: Booking enquiry checks
 
 on:
+  push:
+    branches: [feature/apart-enquiry-party-name]
   pull_request:
     branches: [main]
 
@@ -10,8 +12,9 @@ permissions:
 jobs:
   artifact:
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'feature/apart-enquiry-email'
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'feature/apart-enquiry-email')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -19,12 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Lint and build
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'b91fade6ce090904109bae11a5dcd0d452971735' }}
         run: |
           git -c core.whitespace=cr-at-eol diff --check "$BASE_SHA" HEAD
           for script in scripts/*.js; do node --check "$script" || exit; done
@@ -45,3 +48,20 @@ jobs:
           "$RUNNER_TEMP/apart-browser/bin/python" _enquiry/test_browser.py
           "$RUNNER_TEMP/apart-browser/bin/python" _enquiry/test_public_browser.py "$RUNNER_TEMP/apart-public"
           "$RUNNER_TEMP/apart-browser/bin/python" _enquiry/test_live_browser.py
+      - name: Package the two public files
+        if: github.event_name == 'push'
+        run: |
+          python3 _enquiry/build_public.py --output "$RUNNER_TEMP/apart-live" --enable-enquiry
+          mkdir -p "$RUNNER_TEMP/apart-contact/scripts"
+          cp "$RUNNER_TEMP/apart-live/contact.html" "$RUNNER_TEMP/apart-contact/"
+          cp "$RUNNER_TEMP/apart-live/scripts/enquiry.js" "$RUNNER_TEMP/apart-contact/scripts/"
+          cd "$RUNNER_TEMP/apart-contact"
+          sha256sum contact.html scripts/enquiry.js > SHA256SUMS
+      - name: Upload checked contact frontend
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apart-contact-frontend
+          path: ${{ runner.temp }}/apart-contact/
+          if-no-files-found: error
+          retention-days: 7

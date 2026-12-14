@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, mock } from 'node:test';
 import worker from './index.mjs';
 import smokeWorker from './smoke.mjs';
+import transitionWorker from './transition.mjs';
 
 const origin = 'https://www.apartantibes.com';
 const url = origin + '/api/enquiry';
@@ -12,10 +13,11 @@ const parisDate = new Intl.DateTimeFormat('fr-CA', {
 const day = 86_400_000;
 const today = Date.parse(parisDate.format(new Date()));
 const date = days => new Date(today + days * day).toISOString().slice(0, 10);
-const sample = {
+const legacySample = {
     locale: 'fr', arrival: date(1), departure: date(3), guests: '2',
     email: 'visitor+enquiry@example.com', note: 'Séjour\r\n<b>Bonjour</b>', website: '',
 };
+const sample = { ...legacySample, full_name: 'Zoë D’Arcy-Lee 李' };
 
 function bindings() {
     return {
@@ -53,6 +55,7 @@ describe('Production Worker entry point', () => {
             text: [
                 'Booking enquiry from www.apartantibes.com', '',
                 `Arrival: ${date(1)}`, `Departure: ${date(3)}`, 'Guests: 2',
+                `Full name: ${sample.full_name}`,
                 `Reply email (visitor supplied): ${sample.email}`, 'Form language: fr',
                 '', 'Visitor note:', '  Séjour', '  <b>Bonjour</b>',
             ].join('\n'),
@@ -113,7 +116,7 @@ describe('Production Worker entry point', () => {
         for (const [field, value] of [
             ['arrival', date(-1)], ['arrival', '2027-02-31'], ['arrival', date(731)],
             ['departure', sample.arrival], ['departure', '2028-02-30'], ['departure', date(731)],
-            ['guests', '100'], ['guests', '2\n'], ['guests', '1.5'],
+            ['guests', '0'], ['guests', '6'], ['guests', '100'], ['guests', '2\n'], ['guests', '1.5'],
             ['email', 'a@example.com\r\nBcc:b@example.com'], ['email', 'a@example.com\n'],
             ['email', 'a@example.com,b@example.com'], ['email', 'a@localhost'],
             ['note', 'x'.repeat(501)], ['note', '\x00'],
@@ -123,6 +126,55 @@ describe('Production Worker entry point', () => {
             assert.ok((await response.json()).fields.includes(field));
         }
         assert.equal(env.EMAIL.send.mock.callCount(), 0);
+    });
+
+    it('requires a bounded single-line name and accepts Unicode names at both party limits', async () => {
+        const env = bindings();
+        const names = [
+            '',
+            '  \u00a0 ',
+            '\u200d',
+            'A'.repeat(101),
+            '𝐀'.repeat(51),
+            'Fiction\u0000Name',
+            'Fiction\r\nBcc: other@example.com',
+            'Fiction\u2028Name',
+            'Fiction\u202eName',
+            'Fiction\ud800Name',
+        ];
+        for (const data of [legacySample, ...names.map(full_name => ({ ...sample, full_name }))]) {
+            const response = await submit(env, { data });
+            assert.equal(response.status, 422);
+            assert.deepEqual(await response.json(), { ok: false, code: 'invalid', fields: ['full_name'] });
+        }
+        assert.equal((await submit(env, { data: { ...sample, full_name: null } })).status, 400);
+        assert.equal(env.EMAIL.send.mock.callCount(), 0);
+
+        for (const [guests, name] of [['1', "  Ana O'Neill-López  "], ['5', 'نادیا می‌نویسد 李']]) {
+            const response = await submit(env, { data: { ...sample, guests, full_name: name } });
+            assert.equal(response.status, 200);
+            const [email] = env.EMAIL.send.mock.calls.at(-1).arguments;
+            assert.ok(email.text.includes(`\nFull name: ${name.trim()}\n`));
+            assert.equal(email.subject, 'Apart Antibes booking enquiry');
+            assert.equal(email.replyTo, sample.email);
+        }
+        assert.equal((await submit(env, { data: { ...sample, full_name: 'é'.repeat(100) } })).status, 200);
+    });
+
+    it('temporarily accepts the exact legacy shape while enforcing the party limit and supplied names', async () => {
+        const env = bindings();
+        const old = await submit(env, { entry: transitionWorker, data: legacySample });
+        assert.equal(old.status, 200);
+        const [oldEmail] = env.EMAIL.send.mock.calls[0].arguments;
+        assert.doesNotMatch(oldEmail.text, /Full name:/);
+        const oversized = await submit(env, { entry: transitionWorker, data: { ...legacySample, guests: '6' } });
+        assert.equal(oversized.status, 422);
+        assert.deepEqual((await oversized.json()).fields, ['guests']);
+        const blank = await submit(env, { entry: transitionWorker, data: { ...sample, full_name: '  ' } });
+        assert.equal(blank.status, 422);
+        assert.deepEqual((await blank.json()).fields, ['full_name']);
+        assert.equal((await submit(env, { entry: transitionWorker, data: sample })).status, 200);
+        assert.equal(env.EMAIL.send.mock.callCount(), 2);
     });
 
     it('enforces both rate limits and fails closed if a limiter or trusted IP is missing', async () => {
@@ -167,8 +219,9 @@ describe('Production Worker entry point', () => {
         }
     });
 
-    it('separates the smoke and live bundles for the same isolated route', () => {
+    it('separates smoke, transition and strict live bundles for the same isolated route', () => {
         const live = JSON.parse(readFileSync(new URL('wrangler.dashboard-live.json', import.meta.url)));
+        const transition = JSON.parse(readFileSync(new URL('wrangler.dashboard-transition.json', import.meta.url)));
         const smoke = JSON.parse(readFileSync(new URL('wrangler.dashboard-smoke.json', import.meta.url)));
         assert.equal(live.name, 'apart');
         assert.equal(live.main, 'index.mjs');
@@ -176,6 +229,8 @@ describe('Production Worker entry point', () => {
         assert.equal(live.preview_urls, false);
         assert.deepEqual(live.routes, [{ pattern: url, zone_name: 'apartantibes.com' }]);
         assert.equal(live.keep_vars, undefined);
+        assert.equal(transition.main, 'transition.mjs');
+        assert.deepEqual({ ...transition, main: 'index.mjs' }, live);
         assert.equal(smoke.main, 'smoke.mjs');
         assert.equal(smoke.keep_vars, true);
         delete smoke.keep_vars;
@@ -186,7 +241,7 @@ describe('Production Worker entry point', () => {
 describe('Dashboard smoke Worker entry point', () => {
     const token = 'abc01234'.repeat(8);
     const payload = {
-        ...sample,
+        ...legacySample,
         locale: 'en',
         email: 'smoke@example.com',
         note: 'Synthetic Apart Antibes delivery check',
@@ -223,7 +278,7 @@ describe('Dashboard smoke Worker entry point', () => {
             { ...payload, departure: date(4) }, { ...payload, guests: '3' },
             { ...payload, email: sample.email }, { ...payload, note: payload.note + '\n' },
             { ...payload, website: 'bot' }, { ...payload, to: 'elsewhere@example.com' },
-            { ...payload, note: undefined },
+            { ...payload, note: undefined }, { ...payload, full_name: sample.full_name },
         ]) {
             assert.equal((await run(env, { data })).status, 400);
         }

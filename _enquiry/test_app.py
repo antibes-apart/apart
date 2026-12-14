@@ -13,7 +13,7 @@ class EnquiryTests(unittest.TestCase):
         self.app = Preview()
         self.token = self.app.token()
         self.fields = dict(arrival=str(today()), departure=str(today()+timedelta(days=1)),
-                           email='tester@example.invalid', guests='1', note='', token=self.token)
+                           email='tester@example.invalid', guests='1', full_name='Zoë D’Arcy-Lee', note='', token=self.token)
 
     def submit(self, **changes):
         body = urlencode(self.fields | changes).encode()
@@ -22,11 +22,11 @@ class EnquiryTests(unittest.TestCase):
 
     def test_dates_and_limits(self):
         for change in [dict(arrival='2030-02-30'), dict(arrival=str(today()-timedelta(days=1))),
-                       dict(departure=str(today())), dict(guests='0'), dict(guests='100'),
-                       dict(guests='1.5'), dict(email='fiction@invalid.test'), dict(note='x'*501)]:
+                       dict(departure=str(today())), dict(guests='0'), dict(guests='6'),
+                       dict(guests='1.5'), dict(full_name='   '), dict(full_name='Fiction\nName'), dict(email='fiction@invalid.test'), dict(note='x'*501)]:
             with self.subTest(change=change):
                 self.assertTrue(self.submit(**change)[0].startswith('422'))
-        self.assertTrue(self.submit(guests='99', note='x'*500)[0].startswith('200'))
+        self.assertTrue(self.submit(guests='5', note='x'*500)[0].startswith('200'))
 
     def test_retry_and_replay(self):
         with patch.object(self.app.inbox, 'deliver', side_effect=OSError):

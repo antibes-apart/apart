@@ -9,6 +9,8 @@ FORM_SLOT = '<!-- enquiry-form -->'
 EMAIL = 'mailto:antibescharmingapartment@gmail.com'
 WHATSAPP = 'https://wa.me/33627335434'
 LOCALES = ('en', 'fr')
+MAX_GUESTS = 5
+MAX_NAME_LENGTH = 100
 
 # Each variant identifies the surrounding page context and supplies tariff guidance.
 TARIFF_NOTES = {
@@ -27,11 +29,13 @@ COPY = {
         'title': 'Enquire about a stay', 'switch': 'Français',
         'intro': 'Tell the host your preferred dates. An enquiry does not check availability or reserve the apartment.',
         'preview': 'Local test inbox only. Use a fictional address at example.invalid and fictional details.',
-        'arrival': 'Arrival date', 'departure': 'Departure date', 'guests': 'Number of guests (1–99)',
+        'arrival': 'Arrival date', 'departure': 'Departure date', 'guests': f'Number of guests (estimated, 1–{MAX_GUESTS})',
+        'full_name': 'Full name',
         'email': 'Reply email', 'note': 'Note (optional, up to 500 characters)', 'submit': 'Send test enquiry',
         'success': 'Test enquiry received in the local inbox. No reservation has been made.',
         'invalid': 'Check the highlighted fields.', 'arrival_error': 'Choose today or later.',
-        'departure_error': 'Choose a date after arrival.', 'guests_error': 'Enter a whole number from 1 to 99.',
+        'departure_error': 'Choose a date after arrival.', 'guests_error': f'Enter a whole number from 1 to {MAX_GUESTS}.',
+        'full_name_error': f'Enter your full name on one line, up to {MAX_NAME_LENGTH} characters, without control characters.',
         'email_error': 'Use a fictional address ending in @example.invalid.', 'note_error': 'Use up to 500 characters.',
         'retry': 'Delivery failed. Your details are below. Try again or use the contact links.',
         'expired': 'This form has expired or changed. Review your details before sending again.',
@@ -41,11 +45,13 @@ COPY = {
         'title': 'Demander un séjour', 'switch': 'English',
         'intro': 'Indiquez vos dates souhaitées. Cette demande ne vérifie pas les disponibilités et ne réserve pas l’appartement.',
         'preview': 'Boîte de test locale. Utilisez une adresse fictive en @example.invalid et des informations fictives.',
-        'arrival': 'Date d’arrivée', 'departure': 'Date de départ', 'guests': 'Nombre de personnes (1 à 99)',
+        'arrival': 'Date d’arrivée', 'departure': 'Date de départ', 'guests': f'Nombre de personnes (indicatif, 1–{MAX_GUESTS})',
+        'full_name': 'Nom et prénom',
         'email': 'E-mail de réponse', 'note': 'Message (facultatif, 500 caractères maximum)', 'submit': 'Envoyer la demande de test',
         'success': 'Demande de test reçue dans la boîte locale. Aucune réservation effectuée.',
         'invalid': 'Vérifiez les champs signalés.', 'arrival_error': 'Choisissez aujourd’hui ou une date ultérieure.',
-        'departure_error': 'Choisissez une date après l’arrivée.', 'guests_error': 'Saisissez un entier de 1 à 99.',
+        'departure_error': 'Choisissez une date après l’arrivée.', 'guests_error': f'Saisissez un entier de 1 à {MAX_GUESTS}.',
+        'full_name_error': f'Saisissez vos nom et prénom sur une seule ligne, avec au maximum {MAX_NAME_LENGTH} caractères et sans caractères de contrôle.',
         'email_error': 'Utilisez une adresse fictive se terminant par @example.invalid.', 'note_error': 'Limitez votre message à 500 caractères.',
         'retry': 'Échec de l’envoi. Vos informations figurent ci-dessous. Réessayez ou contactez l’hôte directement.',
         'expired': 'Le formulaire a expiré ou a changé. Vérifiez vos informations avant un nouvel envoi.',
@@ -57,7 +63,7 @@ COPY = {
 LIVE_COPY = {
     'en': {
         'intro': 'Tell the host your preferred dates. This form does not check availability, make a booking or take payment.',
-        'privacy': 'Cloudflare sends your dates, guest count, reply email and optional note to the host’s Gmail inbox. The host uses them to answer and manage your enquiry. Please leave out payment details and other sensitive information. Contact the host by email to ask about your data.',
+        'privacy': 'Cloudflare sends your dates, guest count, reply email, full name and optional note to the host’s Gmail inbox. The host uses them to answer and manage your enquiry. Please leave out payment details and other sensitive information. Contact the host by email to ask about your data.',
         'submit': 'Send enquiry',
         'success': 'Your enquiry was sent for delivery. The host can reply by email. No reservation has been made.',
         'arrival_error': 'Choose today or a date within the next two years.',
@@ -68,7 +74,7 @@ LIVE_COPY = {
     },
     'fr': {
         'intro': 'Indiquez vos dates souhaitées. Ce formulaire ne vérifie pas les disponibilités, ne réserve pas l’appartement et ne prend aucun paiement.',
-        'privacy': 'Cloudflare transmet vos dates, le nombre de personnes, votre e-mail de réponse et votre message facultatif à la boîte Gmail de l’hôte. L’hôte utilise ces données pour répondre à votre demande et en assurer le suivi. Merci de ne pas communiquer de données de paiement ni d’autres informations sensibles. Pour toute question sur vos données, écrivez à l’hôte.',
+        'privacy': 'Cloudflare transmet vos dates, le nombre de personnes, votre e-mail de réponse, vos nom et prénom, ainsi que votre message facultatif à la boîte Gmail de l’hôte. L’hôte utilise ces données pour répondre à votre demande et en assurer le suivi. Merci de ne pas communiquer de données de paiement ni d’autres informations sensibles. Pour toute question sur vos données, écrivez à l’hôte.',
         'submit': 'Envoyer la demande',
         'success': 'Votre demande a été envoyée pour remise à l’hôte, qui pourra vous répondre par e-mail. Aucune réservation n’a été effectuée.',
         'arrival_error': 'Choisissez une date entre aujourd’hui et les deux prochaines années.',
@@ -81,7 +87,7 @@ LIVE_COPY = {
 
 
 # Each control shares its field name with server-side validation.
-FIELDS = ('arrival', 'departure', 'guests', 'email', 'note')
+FIELDS = ('arrival', 'departure', 'guests', 'full_name', 'email', 'note')
 
 
 def enquiry_url(locale, *, for_post=False):
@@ -134,7 +140,8 @@ def render_form(lang, token, minimum_date, values=None, errors=(), message='', *
         attributes = {
             'arrival': 'type="date"' if live else f'type="date" min="{minimum_date}"',
             'departure': 'type="date"',
-            'guests': 'type="number" min="1" max="99"',
+            'guests': f'type="number" min="1" max="{MAX_GUESTS}"',
+            'full_name': f'type="text" maxlength="{MAX_NAME_LENGTH}" autocomplete="name"',
             'email': 'type="email" maxlength="254" autocomplete="email"' if live else 'type="email" autocomplete="off"',
             'note': '',
         }
@@ -157,7 +164,7 @@ def render_live_forms():
     templates = (f'<template data-enquiry-locale="{lang}">'
                  f'{render_form(lang, "", None, live=True)}</template>' for lang in LOCALES)
     return ('<div id="enquiry-form"></div>' + ''.join(templates)
-            + '<script src="/scripts/enquiry.js" defer></script>')
+            + '<script src="/scripts/enquiry.js?v=2" defer></script>')
 
 
 def contact_page(form):

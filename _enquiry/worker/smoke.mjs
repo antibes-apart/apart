@@ -17,7 +17,8 @@ function authorize(request, env) {
 function matchPayload(payload, today) {
     const parisMidnight = Date.parse(today);
     const dateIn = days => new Date(parisMidnight + days * DAY).toISOString().slice(0, 10);
-    return payload.locale === 'en'
+    return !Object.hasOwn(payload, 'full_name')
+        && payload.locale === 'en'
         && payload.arrival === dateIn(1)
         && payload.departure === dateIn(3)
         && payload.guests === '2'
@@ -27,6 +28,6 @@ function matchPayload(payload, today) {
 
 export default {
     fetch(request, env) {
-        return handleEnquiry(request, env, { authorize, matchPayload });
+        return handleEnquiry(request, env, { authorize, matchPayload, requireFullName: false });
     },
 };

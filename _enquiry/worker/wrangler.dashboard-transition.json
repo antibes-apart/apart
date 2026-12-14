@@ -1,0 +1,43 @@
+{
+  "name": "apart",
+  "main": "transition.mjs",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "https://www.apartantibes.com/api/enquiry",
+      "zone_name": "apartantibes.com"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "antibescharmingapartment@gmail.com",
+      "allowed_sender_addresses": [
+        "enquiries@apartantibes.com"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "ENQUIRY_RATE",
+      "namespace_id": "28371201",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "ENQUIRY_BUDGET",
+      "namespace_id": "28371202",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ]
+}
