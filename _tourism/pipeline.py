@@ -34,7 +34,7 @@ REQUIRED = {
 }
 OPTIONAL = {
     "area": {"name.en", "coordinates", "department_code", "region_code"},
-    "place": {"name.en", "coordinates", "address", "hours_url"},
+    "place": {"name.en", "coordinates", "address", "hours_url", "sector", "toilets", "showers"},
     "stop": {"name.en", "coordinates", "address", "timetable_url", "hours_url", "access_url"},
     "walk": {"access_feature"},
     "amenity": {"name.en", "coordinates", "address", "hours_url"},
@@ -137,8 +137,11 @@ def normalize(field, value):
     if field == "access_feature":
         check(value in ("footbridge",), f"Unknown path infrastructure {value!r}")
         return value
+    if field in {"toilets", "showers"}:
+        check(type(value) is bool, f"Expected a documented yes/no for {field}")
+        return value
     if field == "category":
-        check(value in ("museum", "library", "park", "playground", "visitor-service"),
+        check(value in ("museum", "library", "park", "playground", "visitor-service", "beach"),
               f"Unknown place or amenity category {value!r}")
         return value
     return text_value(value)
