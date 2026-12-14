@@ -12,7 +12,7 @@ On completion verify exact commit, tests, preview, scope and rollback; update th
 
 | Mission | Steps | Status | Exit deliverable and dependency |
 |---|---:|---|---|
-| A. Booking enquiry launch candidate | 01–09 | READY; private Apart Cloud setup started, reusable publication pending | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
+| A. Booking enquiry launch candidate | 01–09 | RUNNING in Apart Antibes Cloud | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
 | B. Shared commerce and release foundation | 10–16 | TODO | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
 | C. Tourism data pipeline | 17–24 | TODO | Rebuildable, licensed Antibes dataset with provenance, expiry and validation |
 | D. Search and multilingual generator | 25–32 | TODO | One differentiated bilingual family in preview, stable URLs, sitemap and evidence gates; uses B/C |
@@ -98,3 +98,5 @@ Use only a published Codex Cloud environment containing `antibes-apart/apart`. S
 **Execution log:** 14 Dec 2026 — Master plan drafted after repository write and Search Console read confirmed. No new site deployment or Codex mission launched during plan creation.
 
 14 Dec 2026, 14:44 Paris — created a private Apart Antibes Cloud configuration containing only `antibes-apart/apart`; automated onboarding was still running. Project-only follow-up confirmed for 14:52 Paris. Mission A remains queued until the named environment is confirmed ready. No site deployment.
+
+14 Dec 2026, 14:59 Paris — confirmed private environment published with only `antibes-apart/apart`, and Codex Cloud accepted the separate Mission A run (Standard speed, medium reasoning; platform selected GPT-6.2 Astra). No preview result yet; no live sends, merge or deployment authorized. Subsequent missions remain queued until verified handover and capacity check.
