@@ -1,0 +1,3 @@
+# GitHub Pages' Jekyll build skips underscore directories. Keep Git archives site-only too.
+/_tourism export-ignore
+/.gitattributes export-ignore

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "place:fixture:library",
+    "source": "synthetic",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "name.fr": "Bibliothèque témoin révisée",
+      "name.en": "Fixture library",
+      "area": "area:insee:06004",
+      "category": "library",
+      "coordinates": [
+        7.1,
+        43.6
+      ]
+    }
+  },
+  {
+    "id": "place:fixture:library",
+    "source": "synthetic",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "category": "library"
+    }
+  },
+  {
+    "id": "place:fixture:library",
+    "source": "synthetic",
+    "observed_on": "2026-11-20",
+    "confidence": "high",
+    "fields": {
+      "hours_url": "https://example.invalid/hours"
+    }
+  },
+  {
+    "id": "stop:fixture:rail",
+    "source": "synthetic",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "name.fr": "Gare témoin",
+      "area": "area:insee:06004",
+      "mode": "rail"
+    }
+  },
+  {
+    "id": "stop:fixture:rail",
+    "source": "synthetic",
+    "observed_on": "2026-12-12",
+    "confidence": "high",
+    "fields": {
+      "timetable_url": "https://example.invalid/timetable"
+    }
+  },
+  {
+    "id": "cost:fixture:fare",
+    "source": "synthetic",
+    "observed_on": "2026-12-07",
+    "confidence": "high",
+    "fields": {
+      "subject": "stop:fixture:rail",
+      "fare": {
+        "minor_units": 950,
+        "currency": "EUR",
+        "basis": "per_trip"
+      }
+    }
+  },
+  {
+    "id": "component:fixture:library-visit",
+    "source": "synthetic",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "name.fr": "Visite témoin",
+      "stops": [
+        "place:fixture:library"
+      ]
+    }
+  }
+]
