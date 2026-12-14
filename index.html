@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles/menu.css">
     <link rel="stylesheet" href="styles/style.css" />
 
+  <noscript><style>#cookie-banner { display: none !important; }</style></noscript>
 </head>
 
 <body>
@@ -19,13 +20,13 @@
     <div>
         <nav class="navbar">
             <div class="logo">Antibes Apartment</div>
-            <ul class="nav-links">
+            <ul class="nav-links" id="site-links">
                 <li><a href="/">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact & Booking</a></li>
             </ul>
-            <button class="menu-toggle" aria-label="Toggle menu">
-                <i class="fas fa-bars"></i>
+            <button class="menu-toggle" aria-label="Toggle menu" aria-controls="site-links" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
             </button>
         </nav>
     </div>
@@ -99,6 +100,12 @@
             </ul>
             <p><strong>Weekly discount:</strong> 10% off for stays of 7 nights or more.</p>
             <p>Cleaning fee and city tax included.</p>
+            <!-- enquiry-cta:start -->
+            <div class="enquiry-cta" data-enquiry-surface="home">
+                <p lang="en"><a href="/contact.html#enquiry">Enquire to book</a> · Ask the host about the rate for your dates.</p>
+                <p lang="fr"><a href="/contact.html?lang=fr#enquiry">Demander un séjour</a> · Demandez à l’hôte le tarif applicable à vos dates.</p>
+            </div>
+            <!-- enquiry-cta:end -->
         </section>
 
         <section class="section contact">
