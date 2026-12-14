@@ -6,62 +6,48 @@
       "intent": "compare-public-beaches-by-sector-and-facilities",
       "template": "comparison",
       "parent": "/about.html",
-      "selector": {"area": "area:insee:06004", "categories": ["beach"]},
+      "selector": {
+        "area": "area:insee:06004",
+        "categories": [
+          "beach"
+        ]
+      },
       "evidence": {
         "minimum_records": 4,
         "minimum_groups": 2,
         "group_by": "sector",
         "max_age_days": 180,
-        "require_documented": ["toilets", "showers"]
+        "require_documented": [
+          "toilet_type",
+          "shower_count"
+        ]
       },
-      "approval": {"content_reviewed": false, "index_release": false},
+      "approval": {
+        "content_reviewed": false,
+        "index_release": false
+      },
       "locales": {
         "en": {
           "route": "/guides/antibes-public-beach-facilities.html",
-          "title": "Public beaches in Antibes and Juan-les-Pins for a family outing",
-          "description": "Compare public beaches by sector and check which toilets and showers the Ville d’Antibes records.",
-          "intro": "Pick a sector, then check the documented toilets and showers before making your shortlist. A blank source field means the city’s dataset does not give an answer.",
-          "planning": "Confirm on-site conditions with the city before visiting. If a facility is essential for your family, check it before you set out."
+          "title": "Public beaches in Antibes and Juan-les-Pins for families",
+          "description": "Compare public beach and sector entries by area and see the toilets, showers and access information the Ville d’Antibes reports.",
+          "intro": "Start with a sector, then look for the facilities your family needs. The sectors follow the city’s worksheet. Named sections stay separate, so the record count is not a count of distinct beaches.",
+          "planning": "Check any essential facilities with the city before you go. An accessibility or label indication describes the dated source and does not guarantee access, suitability or services on your visit."
         },
         "fr": {
           "route": "/fr/guides/plages-publiques-antibes-equipements.html",
-          "title": "Plages publiques d’Antibes et Juan-les-Pins pour une sortie en famille",
-          "description": "Comparez les plages publiques par secteur et repérez les toilettes et douches renseignées par la Ville d’Antibes.",
-          "intro": "Choisissez un secteur puis consultez les toilettes et douches renseignées avant de retenir une plage. Un champ vide indique que le jeu de données de la Ville ne donne pas de réponse.",
-          "planning": "Vérifiez les conditions sur place auprès de la Ville. Si un équipement est indispensable à votre famille, renseignez-vous avant de partir."
+          "title": "Plages publiques en famille à Antibes et Juan-les-Pins",
+          "description": "Comparez les entrées de plages publiques par secteur et consultez les indications de la Ville d’Antibes sur les toilettes, les douches et l’accès.",
+          "intro": "Commencez par un secteur, puis repérez les équipements utiles à votre famille. Les secteurs reprennent ceux du fichier municipal. Les sections nommées restent séparées : le nombre de fiches ne correspond pas à un nombre de plages distinctes.",
+          "planning": "Vérifiez auprès de la Ville les équipements indispensables avant votre sortie. Une indication d’accessibilité ou de label est issue d’une source datée et ne garantit ni l’accès, ni l’adaptation du lieu, ni les services le jour de votre visite."
         }
-      }
-    },
-    {
-      "id": "culture-visit-comparison",
-      "intent": "choose-between-museum-and-library-visits",
-      "template": "comparison",
-      "parent": "/about.html",
-      "selector": {"area": "area:insee:06004", "categories": ["museum", "library"]},
-      "evidence": {
-        "minimum_records": 3,
-        "minimum_groups": 2,
-        "group_by": "category",
-        "max_age_days": 180,
-        "require_documented": []
       },
-      "approval": {"content_reviewed": false, "index_release": false},
-      "locales": {
-        "en": {
-          "route": "/guides/antibes-museum-and-libraries.html",
-          "title": "A museum or a library visit in Antibes?",
-          "description": "Compare the Musée Picasso and two Antibes libraries using verified place names, the museum address and public source links.",
-          "intro": "If seeing art is your priority, start with the museum listing. If you’re looking for a reading break or an activity, use the library entries to decide which venue to check. The public records confirm the places listed below.",
-          "planning": "Check the date, admission and any booking requirements with the museum. For a library visit, confirm visitor access, activities and any registration rules with the library. The listings here do not show opening times or guarantee access."
-        },
-        "fr": {
-          "route": "/fr/guides/musee-et-mediatheques-antibes.html",
-          "title": "Musée ou médiathèque à Antibes : quelle visite préparer ?",
-          "description": "Comparez le musée Picasso et deux médiathèques d’Antibes à partir des noms vérifiés, de l’adresse du musée et des sources publiques.",
-          "intro": "Pour voir des œuvres, commencez par la fiche du musée. Pour une pause lecture ou une activité, consultez les fiches des médiathèques et choisissez l’établissement à contacter. Les données publiques confirment l’identité des lieux ci-dessous.",
-          "planning": "Vérifiez auprès du musée la date, les conditions d’entrée et la réservation éventuelle. Pour une médiathèque, renseignez-vous sur l’accès des visiteurs, les activités et l’inscription. Les fiches ci-dessous ne donnent pas les horaires et ne garantissent pas l’accès."
-        }
-      }
+      "facility_fields": [
+        "toilet_type",
+        "shower_count",
+        "access_listed",
+        "access_label"
+      ]
     }
   ]
 }

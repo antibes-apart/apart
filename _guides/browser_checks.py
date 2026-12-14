@@ -41,26 +41,33 @@ def check(browser, origin, width, locale, use_js, screenshots):
         page = context.new_page()
         page.goto(origin + "/about.html")
         discover = page.get_by_role("navigation", name="Guides")
-        link = discover.get_by_role("link", name="Musée ou médiathèque à Antibes : quelle visite préparer ?"
-                                   if locale == "fr" else "A museum or a library visit in Antibes?")
+        link = discover.get_by_role("link", name="Plages publiques en famille à Antibes et Juan-les-Pins"
+                                   if locale == "fr" else "Public beaches in Antibes and Juan-les-Pins for families")
         link.focus()
         page.keyboard.press("Enter")
         expect(page.locator("html")).to_have_attribute("lang", locale)
         expect(page.get_by_role("heading", level=1)).to_have_count(1)
         expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
         expect(page.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
-        expect(page.get_by_role("main").get_by_role("heading", name="Musée Picasso")).to_have_count(1)
-        expect(page.get_by_role("main").get_by_role("heading", name="Médiathèque des Semboules")).to_have_count(1)
+        main = page.get_by_role("main")
+        expect(main.locator(".comparison-cards > li")).to_have_count(18)
+        expect(main.get_by_role("heading", name="PLAGE DU PONTEIL", exact=True)).to_have_count(1)
+        expect(main.get_by_role("heading", name="PLAGE DE LA SALIS 2", exact=True)).to_have_count(1)
+        expect(main.get_by_role("link", name="Antibes (7)", exact=True)).to_have_count(1)
+        jump = main.get_by_role("link", name="Juan-les-Pins (11)", exact=True)
+        jump.press("Enter")
+        page.wait_for_url("**#comparison-group-2")
+        expect(main.get_by_role("heading", name="Juan-les-Pins", exact=True)).to_be_focused()
+        page.locator(".contact-dock-page").evaluate("el => el.scrollTop = 0")
         assert page.locator(".contact-dock-page").evaluate("el => el.scrollWidth <= el.clientWidth")
         call_to_action = page.get_by_role("main").locator(".enquiry-cta a")
         suffix = "?lang=fr" if locale == "fr" else ""
         expect(call_to_action).to_have_attribute("href", f"/contact.html{suffix}#enquiry")
-        active = page.url
+        active = page.url.split("#", 1)[0]
         other = page.get_by_role("main").get_by_role("link", name="English" if suffix else "Français", exact=True)
         other.press("Enter")
         expect(page.locator("html")).to_have_attribute("lang", "en" if suffix else "fr")
-        page.go_back()
-        page.wait_for_url(active)
+        page.goto(active)
         if screenshots:
             page.screenshot(path=screenshots / f"guide-{locale}-{width}.png")
         call_to_action.focus()
@@ -93,7 +100,7 @@ def main():
         for locale in ("en", "fr"):
             check(browser, origin, 320, locale, False, None)
         browser.close()
-    print("Eight Chromium journeys passed: EN/FR, three widths, keyboard, locale switch, form and no-JS fallbacks.")
+    print("Eight beach comparator journeys passed: EN/FR, keyboard sector navigation, three widths, enquiry and no-JS fallbacks.")
 
 
 if __name__ == "__main__":

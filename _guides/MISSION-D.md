@@ -1,30 +1,29 @@
-# Mission D · FR/EN traveller guides
+# Mission D · Public beaches in Antibes and Juan-les-Pins
 
-**Review · steps 25–32.** The preview is an offline, noindex build. The current release manifest approves zero new indexable routes. The primary beach comparison is blocked on the verified workbook bytes and the reviewed column map.
+**Review · steps 25–32.** The FR/EN preview compares documented facilities across two sectors. The public release manifest approves zero new indexable routes.
 
-## Traveller questions and evidence
+## What the comparison covers
 
-The supplied Search Console baseline covers 13 September to 12 December 2026. It records 78 Web impressions and zero clicks. This sample does not establish demand for any guide family. The ranking below gives priority to the owner's request and the available evidence.
+The reviewing session downloaded the [official Ville d’Antibes XLSX](https://static.data.gouv.fr/resources/plages-dantibes-juan-les-pins/20260729-075953/antibes-plages.xlsx), matched SHA-256 `c380732ebaf21bf566a754be563bef36cd96321fcde129985b65e7881ea31e73` and reviewed `sheet1.xml`. The first Cloud run could not fetch the binary. This revision takes the reviewed dated [seven-column projection](../_tourism/beaches-public.json) as its offline input. It does not fetch the workbook. The exact original strings and blanks are preserved in that file.
 
-| Priority | Traveller question | Evidence and decision |
-| --- | --- | --- |
-| 1 | Which public beach should my family consider, given its sector and documented facilities? | The [Ville d’Antibes dataset](https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins) documents management, location and equipment. One comparison with both languages can help readers shortlist sectors before enquiring about a stay. The workbook is blocked in this environment, so no beach pages or claims are emitted. |
-| 2 | Should I look up a museum or a library visit in Antibes? | Mission C supplies three eligible identities and the museum’s address. The preview groups the museum and two libraries, links to provenance, and explains which visit conditions to check. [Muséofile record](https://pop.culture.gouv.fr/notice/museo/M0867) · [Antibes library dataset](https://www.data.gouv.fr/datasets/mediatheques-a-antibes) |
-| 3 | How can I plan a car-free visit? | Mission C's station and transfer observations are reference-only. The build omits the family until reusable transport evidence supports the question. |
+Of 39 named worksheet rows, 18 are explicitly public after whitespace normalization and 21 were reviewed as conceded. The preview uses only the 18 public entries: seven marked Antibes and 11 marked Juan-les-Pins. These are source entries. Named sections such as La Salis 1 and 2 and the two Lutetia entries remain separate. Sector labels follow the workbook. The build makes no distinct-beach count or location inference.
 
-The culture preview is a distinct visitor planning comparison alongside the existing apartment About page. It gives the Musée Picasso’s address and names both libraries. It omits opening hours, travel times, admission, transport and claims about access or events. The beach schema allows stable place identifiers, documented sectors, toilets and showers. It treats blank cells as unknown and omits patrol times, rates, accessibility guarantees and journey times. The renderer keeps source credits for each record.
+| Worksheet column | Preview use |
+| --- | --- |
+| C · Name | Source name, with surrounding whitespace removed for display |
+| D · Public status | Include only explicitly public entries |
+| I · Sector | Group under the documented sector |
+| L · Access, M · Label | Show a dated indication when documented, with a caveat about current access |
+| O · Showers | Display the reported number |
+| P · Toilets | Distinguish `WC chimique`, listed toilets of unspecified type, and unreported cells |
 
-## Workbook handoff
+Blank facility cells remain unreported. The comparison omits prices, hours, seasons, schedules, location coordinates, contact details and accessibility guarantees. Both versions carry **Source : Ville d’Antibes, disponible sur data.gouv.fr, mise à jour du 29 juillet 2026** and link to the [publisher catalogue and Open Licence 2.0](https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins).
 
-The [official XLSX resource](https://static.data.gouv.fr/resources/plages-dantibes-juan-les-pins/20260729-075953/antibes-plages.xlsx) returned HTTP 403 in Cloud. The expected SHA-256 `c380732ebaf21bf566a754be563bef36cd96321fcde129985b65e7881ea31e73` and 39 non-empty rows after the header are supplied verification from the reviewing session. The Cloud run could not verify either against the real bytes. The catalogue lists the [Ville d’Antibes and Open Licence 2.0](https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins). Published rows would carry the credit **Source : Ville d’Antibes, disponible sur data.gouv.fr, mise à jour du 29 juillet 2026**.
+The supplied Search Console baseline of 78 Web impressions and zero clicks from 13 September to 12 December 2026 does not establish demand for this family. The comparison was selected because the owner prioritized it and the public licensed rows support a useful family outing decision. The culture comparator is a reusable-renderer test fixture. Reference-only transport records remain outside the guide.
 
-The optional importer reads a local workbook with `openpyxl` 3.1.5. It requires the pinned SHA and row count, caps archive and sheet sizes, rejects DTDs and active workbook components, rejects formulas in mapped cells, and emits only the five reviewed column types. It requires a separate explicit JSON map after source inspection. The map contains `sheet`, `header_row`, `columns` (keys `name.fr`, `sector`, `management`, `toilets`, `showers` and exact header values), `public_values`, `facility_values` (exact `present` and `absent` token lists), and `ids` (reviewed stable IDs keyed by sector then beach name). Multiple records are allowed in a sector. Unmapped management tokens are never interpreted as public. An unmapped nonblank facility value on a public row fails the import. A missing documented sector or stable ID requires review.
+## Reproduce the preview
 
-Once the file is available through approved access, inspect the workbook and record the map, run the importer, and review the coverage report. The gate requires enough properly sourced public records in at least two documented sectors, plus separate editorial and search release approval. The synthetic importer tests do not stand in for this source review.
-
-## Reproduce
-
-From the repository root with Python 3.10+, openpyxl 3.1.5, and Playwright/Chromium for the browser checks:
+From the repository root with Python 3.10+, openpyxl 3.1.5 for optional workbook replay and XLSX fixture tests, and Playwright/Chromium for the browser checks:
 
 ```sh
 apart_guides=$(mktemp -d)
@@ -37,13 +36,12 @@ diff -rq "$apart_guides/preview" "$apart_guides/replay"
 python3 -B _guides/browser_checks.py "$apart_guides/preview" --screenshots "$apart_guides/screens"
 ```
 
-The two preview entry points are `/guides/antibes-museum-and-libraries.html` and `/fr/guides/musee-et-mediatheques-antibes.html`. The preview adds a link from About, reciprocal language navigation, and the existing localized enquiry call to action. The build uses the live menu and contact shortcuts and leaves the copied enquiry script intact. The browser checks intercept requests and never submit the form.
+The noindex preview routes are `/guides/antibes-public-beach-facilities.html` and `/fr/guides/plages-publiques-antibes-equipements.html`. About links to both in preview. Each has an in-page sector selector, a reciprocal language link and the existing localized enquiry destination. Chromium tests use loopback, block external calls and never submit the form.
 
-To exercise the real workbook after a successful download and review, add `--beach-workbook /path/to/antibes-plages.xlsx --beach-map /path/to/reviewed-map.json` to the preview command. Keep the workbook and reviewer output outside the public site checkout.
+If the exact binary becomes available in an approved local environment, add `--beach-workbook /path/to/antibes-plages.xlsx` to the same preview command. The optional check verifies the hash and compares the extracted public cells and total named row count against the reviewed projection. The reader uses the first worksheet's pinned column positions, bounds archive sizes, and rejects XML DTDs, active content and formulas in projected cells. The real workbook has not been replayed by this Cloud environment. Fixture tests exercise these checks without sending requests.
 
-## Publication gates and merge order
+## Release gates and merge order
 
-- [families.json](families.json) fixes intent, parent, selector, layout, bilingual copy, routes and evidence requirements. A family needs distinct copy in both languages and sufficient fresh eligible facts. Route and alias collisions, duplicate intent and identical selectors are rejected. Alias redirects are generated only for a released family.
-- Preview emits sufficiently evidenced pages with `noindex`, ordinary language and parent links, and no canonical tags, hreflang or sitemap entries for draft routes. Production output remains byte-for-byte the existing static site unless `--release`, both manifest approvals and the evidence thresholds agree. An approved release emits self-canonicals, reciprocal in-page hreflang, parent and related links, and canonical-only sitemap entries together. [Localized version guidance](https://developers.google.com/search/docs/specialty/international/localized-versions)
-- The draft stacks on [Mission C PR #4](https://github.com/antibes-apart/apart/pull/4) at `198aecb75400f08611c839d77c29ce2b558b728c`; it incorporates Apart main `c25a5237c2192622bb07d44fe194e2feefcf6ccf`. Review C first. If C is accepted into main, retarget or rebase this draft and rerun the archive and browser checks before considering release. The C reference snapshot retains its original checksum. Guide code and preview inputs are under underscore directories excluded from the production site and the Git static export.
-- The new tests prove reproducibility and that one added eligible source record updates only the two existing language pages. Releasing a guide family is a future, separate decision. This work builds only local and GitHub review artifacts.
+The default output stays byte-for-byte the existing static site. The working comparator is preview-only until both manifest approvals, fresh licensed evidence, and a deliberate `--release` invocation agree. Preview pages omit canonical, hreflang and sitemap entries. Release mode adds self-canonicals, reciprocal hreflang, parent discovery and canonical-only sitemap entries together. Tests also cover stale and missing evidence, collisions, replay, and incremental enrichment of the two existing language pages from one added eligible record. [Localized version guidance](https://developers.google.com/search/docs/specialty/international/localized-versions)
+
+[Draft PR #11](https://github.com/antibes-apart/apart/pull/11) stacks on [Mission C PR #4](https://github.com/antibes-apart/apart/pull/4) at `198aecb75400f08611c839d77c29ce2b558b728c` and incorporates Apart main `c25a5237c2192622bb07d44fe194e2feefcf6ccf`. Review C first. After accepting C, retarget or rebase the draft, rerun the archive and browser checks, and review the comparator before approving any indexable release. The source and generator directories are excluded from Git exports and the production site. Neither this draft nor its preview workflow publishes a site.

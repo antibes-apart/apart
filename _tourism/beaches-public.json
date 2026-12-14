@@ -1,0 +1,182 @@
+{
+  "source": "https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins/",
+  "revision": "2026-07-29",
+  "sha256": "c380732ebaf21bf566a754be563bef36cd96321fcde129985b65e7881ea31e73",
+  "sheet": "sheet1.xml",
+  "named_rows": 39,
+  "conceded_rows": 21,
+  "fields": {
+    "name": "C",
+    "publicStatus": "D",
+    "sector": "I",
+    "access": "L",
+    "label": "M",
+    "showers": "O",
+    "toilets": "P"
+  },
+  "rows": [
+    {
+      "name": "PLAGE DE LA FONTONNE",
+      "publicStatus": "plage publique",
+      "sector": "Antibes",
+      "access": null,
+      "label": null,
+      "showers": "4",
+      "toilets": null
+    },
+    {
+      "name": "PLAGE DU FORT CARRE",
+      "publicStatus": "plage publique",
+      "sector": "Antibes",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": "WC chimique"
+    },
+    {
+      "name": "PLAGE DE LA GRAVETTE",
+      "publicStatus": "plage publique",
+      "sector": "Antibes",
+      "access": null,
+      "label": null,
+      "showers": "3",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE DU PONTEIL",
+      "publicStatus": "plage publique",
+      "sector": "Antibes",
+      "access": "oui",
+      "label": "oui",
+      "showers": "4",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE DE LA SALIS 1",
+      "publicStatus": "plage publique ",
+      "sector": "Antibes",
+      "access": "oui",
+      "label": "oui",
+      "showers": "2",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE DE LA SALIS 2",
+      "publicStatus": "plage publique ",
+      "sector": "Antibes",
+      "access": null,
+      "label": null,
+      "showers": "2",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE DES ONDES",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE DU CROUTON",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": "WC chimique"
+    },
+    {
+      "name": "PLAGE DE LA GALLICE",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "2",
+      "toilets": "WC chimique"
+    },
+    {
+      "name": "PLAGE EPI HOLYWOOD",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": null
+    },
+    {
+      "name": "PLAGE DULYS 1",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE DULYS 2 ",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "2",
+      "toilets": null
+    },
+    {
+      "name": "PLAGE DULYS 3",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": "oui"
+    },
+    {
+      "name": "PLAGE LUTETIA",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": "oui",
+      "label": null,
+      "showers": "3",
+      "toilets": "WC chimique"
+    },
+    {
+      "name": "PLAGE SQUARE GOULD",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": null
+    },
+    {
+      "name": "PLAGE DE LA GAROUPE",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "1",
+      "toilets": "oui"
+    },
+    {
+      "name": "SECTEUR LUTETIA ",
+      "publicStatus": "plage publique",
+      "sector": "Juan-les-Pins",
+      "access": null,
+      "label": null,
+      "showers": "9",
+      "toilets": null
+    },
+    {
+      "name": "PLAGE DE LA SIESTA ",
+      "publicStatus": "plage publique",
+      "sector": "Antibes",
+      "access": null,
+      "label": null,
+      "showers": "5",
+      "toilets": null
+    }
+  ],
+  "resource": "https://static.data.gouv.fr/resources/plages-dantibes-juan-les-pins/20260729-075953/antibes-plages.xlsx"
+}

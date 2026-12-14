@@ -1,7 +1,8 @@
-"""Import the pinned Ville d'Antibes workbook using a reviewed header and value map."""
+"""Replay the pinned Ville d’Antibes workbook and admit only its reviewed public projection."""
 from hashlib import sha256
 from io import BytesIO
 import re
+from unicodedata import normalize
 from zipfile import BadZipFile, ZipFile
 
 from pipeline import check, text_value
@@ -34,66 +35,110 @@ def validate_archive(data):
         raise ValueError("Invalid XLSX archive") from error
 
 
-def workbook_rows(data, mapping, *, expected_hash=SHA256, expected_rows=39):
+CATALOGUE = "https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins/"
+REVISION = "2026-07-29"
+OBSERVED = "2026-12-14"
+COLUMNS = {"name": "C", "publicStatus": "D", "sector": "I", "access": "L",
+           "label": "M", "showers": "O", "toilets": "P"}
+NOTES = {"oui": True, "non": False}
+SECTORS = {"Antibes": 7, "Juan-les-Pins": 11}
+
+
+def public_status(value):
+    return isinstance(value, str) and " ".join(value.split()).casefold() == "plage publique"
+
+
+def read_workbook_projection(data, *, expected_hash=SHA256):
+    """Read worksheet 1 by the reviewed column positions. Never evaluate formulas."""
+    check(len(data) <= LIMIT, "Workbook exceeds size limits")
     check(sha256(data).hexdigest() == expected_hash, "Workbook SHA-256 differs from the reviewed edition")
     validate_archive(data)
     try:
         from openpyxl import load_workbook
     except ImportError as error:
-        raise ValueError("Local XLSX import requires openpyxl") from error
+        raise ValueError("Local XLSX replay requires openpyxl") from error
 
-    columns = mapping["columns"]
-    check(set(columns) == {"name.fr", "sector", "management", "toilets", "showers"}
-          and len(set(columns.values())) == len(columns), "Expected five distinct reviewed column headings")
-    check(type(mapping["header_row"]) is int and 1 <= mapping["header_row"] <= 10,
-          "Invalid header row")
-    public = mapping["public_values"]
-    facilities = mapping["facility_values"]
-    check(public and all(isinstance(value, str) and value.strip() for value in public),
-          "Review the exact source tokens for public beaches")
-    check(facilities["present"] and facilities["absent"]
-          and not set(facilities["present"]) & set(facilities["absent"])
-          and all(isinstance(value, str) and value.strip()
-                  for values in facilities.values() for value in values), "Review distinct facility tokens")
     workbook = load_workbook(BytesIO(data), read_only=True, data_only=False, keep_links=False)
-    result = []
+    rows = []
+    named = 0
     try:
-        sheet = workbook[mapping["sheet"]]
+        sheets = [sheet for sheet in workbook.worksheets
+                  if sheet._worksheet_path == "xl/worksheets/sheet1.xml"]
+        check(len(sheets) == 1, "Workbook is missing the reviewed sheet1.xml worksheet")
+        sheet = sheets[0]
         check(sheet.max_column <= 64 and sheet.max_row <= 120, "Workbook sheet exceeds dimension limits")
-        iterator = sheet.iter_rows(min_row=mapping["header_row"])
-        header = [cell.value for cell in next(iterator)]
-        check(all(header.count(value) == 1 for value in columns.values()), "Reviewed headers are missing or repeated")
-        indices = {key: header.index(name) for key, name in columns.items()}
-        count = 0
-        ids = set()
-        for row in iterator:
-            if not any(cell.value is not None and str(cell.value).strip() for cell in row):
+        columns = {key: ord(letter) - ord("A") for key, letter in COLUMNS.items()}
+        for row in sheet.iter_rows(min_row=2, max_col=16):
+            cells = {key: row[index] for key, index in columns.items()}
+            if cells["name"].value is None or not str(cells["name"].value).strip():
                 continue
-            count += 1
-            cells = {key: row[index] for key, index in indices.items()}
+            named += 1
+            check(cells["publicStatus"].data_type not in ("f", "e"),
+                  "Public status contains a formula or error")
+            if not public_status(cells["publicStatus"].value):
+                continue
             check(all(cell.data_type not in ("f", "e") for cell in cells.values()),
-                  "A reviewed column contains a formula or cell error")
-            values = {key: "" if cell.value is None else str(cell.value).strip() for key, cell in cells.items()}
-            if values["management"] not in public:
-                continue
-            name = text_value(values["name.fr"])
-            sector = text_value(values["sector"])
-            key = mapping["ids"].get(sector, {}).get(name, "")
-            check(re.fullmatch(r"[a-z0-9][a-z0-9-]*", key) and key not in ids,
-                  "Each public beach needs a unique reviewed stable ID")
-            ids.add(key)
-            fields = {"name.fr": name, "sector": sector, "area": "area:insee:06004", "category": "beach"}
-            for field in ("toilets", "showers"):
-                value = values[field]
-                if value:
-                    check(value in facilities["present"] or value in facilities["absent"],
-                          "Unreviewed facility token in a public row")
-                    fields[field] = value in facilities["present"]
-            result.append({"id": f"place:antibes-beaches:{key}", "source": "antibes-beaches",
-                           "observed_on": "2026-12-14", "updated_on": "2026-07-29",
-                           "confidence": "high", "url": URL, "fields": fields})
-        check(count == expected_rows, "Non-empty row count differs from reviewed workbook")
-        check(result, "No public rows matched the reviewed value map")
+                  "A projected cell contains a formula or error")
+            rows.append({key: None if cell.value is None else str(cell.value)
+                         for key, cell in cells.items()})
     finally:
         workbook.close()
+    return named, rows
+
+
+def review_rows(projection):
+    check(projection["source"] == CATALOGUE and projection["resource"] == URL
+          and projection["revision"] == REVISION
+          and projection["sha256"] == SHA256 and projection["fields"] == COLUMNS
+          and projection["sheet"] == "sheet1.xml", "Unexpected workbook projection provenance")
+    rows = projection["rows"]
+    check(projection["named_rows"] == 39 and projection["conceded_rows"] == 21
+          and len(rows) == 18, "Unexpected reviewed row counts")
+    check(all(isinstance(row, dict) and set(row) == set(COLUMNS)
+              and all(value is None or isinstance(value, str) for value in row.values())
+              and public_status(row["publicStatus"]) for row in rows),
+          "Expected only the seven allowlisted source fields from explicitly public rows")
+    check({sector: sum(row["sector"] == sector for row in rows) for sector in SECTORS} == SECTORS,
+          "Unexpected sector coverage in the reviewed public rows")
+    return rows
+
+
+def verify_workbook(data, projection):
+    named, extracted = read_workbook_projection(data)
+    review = review_rows(projection)
+    key = lambda row: (row["sector"], row["name"])
+    check(named == projection["named_rows"] and sorted(extracted, key=key) == sorted(review, key=key),
+          "Local workbook does not reproduce the reviewed public projection")
+
+
+def beach_records(projection):
+    """Keep named source entries separate. Their identifiers do not imply unique beaches."""
+    rows, result, seen = review_rows(projection), [], set()
+    for row in rows:
+        name = text_value(row["name"])
+        sector = row["sector"]
+        ascii_key = normalize("NFKD", f"{sector}-{name}").encode("ascii", "ignore").decode()
+        key = re.sub(r"[^a-z0-9]+", "-", ascii_key.lower()).strip("-")
+        check(key and key not in seen, "Public source entries have colliding IDs; review before import")
+        seen.add(key)
+        fields = {"name.fr": name, "sector": sector, "area": "area:insee:06004", "category": "beach"}
+
+        showers = (row["showers"] or "").strip()
+        if showers:
+            check(re.fullmatch(r"[0-9]{1,2}", showers), "Unreviewed shower count")
+            fields["shower_count"] = int(showers)
+        toilets = (row["toilets"] or "").strip().casefold()
+        if toilets:
+            types = {"oui": "listed", "wc chimique": "chemical", "non": "absent"}
+            check(toilets in types, "Unreviewed toilet type")
+            fields["toilet_type"] = types[toilets]
+        for source, field in (("access", "access_listed"), ("label", "access_label")):
+            indication = (row[source] or "").strip().casefold()
+            if indication:
+                check(indication in NOTES, "Unreviewed access or label indication")
+                fields[field] = NOTES[indication]
+
+        result.append({"id": f"place:antibes-beaches:{key}", "source": "antibes-beaches",
+                       "observed_on": OBSERVED, "updated_on": REVISION,
+                       "confidence": "high", "url": CATALOGUE, "fields": fields})
     return result

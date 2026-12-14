@@ -14,6 +14,7 @@ DATA = SITE / "_tourism"
 sys.path.insert(0, str(DATA))
 from pipeline import check, dump, parse_date, read_json, snapshot  # noqa: E402
 from pipeline import load_sources  # noqa: E402
+from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://www.apartantibes.com"
@@ -22,24 +23,31 @@ LEGACY_INTENTS = {"/": "find-apartment", "/about.html": "apartment-details",
                   "/contact.html": "contact-and-booking"}
 ROUTE = re.compile(r"/(?:fr/)?guides/[a-z0-9]+(?:-[a-z0-9]+)*\.html")
 KEY = re.compile(r"[a-z]+(?:-[a-z0-9]+)*")
+FACILITIES = {"toilet_type", "shower_count", "access_listed", "access_label"}
 COPY = {
     "en": {"home": "Home", "about": "About the apartment", "booking": "Contact & Booking",
            "menu": "Toggle menu", "shortcuts": "Contact shortcuts", "whatsapp": "Message on WhatsApp",
            "facebook": "Visit us on Facebook", "content": "Page content", "language": "Français",
            "planning": "Before your visit", "source": "Source record",
            "updated": "Publisher update", "address": "Listed address", "library": "Libraries",
-           "museum": "Museum", "toilets": "Toilets", "showers": "Showers",
-           "present": "Listed", "absent": "Recorded as absent", "unknown": "Not documented",
-           "preview": "Preview for review", "related": "Plan more of your stay"},
+           "museum": "Museum", "toilet_type": "Toilets", "shower_count": "Showers listed",
+           "access_listed": "Accessibility indication", "access_label": "Label indication",
+           "present": "Indicated by the source", "listed": "Listed · type not reported",
+           "chemical": "Chemical toilet (WC chimique)", "absent": "Recorded as absent", "unknown": "Unreported",
+           "sectors": "Choose a sector", "entries": "source entries",
+           "licence": "Open Licence 2.0", "preview": "Preview for review", "related": "Plan more of your stay"},
     "fr": {"home": "Accueil", "about": "À propos de l’appartement", "booking": "Contact et réservation",
            "menu": "Ouvrir ou fermer le menu", "shortcuts": "Raccourcis de contact",
            "whatsapp": "Écrire sur WhatsApp", "facebook": "Retrouvez-nous sur Facebook",
            "content": "Contenu de la page", "language": "English", "compare": "Comparer les lieux",
            "planning": "Avant votre visite", "source": "Fiche source", "updated": "Mise à jour par la source",
            "address": "Adresse indiquée", "library": "Médiathèques", "museum": "Musée",
-           "toilets": "Toilettes", "showers": "Douches", "present": "Indiqué",
-           "absent": "Signalé comme absent", "unknown": "Non renseigné",
-           "preview": "Aperçu pour validation", "related": "Préparer la suite du séjour"},
+           "toilet_type": "Toilettes", "shower_count": "Douches indiquées",
+           "access_listed": "Indication d’accessibilité", "access_label": "Indication de label",
+           "present": "Indiqué par la source", "listed": "Indiquées · type non renseigné",
+           "chemical": "WC chimique", "absent": "Signalé comme absent", "unknown": "Non renseigné",
+           "sectors": "Choisir un secteur", "entries": "fiches source",
+           "licence": "Licence Ouverte 2.0", "preview": "Aperçu pour validation", "related": "Préparer la suite du séjour"},
 }
 
 
@@ -63,10 +71,12 @@ def validate_manifest(manifest):
         selectors.add(signature)
         check(set(family["locales"]) == set(LOCALES), f"{key}: incomplete locale set")
         evidence = family["evidence"]
+        facilities = family.get("facility_fields", [])
         check(evidence["group_by"] in ("category", "sector")
               and all(type(evidence[field]) is int and evidence[field] >= minimum for field, minimum in (
                   ("minimum_records", 3), ("minimum_groups", 2), ("max_age_days", 1)))
-              and set(evidence["require_documented"]) <= {"toilets", "showers"},
+              and len(facilities) == len(set(facilities))
+              and set(evidence["require_documented"]) <= set(facilities) <= FACILITIES,
               f"{key}: invalid evidence threshold")
         approval = family["approval"]
         check(set(approval) == {"content_reviewed", "index_release"}
@@ -87,8 +97,10 @@ def validate_manifest(manifest):
     return families
 
 
-def eligible_data(as_of, extra=()):
+def eligible_data(as_of, extra=(), *, include_beaches=True):
     rows = [row for path in sorted((DATA / "snapshots").glob("*.json")) for row in read_json(path)]
+    if include_beaches:
+        rows.extend(beach_records(read_json(DATA / "beaches-public.json")))
     return snapshot(as_of, rows + list(extra), load_sources(DATA / "sources.json"), view="eligible")
 
 
@@ -104,7 +116,7 @@ def compare_records(family, data):
         if entity["kind"] not in ("place", "amenity"):
             continue
         fields = {}
-        for key in {"name.fr", "area", "category", "address", group_field, *evidence["require_documented"]}:
+        for key in {"name.fr", "area", "category", "address", group_field, *family.get("facility_fields", [])}:
             fact = entity["fields"].get(key)
             if fact:
                 sources = [source for source in fact["provenance"]
@@ -154,7 +166,7 @@ def shell(locale):
     dock = fragment(about, r'<nav class="contact-shortcuts".*?</nav>')
     dock = re.sub(r"<noscript>.*?</noscript>", "", dock, flags=re.S)
     commerce = fragment(about, r'<div class="enquiry-cta" data-enquiry-surface="guide">.*?</div>')
-    cta = fragment(commerce, rf'<p lang="{locale}">.*?</p>')
+    cta = fragment(fragment(commerce, rf'<p lang="{locale}">.*?</p>'), r"<a .*?</a>")
     enquiry = fragment(cta, r'<a href="([^"]+)"')
     if locale == "fr":
         t = COPY[locale]
@@ -172,26 +184,35 @@ def shell(locale):
     return styles, menu.lstrip("/"), navbar, dock, cta
 
 
-def record_markup(fields, locale, facility_fields):
+def record_sources(fields):
+    return {(p["url"], p["attribution"], p["updated_on"])
+            for fact in fields.values() for p in fact["provenance"] if p["source"] != "insee-cog"}
+
+
+def record_markup(fields, locale, facility_fields, *, shared_source=False):
     t = COPY[locale]
-    fmt = escape
-    name = fmt(fields["name.fr"]["value"])
+    name = escape(fields["name.fr"]["value"])
     lines = [f'<li><h3>{name}</h3>']
     if "address" in fields:
-        lines.append(f'<p>{t["address"]} · {fmt(fields["address"]["value"])}</p>')
+        lines.append(f'<p>{t["address"]} · {escape(fields["address"]["value"])}</p>')
     if facility_fields:
         lines.append("<dl>")
         for field in facility_fields:
             value = fields.get(field, {}).get("value")
-            state = "unknown" if value is None else ("present" if value else "absent")
-            lines.append(f'<dt>{t[field]}</dt><dd>{t[state]}</dd>')
+            if value is None:
+                label = t["unknown"]
+            elif field == "shower_count":
+                label = str(value)
+            elif type(value) is bool:
+                label = t["present" if value else "absent"]
+            else:
+                label = t[value]
+            lines.append(f'<dt>{t[field]}</dt><dd>{label}</dd>')
         lines.append("</dl>")
-    sources = {(p["url"], p["attribution"], p["updated_on"])
-               for value in fields.values() for p in value["provenance"]
-               if p["source"] != "insee-cog"}
-    for url, credit, updated in sorted(sources, key=lambda source: (source[0], source[1], source[2] or "")):
-        date_label = f' · {t["updated"]} <time datetime="{updated}">{updated}</time>' if updated else ""
-        lines.append(f'<p>{fmt(credit)}{date_label} · <a href="{fmt(url)}">{t["source"]} · {name}</a></p>')
+    if not shared_source:
+        for url, credit, updated in sorted(record_sources(fields), key=lambda p: (p[0], p[1], p[2] or "")):
+            date_label = f' · {t["updated"]} <time datetime="{updated}">{updated}</time>' if updated else ""
+            lines.append(f'<p>{escape(credit)}{date_label} · <a href="{escape(url)}">{t["source"]} · {name}</a></p>')
     return "\n".join([*lines, "</li>"])
 
 
@@ -206,11 +227,32 @@ def render(family, locale, groups, related, preview):
         *(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{family["locales"][code]["route"]}">'
           for code in LOCALES),
     ])
+    facilities = family.get("facility_fields", [])
+    sources = set().union(*(record_sources(fields) for rows in groups.values() for _, fields in rows))
+    shared_source = bool(facilities and len(sources) == 1)
+    credit_markup = ""
+    if shared_source:
+        url, credit, _ = next(iter(sources))
+        credit_markup = (f'<p>{fmt(credit)}. <a href="{fmt(url)}">{t["source"]}</a> · '
+                         f'<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence">{t["licence"]}</a></p>')
     rendered_groups = []
-    for group, rows in groups.items():
-        records = "\n".join(record_markup(fields, locale, family["evidence"]["require_documented"])
+    jump_links = []
+    for number, (group, rows) in enumerate(groups.items(), start=1):
+        group_id = f"comparison-group-{number}"
+        heading = fmt(t.get(group, group))
+        jump_links.append(f'<li><a href="#{group_id}">{heading} ({len(rows)})</a></li>')
+        records = "\n".join(record_markup(fields, locale, facilities, shared_source=shared_source)
                             for _, fields in rows)
-        rendered_groups.append(f'<section><h2>{fmt(t.get(group, group))}</h2><ul>{records}</ul></section>')
+        list_class = ' class="comparison-cards"' if facilities else ''
+        rendered_groups.append(
+            f'<section aria-labelledby="{group_id}"><h2 id="{group_id}" tabindex="-1">{heading}</h2>'
+            f'<ul{list_class}>{records}</ul></section>')
+    jump_nav = ""
+    if facilities:
+        count = sum(map(len, groups.values()))
+        jump_nav = (f'<p><strong>{count} {t["entries"]}</strong></p>'
+                    f'<nav class="group-links" aria-label="{t["sectors"]}"><ul>{"".join(jump_links)}</ul></nav>'
+                    + credit_markup)
     extra = "\n".join(f'<li><a href="{entry["route"]}">{fmt(entry["title"])}</a></li>' for entry in related)
     label = f'<p>{t["preview"]}</p>' if preview else ""
     return f'''<!doctype html>
@@ -223,7 +265,19 @@ def render(family, locale, groups, related, preview):
 {meta}
 <link rel="icon" href="/images/favicon.png">
 {styles}
-<style>main h1 {{ line-height: 1.2; text-wrap: balance; }}</style>
+<style>
+main h1 {{ line-height: 1.2; text-wrap: balance; }}
+.group-links ul {{ display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }}
+.group-links a {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+  color: #005e69; background: #eef5f5; border: 1px solid #c9dedf; border-radius: .35rem; }}
+.comparison-cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem; list-style: none; padding: 0; }}
+.comparison-cards > li {{ border: 1px solid #d5dfdf; border-radius: .4rem; background: #fff; padding: .75rem; }}
+.comparison-cards h3 {{ margin: 0 0 .5rem; font-size: 1rem; }}
+.comparison-cards dl {{ display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; margin: 0; }}
+.comparison-cards dt {{ font-weight: 600; }}
+.comparison-cards dd {{ margin: 0; }}
+</style>
 </head>
 <body class="with-contact-dock">
 <div class="contact-dock-page" tabindex="0" role="region" aria-label="{t["content"]}">
@@ -233,6 +287,7 @@ def render(family, locale, groups, related, preview):
 <h1>{fmt(page["title"])}</h1>
 {label}
 <p>{fmt(page["intro"])}</p>
+{jump_nav}
 {''.join(rendered_groups)}
 <section>
 <h2>{t["planning"]}</h2>
@@ -344,17 +399,13 @@ def main():
     mode.add_argument("--preview", action="store_true")
     mode.add_argument("--release", action="store_true")
     parser.add_argument("--beach-workbook", type=Path)
-    parser.add_argument("--beach-map", type=Path)
     args = parser.parse_args()
     try:
-        check(bool(args.beach_map) == bool(args.beach_workbook), "Supply both workbook and reviewed map")
-        extra = ()
         if args.beach_workbook:
-            from beaches import LIMIT, workbook_rows
             check(args.beach_workbook.stat().st_size <= LIMIT, "Workbook exceeds the compressed size limit")
-            extra = workbook_rows(args.beach_workbook.read_bytes(), read_json(args.beach_map))
+            verify_workbook(args.beach_workbook.read_bytes(), read_json(DATA / "beaches-public.json"))
         print(dump(build(args.output, read_json(ROOT / "families.json"),
-                         eligible_data(args.as_of, extra), preview=args.preview,
+                         eligible_data(args.as_of), preview=args.preview,
                          release_requested=args.release)), end="")
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"guides: {error}\n")

@@ -204,15 +204,17 @@
       "static.data.gouv.fr"
     ],
     "cadence": "Check the official catalogue before release.",
-    "method": "Exact reviewed XLSX digest and explicit column/value mapping. Only documented public rows and allowlisted fields.",
+    "method": "Reviewed allowlisted projection of the pinned XLSX. Public status is explicit, source sectors and named sections are preserved. Blank facility cells stay unknown.",
     "fields": {
       "place": [
         "name.fr",
         "area",
         "category",
         "sector",
-        "toilets",
-        "showers"
+        "toilet_type",
+        "shower_count",
+        "access_listed",
+        "access_label"
       ]
     }
   }
