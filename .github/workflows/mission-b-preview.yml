@@ -1,0 +1,52 @@
+name: Mission B preview checks
+
+on:
+  pull_request:
+    branches: [feature/apart-mission-a-enquiry]
+
+permissions:
+  contents: read
+
+jobs:
+  artifact:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'feature/apart-mission-b-commerce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lint and build
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$BASE_SHA" HEAD
+          for script in scripts/*.js; do node --check "$script" || exit; done
+          python3 _enquiry/build_public.py --check
+          python3 _enquiry/build_public.py --output "$RUNNER_TEMP/apart-public"
+      - name: Run server, template and reporting tests
+        run: |
+          python3 -m unittest discover -s _enquiry -p test_app.py -v
+          python3 -m unittest discover -s _enquiry -p test_release.py -v
+      - name: Prepare Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/apart-browser"
+          "$RUNNER_TEMP/apart-browser/bin/python" -m pip install playwright==1.62.0
+          "$RUNNER_TEMP/apart-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Check the loopback enquiry and static artifact
+        run: |
+          "$RUNNER_TEMP/apart-browser/bin/python" _enquiry/test_browser.py
+          "$RUNNER_TEMP/apart-browser/bin/python" _enquiry/test_public_browser.py "$RUNNER_TEMP/apart-public"
+      - name: Upload checked static preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apart-public-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/apart-public
+          if-no-files-found: error
+          retention-days: 7

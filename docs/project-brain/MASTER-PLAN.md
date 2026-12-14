@@ -13,7 +13,7 @@ On completion verify exact commit, tests, preview, scope and rollback; update th
 | Mission | Steps | Status | Exit deliverable and dependency |
 |---|---:|---|---|
 | A. Booking enquiry launch candidate | 01–09 | RUNNING in Apart Antibes Cloud | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
-| B. Shared commerce and release foundation | 10–16 | TODO | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
+| B. Shared commerce and release foundation | 10–16 | REVIEW | Bilingual CTA/form contract and allowlisted static artifact in [PR #2](https://github.com/antibes-apart/apart/pull/2). See [Mission B evidence](MISSION-B.md) for checks and release dependencies. |
 | C. Tourism data pipeline | 17–24 | TODO | Rebuildable, licensed Antibes dataset with provenance, expiry and validation |
 | D. Search and multilingual generator | 25–32 | TODO | One differentiated bilingual family in preview, stable URLs, sitemap and evidence gates; uses B/C |
 | E. Interactive planning tools | 33–40 | TODO | Three usable tools, with static accessible alternatives and re-used travel data; uses B/C |
