@@ -1,0 +1,49 @@
+[
+  {
+    "id": "stop:sncf-ter:87757674",
+    "source": "sncf-ter",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/antibes-87757674",
+    "fields": {
+      "name.fr": "Antibes",
+      "area": "area:insee:06004",
+      "mode": "rail"
+    }
+  },
+  {
+    "id": "stop:sncf-ter:87757666",
+    "source": "sncf-ter",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/juan-les-pins-87757666",
+    "fields": {
+      "name.fr": "Juan-les-Pins",
+      "area": "area:insee:06004",
+      "mode": "rail"
+    }
+  },
+  {
+    "id": "stop:apart:antibes-pole-echanges",
+    "source": "sncf-transfer",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "name.fr": "Pôle d’échanges Antibes",
+      "area": "area:insee:06004",
+      "mode": "bus"
+    }
+  },
+  {
+    "id": "walk:apart:antibes-rail-to-bus",
+    "source": "sncf-transfer",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "origin": "stop:sncf-ter:87757674",
+      "destination": "stop:apart:antibes-pole-echanges",
+      "access_url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes/intermodalites/pole-echanges",
+      "access_feature": "footbridge"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "component:apart:antibes-rail-and-culture",
+    "source": "apart",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "name.fr": "Antibes en train et en famille",
+      "name.en": "Antibes by rail with children",
+      "stops": [
+        "stop:sncf-ter:87757674",
+        "place:museofile:m0867",
+        "amenity:apart:albert-camus"
+      ]
+    }
+  }
+]

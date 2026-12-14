@@ -1,0 +1,40 @@
+[
+  {
+    "id": "place:museofile:m0867",
+    "source": "museofile",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "updated_on": "2026-12-04",
+    "url": "https://pop.culture.gouv.fr/notice/museo/M0867",
+    "fields": {
+      "name.fr": "Musée Picasso",
+      "area": "area:insee:06004",
+      "category": "museum",
+      "address": "Place Mariejol"
+    }
+  },
+  {
+    "id": "amenity:apart:albert-camus",
+    "source": "antibes-libraries",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "updated_on": "2022-07-13",
+    "fields": {
+      "name.fr": "Médiathèque Albert Camus",
+      "area": "area:insee:06004",
+      "category": "library"
+    }
+  },
+  {
+    "id": "amenity:apart:semboules",
+    "source": "antibes-libraries",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "updated_on": "2022-07-13",
+    "fields": {
+      "name.fr": "Médiathèque des Semboules",
+      "area": "area:insee:06004",
+      "category": "library"
+    }
+  }
+]

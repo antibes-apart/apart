@@ -1,0 +1,195 @@
+{
+  "insee-cog": {
+    "publisher": "Insee",
+    "attribution": "Source : Insee, Code officiel géographique au 1er janvier 2026",
+    "url": "https://www.insee.fr/fr/metadonnees/geographie/commune/06004-antibes",
+    "terms_url": "https://www.insee.fr/fr/information/2008466?page=copyright.htm",
+    "policy": "licensed",
+    "licence": "Etalab-2.0",
+    "evidence_hosts": [
+      "www.insee.fr"
+    ],
+    "cadence": "Annual COG edition",
+    "method": "Reviewed commune facts; fixed-edition CSV import available. No published endpoint quota verified.",
+    "fields": {
+      "area": [
+        "name.fr",
+        "department_code",
+        "region_code"
+      ]
+    }
+  },
+  "museofile": {
+    "publisher": "Ministère de la Culture",
+    "attribution": "Ministère de la Culture, Muséofile",
+    "url": "https://www.data.gouv.fr/datasets/musees-de-france-base-museofile",
+    "terms_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "policy": "licensed",
+    "licence": "Etalab-2.0",
+    "evidence_hosts": [
+      "pop.culture.gouv.fr"
+    ],
+    "cadence": "Publisher updates records regularly",
+    "method": "Reviewed dated POP notice fields only. Use notice ID; exclude prose, contact and media.",
+    "fields": {
+      "place": [
+        "name.fr",
+        "area",
+        "category",
+        "address"
+      ]
+    }
+  },
+  "antibes-libraries": {
+    "publisher": "Ville d’Antibes",
+    "attribution": "Ville d’Antibes, Médiathèques à Antibes",
+    "url": "https://www.data.gouv.fr/datasets/mediatheques-a-antibes",
+    "terms_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "policy": "licensed",
+    "licence": "Etalab-2.0",
+    "evidence_hosts": [
+      "www.data.gouv.fr"
+    ],
+    "cadence": "No cadence stated; catalog last update 2022-07-13",
+    "method": "Reviewed identifications from the licensed catalogue; names corroborated by current CASA directory.",
+    "fields": {
+      "amenity": [
+        "name.fr",
+        "area",
+        "category"
+      ]
+    }
+  },
+  "sncf-ter": {
+    "publisher": "SNCF Voyageurs",
+    "attribution": "SNCF TER Sud Provence-Alpes-Côte d’Azur",
+    "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/antibes-87757674",
+    "terms_url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/mentions-legales",
+    "policy": "reference-only",
+    "licence": null,
+    "evidence_hosts": [
+      "www.ter.sncf.com"
+    ],
+    "cadence": "No cadence stated for station identity",
+    "method": "Read station names and rail mode on official traveller pages. Individual reference observations only.",
+    "fields": {
+      "stop": [
+        "name.fr",
+        "area",
+        "mode"
+      ]
+    }
+  },
+  "sncf-transfer": {
+    "publisher": "SNCF Gares & Connexions",
+    "attribution": "SNCF Gares & Connexions, Pôle d’échange Antibes",
+    "url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes/intermodalites/pole-echanges",
+    "terms_url": "https://www.garesetconnexions.sncf/fr/conditions-generales-utilisation/mentions-legales",
+    "policy": "reference-only",
+    "licence": null,
+    "evidence_hosts": [
+      "www.garesetconnexions.sncf"
+    ],
+    "cadence": "No cadence stated; access reference reviewed within 90 days",
+    "method": "Read public interchange and footbridge observations. No bus line IDs, durations or operating status.",
+    "fields": {
+      "stop": [
+        "name.fr",
+        "area",
+        "mode"
+      ],
+      "walk": [
+        "origin",
+        "destination",
+        "access_url",
+        "access_feature"
+      ]
+    }
+  },
+  "apart": {
+    "publisher": "Apart Antibes",
+    "attribution": "Apart Antibes editorial selection",
+    "url": "https://github.com/antibes-apart/apart/blob/docs/apart-antibes-kickoff/docs/project-brain/MASTER-PLAN.md",
+    "terms_url": "https://github.com/antibes-apart/apart/blob/docs/apart-antibes-kickoff/docs/project-brain/MASTER-PLAN.md",
+    "policy": "editorial",
+    "licence": null,
+    "evidence_hosts": [
+      "github.com"
+    ],
+    "cadence": "Review before publication",
+    "method": "Editorial groupings only; separate from sourced facts.",
+    "fields": {
+      "component": [
+        "name.fr",
+        "name.en",
+        "stops"
+      ]
+    }
+  },
+  "synthetic": {
+    "publisher": "Apart Antibes",
+    "attribution": "Synthetic test scenario",
+    "url": "https://github.com/antibes-apart/apart/blob/docs/apart-antibes-kickoff/docs/project-brain/MASTER-PLAN.md",
+    "terms_url": "https://github.com/antibes-apart/apart/blob/docs/apart-antibes-kickoff/docs/project-brain/MASTER-PLAN.md",
+    "policy": "synthetic",
+    "licence": null,
+    "evidence_hosts": [
+      "github.com"
+    ],
+    "cadence": "Fixed test input",
+    "method": "Fictional inputs for offline regression checks.",
+    "fields": {
+      "place": [
+        "name.fr",
+        "name.en",
+        "area",
+        "category",
+        "coordinates",
+        "hours_url"
+      ],
+      "stop": [
+        "name.fr",
+        "area",
+        "mode",
+        "timetable_url"
+      ],
+      "cost": [
+        "subject",
+        "fare"
+      ],
+      "component": [
+        "name.fr",
+        "stops"
+      ]
+    }
+  },
+  "sncf-stations": {
+    "publisher": "SNCF Gares & Connexions",
+    "attribution": "SNCF Gares & Connexions, Gares de voyageurs",
+    "url": "https://www.data.gouv.fr/datasets/gares-de-voyageurs-1",
+    "terms_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "policy": "pending",
+    "licence": "ODbL-1.0",
+    "evidence_hosts": [
+      "www.data.gouv.fr",
+      "ressources.data.sncf.com"
+    ],
+    "cadence": "No cadence verified",
+    "method": "Structured rows unavailable in Cloud; review ODbL obligations before enabling releases.",
+    "fields": {}
+  },
+  "envibus": {
+    "publisher": "Communauté d’agglomération Sophia Antipolis",
+    "attribution": "CASA, réseau urbain ENVIBUS",
+    "url": "https://transport.data.gouv.fr/datasets/arrets-horaires-et-parcours-theoriques-des-bus-du-reseau-des-transports-publics-envibus",
+    "terms_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "policy": "pending",
+    "licence": "ODbL-1.0",
+    "evidence_hosts": [
+      "transport.data.gouv.fr"
+    ],
+    "cadence": "Rotating theoretical GTFS service windows",
+    "method": "GTFS download unavailable in Cloud; verify terms, stop identity and applicability before enablement.",
+    "fields": {}
+  }
+}

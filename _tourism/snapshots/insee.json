@@ -1,0 +1,14 @@
+[
+  {
+    "id": "area:insee:06004",
+    "source": "insee-cog",
+    "observed_on": "2026-12-14",
+    "confidence": "high",
+    "fields": {
+      "name.fr": "Antibes",
+      "department_code": "06",
+      "region_code": "93"
+    },
+    "updated_on": "2026-02-24"
+  }
+]
