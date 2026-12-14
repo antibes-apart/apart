@@ -1,0 +1,98 @@
+# Apart Antibes — Master Execution Plan (50 steps)
+
+**Objective:** turn the site into a useful French Riviera trip-planning product that generates qualified direct booking enquiries. An enquiry is not a reservation. Current baseline: [Search Console checkpoint](README.md), 78 Web impressions and 0 clicks from 13 Sep to 12 Dec 2026; 3 indexed URLs, one duplicate /index.html. Do not equate visits, submitted enquiries, confirmed reservations or revenue.
+
+## Work agreement
+
+This plan applies only to [antibes-apart/apart](https://github.com/antibes-apart/apart); Cook & Collect's methodology, schedules, environment, code and secrets are unchanged. Codex Cloud is the primary implementation agent, with an Apart-only saved environment and repo. Dot owns strategy, evidence, brief, acceptance and release decisions. Start one substantial mission per Cloud session, complete all related steps without pausing, and leave one cohesive PR per releasable increment. Group closely related changes; don't repeat accepted work. Use stronger reasoning selectively for architecture and hard trade-offs, Standard speed, no credit purchases or allowance resets. Allow at most one active Apart implementation, and defer launching it if it would jeopardize shared capacity for Cook & Collect. Lightweight research and private review can continue without Codex quota.
+
+On completion verify exact commit, tests, preview, scope and rollback; update the tracker and then dispatch the next unblocked mission when budget and environment allow. A native follow-up may check a running mission; never assume a session, trigger or deploy exists without confirmation. Ordinary engineering and SEO decisions do not require the owner. Escalate only sensitive access, new cost, material business decisions, production approval under agreed scope, or unresolved delivery/privacy risks. No worker from the Cook & Collect environment; no cross-project datasets, credentials, tracking, automations or production changes.
+
+**Per mission record:** status (TODO / RUNNING / REVIEW / LIVE / BLOCKED / DONE), completed steps, exact branch/commit/PR, checks and output links, verified production state, measured costs, unresolved dependencies and next mission. Keep this table authoritative; add an execution log only for detail. Code, configuration and approved public sources belong in GitHub; customer data, tokens and private reports do not.
+
+| Mission | Steps | Status | Exit deliverable and dependency |
+|---|---:|---|---|
+| A. Booking enquiry launch candidate | 01–09 | READY; dedicated Cloud environment not yet visible | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
+| B. Shared commerce and release foundation | 10–16 | TODO | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
+| C. Tourism data pipeline | 17–24 | TODO | Rebuildable, licensed Antibes dataset with provenance, expiry and validation |
+| D. Search and multilingual generator | 25–32 | TODO | One differentiated bilingual family in preview, stable URLs, sitemap and evidence gates; uses B/C |
+| E. Interactive planning tools | 33–40 | TODO | Three usable tools, with static accessible alternatives and re-used travel data; uses B/C |
+| F. Production expansion | 41–46 | TODO | Publish approved cohorts with linking, measurement and rollback; uses D/E |
+| G. Continuous optimization | 47–50 | TODO | Project-only monitoring and repeatable roadmap decisions without recurring manual exports |
+
+## A — Booking enquiry launch candidate
+
+01. Pin the exact repo and production host; inventory existing deploy mechanism, 3 sitemap routes and contact paths. Record known Search Console findings without repeating broad audit.
+02. Reproduce /index.html duplication and disambiguate home, About and Contact. Add self-canonicals, home-link normalization and page-specific metadata where confirmed; keep existing useful URLs and sitemap.
+03. Define enquiry fields (arrival/departure, guest count, reply email, optional note), validation, languages, storage/retention, and clear no-availability/no-confirmation wording.
+04. Implement accessible FR/EN enquiry UI using reusable components. Keep email/WhatsApp fallback when JS or delivery is unavailable; preserve existing contact channels.
+05. Add an isolated delivery adapter with server-side validation, abuse controls and a fake inbox mode; no actual guest messages during tests and no paid provider assumed.
+06. Confirm success only after accepted delivery response. Handle retries idempotently and show recoverable error states; log operational status without logging message contents.
+07. Insert contextual Enquire to Book CTAs into current high-intent pages. Use published tariff guidance if verified; do not estimate availability or bind price.
+08. Test mobile and desktop, accessibility, date and guest limits, invalid input, no JS, duplicate submit, delivery failure, and accidental exposure. Verify canonical and sitemap behavior.
+09. Deliver a single preview PR with accepted test enquiry evidence, deployment/rollback instructions, and any production credential or approval dependency. No new calendar, checkout or booking confirmation.
+
+## B — Shared commerce and release foundation
+
+10. Extract a reusable conversion schema for CTA copy, locale, call site, tariff note, enquiry destination and fallbacks.
+11. Implement a shared commercial renderer with validated variants for home, guide, itinerary and calculator; no intrusive overlay.
+12. Define first-party measurement: successful enquiries vs clicks vs confirmed reservations; minimal aggregate fields, data retention and consent review before any collection.
+13. Add a private reporting fixture and simulated conversion assertions; no sensitive data in analytics, Git, screenshots or URLs.
+14. Set up PR build, lint, targeted tests and safe preview deployment. Make production environment separate with explicit secret boundaries.
+15. Add SEO and performance regression checks (URL manifest, templates, accessibility and HTML output) and release/rollback runbook.
+16. Prove the same component renders on two different non-duplicate surfaces; approve one deployment candidate without changing old URLs.
+
+## C — Tourism data pipeline
+
+17. Define an entity model for areas, places, transport stops, walking links, family amenities, costs and itinerary components.
+18. Register authoritative sources, rights, terms, update cadence and the distinction between factual fields and copyrighted text/media. No data scraping that breaches access restrictions.
+19. Implement incremental imports with retries, caching, rate limits and fixture-mode tests; prioritize official open datasets that do not require paid API access.
+20. Normalize IDs, coordinates, names and locales; keep source URL, observation date, provenance and confidence per field.
+21. Deduplicate entities conservatively and separate editorial inference from published facts; no forged or missing-data defaults that become claims.
+22. Implement freshness thresholds for timetables, fares and opening hours. Expired facts are omitted or labelled; never show an unverified connection as live.
+23. Add quality, licensing and image release gates. Store only allowed public fields and authorized images in public artifacts.
+24. Demonstrate a rerunnable Antibes pilot dataset and a second run with one upstream change; only affected derived entities update.
+
+## D — Search and multilingual generator
+
+25. Rank distinct traveller problems with Search Console, source availability, external search evidence and commercial relevance; treat the current query sample as limited.
+26. Build a reusable family manifest: intent, entity selection, template, language availability, parent owner, required evidence and publication gate.
+27. Implement stable slug and canonical rules; map aliases, prevent collisions, preserve historical URLs.
+28. Build static, accessible renderers with shared nearby-place lists, itinerary components and the B enquiry component.
+29. Produce FR/EN content from the same structured evidence; validate locale copy and route parity; publish only when the translation is useful.
+30. Generate reciprocal hreflang, crawlable navigation, internal related links and sitemap entries only for approved pages.
+31. Reject thin duplicates, arbitrary combinatorial pages, stale core facts and search intent already served by another URL.
+32. Generate and verify one substantive pilot family from actual data. Add a source record and prove automatic enrichment with no one-off route code.
+
+## E — Interactive trip-planning tools
+
+33. Define a shared tool input/output format with clear assumptions, date/time semantics, and progressive enhancement.
+34. Build an itinerary planner for pace, trip length and family needs. Produce useful static starter itineraries and a printable/shareable output without personal details.
+35. Add a car-free French Riviera guide with station/walk transfers, official schedule links and transparent stale-data fallback; no promise of live service.
+36. Build a holiday budget calculator with distinct lodging tariffs, estimated transport/activity ranges, currency and assumptions. No fabricated total if tariff or dates are unknown.
+37. Use the same normalized source data in tools and static landing pages. Cache and validate updates; keep interactive state out of indexable URLs.
+38. Integrate contextual enquiry links into results without sending itinerary inputs or sensitive notes to analytics.
+39. Test keyboard operation, small phones, no JS, timezone boundaries, missing data and performance. Compare rendered SEO content with and without JS.
+40. Deliver one tool preview with all three bundled experiences or independent shippable slices; document real tests and scope gaps, not just mockups.
+
+## F — Production expansion
+
+41. Score candidate cohorts by evidence, distinct intent, ability to refresh, language utility and enquiry relevance. Pick a small first cohort, not a page-count target.
+42. Link tools, existing pages and families into a clear crawlable hierarchy. Validate no orphan URLs or commercial dead ends.
+43. Release qualified FR/EN cohorts in grouped increments through the approved production workflow; verify exact live outputs, canonical, hreflang, sitemap and fallback.
+44. Configure Apart-only Search Console checks, after approval if permissions require it; do not repeatedly submit sitemaps or request indexing.
+45. Evaluate other languages and locations only against observed demand and reliable sources; do not translate low-value combinations.
+46. Run one repeatability check with a new entity/updated fare and verify only relevant pages change. Document correction, removal and rollback paths.
+
+## G — Continuous optimization
+
+47. Read completed release cohorts after 7/14/28 days: coverage, impressions, clicks, qualified enquiries and measured lag; no causal claims without comparable samples.
+48. Compare commercially distinct landing page and tool cohorts; fix high-friction mobile flows first. Experiment one change at a time only with interpretable traffic.
+49. Automate Apart-only recurring source refresh, stale-fact checks, broken URLs, build regressions and executive alerts. Confirm schedules and pause on access, cost or repeated failure rather than retrying endlessly.
+50. Update this plan with verified outcomes, cost/usage observations, priorities and the next complete Codex mission. Retire low-value output and scale pages/tools only where they help travellers and drive qualified direct demand.
+
+## First dispatch
+
+Use only a published Codex Cloud environment containing `antibes-apart/apart`. Start Mission A on a new feature branch from the current site baseline and supply this plan and [Search Console baseline](README.md) as input. Finish 01–09 in one session, open a preview PR when checks pass, and return exact handover evidence. Do not merge/deploy or use real contact details in testing. Persist progress after each mission. If the required environment is missing, keep the plan ready; do not use the unrelated environment or report a phantom launch.
+
+**Execution log:** 14 Dec 2026 — Master plan drafted after repository write and Search Console read confirmed. No new site deployment or Codex mission launched during plan creation.
