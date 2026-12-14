@@ -62,3 +62,9 @@ GitHub Pages reported the legacy source as `main` at `/` with the custom domain 
 No production release, merge, purchase, live message, or collection was performed. The deployment candidate is the static artifact for owner review.
 
 ## Handover
+
+- Review is in [draft PR #2](https://github.com/antibes-apart/apart/pull/2), targeting the pinned Mission A branch. PR #1 was verified open and unmerged.
+- The tested implementation commit is [`93e10490b4905e7b61c40687b73ace767420a5b0`](https://github.com/antibes-apart/apart/commit/93e10490b4905e7b61c40687b73ace767420a5b0). The follow-up handover commit changes project documentation only. The PR shows the current head SHA.
+- Local proof at the implementation commit includes seven passing unit test groups, three synthetic enquiry browser journeys, four 320 px no-JS keyboard journeys against the artifact, JavaScript syntax checks and generated markup checks. The artifact contains 27 files totaling 4,167,544 bytes. Its manifest digest is `43f9e3c748feebfc0a3b529630702b4cf03b0bbd99ba7487ccdcc719d0d32b00` (SHA-256 of the sorted `sha256sum`-format lines with artifact-relative paths and LF endings).
+- [GitHub Actions run for the tested implementation](https://github.com/antibes-apart/apart/actions/runs/49305888768) provides the check results and downloadable static ZIP after a successful upload. Cloud browser checks used loopback inside the isolated environment. There is no hosted site preview.
+- Pages reported its latest successful build at `69444df890584bcd2df71fa4d9561831379b29a8`. No new services or purchases were provisioned. The publication approval and real-delivery dependencies above remain open. Mission C remains queued for the parent’s decision.
