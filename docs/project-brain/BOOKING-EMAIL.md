@@ -95,3 +95,7 @@ The form asks for dates, guest count, a reply address and an optional 500-charac
 A successful provider call indicates acceptance for delivery. The client blocks overlapping submissions in the same form and makes no automatic retries. A visitor can still resubmit after an ambiguous network failure or from a fresh page. The rate limits are approximate and per Cloudflare location. The verified destination, domain, route and inbox delivery require the owner’s account-side check.
 
 The implementation branches from approved live main `34b403a32a2dccdf159f692f2252c99636d1339e` and reuses the bilingual rendering, styles and test scaffold from verified Mission B `f4bc99f7641be3bf8c6edc9bc48590e8751beabd`. It retains the live headings, SEO URLs and existing consent scripts. The separate Python simulator is development-only. Tourism remains in [PR #4](https://github.com/antibes-apart/apart/pull/4).
+
+### Rollout checkpoint, 14 December 2026
+
+The owner connected the dedicated `apart` Worker build to `antibes-apart/apart`. The launch check uses the smoke-only deploy command and the reviewed feature branch; no production site attachment beyond the separately scoped `/api/enquiry` test route. Do not enable the public form until delivery is confirmed. Cloudflare’s Email Sending destination is verified and email content previews are disabled for the Apart Antibes sending domain. No test receipt confirmed yet.
