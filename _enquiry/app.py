@@ -3,9 +3,7 @@ from collections import deque
 from datetime import date, datetime
 from hashlib import sha256
 from hmac import compare_digest, digest
-from html import escape
 import mimetypes
-from pathlib import Path
 import re
 import secrets
 import time
@@ -13,38 +11,10 @@ from urllib.parse import parse_qs, urlencode
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
+from presentation import CONTACT_ROUTE, FIELDS, contact_page, render_form
+from site_contract import PUBLIC_FILES, ROOT
+
 TTL = 1800
-COPY = {
-    'en': {
-        'title': 'Enquire about a stay', 'switch': 'Français',
-        'intro': 'Tell the host your preferred dates. An enquiry does not check availability or reserve the apartment.',
-        'preview': 'Local test inbox only. Use a fictional address at example.invalid and fictional details.',
-        'arrival': 'Arrival date', 'departure': 'Departure date', 'guests': 'Number of guests (1–99)',
-        'email': 'Reply email', 'note': 'Note (optional, up to 500 characters)', 'submit': 'Send test enquiry',
-        'success': 'Test enquiry received in the local inbox. No reservation has been made.',
-        'invalid': 'Check the highlighted fields.', 'arrival_error': 'Choose today or later.',
-        'departure_error': 'Choose a date after arrival.', 'guests_error': 'Enter a whole number from 1 to 99.',
-        'email_error': 'Use a fictional address ending in @example.invalid.', 'note_error': 'Use up to 500 characters.',
-        'retry': 'Delivery failed. Your details are below. Try again or use the contact links.',
-        'expired': 'This form has expired or changed. Review your details before sending again.',
-        'limit': 'Too many attempts. Wait one minute before trying again.',
-    },
-    'fr': {
-        'title': 'Demander un séjour', 'switch': 'English',
-        'intro': 'Indiquez vos dates souhaitées. Cette demande ne vérifie pas les disponibilités et ne réserve pas l’appartement.',
-        'preview': 'Boîte de test locale. Utilisez une adresse fictive en @example.invalid et des informations fictives.',
-        'arrival': 'Date d’arrivée', 'departure': 'Date de départ', 'guests': 'Nombre de personnes (1 à 99)',
-        'email': 'E-mail de réponse', 'note': 'Message (facultatif, 500 caractères maximum)', 'submit': 'Envoyer la demande de test',
-        'success': 'Demande de test reçue dans la boîte locale. Aucune réservation effectuée.',
-        'invalid': 'Vérifiez les champs signalés.', 'arrival_error': 'Choisissez aujourd’hui ou une date ultérieure.',
-        'departure_error': 'Choisissez une date après l’arrivée.', 'guests_error': 'Saisissez un entier de 1 à 99.',
-        'email_error': 'Utilisez une adresse fictive se terminant par @example.invalid.', 'note_error': 'Limitez votre message à 500 caractères.',
-        'retry': 'Échec de l’envoi. Vos informations figurent ci-dessous. Réessayez ou contactez l’hôte directement.',
-        'expired': 'Le formulaire a expiré ou a changé. Vérifiez vos informations avant un nouvel envoi.',
-        'limit': 'Trop de tentatives. Patientez une minute avant de réessayer.',
-    },
-}
 
 
 def today():
@@ -76,33 +46,7 @@ def validate(values):
 
 
 def render(lang, token, values=None, errors=(), message=''):
-    c = COPY[lang]
-    other = 'fr' if lang == 'en' else 'en'
-    values = values or {}
-    parts = [f'<div lang="{lang}"><h2>{c["title"]}</h2>',
-             f'<a lang="{other}" hreflang="{other}" href="?lang={other}#enquiry">{c["switch"]}</a>',
-             f'<p>{c["intro"]}</p><p>{c["preview"]}</p>']
-    if message:
-        role = 'status' if message == 'success' else 'alert'
-        parts.append(f'<p role="{role}" tabindex="-1" autofocus><strong>{c[message]}</strong></p>')
-    if message != 'success':
-        parts.extend([f'<form method="post" action="/contact.html?lang={lang}#enquiry">',
-                      f'<input type="hidden" name="token" value="{token}">',
-                      '<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'])
-        for name, attrs in [('arrival', f'type="date" min="{today()}"'), ('departure', 'type="date"'),
-                            ('guests', 'type="number" min="1" max="99"'), ('email', 'type="email" autocomplete="off"'),
-                            ('note', '')]:
-            value = escape(values.get(name, ''), quote=True)
-            error = ''
-            if name in errors:
-                attrs += f' aria-invalid="true" aria-describedby="{name}-error"'
-                error = f'<span id="{name}-error">{c[name + "_error"]}</span>'
-            control = (f'<textarea name="note" maxlength="500" {attrs}>{value}</textarea>' if name == 'note'
-                       else f'<input name="{name}" {attrs} required value="{value}">')
-            parts.append(f'<label>{c[name]}{control}</label>{error}')
-        parts.append(f'<button>{c["submit"]}</button></form>')
-    parts.append('</div>')
-    return (ROOT / 'contact.html').read_text().replace('<!-- enquiry-form -->', ''.join(parts))
+    return contact_page(render_form(lang, token, today(), values, errors, message))
 
 
 class TestInbox:
@@ -153,7 +97,7 @@ class Preview:
         except (UnicodeError, ValueError):
             return '400 Bad Request', ''
         token = fields.get('token', [''])[0]
-        values = {k: fields.get(k, [''])[0].strip() for k in ('arrival', 'departure', 'guests', 'email', 'note')}
+        values = {k: fields.get(k, [''])[0].strip() for k in FIELDS}
         if fields.get('website', [''])[0]:
             return '400 Bad Request', ''
         if not self.valid_token(token):
@@ -180,7 +124,7 @@ class Preview:
         method = env['REQUEST_METHOD']
         status = '200 OK'
         mime = 'text/html; charset=utf-8'
-        if path == '/contact.html' and method in ('GET', 'POST', 'HEAD'):
+        if path == CONTACT_ROUTE and method in ('GET', 'POST', 'HEAD'):
             lang = 'fr' if parse_qs(env['QUERY_STRING']).get('lang') == ['fr'] else 'en'
             if method == 'POST':
                 status, body = self.submit(env, lang)
@@ -192,9 +136,7 @@ class Preview:
         else:
             name = path.strip('/') or 'index.html'
             file = ROOT / name
-            allowed = (name in {'index.html', 'about.html', 'robots.txt', 'sitemap.xml'} or
-                       re.fullmatch(r'(?:images|styles|scripts)/[\w.-]+', name))
-            if allowed and file.is_file():
+            if name in PUBLIC_FILES and file.is_file():
                 mime = mimetypes.guess_type(name)[0] or 'application/octet-stream'
                 body = file.read_bytes()
             else:
