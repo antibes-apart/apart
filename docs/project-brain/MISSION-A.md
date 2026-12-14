@@ -1,7 +1,8 @@
 # Mission A review record · 14 December 2026
 
-**REVIEW · steps 01–09 · feature/apart-mission-a-enquiry**  
-Tested implementation: `db51de0891fdc894d5e6e906c4a870ea9412a86d`. Base: `69444df890584bcd2df71fa4d9561831379b29a8`. Documentation commits follow the implementation. [Review comparison](https://github.com/antibes-apart/apart/compare/main...feature/apart-mission-a-enquiry).
+**REVIEW · steps 01–09 · feature/apart-mission-a-enquiry**
+
+Tested implementation: `db51de0891fdc894d5e6e906c4a870ea9412a86d`. Base: `69444df890584bcd2df71fa4d9561831379b29a8`. Documentation commits follow the implementation. [Pull request #1](https://github.com/antibes-apart/apart/pull/1).
 
 ## Public baseline and canonical repair (01–02)
 
