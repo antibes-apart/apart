@@ -12,8 +12,8 @@ On completion verify exact commit, tests, preview, scope and rollback; update th
 
 | Mission | Steps | Status | Exit deliverable and dependency |
 |---|---:|---|---|
-| A. Booking enquiry launch candidate | 01–09 | RUNNING in Apart Antibes Cloud | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
-| B. Shared commerce and release foundation | 10–16 | TODO | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
+| A. Booking enquiry launch candidate | 01–09 | REVIEW — [PR #1](https://github.com/antibes-apart/apart/pull/1) | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
+| B. Shared commerce and release foundation | 10–16 | RUNNING — stacked on Mission A candidate | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
 | C. Tourism data pipeline | 17–24 | TODO | Rebuildable, licensed Antibes dataset with provenance, expiry and validation |
 | D. Search and multilingual generator | 25–32 | TODO | One differentiated bilingual family in preview, stable URLs, sitemap and evidence gates; uses B/C |
 | E. Interactive planning tools | 33–40 | TODO | Three usable tools, with static accessible alternatives and re-used travel data; uses B/C |
@@ -100,3 +100,7 @@ Use only a published Codex Cloud environment containing `antibes-apart/apart`. S
 14 Dec 2026, 14:44 Paris — created a private Apart Antibes Cloud configuration containing only `antibes-apart/apart`; automated onboarding was still running. Project-only follow-up confirmed for 14:52 Paris. Mission A remains queued until the named environment is confirmed ready. No site deployment.
 
 14 Dec 2026, 14:59 Paris — confirmed private environment published with only `antibes-apart/apart`, and Codex Cloud accepted the separate Mission A run (Standard speed, medium reasoning; platform selected GPT-6.2 Astra). No preview result yet; no live sends, merge or deployment authorized. Subsequent missions remain queued until verified handover and capacity check.
+
+14 Dec 2026 — Mission A handover verified at PR #1 head `028f1a9b69f0fa17d68949048e432d99fb7eda30`: 4 independently replayed server test groups, 3 Chromium journeys from the worker on the preview, no real sends, no merge or deployment. Current live build remains unchanged. Live delivery requires a separately approved endpoint, recipient and credentials; the new server is a local simulator only. GitHub did not report this PR mergeable at this check; investigate before any later release rather than assuming it is ready to merge.
+
+Mission B started in the same dedicated Apart Cloud configuration at Standard speed on GPT-6.2 Sol with medium reasoning, stacked on Mission A’s exact head. Reusable commercial components, aggregate fixture and safe release artifacts only; no main merge, new hosting deployment or production collection.
