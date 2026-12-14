@@ -2,7 +2,8 @@ const toggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
 if (toggle && navLinks) {
+  toggle.closest('nav').classList.add('interactive');
   toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(navLinks.classList.toggle('open')));
   });
 }
