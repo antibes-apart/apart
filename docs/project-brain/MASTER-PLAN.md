@@ -13,8 +13,8 @@ On completion verify exact commit, tests, preview, scope and rollback; update th
 | Mission | Steps | Status | Exit deliverable and dependency |
 |---|---:|---|---|
 | A. Booking enquiry launch candidate | 01–09 | REVIEW — [PR #1](https://github.com/antibes-apart/apart/pull/1) | End-to-end test enquiry in preview, conversion-friendly contact flow, initial SEO repair; real destination/production credentials and release are separate |
-| B. Shared commerce and release foundation | 10–16 | RUNNING — stacked on Mission A candidate | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
-| C. Tourism data pipeline | 17–24 | TODO | Rebuildable, licensed Antibes dataset with provenance, expiry and validation |
+| B. Shared commerce and release foundation | 10–16 | REVIEW — draft [PR #2](https://github.com/antibes-apart/apart/pull/2) | Reusable CTA/form contract and safe grouped delivery pipeline; uses A |
+| C. Tourism data pipeline | 17–24 | RUNNING in dedicated Apart Cloud | Rebuildable, licensed Antibes dataset with provenance, expiry and validation |
 | D. Search and multilingual generator | 25–32 | TODO | One differentiated bilingual family in preview, stable URLs, sitemap and evidence gates; uses B/C |
 | E. Interactive planning tools | 33–40 | TODO | Three usable tools, with static accessible alternatives and re-used travel data; uses B/C |
 | F. Production expansion | 41–46 | TODO | Publish approved cohorts with linking, measurement and rollback; uses D/E |
@@ -106,3 +106,5 @@ Use only a published Codex Cloud environment containing `antibes-apart/apart`. S
 Mission B started in the same dedicated Apart Cloud configuration at Standard speed on GPT-6.2 Sol with medium reasoning, stacked on Mission A’s exact head. Reusable commercial components, aggregate fixture and safe release artifacts only; no main merge, new hosting deployment or production collection.
 
 14 Dec 2026, 15:15 Paris — static SEO subset LIVE by approved PR #3, main `34b403a32a2dccdf159f692f2252c99636d1339e`, GitHub Pages [run 49306169785](https://github.com/antibes-apart/apart/actions/runs/49306169785) build and deploy green. Direct HTTPS 200 on Home, `/index.html`, About and Contact; root canonical for the alias, unique page titles, three existing sitemap locations. Existing email (with live CDN protection) and WhatsApp links remain. No form, server simulator, private docs or analytics were in the release. Mission A remains preview-only and Mission B's stack must be checked against this new main before any future main merge. No Search Console reindex request.
+
+14 Dec 2026, 15:16 Paris — Mission B steps 10–16 delivered in draft PR #2 at `f4bc99f7641be3bf8c6edc9bc48590e8751beabd`, stacked on PR #1. Exact PR-only artifact CI [49306132639](https://github.com/antibes-apart/apart/actions/runs/49306132639) passed and produced artifact 16761602514. Agent verified the 27-file artifact locally; no public read-back of its earlier upload (HTTP 403). Existing live release PR #3 remains static-only. No live form or production changes from Mission B. Mission C authorized and started on clean Apart main using Sol medium, Standard; one Cloud task active.
