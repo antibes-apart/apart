@@ -14,6 +14,7 @@ sys.path.insert(0, str(DATA))
 from pipeline import check, dump, parse_date, read_json, snapshot  # noqa: E402
 from pipeline import entity_id, https, load_sources  # noqa: E402
 from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
+from routes import read_routes, read_sources, render_routes, route_evidence_blockers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://www.apartantibes.com"
@@ -52,9 +53,32 @@ COPY = {
 }
 
 
+def validate_comparison(family, selectors):
+    key = family["id"]
+    categories = family["selector"]["categories"]
+    signature = family["selector"]["area"], tuple(sorted(categories))
+    check(categories and len(categories) == len(set(categories)) and signature not in selectors,
+          f"{key}: empty, repeated or overlapping comparison selector")
+    selectors.add(signature)
+    evidence = family["evidence"]
+    facilities = family.get("facility_fields", [])
+    check(evidence["group_by"] in ("category", "sector")
+          and all(type(evidence[field]) is int and evidence[field] >= minimum for field, minimum in (
+              ("minimum_records", 3), ("minimum_groups", 2), ("max_age_days", 1)))
+          and len(facilities) == len(set(facilities))
+          and set(evidence["require_documented"]) <= set(facilities) <= FACILITIES,
+          f"{key}: invalid evidence threshold")
+    for key, note in family.get("visitor_notes", {}).items():
+        entity_id(key)
+        check(set(note) == {"en", "fr", "source"} and https(note["source"])
+              and all(isinstance(note[locale], str) and note[locale].strip() for locale in LOCALES),
+              f"{family['id']}: invalid visitor note")
+
+
 def validate_manifest(manifest):
     check(manifest["version"] == 1, "Unknown guide manifest version")
     families = manifest["families"]
+    route_sources = read_sources(manifest.get("route_sources", {}))
     occupied = set(LEGACY_INTENTS) | {"/index.html", "/sitemap.xml", "/robots.txt"}
     ids, intents, selectors, titles = set(), set(LEGACY_INTENTS.values()), set(), set()
     for family in families:
@@ -63,30 +87,17 @@ def validate_manifest(manifest):
         check(KEY.fullmatch(intent) and intent not in intents, f"Duplicate or invalid intent {intent}")
         ids.add(key)
         intents.add(intent)
-        check(family["template"] == "comparison" and family["parent"] in LEGACY_INTENTS,
+        check(family["template"] in ("comparison", "route-guide") and family["parent"] in LEGACY_INTENTS,
               f"{key}: unsupported template or parent")
-        categories = family["selector"]["categories"]
-        signature = family["selector"]["area"], tuple(sorted(categories))
-        check(categories and len(categories) == len(set(categories)) and signature not in selectors,
-              f"{key}: empty, repeated or overlapping comparison selector")
-        selectors.add(signature)
         check(set(family["locales"]) == set(LOCALES), f"{key}: incomplete locale set")
-        evidence = family["evidence"]
-        facilities = family.get("facility_fields", [])
-        check(evidence["group_by"] in ("category", "sector")
-              and all(type(evidence[field]) is int and evidence[field] >= minimum for field, minimum in (
-                  ("minimum_records", 3), ("minimum_groups", 2), ("max_age_days", 1)))
-              and len(facilities) == len(set(facilities))
-              and set(evidence["require_documented"]) <= set(facilities) <= FACILITIES,
-              f"{key}: invalid evidence threshold")
-        for key, note in family.get("visitor_notes", {}).items():
-            entity_id(key)
-            check(set(note) == {"en", "fr", "source"} and https(note["source"])
-                  and all(isinstance(note[locale], str) and note[locale].strip() for locale in LOCALES),
-                  f"{family['id']}: invalid visitor note")
         approval = family["approval"]
         check(set(approval) == {"content_reviewed", "index_release"}
               and all(type(value) is bool for value in approval.values()), f"{key}: invalid approvals")
+        if family["template"] == "comparison":
+            validate_comparison(family, selectors)
+        else:
+            check(family["layout"] in ("options", "steps"), f"{key}: invalid route layout")
+            read_routes(family, route_sources)
         for locale, page in family["locales"].items():
             for field in ("title", "description", "intro", "planning"):
                 value = page[field]
@@ -224,17 +235,8 @@ def record_markup(fields, locale, facility_fields, *, shared_source=False, note=
     return "\n".join([*lines, "</li>"])
 
 
-def render(family, locale, groups, related, preview):
-    page = family["locales"][locale]
-    t = COPY[locale]
-    fmt = escape
-    other = "fr" if locale == "en" else "en"
-    styles, menu, navbar, dock, cta = shell(locale)
-    meta = '<meta name="robots" content="noindex,follow">' if preview else "\n".join([
-        f'<link rel="canonical" href="{ORIGIN}{page["route"]}">',
-        *(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{family["locales"][code]["route"]}">'
-          for code in LOCALES),
-    ])
+def comparison_content(family, groups, locale):
+    t, fmt = COPY[locale], escape
     facilities = family.get("facility_fields", [])
     sources = set().union(*(record_sources(fields) for rows in groups.values() for _, fields in rows))
     shared_source = bool(facilities and len(sources) == 1)
@@ -263,6 +265,24 @@ def render(family, locale, groups, related, preview):
         jump_nav = (f'<p><strong>{count} {t["entries"]}</strong></p>'
                     f'<nav class="group-links" aria-label="{t["sectors"]}"><ul>{"".join(jump_links)}</ul></nav>'
                     + credit_markup)
+    return jump_nav, "".join(rendered_groups)
+
+
+def render(family, locale, groups, related, preview):
+    page = family["locales"][locale]
+    t = COPY[locale]
+    fmt = escape
+    other = "fr" if locale == "en" else "en"
+    styles, menu, navbar, dock, cta = shell(locale)
+    meta = '<meta name="robots" content="noindex,follow">' if preview else "\n".join([
+        f'<link rel="canonical" href="{ORIGIN}{page["route"]}">',
+        *(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{family["locales"][code]["route"]}">'
+          for code in LOCALES),
+    ])
+    if family["template"] == "route-guide":
+        jump_nav, content = "", render_routes(groups, locale, family["layout"])
+    else:
+        jump_nav, content = comparison_content(family, groups, locale)
     extra = "\n".join(f'<li><a href="{entry["route"]}">{fmt(entry["title"])}</a></li>' for entry in related)
     label = f'<p>{t["preview"]}</p>' if preview else ""
     return f'''<!doctype html>
@@ -298,7 +318,7 @@ main h1 {{ line-height: 1.2; text-wrap: balance; }}
 {label}
 <p>{fmt(page["intro"])}</p>
 {jump_nav}
-{''.join(rendered_groups)}
+{content}
 <section>
 <h2>{t["planning"]}</h2>
 <p>{fmt(page["planning"])}</p>
@@ -355,12 +375,18 @@ def build(output, manifest, data, *, preview=False, release_requested=False):
     check(not output.is_relative_to(SITE), "Build outside the site checkout")
     check(not output.exists(), "Build output must be a new directory")
     report, selected = {}, []
+    sources = read_sources(manifest.get("route_sources", {}))
     for family in families:
-        groups, size, blockers = compare_records(family, data)
-        approval = family["approval"]
-        release = not blockers and all(approval.values())
+        if family["template"] == "route-guide":
+            groups = read_routes(family, sources)
+            size, blockers = len(groups), route_evidence_blockers(groups, data)
+            group_count = 1
+        else:
+            groups, size, blockers = compare_records(family, data)
+            group_count = len(groups)
+        release = not blockers and all(family["approval"].values())
         emitted = not blockers and (preview or (release and release_requested))
-        report[family["id"]] = {"records": size, "groups": len(groups), "evidence_blockers": blockers,
+        report[family["id"]] = {"records": size, "groups": group_count, "evidence_blockers": blockers,
                                 "release_approved": release, "emitted": emitted}
         if emitted:
             selected.append((family, groups))
@@ -390,11 +416,15 @@ def write_site(output, selected, preview):
             page = family["locales"][locale]
             route = page["route"]
             related = [other["locales"][locale] for other, _ in selected
-                       if other["id"] != family["id"] and other["parent"] == family["parent"]]
+                       if other["id"] != family["id"] and other["parent"] == family["parent"]
+                       and (preview or family["template"] == "route-guide" or other["template"] == "comparison")]
             target = output / route.lstrip("/")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(family, locale, groups, related, preview), encoding="utf-8")
-            parent_links[family["parent"]].append((locale, route, page["title"]))
+            link = (locale, route, page["title"])
+            parent_links[family["parent"]].append(link)
+            if family["template"] == "route-guide" and family["parent"] != "/":
+                parent_links["/"].append(link)
             if not preview:
                 public_routes.append(route)
                 for alias in page.get("aliases", []):
@@ -421,6 +451,15 @@ def write_site(output, selected, preview):
         target.write_bytes(add_guide_block(original, b"</urlset>", new))
 
 
+def site_manifest():
+    manifest = read_json(ROOT / "families.json")
+    routes = read_json(ROOT / "car-free.json")
+    check(routes["version"] == 1, "Unknown car-free route schema")
+    manifest["families"].extend(routes["families"])
+    manifest["route_sources"] = routes["sources"]
+    return manifest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", required=True, type=parse_date)
@@ -434,7 +473,7 @@ def main():
         if args.beach_workbook:
             check(args.beach_workbook.stat().st_size <= LIMIT, "Workbook exceeds the compressed size limit")
             verify_workbook(args.beach_workbook.read_bytes(), read_json(DATA / "beaches-public.json"))
-        print(dump(build(args.output, read_json(ROOT / "families.json"),
+        print(dump(build(args.output, site_manifest(),
                          eligible_data(args.as_of), preview=args.preview,
                          release_requested=args.release)), end="")
     except (ValueError, OSError, KeyError, TypeError) as error:

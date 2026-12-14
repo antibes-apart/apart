@@ -1,8 +1,8 @@
-name: Mission D guide checks
+name: Apart car-free release checks
 
 on:
   pull_request:
-    branches: [feature/apart-mission-c-tourism-data, main]
+    branches: [main]
 
 permissions:
   contents: read
@@ -11,7 +11,7 @@ jobs:
   preview:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'feature/apart-mission-d-guides'
+      github.head_ref == 'feature/apart-car-free-guides'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -27,37 +27,55 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/guides-env"
           "$RUNNER_TEMP/guides-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
           "$RUNNER_TEMP/guides-env/bin/python" -m playwright install --with-deps chromium
-      - name: Verify permitted site changes and release reproducibility
+      - name: Verify the exact public release changes
         run: |
           set -e
-          git -c core.whitespace=cr-at-eol diff --check 6bafe7ccd9fd659f25765091e344d2ab804e3fba HEAD
+          git -c core.whitespace=cr-at-eol diff --check 510b406f0eb16700dcbeb3d4159993d73b9fd4f2 HEAD
           mkdir "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
-          git archive c25a5237c2192622bb07d44fe194e2feefcf6ccf | tar -x -C "$RUNNER_TEMP/site-base"
+          git archive 510b406f0eb16700dcbeb3d4159993d73b9fd4f2 | tar -x -C "$RUNNER_TEMP/site-base"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/site-head"
+          python3 - "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          from json import loads
+
+          base, head = map(Path, sys.argv[1:])
+          def files(root):
+              return {path.relative_to(root).as_posix(): path.read_bytes()
+                      for path in root.rglob("*") if path.is_file()}
+
+          old, new = files(base), files(head)
+          manifest = loads(Path("_guides/car-free.json").read_text())
+          routes = {page["route"].lstrip("/") for family in manifest["families"]
+                    for page in family["locales"].values()}
+          assert len(routes) == 6 and new.keys() - old.keys() == routes
+          assert not old.keys() - new.keys()
+          assert {name for name in old if old[name] != new[name]} == {"index.html", "about.html", "sitemap.xml"}
+          block = rb"<!-- generated guides:start -->.*?<!-- generated guides:end -->\r?\n"
+          for name in ("index.html", "about.html", "sitemap.xml"):
+              assert re.sub(block, b"", old[name], flags=re.S) == re.sub(block, b"", new[name], flags=re.S), name
+          PY
           python="$RUNNER_TEMP/guides-env/bin/python"
-          "$python" -B _guides/build.py --as-of 2026-12-14 --output "$RUNNER_TEMP/guide-baseline"
-          diff -rq --exclude=_checks "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/guide-baseline"
           "$python" -B _guides/build.py --as-of 2026-12-14 --release --output "$RUNNER_TEMP/guide-release"
-          for path in about.html sitemap.xml guides/antibes-public-beach-facilities.html fr/guides/plages-publiques-antibes-equipements.html; do
-            cmp "$RUNNER_TEMP/site-head/$path" "$RUNNER_TEMP/guide-release/$path"
-            mkdir -p "$RUNNER_TEMP/site-base/$(dirname "$path")"
-            cp "$RUNNER_TEMP/guide-release/$path" "$RUNNER_TEMP/site-base/$path"
-          done
-          diff -rq "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/site-head" "$RUNNER_TEMP/guide-release"
           "$python" -B _guides/browser_checks.py "$RUNNER_TEMP/guide-release" --release
-          "$RUNNER_TEMP/guides-env/bin/python" -B -m unittest discover -s _tourism -v
-          "$RUNNER_TEMP/guides-env/bin/python" -B -m unittest discover -s _guides -p test_guides.py -v
+          "$python" -B _guides/browser_routes.py "$RUNNER_TEMP/guide-release" --release
+          "$python" -B -m unittest discover -s _tourism -v
+          "$python" -B -m unittest discover -s _guides -p 'test_*.py' -v
       - name: Build and replay private noindex preview
         run: |
           set -e
           "$RUNNER_TEMP/guides-env/bin/python" -B _guides/build.py --as-of 2026-12-14 --preview --output "$RUNNER_TEMP/guide-preview"
           "$RUNNER_TEMP/guides-env/bin/python" -B _guides/build.py --as-of 2026-12-14 --preview --output "$RUNNER_TEMP/guide-replay"
           diff -rq "$RUNNER_TEMP/guide-preview" "$RUNNER_TEMP/guide-replay"
-          "$RUNNER_TEMP/guides-env/bin/python" -B _guides/browser_checks.py "$RUNNER_TEMP/guide-preview" --screenshots "$RUNNER_TEMP/guide-screens"
+          "$RUNNER_TEMP/guides-env/bin/python" -B _guides/browser_checks.py "$RUNNER_TEMP/guide-preview"
+          "$RUNNER_TEMP/guides-env/bin/python" -B _guides/browser_routes.py "$RUNNER_TEMP/guide-preview" --screenshots "$RUNNER_TEMP/guide-screens"
       - name: Save preview and screenshots
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: apart-mission-d-noindex-preview
+          name: apart-car-free-noindex-preview
           path: |
             ${{ runner.temp }}/guide-preview
             ${{ runner.temp }}/guide-screens

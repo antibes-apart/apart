@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "sources": {
+    "antibes-station": {
+      "role": "station",
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/antibes-87757674",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "TER · Antibes station",
+        "fr": "TER · Gare d’Antibes"
+      }
+    },
+    "antibes-mobility": {
+      "role": "tourism",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/antibes-juan-les-pins-pour-un-tourisme-durable",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "Antibes Tourist Office · getting around",
+        "fr": "Office de tourisme d’Antibes · se déplacer"
+      }
+    },
+    "antibes-beaches": {
+      "role": "tourism",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "Antibes Tourist Office · beaches",
+        "fr": "Office de tourisme d’Antibes · les plages"
+      }
+    },
+    "cannes-palais": {
+      "role": "tourism",
+      "url": "https://www.palaisdesfestivals.com/informations-pratiques/acces-deplacement/",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "Palais des Festivals · location",
+        "fr": "Palais des Festivals · accès"
+      }
+    },
+    "nice-tourism": {
+      "role": "tourism",
+      "url": "https://www.explorenicecotedazur.com/en/explore/towns-villages/coastal-area/nice/",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "Nice Tourist Office · places to visit",
+        "fr": "Office de tourisme de Nice · lieux à visiter"
+      }
+    },
+    "nice-ville": {
+      "role": "station",
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/nice/infos-pratiques",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF · Nice-Ville station map",
+        "fr": "SNCF · plan de la gare de Nice-Ville"
+      }
+    },
+    "monaco-exits": {
+      "role": "station",
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF · Monaco station exits",
+        "fr": "SNCF · sorties de la gare de Monaco"
+      }
+    },
+    "menton-tourism": {
+      "role": "tourism",
+      "url": "https://www.menton-riviera-merveilles.fr/offres/plage-des-sablettes-menton-fr-3051695/",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "Menton Tourist Office · Sablettes and the old town",
+        "fr": "Office de tourisme de Menton · Sablettes et vieille ville"
+      }
+    },
+    "nice-airport": {
+      "role": "operator",
+      "url": "https://www.nice.aeroport.fr/acces/trains",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "Nice Airport · rail and terminal connections",
+        "fr": "Aéroport de Nice · accès au train et correspondances"
+      }
+    },
+    "ter-cannes": {
+      "role": "rail",
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/cannes",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF Connect · Antibes to Cannes",
+        "fr": "SNCF Connect · Antibes vers Cannes"
+      }
+    },
+    "ter-nice": {
+      "role": "rail",
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF Connect · Antibes to Nice-Ville",
+        "fr": "SNCF Connect · Antibes vers Nice-Ville"
+      }
+    },
+    "ter-monaco": {
+      "role": "rail",
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/monaco",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF Connect · Antibes to Monaco",
+        "fr": "SNCF Connect · Antibes vers Monaco"
+      }
+    },
+    "ter-menton": {
+      "role": "rail",
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/menton",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF Connect · Antibes to Menton",
+        "fr": "SNCF Connect · Antibes vers Menton"
+      }
+    },
+    "ter-airport": {
+      "role": "rail",
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "reviewed_on": "2026-12-14",
+      "label": {
+        "en": "SNCF Connect · Nice to Antibes stop details",
+        "fr": "SNCF Connect · arrêts entre Nice et Antibes"
+      }
+    }
+  },
+  "families": [
+    {
+      "id": "antibes-car-free",
+      "intent": "plan-local-antibes-without-car",
+      "template": "route-guide",
+      "parent": "/about.html",
+      "layout": "options",
+      "approval": {
+        "content_reviewed": true,
+        "index_release": true
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-without-car.html",
+          "title": "Antibes without a car: from the station to town and beach",
+          "description": "Plan an Antibes outing from the railway station, with the old town, port and a choice of beaches.",
+          "intro": "Start with the station and plan one outing at a time. Use this guide for getting around Antibes itself.",
+          "planning": "Check your walking route and return options for the day. Use the separate rail guide for trips outside Antibes."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-sans-voiture.html",
+          "title": "Antibes sans voiture : de la gare à la vieille ville et aux plages",
+          "description": "Préparez une sortie au départ de la gare d’Antibes, entre vieille ville, port et plages.",
+          "intro": "Partez de la gare et choisissez une sortie à la fois. Ce guide concerne les déplacements à Antibes même.",
+          "planning": "Vérifiez votre trajet à pied et les options de retour le jour même. Pour sortir d’Antibes, consultez le guide des excursions en train."
+        }
+      },
+      "records": [
+        {
+          "id": "arrive-at-antibes",
+          "mode": "rail-arrival",
+          "origin": "Gare d’Antibes",
+          "destination": "Vieil Antibes / Port Vauban",
+          "sources": [
+            "antibes-station",
+            "antibes-mobility"
+          ],
+          "entities": [
+            "area:insee:06004"
+          ],
+          "locales": {
+            "en": {
+              "title": "Start at Antibes station",
+              "on_arrival": "Make the old town or Port Vauban your first stop on foot. Use the station and tourist-office maps to choose the exit and walking route.",
+              "planning": "If you are carrying cases, plan the first leg separately from your sightseeing. Look up a local bus option if walking with bags does not suit your group."
+            },
+            "fr": {
+              "title": "Commencer à la gare d’Antibes",
+              "on_arrival": "Rejoignez d’abord le Vieil Antibes ou le port Vauban à pied. Consultez les plans de la gare et de l’office de tourisme pour choisir votre sortie et votre parcours.",
+              "planning": "Avec des valises, préparez le premier trajet séparément de la balade. Repérez une option en bus si le trajet à pied ne convient pas à votre groupe."
+            }
+          }
+        },
+        {
+          "id": "old-town-gravette",
+          "mode": "walk",
+          "origin": "Vieil Antibes",
+          "destination": "Plage de la Gravette",
+          "sources": [
+            "antibes-mobility",
+            "antibes-beaches"
+          ],
+          "entities": [
+            "place:antibes-beaches:antibes-plage-de-la-gravette"
+          ],
+          "locales": {
+            "en": {
+              "title": "Old town and a beach stop",
+              "on_arrival": "Pair a wander through the old town with the Gravette if your group wants a beach stop in the same outing.",
+              "planning": "Choose the beach first if carrying swim kit. Check the beach comparator for documented facilities and confirm anything essential before leaving."
+            },
+            "fr": {
+              "title": "Vieil Antibes et pause à la plage",
+              "on_arrival": "Associez la découverte du Vieil Antibes à une halte à la Gravette si votre groupe souhaite combiner ville et plage.",
+              "planning": "Choisissez la plage à l’avance si vous transportez des affaires de baignade. Consultez le comparatif des équipements et confirmez les services indispensables."
+            }
+          }
+        },
+        {
+          "id": "ponteil-salis",
+          "mode": "walk",
+          "origin": "Vieil Antibes",
+          "destination": "Ponteil / Salis",
+          "sources": [
+            "antibes-beaches"
+          ],
+          "entities": [
+            "place:antibes-beaches:antibes-plage-du-ponteil",
+            "place:antibes-beaches:antibes-plage-de-la-salis-1"
+          ],
+          "locales": {
+            "en": {
+              "title": "A separate waterfront outing",
+              "on_arrival": "Consider the Ponteil or Salis as a separate outing rather than trying to visit every beach in one walk.",
+              "planning": "Compare their documented facilities, then check the route from your starting point. With a pushchair or luggage, check your chosen approach before setting out."
+            },
+            "fr": {
+              "title": "Une sortie à part sur le front de mer",
+              "on_arrival": "Prévoyez une sortie au Ponteil ou à la Salis plutôt que de regrouper toutes les plages dans la même balade.",
+              "planning": "Comparez les équipements renseignés puis vérifiez le trajet depuis votre point de départ. Avec une poussette ou des bagages, vérifiez le parcours retenu avant de partir."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "riviera-ter-day-trips",
+      "intent": "compare-regional-ter-day-trips",
+      "template": "route-guide",
+      "parent": "/about.html",
+      "layout": "options",
+      "approval": {
+        "content_reviewed": true,
+        "index_release": true
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-without-car-ter.html",
+          "title": "French Riviera without a car: four TER day trips from Antibes",
+          "description": "Compare Cannes, Nice-Ville, Monaco and Menton by what to do when you arrive and what to plan before boarding.",
+          "intro": "Choose a destination by the outing you want and the planning it needs after the train. The examples below start at Antibes station.",
+          "planning": "Check outward and return journeys for your date, including the train’s stops and any change required. This comparison does not reproduce a timetable."
+        },
+        "fr": {
+          "route": "/fr/guides/cote-azur-sans-voiture-ter.html",
+          "title": "Côte d’Azur sans voiture : quatre excursions en TER depuis Antibes",
+          "description": "Comparez Cannes, Nice-Ville, Monaco et Menton selon la sortie envisagée et les points à vérifier à l’arrivée.",
+          "intro": "Choisissez une destination selon la sortie souhaitée et ce qu’il faudra préparer après le train. Les exemples partent de la gare d’Antibes.",
+          "planning": "Vérifiez l’aller et le retour à votre date, les arrêts du train et les correspondances éventuelles. Ce comparatif ne reproduit pas les horaires."
+        }
+      },
+      "records": [
+        {
+          "id": "cannes-waterfront",
+          "mode": "ter",
+          "origin": "Antibes",
+          "destination": "Cannes",
+          "sources": [
+            "ter-cannes",
+            "cannes-palais"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "Cannes · one waterfront outing",
+              "on_arrival": "Head for the Palais des Festivals and use the Croisette as your main walk. Leave the rest of the city for another visit if time is limited.",
+              "planning": "Plan around one waterfront destination. If you want to go inside the Palais, check visitor arrangements separately."
+            },
+            "fr": {
+              "title": "Cannes · une sortie sur le front de mer",
+              "on_arrival": "Rejoignez le Palais des Festivals, puis prenez la Croisette comme fil conducteur de la balade. Gardez le reste de la ville pour une autre visite si le temps est compté.",
+              "planning": "Un seul secteur suffit pour organiser la sortie. Si vous souhaitez entrer au Palais, vérifiez séparément les conditions de visite."
+            }
+          }
+        },
+        {
+          "id": "nice-old-town-waterfront",
+          "mode": "ter",
+          "origin": "Antibes",
+          "destination": "Nice-Ville",
+          "sources": [
+            "ter-nice",
+            "nice-ville",
+            "nice-tourism"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "Nice-Ville · choose a first district",
+              "on_arrival": "Pick Old Nice and Cours Saleya for a neighbourhood visit, or the Promenade des Anglais for a seafront outing.",
+              "planning": "Select Nice-Ville for the city visit and plan the onward trip before boarding. Nice Saint-Augustin serves a different part of the city."
+            },
+            "fr": {
+              "title": "Nice-Ville · choisir un premier quartier",
+              "on_arrival": "Choisissez le Vieux-Nice et le cours Saleya pour une balade de quartier, ou la promenade des Anglais pour une sortie en bord de mer.",
+              "planning": "Pour visiter le centre, sélectionnez Nice-Ville et préparez la suite du trajet avant le départ. Nice Saint-Augustin dessert un autre secteur."
+            }
+          }
+        },
+        {
+          "id": "monaco-station-exits",
+          "mode": "ter",
+          "origin": "Antibes",
+          "destination": "Monaco–Monte-Carlo",
+          "sources": [
+            "ter-monaco",
+            "monaco-exits"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "Monaco · choose the station exit",
+              "on_arrival": "Pick Port Hercule for the harbour or Le Rocher for Monaco-Ville. The railway station lists different exits for these areas.",
+              "planning": "Look at the station map before you arrive. If steps or changes of level matter for your group, check the exit and the onward route."
+            },
+            "fr": {
+              "title": "Monaco · repérer la bonne sortie de gare",
+              "on_arrival": "Choisissez Port Hercule pour le port ou le Rocher pour Monaco-Ville. Le plan de la gare indique des sorties différentes selon le secteur.",
+              "planning": "Consultez le plan avant l’arrivée. Si les marches ou les changements de niveau comptent pour votre groupe, vérifiez la sortie et la suite du trajet."
+            }
+          }
+        },
+        {
+          "id": "menton-old-port",
+          "mode": "ter",
+          "origin": "Antibes",
+          "destination": "Menton",
+          "sources": [
+            "ter-menton",
+            "menton-tourism"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "Menton · one old-town and seafront outing",
+              "on_arrival": "Build the visit around the old town and the Sablettes by the Vieux-Port. Keep the waterfront as your main outing if you want fewer stops.",
+              "planning": "Pick the return trip before setting out and check which Menton station your itinerary uses. The old-town and seafront plan can stand on its own."
+            },
+            "fr": {
+              "title": "Menton · vieille ville et bord de mer",
+              "on_arrival": "Organisez la visite autour de la vieille ville et des Sablettes, près du Vieux-Port. Limitez-vous au bord de mer si vous souhaitez faire moins d’arrêts.",
+              "planning": "Repérez le retour avant de partir et vérifiez la gare de Menton indiquée dans votre itinéraire. La vieille ville et le front de mer suffisent pour cette sortie."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nice-airport-antibes-train",
+      "intent": "plan-airport-arrival-with-baggage",
+      "template": "route-guide",
+      "parent": "/about.html",
+      "layout": "steps",
+      "approval": {
+        "content_reviewed": true,
+        "index_release": true
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/nice-airport-to-antibes-by-train.html",
+          "title": "Nice Airport to Antibes by train: the transfer with luggage",
+          "description": "Find the connection from your airport terminal via Grand-Arénas and Nice Saint-Augustin to Antibes.",
+          "intro": "Plan three separate legs: terminal to Grand-Arénas, the transfer to Nice Saint-Augustin, and the train to Antibes.",
+          "planning": "Check the airport directions and the train on your arrival date. Leave a buffer between landing and the train for baggage and the station transfer."
+        },
+        "fr": {
+          "route": "/fr/guides/aeroport-nice-antibes-en-train.html",
+          "title": "Aéroport de Nice à Antibes en train : la correspondance avec des bagages",
+          "description": "Repérez la liaison depuis votre terminal, via Grand-Arénas et Nice Saint-Augustin, jusqu’à Antibes.",
+          "intro": "Préparez trois étapes : du terminal à Grand-Arénas, la correspondance vers Nice Saint-Augustin, puis le train pour Antibes.",
+          "planning": "Vérifiez les consignes de l’aéroport et le train à votre date d’arrivée. Prévoyez une marge après l’atterrissage pour les bagages et la correspondance."
+        }
+      },
+      "records": [
+        {
+          "id": "terminal-to-grand-arenas",
+          "mode": "tram",
+          "origin": "Terminal 1 / Terminal 2",
+          "destination": "Grand-Arénas",
+          "sources": [
+            "nice-airport"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "From your terminal to Grand-Arénas",
+              "on_arrival": "The airport lists tram lines 2 and B between both terminals and Grand-Arénas. From Terminal 1 it also describes a pedestrian route to the station.",
+              "planning": "Confirm your arrival terminal and choose the airport’s signed route after collecting your bags. Check the airport instructions if the tram or your usual route has changed."
+            },
+            "fr": {
+              "title": "Du terminal à Grand-Arénas",
+              "on_arrival": "L’aéroport indique les lignes de tramway 2 et B entre les deux terminaux et Grand-Arénas. Il décrit aussi un cheminement piéton vers la gare depuis le terminal 1.",
+              "planning": "Vérifiez votre terminal d’arrivée et choisissez le cheminement indiqué après la récupération des bagages. Consultez les consignes de l’aéroport en cas de changement."
+            }
+          }
+        },
+        {
+          "id": "grand-arenas-rail-station",
+          "mode": "transfer",
+          "origin": "Grand-Arénas",
+          "destination": "Nice Saint-Augustin",
+          "sources": [
+            "nice-airport"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "Find Nice Saint-Augustin railway station",
+              "on_arrival": "Grand-Arénas is the tram stop for the connection. Follow the airport’s directions to the railway station called Nice Saint-Augustin.",
+              "planning": "Treat the transfer as its own leg with luggage. Allow time to find the rail entrance and check the departure board."
+            },
+            "fr": {
+              "title": "Rejoindre la gare de Nice Saint-Augustin",
+              "on_arrival": "Grand-Arénas est l’arrêt de tramway pour la correspondance. Suivez les indications de l’aéroport vers la gare ferroviaire de Nice Saint-Augustin.",
+              "planning": "Prévoyez cette correspondance comme une étape à part entière avec des bagages. Gardez du temps pour repérer l’entrée de la gare et consulter le tableau des départs."
+            }
+          }
+        },
+        {
+          "id": "saint-augustin-to-antibes",
+          "mode": "ter",
+          "origin": "Nice Saint-Augustin",
+          "destination": "Antibes",
+          "sources": [
+            "ter-airport",
+            "antibes-station"
+          ],
+          "entities": [],
+          "locales": {
+            "en": {
+              "title": "Board a TER that stops at Antibes",
+              "on_arrival": "Search from Nice Saint-Augustin to Antibes and open the stops for the train you choose. Nice-Ville and Juan-les-Pins are different stations.",
+              "planning": "Check a later option if your flight is delayed and make a separate plan for the onward leg from Antibes station."
+            },
+            "fr": {
+              "title": "Prendre un TER qui dessert Antibes",
+              "on_arrival": "Recherchez Nice Saint-Augustin vers Antibes et ouvrez le détail des arrêts du train choisi. Nice-Ville et Juan-les-Pins sont des gares différentes.",
+              "planning": "Repérez une solution plus tardive si votre vol est retardé et préparez séparément la suite du trajet depuis la gare d’Antibes."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

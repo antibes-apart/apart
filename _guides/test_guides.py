@@ -8,7 +8,7 @@ import unittest
 from xml.etree import ElementTree as XML
 from zipfile import ZipFile
 
-from build import DATA, ORIGIN, ROOT, SITE, base_files, baseline_content, build, eligible_data, read_json, validate_manifest
+from build import DATA, ORIGIN, ROOT, SITE, base_files, baseline_content, build, eligible_data, read_json, site_manifest, validate_manifest
 from beaches import beach_records, read_workbook_projection, validate_archive
 
 AS_OF = date(2026, 12, 14)
@@ -98,8 +98,8 @@ class GuidesTests(unittest.TestCase):
 
     def test_checked_in_release_is_reproducible_with_the_garoupe_note(self):
         target = self.output / "release"
-        build(target, self.manifest, self.data, release_requested=True)
-        for path in ("about.html", "sitemap.xml", EN, FR):
+        build(target, site_manifest(), self.data, release_requested=True)
+        for path in ("index.html", "about.html", "sitemap.xml", EN, FR):
             self.assertEqual((target / path).read_bytes(), (SITE / path).read_bytes())
         for path, sector_sentence in [(EN, "under Juan-les-Pins"), (FR, "dans le secteur Juan-les-Pins")]:
             html = (target / path).read_text()
