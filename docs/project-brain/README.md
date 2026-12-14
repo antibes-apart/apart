@@ -6,7 +6,7 @@ Repository: [antibes-apart/apart](https://github.com/antibes-apart/apart). Site:
 ## Verified baseline
 
 - Repository root `CNAME` matches the live `www.apartantibes.com` domain. Existing site is static HTML/CSS/JavaScript.
-- The current sitemap lists 3 canonical candidates: home, About and Contact. Robots allows crawling and references it. Google discovery and indexation have not been independently confirmed; the owner's initial traffic report is not a verified Search Console baseline.
+- The current sitemap lists 3 canonical candidates: home, About and Contact. Robots allows crawling and references it. The existing verified Search Console property is the `https://www.apartantibes.com/` URL-prefix property; no new property is needed for this host. See the baseline below.
 - Existing Contact page links to WhatsApp and email; it does not contain a structured enquiry form. Current tariff information is not a live availability calendar.
 
 ## Roadmap and acceptance
@@ -14,7 +14,7 @@ Repository: [antibes-apart/apart](https://github.com/antibes-apart/apart). Site:
 | Step | Work | Acceptance |
 |---|---|---|
 | 1 | Pin the deployment path, inventory canonical routes and audit mobile/technical baseline | Verify real deploy ownership, response and redirect behavior, canonical, sitemap, navigation and existing contact fallback |
-| 2 | Get read access to the correct Search Console property | Verify the domain/URL-prefix scope, sitemap status, coverage and available click/impression baseline. No repeat submissions without a reason |
+| 2 | Read Search Console for the current host — DONE | Existing URL-prefix property, sitemap, indexation totals and Web baseline verified. No sitemap resubmission |
 | 3 | Preview Enquire to Book | Dates, guests and email; enquiry only, no booking promise, date availability, payment, or unnecessary information. Verify bad input, spam protection, successful delivery in a safe test, mobile accessibility, and existing contact links |
 | 4 | Research direct-booking searches and build a sourced destination dataset | Each fact has a source, date and usage rights. Prefer official transport, destination and public-service sources; no invented walking durations, opening hours or booking claims |
 | 5 | Preview a limited FR/EN programmatic cohort | Compare distinct traveller questions such as visiting without a car and family stays. Publish only verified helpful pages with a different search intent; locale alternates and internal navigation are tested |
@@ -27,4 +27,10 @@ Use only this repository in the proposed Apart Antibes Codex Cloud environment. 
 
 At session start read this index, verify current repo/production state and continue the first executable step. Keep separate Markdown files for decisions, verified metrics and execution logs as work warrants. Commit evidence with implementation; no main merge just to persist docs. No new spend or production publication without the agreed workflow.
 
-**Next:** complete the read-only deployment and crawl baseline; verify Search Console access before claiming metrics. Design the form preview independently where access is pending.
+**Next:** check live `/index.html` versus `/`, then prepare canonical and internal-link fixes in preview. Keep enquiry form preview independent of any ranking effect.
+
+## Search Console baseline, 14 December 2026
+
+- Web Search, 13 September–12 December 2026: 0 clicks, 78 impressions, 0% CTR, average position 35.4. The visible query `apartment antibes` accounted for 33 impressions; volume is too small to extrapolate sales or traffic gains.
+- Page indexing report dated 11 December: 3 indexed URLs and one non-indexed URL, `/index.html`, with reason “Duplicate without user-selected canonical”; Google crawled that duplicate on 6 December. These totals do not independently identify every indexed URL.
+- `/sitemap.xml`: Success, 3 discovered pages; reported last read 28 December 2025. No resubmission or indexing request. Confirm URL routing/canonicals before deployment and track the same property after releases.
