@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="styles/menu.css">
   <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="/styles/contact-shortcuts.css" />
 
   <noscript><style>#cookie-banner { display: none !important; }</style></noscript>
 </head>
 
-<body>
+<body class="with-contact-dock">
+  <div class="contact-dock-page" tabindex="0" role="region" aria-label="Page content">
 
   <div>
     <nav class="navbar">
@@ -38,7 +40,7 @@
 
   <div class="container">
 
-    <section class="section contact" id="enquiry">
+    <section class="section contact" id="enquiry" tabindex="-1">
       <div id="enquiry-form"></div><template data-enquiry-locale="en"><div lang="en"><h2>Enquire about a stay</h2><a lang="fr" hreflang="fr" href="/contact.html?lang=fr#enquiry">Français</a><p>Tell the host your preferred dates. This form does not check availability, make a booking or take payment.</p><p>Cloudflare sends your dates, guest count, reply email, full name and optional note to the host’s Gmail inbox. The host uses them to answer and manage your enquiry. Please leave out payment details and other sensitive information. Contact the host by email to ask about your data.</p><p role="status" tabindex="-1" data-success="Your enquiry was sent for delivery. The host can reply by email. No reservation has been made." data-invalid="Check the highlighted fields." data-limit="Too many attempts. Wait one minute before trying again." data-retry="We couldn’t confirm that your enquiry was sent. Your details are still below. You can contact the host directly using the links below." data-sending="Sending your enquiry…"></p><form method="post" action="/api/enquiry"><label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><label>Arrival date<input name="arrival" type="date" required value=""></label><span id="arrival-error" hidden>Choose today or a date within the next two years.</span><label>Departure date<input name="departure" type="date" required value=""></label><span id="departure-error" hidden>Choose a later date within the next two years.</span><label>Number of guests (estimated, 1–5)<input name="guests" type="number" min="1" max="5" required value=""></label><span id="guests-error" hidden>Enter a whole number from 1 to 5.</span><label>Full name<input name="full_name" type="text" maxlength="100" autocomplete="name" required value=""></label><span id="full_name-error" hidden>Enter your full name on one line, up to 100 characters, without control characters.</span><label>Reply email<input name="email" type="email" maxlength="254" autocomplete="email" required value=""></label><span id="email-error" hidden>Enter a valid reply email address.</span><label>Note (optional, up to 500 characters)<textarea name="note" maxlength="500" ></textarea></label><span id="note-error" hidden>Use up to 500 characters.</span><button>Send enquiry</button></form></div></template><template data-enquiry-locale="fr"><div lang="fr"><h2>Demander un séjour</h2><a lang="en" hreflang="en" href="/contact.html#enquiry">English</a><p>Indiquez vos dates souhaitées. Ce formulaire ne vérifie pas les disponibilités, ne réserve pas l’appartement et ne prend aucun paiement.</p><p>Cloudflare transmet vos dates, le nombre de personnes, votre e-mail de réponse, vos nom et prénom, ainsi que votre message facultatif à la boîte Gmail de l’hôte. L’hôte utilise ces données pour répondre à votre demande et en assurer le suivi. Merci de ne pas communiquer de données de paiement ni d’autres informations sensibles. Pour toute question sur vos données, écrivez à l’hôte.</p><p role="status" tabindex="-1" data-success="Votre demande a été envoyée pour remise à l’hôte, qui pourra vous répondre par e-mail. Aucune réservation n’a été effectuée." data-invalid="Vérifiez les champs signalés." data-limit="Trop de tentatives. Patientez une minute avant de réessayer." data-retry="Nous n’avons pas pu confirmer l’envoi de votre demande. Vos informations figurent toujours ci-dessous. Vous pouvez contacter l’hôte directement grâce aux liens ci-dessous." data-sending="Envoi de votre demande…"></p><form method="post" action="/api/enquiry"><label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><label>Date d’arrivée<input name="arrival" type="date" required value=""></label><span id="arrival-error" hidden>Choisissez une date entre aujourd’hui et les deux prochaines années.</span><label>Date de départ<input name="departure" type="date" required value=""></label><span id="departure-error" hidden>Choisissez une date ultérieure dans les deux prochaines années.</span><label>Nombre de personnes (indicatif, 1–5)<input name="guests" type="number" min="1" max="5" required value=""></label><span id="guests-error" hidden>Saisissez un entier de 1 à 5.</span><label>Nom et prénom<input name="full_name" type="text" maxlength="100" autocomplete="name" required value=""></label><span id="full_name-error" hidden>Saisissez vos nom et prénom sur une seule ligne, avec au maximum 100 caractères et sans caractères de contrôle.</span><label>E-mail de réponse<input name="email" type="email" maxlength="254" autocomplete="email" required value=""></label><span id="email-error" hidden>Saisissez une adresse e-mail de réponse valide.</span><label>Message (facultatif, 500 caractères maximum)<textarea name="note" maxlength="500" ></textarea></label><span id="note-error" hidden>Limitez votre message à 500 caractères.</span><button>Envoyer la demande</button></form></div></template><script src="/scripts/enquiry.js?v=2" defer></script>
       <h2 id="direct">Contact the host / <span lang="fr">Contacter l’hôte</span></h2>
       <p><b>Address:</b> 3 rue Directeur Chaudon, Antibes, France</p>
@@ -73,21 +75,35 @@
 
   </div>
 
-  <div id="cookie-banner"
-    style="position:fixed;bottom:0;width:100%;background:#222;color:#fff;padding:15px;display:flex;justify-content:center;align-items:center;gap:15px;z-index:9999;">
-    <span>This website uses cookies to improve your experience and analyze traffic.</span>
-    <button id="accept-cookies"
-      style="background:#f1d600;color:#000;border:none;padding:8px 12px;cursor:pointer;">Accept</button>
-  </div>
-
   <footer>
     &copy; 2025 Charming Antibes Apartment. Book Direct. All rights reserved.
   </footer>
+  </div>
+
+  <div class="contact-dock">
+    <nav class="contact-shortcuts" aria-label="Contact shortcuts">
+      <a class="contact-shortcuts-enquiry" href="/contact.html#enquiry">Enquire to Book</a>
+      <a class="contact-shortcuts-social contact-shortcuts-whatsapp" href="https://wa.me/33627335434" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp" title="Message on WhatsApp">
+        <img src="/images/whatsapp.png" width="24" height="24" alt="">
+      </a>
+      <a class="contact-shortcuts-social contact-shortcuts-facebook" href="https://www.facebook.com/share/1Cyw8byQnk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit us on Facebook" title="Visit us on Facebook">
+        <img src="/images/facebook.png" width="24" height="24" alt="">
+      </a>
+      <noscript>
+        <a class="contact-shortcuts-enquiry" lang="fr" href="/contact.html?lang=fr#enquiry">Demander un séjour</a>
+      </noscript>
+    </nav>
+    <div id="cookie-banner">
+      <span>This website uses cookies to improve your experience and analyze traffic.</span>
+      <button id="accept-cookies">Accept</button>
+    </div>
+  </div>
 
   <!-- scripts -->
   <script src="scripts/carousel.js"></script>
   <script src="scripts/menu.js"></script>
   <script src="scripts/cookies.js"></script>
+  <script src="/scripts/contact-shortcuts.js" defer></script>
 
 </body>
 

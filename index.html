@@ -11,11 +11,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="styles/menu.css">
     <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="/styles/contact-shortcuts.css" />
 
   <noscript><style>#cookie-banner { display: none !important; }</style></noscript>
 </head>
 
-<body>
+<body class="with-contact-dock">
+    <div class="contact-dock-page" tabindex="0" role="region" aria-label="Page content">
 
     <div>
         <nav class="navbar">
@@ -254,21 +256,35 @@
 
     </div>
 
-    <div id="cookie-banner"
-        style="position:fixed;bottom:0;width:100%;background:#222;color:#fff;padding:15px;display:flex;justify-content:center;align-items:center;gap:15px;z-index:9999;">
-        <span>This website uses cookies to improve your experience and analyze traffic.</span>
-        <button id="accept-cookies"
-            style="background:#f1d600;color:#000;border:none;padding:8px 12px;cursor:pointer;">Accept</button>
-    </div>
-
     <footer>
         &copy; 2025 Charming Antibes Apartment. Book Direct. All rights reserved.
     </footer>
+    </div>
+
+    <div class="contact-dock">
+      <nav class="contact-shortcuts" aria-label="Contact shortcuts">
+        <a class="contact-shortcuts-enquiry" href="/contact.html#enquiry">Enquire to Book</a>
+        <a class="contact-shortcuts-social contact-shortcuts-whatsapp" href="https://wa.me/33627335434" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp" title="Message on WhatsApp">
+          <img src="/images/whatsapp.png" width="24" height="24" alt="">
+        </a>
+        <a class="contact-shortcuts-social contact-shortcuts-facebook" href="https://www.facebook.com/share/1Cyw8byQnk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit us on Facebook" title="Visit us on Facebook">
+          <img src="/images/facebook.png" width="24" height="24" alt="">
+        </a>
+        <noscript>
+          <a class="contact-shortcuts-enquiry" lang="fr" href="/contact.html?lang=fr#enquiry">Demander un séjour</a>
+        </noscript>
+      </nav>
+      <div id="cookie-banner">
+        <span>This website uses cookies to improve your experience and analyze traffic.</span>
+        <button id="accept-cookies">Accept</button>
+      </div>
+    </div>
 
     <!-- scripts -->
     <script src="scripts/carousel.js"></script>
     <script src="scripts/menu.js"></script>
     <script src="scripts/cookies.js"></script>
+    <script src="/scripts/contact-shortcuts.js" defer></script>
 
 
 
