@@ -1,0 +1,97 @@
+/* A separate dock row keeps the scrolling page clear of the shortcuts and consent banner. */
+body.with-contact-dock {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.contact-dock-page {
+    overflow-y: auto;
+    scroll-padding-block: .75rem;
+}
+
+.contact-dock-page:focus-visible {
+    outline-offset: -3px;
+}
+
+.contact-dock {
+    background: #f9f9f9;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+
+.contact-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+    padding: .45rem max(.65rem, env(safe-area-inset-right, 0px))
+        .45rem max(.65rem, env(safe-area-inset-left, 0px));
+    border-top: 1px solid #dce5e5;
+}
+
+.contact-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    border-radius: .5rem;
+    font-size: .925rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.contact-shortcuts .contact-shortcuts-enquiry {
+    padding: .5rem .9rem;
+    color: #fff;
+    background: #005e69;
+}
+
+.contact-shortcuts .contact-shortcuts-enquiry:hover {
+    background: #004d58;
+    text-decoration: underline;
+}
+
+.contact-shortcuts .contact-shortcuts-whatsapp {
+    border: 1px solid #c5d7cc;
+    background: #fff;
+}
+
+.contact-shortcuts .contact-shortcuts-whatsapp:hover {
+    background: #e9f5ee;
+}
+
+/* WhatsApp mark: Font Awesome Free 6.4.0, CC BY 4.0, recolored and rasterized.
+   https://fontawesome.com/icons/whatsapp · https://creativecommons.org/licenses/by/4.0/ */
+.contact-shortcuts img {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+/* Keep the existing consent button in its own row without changing consent behavior. */
+.contact-dock #cookie-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+    padding: .65rem max(.75rem, env(safe-area-inset-right, 0px))
+        .65rem max(.75rem, env(safe-area-inset-left, 0px));
+    color: #fff;
+    background: #222;
+}
+
+.contact-dock #accept-cookies {
+    flex: none;
+    min-block-size: 44px;
+    padding: .45rem .75rem;
+    color: #000;
+    background: #f1d600;
+    border: 0;
+    cursor: pointer;
+}
