@@ -4,7 +4,7 @@ const DESTINATION = 'antibescharmingapartment@gmail.com';
 const SENDER = 'enquiries@apartantibes.com';
 const MAX_BYTES = 4096;
 const FIELDS = ['locale', 'arrival', 'departure', 'guests', 'email', 'note', 'website'];
-const DAY = 86_400_000;
+export const DAY = 86_400_000;
 const parisDate = new Intl.DateTimeFormat('fr-CA', {
     timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -132,56 +132,66 @@ function unavailable(event) {
     return respond(503, { ok: false, code: 'unavailable' });
 }
 
+export async function handleEnquiry(request, env, { authorize, matchPayload } = {}) {
+    const url = new URL(request.url);
+    if (url.origin !== ORIGIN || url.pathname !== PATH || url.search) {
+        return respond(404, { ok: false });
+    }
+    if (request.method !== 'POST') {
+        return respond(405, { ok: false }, { Allow: 'POST' });
+    }
+    const site = request.headers.get('Sec-Fetch-Site');
+    if (request.headers.get('Origin') !== ORIGIN || (site && site !== 'same-origin')) {
+        return respond(403, { ok: false });
+    }
+    if (authorize && !authorize(request, env)) {
+        return respond(403, { ok: false });
+    }
+    if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+        return respond(415, { ok: false });
+    }
+    if (typeof env.EMAIL?.send !== 'function') {
+        return unavailable('enquiry_email_binding_missing');
+    }
+
+    const today = parisDate.format(new Date());
+    try {
+        if (!await checkRate(request, env, today)) {
+            return respond(429, { ok: false, code: 'limit' }, { 'Retry-After': '60' });
+        }
+    } catch {
+        return unavailable('enquiry_rate_unavailable');
+    }
+
+    const { status, payload } = await readPayload(request);
+    if (status) {
+        return respond(status, { ok: false });
+    }
+    if (!payload || typeof payload !== 'object' || Object.keys(payload).length !== FIELDS.length
+        || FIELDS.some(field => !Object.hasOwn(payload, field) || typeof payload[field] !== 'string')
+        || !['en', 'fr'].includes(payload.locale) || payload.website !== '') {
+        return respond(400, { ok: false });
+    }
+    if (matchPayload && !matchPayload(payload, today)) {
+        return respond(400, { ok: false });
+    }
+    const fields = invalidFields(payload, dateValue(today));
+    if (fields.length) {
+        return respond(422, { ok: false, code: 'invalid', fields });
+    }
+    try {
+        const result = await env.EMAIL.send(emailFor(payload));
+        if (typeof result?.messageId !== 'string' || !result.messageId.trim()) {
+            return unavailable('enquiry_email_acceptance_missing');
+        }
+    } catch {
+        return unavailable('enquiry_email_send_failed');
+    }
+    return respond(200, { ok: true });
+}
+
 export default {
-    async fetch(request, env) {
-        const url = new URL(request.url);
-        if (url.origin !== ORIGIN || url.pathname !== PATH || url.search) {
-            return respond(404, { ok: false });
-        }
-        if (request.method !== 'POST') {
-            return respond(405, { ok: false }, { Allow: 'POST' });
-        }
-        const site = request.headers.get('Sec-Fetch-Site');
-        if (request.headers.get('Origin') !== ORIGIN || (site && site !== 'same-origin')) {
-            return respond(403, { ok: false });
-        }
-        if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
-            return respond(415, { ok: false });
-        }
-        if (typeof env.EMAIL?.send !== 'function') {
-            return unavailable('enquiry_email_binding_missing');
-        }
-
-        const today = parisDate.format(new Date());
-        try {
-            if (!await checkRate(request, env, today)) {
-                return respond(429, { ok: false, code: 'limit' }, { 'Retry-After': '60' });
-            }
-        } catch {
-            return unavailable('enquiry_rate_unavailable');
-        }
-
-        const { status, payload } = await readPayload(request);
-        if (status) {
-            return respond(status, { ok: false });
-        }
-        if (!payload || typeof payload !== 'object' || Object.keys(payload).length !== FIELDS.length
-            || FIELDS.some(field => !Object.hasOwn(payload, field) || typeof payload[field] !== 'string')
-            || !['en', 'fr'].includes(payload.locale) || payload.website !== '') {
-            return respond(400, { ok: false });
-        }
-        const fields = invalidFields(payload, dateValue(today));
-        if (fields.length) {
-            return respond(422, { ok: false, code: 'invalid', fields });
-        }
-        try {
-            const result = await env.EMAIL.send(emailFor(payload));
-            if (typeof result?.messageId !== 'string' || !result.messageId.trim()) {
-                return unavailable('enquiry_email_acceptance_missing');
-            }
-        } catch {
-            return unavailable('enquiry_email_send_failed');
-        }
-        return respond(200, { ok: true });
+    fetch(request, env) {
+        return handleEnquiry(request, env);
     },
 };

@@ -1,45 +1,25 @@
 # Apart Antibes booking enquiries by email
 
-The public form is opt-in. The normal static build keeps bilingual links to Gmail and WhatsApp. The opted-in build adds the FR/EN form, and its same-origin POST goes to the separate `apart-antibes-enquiries` Worker. The Worker submits a single plain-text email from `enquiries@apartantibes.com` to `antibescharmingapartment@gmail.com`. The visitor’s validated address appears as Reply-To. Cloudflare’s acceptance lets the form report “sent for delivery”. The owner can check actual delivery in Gmail.
+The default site build keeps bilingual links to Gmail and WhatsApp. The opt-in frontend sends enquiries to the separate Cloudflare Worker `apart`. The Worker submits one plain-text email from `enquiries@apartantibes.com` to `antibescharmingapartment@gmail.com`, with the visitor’s validated address as Reply-To. The form reports “sent for delivery” after Cloudflare accepts the message. Actual delivery is checked in Gmail.
 
-## Owner launch checklist
+## Launch in Cloudflare Workers Builds
 
-1. In Cloudflare, open **Compute → Email Service → Email Sending** and confirm **apartantibes.com** is onboarded. Under **Destination Addresses**, confirm **antibescharmingapartment@gmail.com** is **Verified**. Open the sending domain’s **Settings**, turn **Enable email preview** off and leave **Drop suppressed recipients** off. Cloudflare’s outbound setup may add records for its bounce handling and authentication. Keep existing inbound routing and apex MX in place. Sending to the verified Gmail address is available on Workers Free. [Onboard a sending domain](https://developers.cloudflare.com/email-service/get-started/send-emails/) · [Verify a destination](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) · [Domain settings](https://developers.cloudflare.com/email-service/configuration/domains/) · [Workers Free](https://developers.cloudflare.com/changelog/post/2026-11-24-email-sending-workers-free/)
-2. On your own computer, check out the reviewed PR commit and run the private test below. Use your own Cloudflare browser session for Wrangler OAuth. Proceed when the smoke email is visible in Gmail and the From and Reply-To match the checks below. [Wrangler browser login](https://developers.cloudflare.com/workers/wrangler/commands/general/#login) · [Remote email binding support](https://developers.cloudflare.com/workers/local-development/bindings-per-env/)
-3. In **apartantibes.com → DNS → Records**, confirm the existing `www` record is proxied and the HTTPS site works. In **Workers & Pages**, check that no existing Worker owns the exact HTTPS route `www.apartantibes.com/api/enquiry`. Deploy from the same reviewed checkout using the command under **Worker deployment**. Verify the route and bindings in the Worker dashboard before publishing the form. [Worker Routes and proxied DNS](https://developers.cloudflare.com/workers/configuration/routing/routes/)
-4. Use **Publish the frontend** after the inbox check and Worker deployment succeed. Confirm both languages load and keep the direct email and WhatsApp links. Keep a copy of the fallback build and record the existing Pages source before changing it.
+1. In **Compute → Email Service → Email Sending**, confirm **apartantibes.com** is onboarded and **antibescharmingapartment@gmail.com** is **Verified** in **Destination Addresses**. In the sending domain’s **Settings**, turn **Enable email preview** off and leave **Drop suppressed recipients** off. Keep existing inbound routing and apex MX in place. The verified recipient is supported on Workers Free. [Sending setup](https://developers.cloudflare.com/email-service/get-started/send-emails/) · [Domain settings](https://developers.cloudflare.com/email-service/configuration/domains/) · [Workers Free](https://developers.cloudflare.com/changelog/post/2026-11-24-email-sending-workers-free/)
+2. Confirm the existing `www` DNS record is proxied, HTTPS works, and no other Worker owns the exact `https://www.apartantibes.com/api/enquiry` route. In **Workers & Pages → apart → Settings → Variables and Secrets**, add a **Secret** named `APART_SMOKE_TOKEN` under the production runtime settings. Generate its value locally with `openssl rand -hex 32` and keep it private. The smoke config uses `keep_vars: true` to preserve dashboard-managed values during deploy. Build-time variables are separate from runtime secrets. [Worker Routes](https://developers.cloudflare.com/workers/configuration/routing/routes/) · [Runtime secrets](https://developers.cloudflare.com/workers/configuration/secrets/) · [Build and runtime settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+3. In **Workers & Pages → apart → Settings → Build**, confirm the connected repo is **antibes-apart/apart**. Under **Build Configuration**, set **Root directory** to `/`, leave **Build command** blank and paste the smoke **Deploy command** below. Under **Branch control**, turn **Enable Preview Builds** off and set **Production branch** to `feature/apart-enquiry-email`. Leave the integration’s existing build authorization in place. [Build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Branch control](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
 
-### Private inbox smoke test
+   ```sh
+   npx --yes wrangler@4.173.1 deploy --config _enquiry/worker/wrangler.dashboard-smoke.json
+   ```
 
-Run in the reviewed checkout with Node.js 24+ and Python 3.10+. Open the Cloudflare login only on your own computer. This session listens on loopback, uses local rate counters and reaches the real Email Sending binding. The smoke configuration has no public route or preview URL.
+4. Trigger the build for the reviewed feature-branch commit. Saving settings applies them to the next build. In **Deployments → View Build History**, use **Retry build** if the history already has a build for that exact branch and commit. Otherwise use the next owner-approved push to that feature branch or a branch-specific [Workers Builds deploy hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) kept private. Check the commit, command and result in the build history. Under **Settings → Domains & Routes**, verify the exact HTTPS route and keep **workers.dev** and public preview URLs off. [Cloudflare build retries](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/) · [How retries apply settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#build-settings)
+5. With the public form still off, run the authenticated test below once and confirm the synthetic email reached Gmail. **After Root confirms receipt and authorizes activation**, replace the deploy command with the live command below and trigger the same reviewed commit again. Confirm the live deployment succeeded. Remove the runtime `APART_SMOKE_TOKEN` in the Worker’s **Variables and Secrets** after the live deployment. Publish the opt-in Pages frontend last.
 
-```sh
-npx --yes wrangler@4.173.1 login
-npx --yes wrangler@4.173.1 dev --config _enquiry/worker/wrangler.smoke.json --ip 127.0.0.1 --local-protocol https --port 8787
-```
+   ```sh
+   npx --yes wrangler@4.173.1 deploy --config _enquiry/worker/wrangler.dashboard-live.json
+   ```
 
-Leave Wrangler running. In a second terminal, run the following once. Curl connects to the loopback Worker, keeping the production hostname and Origin for the request checks. The certificate exception applies to this loopback test only.
-
-```sh
-python3 -c 'import datetime as d, json; from zoneinfo import ZoneInfo; t=d.datetime.now(ZoneInfo("Europe/Paris")).date(); print(json.dumps(dict(locale="en", arrival=str(t+d.timedelta(days=1)), departure=str(t+d.timedelta(days=3)), guests="2", email="smoke@example.com", note="Synthetic Apart Antibes delivery check", website="")))' |
-  curl --noproxy '*' --connect-to www.apartantibes.com:443:127.0.0.1:8787 \
-    --insecure --silent --show-error --fail-with-body \
-    https://www.apartantibes.com/api/enquiry \
-    -H 'Origin: https://www.apartantibes.com' -H 'Content-Type: application/json' \
-    --data-binary @-
-```
-
-Expect `{"ok":true}`, then look in Gmail for **Apart Antibes booking enquiry** containing **Synthetic Apart Antibes delivery check**. Check Spam if necessary and use Gmail’s **Show original** to confirm the From is `enquiries@apartantibes.com`, Reply-To is `smoke@example.com` and domain authentication passes. Stop Wrangler with Ctrl+C after the test. If the email cannot be found, use Email Sending’s Activity log to inspect delivery status and keep the public form off. [Cloudflare Activity log](https://developers.cloudflare.com/email-service/observability/logs/)
-
-### Worker deployment
-
-The Cloudflare documentation specifies Wrangler for these restricted Email Sending and rate-limit bindings. Deploy the checked-in configuration with browser OAuth so all restrictions are applied together. This path needs no account token or shared secret.
-
-```sh
-npx --yes wrangler@4.173.1 deploy --config _enquiry/worker/wrangler.json
-```
-
-In **Workers & Pages → apart-antibes-enquiries**, confirm **Settings → Domains & Routes** lists the one HTTPS route `https://www.apartantibes.com/api/enquiry`, with `workers.dev` and public version preview URLs off. Confirm the bindings below and keep Worker observability off. The two rate-limit namespace IDs are intended to be unique within this Cloudflare account. If either ID is already allocated, choose an unused one and update both config files together.
+Both configurations deploy Worker `apart` and the same HTTPS route. The staged configuration uses a separate entry point that requires the secret header and accepts only the fixed synthetic payload. The live bundle uses the regular form handler and contains no smoke authentication or synthetic payload.
 
 | Worker binding | Setting |
 |---|---|
@@ -47,7 +27,45 @@ In **Workers & Pages → apart-antibes-enquiries**, confirm **Settings → Domai
 | `ENQUIRY_RATE` | Rate Limiting. Namespace `28371201`, 5 requests per 60 seconds per derived client key, per Cloudflare location. |
 | `ENQUIRY_BUDGET` | Rate Limiting. Namespace `28371202`, 30 requests per 60 seconds per Cloudflare location across clients. |
 
-Before exposing the form, check that `GET https://www.apartantibes.com/api/enquiry` returns `405` and a POST with no Origin returns `403`. Those checks send no email. [Binding restrictions](https://developers.cloudflare.com/email-service/configuration/send-bindings/) · [Email Sending Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/) · [Native rate-limiting binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+Keep Worker observability off. If either rate namespace ID is already allocated to another service in this Cloudflare account, choose unused IDs and update both configs in the review. [Binding restrictions](https://developers.cloudflare.com/email-service/configuration/send-bindings/) · [Native rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+
+### Authenticated inbox test
+
+The route uses the public HTTPS hostname. In smoke mode, an ordinary form submission or a request without the exact secret and synthetic fields cannot send mail. `GET` should return `405`; a same-origin JSON POST with no secret should return `403`. Both checks send no email.
+
+In your own Bash terminal, paste the private secret at the hidden prompt. Curl reads the secret header from standard input. The secret stays out of shell history, the curl argument list and the URL. Use Python 3.10+ for the dates.
+
+```bash
+(
+  set +x
+  read -r -s -p 'Apart smoke secret: ' apart_smoke_token || exit 1
+  printf '\n'
+  apart_smoke_payload=$(python3 - <<'PYTHON'
+import datetime as d
+import json
+from zoneinfo import ZoneInfo
+
+today = d.datetime.now(ZoneInfo("Europe/Paris")).date()
+print(json.dumps({
+    "locale": "en",
+    "arrival": str(today + d.timedelta(days=1)),
+    "departure": str(today + d.timedelta(days=3)),
+    "guests": "2",
+    "email": "smoke@example.com",
+    "note": "Synthetic Apart Antibes delivery check",
+    "website": "",
+}))
+PYTHON
+  ) || exit 1
+  printf 'X-Apart-Smoke-Token: %s\n' "$apart_smoke_token" |
+    curl -q --proto '=https' --silent --show-error --fail-with-body \
+      --header @- --header 'Origin: https://www.apartantibes.com' \
+      --header 'Content-Type: application/json' --data-binary "$apart_smoke_payload" \
+      https://www.apartantibes.com/api/enquiry
+)
+```
+
+Expect `{"ok":true}`, then find **Apart Antibes booking enquiry** containing **Synthetic Apart Antibes delivery check**. Check Spam if necessary. Use Gmail’s **Show original** to confirm From `enquiries@apartantibes.com`, Reply-To `smoke@example.com` and passing domain authentication. If Gmail delivery remains unverified, keep the regular form off and check the [Email Sending Activity log](https://developers.cloudflare.com/email-service/observability/logs/). Never paste the runtime secret or deploy hook URL into GitHub, chat, logs or screenshots.
 
 ### Publish the frontend
 
@@ -68,7 +86,7 @@ git -C "$apart_release/public" push https://github.com/antibes-apart/apart.git H
 
 In **GitHub → antibes-apart/apart → Settings → Pages → Build and deployment**, select **Deploy from a branch**, **release/apart-enquiry-public**, **/(root)**, then **Save**. Keep the existing custom domain. Require HTTPS at the public edge before go-live. Verify the Home, About and Contact canonicals, sitemap, FR and EN enquiry links, direct-contact fallback, and that paths such as `/_enquiry/app.py` and `/docs/project-brain/BOOKING-EMAIL.md` return 404. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages-site/configuring-a-publishing-source-for-your-github-pages-site)
 
-To roll back immediately, remove the Worker’s exact route in **Settings → Domains & Routes** and switch Pages back to the recorded approved static source. For the current deployment that source is `main` at `/(root)` **only while it remains the static-only release**. If source code has since been merged there, publish the retained fallback artifact to a static-only branch and select that branch instead. Verify the direct links after rollback.
+To roll back immediately, remove the Worker’s exact route in **Settings → Domains & Routes** and switch Pages back to the recorded approved static source. Pause further deployment until the Worker and Builds settings are reviewed because a new deploy can reapply the configured route. For the current deployment that source is `main` at `/(root)` **only while it remains the static-only release**. If source code has since been merged there, publish the retained fallback artifact to a static-only branch and select that branch instead. Verify the direct links after rollback.
 
 ## Privacy and verification scope
 

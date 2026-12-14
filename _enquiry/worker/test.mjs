@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it, mock } from 'node:test';
 import worker from './index.mjs';
+import smokeWorker from './smoke.mjs';
 
 const origin = 'https://www.apartantibes.com';
 const url = origin + '/api/enquiry';
@@ -24,8 +25,8 @@ function bindings() {
     };
 }
 
-function submit(env, { data = sample, headers = {}, endpoint = url, method = 'POST', body } = {}) {
-    return worker.fetch(new Request(endpoint, {
+function submit(env, { data = sample, headers = {}, endpoint = url, method = 'POST', body, entry = worker } = {}) {
+    return entry.fetch(new Request(endpoint, {
         method,
         headers: {
             Origin: origin, 'Sec-Fetch-Site': 'same-origin',
@@ -166,17 +167,117 @@ describe('Production Worker entry point', () => {
         }
     });
 
-    it('keeps the smoke URL private and uses the same fixed binding and entry point', () => {
-        const production = JSON.parse(readFileSync(new URL('wrangler.json', import.meta.url)));
-        const smoke = JSON.parse(readFileSync(new URL('wrangler.smoke.json', import.meta.url)));
-        assert.equal(production.workers_dev, false);
-        assert.equal(production.preview_urls, false);
-        assert.deepEqual(production.routes, [{ pattern: url, zone_name: 'apartantibes.com' }]);
-        delete production.routes;
-        assert.equal(smoke.send_email[0].remote, true);
-        delete smoke.send_email[0].remote;
-        assert.equal(smoke.name, production.name + '-smoke');
-        smoke.name = production.name;
-        assert.deepEqual(smoke, production);
+    it('separates the smoke and live bundles for the same isolated route', () => {
+        const live = JSON.parse(readFileSync(new URL('wrangler.dashboard-live.json', import.meta.url)));
+        const smoke = JSON.parse(readFileSync(new URL('wrangler.dashboard-smoke.json', import.meta.url)));
+        assert.equal(live.name, 'apart');
+        assert.equal(live.main, 'index.mjs');
+        assert.equal(live.workers_dev, false);
+        assert.equal(live.preview_urls, false);
+        assert.deepEqual(live.routes, [{ pattern: url, zone_name: 'apartantibes.com' }]);
+        assert.equal(live.keep_vars, undefined);
+        assert.equal(smoke.main, 'smoke.mjs');
+        assert.equal(smoke.keep_vars, true);
+        delete smoke.keep_vars;
+        assert.deepEqual({ ...smoke, main: live.main }, live);
+    });
+});
+
+describe('Dashboard smoke Worker entry point', () => {
+    const token = 'abc01234'.repeat(8);
+    const payload = {
+        ...sample,
+        locale: 'en',
+        email: 'smoke@example.com',
+        note: 'Synthetic Apart Antibes delivery check',
+    };
+
+    function run(env, { secret = token, data = payload, headers = {}, ...options } = {}) {
+        return submit(env, {
+            ...options, entry: smokeWorker, data,
+            headers: { 'X-Apart-Smoke-Token': secret, ...headers },
+        });
+    }
+
+    it('fails closed for absent, malformed, duplicate and incorrect secrets', async () => {
+        const env = bindings();
+        for (const configured of [undefined, '', 'short', 'A'.repeat(64)]) {
+            env.APART_SMOKE_TOKEN = configured;
+            assert.equal((await run(env)).status, 403);
+        }
+        env.APART_SMOKE_TOKEN = token;
+        assert.equal((await submit(env, { data: payload, entry: smokeWorker })).status, 403);
+        for (const secret of ['', 'a'.repeat(63), 'g'.repeat(64), token.toUpperCase(),
+                              '0'.repeat(64), `${token}, ${token}`]) {
+            assert.equal((await run(env, { secret })).status, 403);
+        }
+        assert.equal(env.ENQUIRY_RATE.limit.mock.callCount(), 0);
+        assert.equal(env.EMAIL.send.mock.callCount(), 0);
+    });
+
+    it('rejects ordinary and altered enquiries even with the correct secret', async () => {
+        const env = { ...bindings(), APART_SMOKE_TOKEN: token };
+        assert.equal((await run(env, { data: sample })).status, 400);
+        for (const data of [
+            { ...payload, locale: 'fr' }, { ...payload, arrival: date(2) },
+            { ...payload, departure: date(4) }, { ...payload, guests: '3' },
+            { ...payload, email: sample.email }, { ...payload, note: payload.note + '\n' },
+            { ...payload, website: 'bot' }, { ...payload, to: 'elsewhere@example.com' },
+            { ...payload, note: undefined },
+        ]) {
+            assert.equal((await run(env, { data })).status, 400);
+        }
+        assert.equal(env.EMAIL.send.mock.callCount(), 0);
+    });
+
+    it('shares route, origin, request size and rate limits before sending', async () => {
+        const env = { ...bindings(), APART_SMOKE_TOKEN: token };
+        assert.equal((await run(env, { endpoint: url + '/other' })).status, 404);
+        assert.equal((await run(env, { headers: { Origin: 'https://apartantibes.com' } })).status, 403);
+        assert.equal((await run(env, { body: 'x'.repeat(4097) })).status, 413);
+        env.ENQUIRY_RATE.limit.mock.mockImplementationOnce(async () => ({ success: false }));
+        assert.equal((await run(env)).status, 429);
+        env.ENQUIRY_BUDGET.limit.mock.mockImplementationOnce(async () => ({ success: false }));
+        assert.equal((await run(env)).status, 429);
+        assert.equal(env.EMAIL.send.mock.callCount(), 0);
+    });
+
+    it('sends only the synthetic enquiry to the fixed inbox after authenticating', async () => {
+        const env = { ...bindings(), APART_SMOKE_TOKEN: token };
+        const response = await run(env);
+        assert.equal(response.status, 200);
+        assert.deepEqual(await response.json(), { ok: true });
+        assert.equal(env.EMAIL.send.mock.callCount(), 1);
+        const [message] = env.EMAIL.send.mock.calls[0].arguments;
+        assert.equal(message.from, 'enquiries@apartantibes.com');
+        assert.equal(message.to, 'antibescharmingapartment@gmail.com');
+        assert.equal(message.replyTo, payload.email);
+        assert.ok(message.text.endsWith(payload.note));
+        assert.doesNotMatch(JSON.stringify(message), new RegExp(token));
+    });
+
+    it('requires genuine provider acceptance and never returns provider errors or IDs', async () => {
+        const env = { ...bindings(), APART_SMOKE_TOKEN: token };
+        env.EMAIL.send.mock.mockImplementationOnce(async () => ({ ok: true }));
+        env.EMAIL.send.mock.mockImplementationOnce(async () => ({ messageId: ' ' }), 1);
+        env.EMAIL.send.mock.mockImplementationOnce(async () => { throw new Error(token); }, 2);
+        for (let attempt = 0; attempt < 3; attempt++) {
+            const response = await run(env);
+            assert.equal(response.status, 503);
+            assert.deepEqual(await response.json(), { ok: false, code: 'unavailable' });
+        }
+    });
+
+    it('leaves live enquiries independent of the smoke secret or its header', async () => {
+        const env = { ...bindings(), APART_SMOKE_TOKEN: 'incorrectly retained' };
+        for (const headers of [{}, { 'X-Apart-Smoke-Token': token }]) {
+            const response = await submit(env, { data: sample, headers });
+            assert.equal(response.status, 200);
+            assert.deepEqual(await response.json(), { ok: true });
+        }
+        assert.equal(env.EMAIL.send.mock.callCount(), 2);
+        for (const { arguments: [message] } of env.EMAIL.send.mock.calls) {
+            assert.equal(message.replyTo, sample.email);
+        }
     });
 });
