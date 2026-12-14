@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles/menu.css">
   <link rel="stylesheet" href="styles/style.css" />
 
+  <noscript><style>#cookie-banner { display: none !important; }</style></noscript>
 </head>
 
 <body>
@@ -19,13 +20,13 @@
   <div>
     <nav class="navbar">
       <div class="logo">Antibes Apartment</div>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-links">
         <li><a href="/">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="contact.html">Contact & Booking</a></li>
       </ul>
-      <button class="menu-toggle" aria-label="Toggle menu">
-        <i class="fas fa-bars"></i>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-controls="site-links" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
       </button>
     </nav>
   </div>
@@ -58,6 +59,12 @@
         the
         French Riviera lifestyle in a convenient, cozy, and family-friendly setting.
       </p>
+      <!-- enquiry-cta:start -->
+      <div class="enquiry-cta" data-enquiry-surface="guide">
+          <p lang="en"><a href="/contact.html#enquiry">Enquire to book</a> · See seasonal rates and ask about your dates.</p>
+          <p lang="fr"><a href="/contact.html?lang=fr#enquiry">Demander un séjour</a> · Consultez les tarifs saisonniers et renseignez-vous sur vos dates.</p>
+      </div>
+      <!-- enquiry-cta:end -->
     </section>
 
 
