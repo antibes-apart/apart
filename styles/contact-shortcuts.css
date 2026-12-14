@@ -57,7 +57,7 @@ body.with-contact-dock {
     text-decoration: underline;
 }
 
-.contact-shortcuts .contact-shortcuts-whatsapp {
+.contact-shortcuts .contact-shortcuts-social {
     border: 1px solid #c5d7cc;
     background: #fff;
 }
@@ -66,8 +66,13 @@ body.with-contact-dock {
     background: #e9f5ee;
 }
 
-/* WhatsApp mark: Font Awesome Free 6.4.0, CC BY 4.0, recolored and rasterized.
-   https://fontawesome.com/icons/whatsapp · https://creativecommons.org/licenses/by/4.0/ */
+.contact-shortcuts .contact-shortcuts-facebook:hover {
+    background: #edf4ff;
+}
+
+/* WhatsApp and Facebook F: Font Awesome Free 6.4.0, CC BY 4.0, recolored and rasterized.
+   https://fontawesome.com/icons/whatsapp · https://fontawesome.com/icons/facebook-f
+   https://creativecommons.org/licenses/by/4.0/ */
 .contact-shortcuts img {
     width: 24px;
     height: 24px;

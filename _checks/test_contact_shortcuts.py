@@ -1,4 +1,4 @@
-"""Browser regression checks for the static contact shortcuts. All network calls are stubbed."""
+"""Browser regression checks for the static contact shortcuts. External calls and enquiry responses are stubbed."""
 import argparse
 from contextlib import contextmanager
 from functools import partial
@@ -13,6 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]
 WHATSAPP = 'https://wa.me/33627335434'
+FACEBOOK = 'https://www.facebook.com/share/1Cyw8byQnk/?mibextid=wwXIfr'
 EMAIL = 'mailto:antibescharmingapartment@gmail.com'
 
 
@@ -45,6 +46,8 @@ def routes(context, origin):
             route.continue_()
         elif url.startswith(WHATSAPP):
             route.fulfill(status=200, content_type='text/html', body='<title>WhatsApp link test</title>')
+        elif url == FACEBOOK:
+            route.fulfill(status=200, content_type='text/html', body='<title>Facebook link test</title>')
         else:
             route.abort()
 
@@ -61,6 +64,43 @@ def reachable(locator):
     }"""), locator
 
 
+def check_dock(page, locale):
+    suffix = '?lang=fr' if locale == 'fr' else ''
+    dock = page.locator('.contact-shortcuts')
+    enquiry = dock.get_by_role('link', name='Demander un séjour' if suffix else 'Enquire to Book', exact=True)
+    whatsapp = dock.get_by_role('link', name='Écrire sur WhatsApp' if suffix else 'Message on WhatsApp', exact=True)
+    facebook = dock.get_by_role(
+        'link', name='Retrouvez-nous sur Facebook' if suffix else 'Visit us on Facebook', exact=True)
+    expect(dock.get_by_role('link')).to_have_count(3)
+    expect(enquiry).to_have_attribute('href', f'/contact.html{suffix}#enquiry')
+    for social, href in ((whatsapp, WHATSAPP), (facebook, FACEBOOK)):
+        expect(social).to_have_attribute('href', href)
+        expect(social).to_have_attribute('target', '_blank')
+        expect(social).to_have_attribute('rel', 'noopener noreferrer')
+        expect(social.locator('img')).to_have_js_property('naturalWidth', 72)
+    tops = []
+    for action in (enquiry, whatsapp, facebook):
+        rect = action.bounding_box()
+        assert rect['width'] >= 44 and rect['height'] >= 44, rect
+        assert 0 <= rect['x'] and rect['x'] + rect['width'] <= page.viewport_size['width'], rect
+        tops.append(rect['y'])
+        reachable(action)
+    assert max(tops) - min(tops) <= 1, tops
+    return dock, enquiry, whatsapp, facebook
+
+
+def check_sitewide(browser, origin, width, height):
+    with browser.new_context(viewport={'width': width, 'height': height},
+                             is_mobile=width < 500, has_touch=width < 500) as context:
+        requests = routes(context, origin)
+        page = context.new_page()
+        for entry in ('/', '/about.html', '/contact.html'):
+            for locale in ('en', 'fr'):
+                page.goto(origin + entry + ('?lang=fr' if locale == 'fr' else ''))
+                check_dock(page, locale)
+        assert not requests
+
+
 def check(browser, origin, entry, width, height, locale, screenshot_dir):
     with browser.new_context(viewport={'width': width, 'height': height},
                              is_mobile=width < 500, has_touch=width < 500) as context:
@@ -70,18 +110,9 @@ def check(browser, origin, entry, width, height, locale, screenshot_dir):
         page.goto(origin + entry + suffix)
         assert page.locator('link[rel=canonical]').get_attribute('href') == (
             'https://www.apartantibes.com' + entry)
-        dock = page.locator('.contact-shortcuts')
-        enquiry = dock.get_by_role('link', name='Demander un séjour' if suffix else 'Enquire to Book', exact=True)
-        whatsapp = dock.get_by_role('link', name='Écrire sur WhatsApp' if suffix else 'Message on WhatsApp', exact=True)
+        dock, enquiry, whatsapp, facebook = check_dock(page, locale)
         consent = page.locator('#accept-cookies')
-        expect(enquiry).to_have_attribute('href', f'/contact.html{suffix}#enquiry')
-        expect(whatsapp).to_have_attribute('href', WHATSAPP)
-        expect(whatsapp.locator('img')).to_have_js_property('naturalWidth', 72)
         expect(consent).to_be_visible()
-        for action in (enquiry, whatsapp):
-            rect = action.bounding_box()
-            assert rect['width'] >= 44 and rect['height'] >= 44, rect
-            reachable(action)
         initial = dock.bounding_box()
         area = page.locator('.contact-dock-page')
         assert area.evaluate('el => el.scrollWidth <= el.clientWidth')
@@ -97,12 +128,21 @@ def check(browser, origin, entry, width, height, locale, screenshot_dir):
         assert footer['y'] >= 0 and footer['y'] + footer['height'] <= initial['y'] + 1, (footer, initial)
         reachable(consent)
         if screenshot_dir:
-            area.evaluate('el => el.scrollTop = 0')
+            area.evaluate('el => { el.scrollTop = 0; el.blur(); }')
             page.screenshot(path=screenshot_dir / f'after-{width}.png', animations='disabled')
 
         enquiry.focus()
         assert enquiry.evaluate("(el) => getComputedStyle(el).outlineStyle !== 'none'")
         page.keyboard.press('Tab')
+        expect(whatsapp).to_be_focused()
+        page.keyboard.press('Tab')
+        expect(facebook).to_be_focused()
+        with page.expect_popup() as popup:
+            page.keyboard.press('Enter')
+        expect(popup.value).to_have_title('Facebook link test')
+        assert popup.value.url == FACEBOOK
+        popup.value.close()
+        page.keyboard.press('Shift+Tab')
         expect(whatsapp).to_be_focused()
         page.keyboard.press('Shift+Tab')
         expect(enquiry).to_be_focused()
@@ -154,7 +194,7 @@ def check_no_script(browser, origin):
         page = context.new_page()
         page.goto(origin + '/')
         dock = page.locator('.contact-shortcuts')
-        for name in ('Enquire to Book', 'Demander un séjour', 'Message on WhatsApp'):
+        for name in ('Enquire to Book', 'Demander un séjour', 'Message on WhatsApp', 'Visit us on Facebook'):
             expect(dock.get_by_role('link', name=name, exact=True)).to_be_visible()
         expect(page.locator('#cookie-banner')).to_be_hidden()
         dock.get_by_role('link', name='Demander un séjour', exact=True).click()
@@ -186,10 +226,11 @@ def main():
                         page.goto(before + entry + ('?lang=fr' if locale == 'fr' else ''))
                         page.screenshot(path=args.screenshots / f'before-{width}.png', animations='disabled')
         for entry, width, height, locale in viewports:
+            check_sitewide(browser, origin, width, height)
             check(browser, origin, entry, width, height, locale, args.screenshots)
         check_no_script(browser, origin)
         browser.close()
-    print('Passed Chromium at 320, 390 and 1280 px, EN/FR, no-JS, form recovery, consent and direct links.')
+    print('Passed Chromium at 320, 390 and 1280 px. Three-link EN/FR dock on all three pages, keyboard popups, no-JS, form recovery and consent.')
 
 
 if __name__ == '__main__':
