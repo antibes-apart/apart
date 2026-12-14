@@ -223,6 +223,7 @@ def render(family, locale, groups, related, preview):
 {meta}
 <link rel="icon" href="/images/favicon.png">
 {styles}
+<style>main h1 {{ line-height: 1.2; text-wrap: balance; }}</style>
 </head>
 <body class="with-contact-dock">
 <div class="contact-dock-page" tabindex="0" role="region" aria-label="{t["content"]}">

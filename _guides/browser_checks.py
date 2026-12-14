@@ -14,6 +14,13 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
+    def copyfile(self, source, destination):
+        try:
+            super().copyfile(source, destination)
+        except (BrokenPipeError, ConnectionResetError):
+            # Navigation can cancel a preceding page's local asset.
+            pass
+
 
 @contextmanager
 def serve(directory):
