@@ -1,0 +1,59 @@
+name: Apart holiday tools preview
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-holiday-tools'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools-env"
+          "$RUNNER_TEMP/tools-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
+          "$RUNNER_TEMP/tools-env/bin/python" -m playwright install --with-deps chromium
+      - name: Check exact production archive and run model tests
+        run: |
+          set -e
+          base=7543d758f40185270dc8cfc9bc5f9ec9381ad316
+          git -c core.whitespace=cr-at-eol diff --check "$base" HEAD
+          mkdir "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
+          git archive "$base" | tar -x -C "$RUNNER_TEMP/site-base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/site-head"
+          diff -rq "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
+          python="$RUNNER_TEMP/tools-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-14 --release --output "$RUNNER_TEMP/guide-release"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/site-head" "$RUNNER_TEMP/guide-release"
+          "$python" -B -m unittest discover -s _tourism -v
+          "$python" -B -m unittest discover -s _guides -v
+          "$python" -B -m unittest discover -s _tools -v
+          TZ=Pacific/Honolulu node --test _tools/test_model.mjs
+      - name: Build and test review-only output
+        run: |
+          set -e
+          python="$RUNNER_TEMP/tools-env/bin/python"
+          "$python" -B _tools/build_tools.py --as-of 2026-12-14 --output "$RUNNER_TEMP/tool-preview"
+          "$python" -B _tools/build_tools.py --as-of 2026-12-14 --output "$RUNNER_TEMP/tool-replay"
+          diff -rq "$RUNNER_TEMP/tool-preview" "$RUNNER_TEMP/tool-replay"
+          "$python" -B _tools/browser_tools.py "$RUNNER_TEMP/tool-preview" --screenshots "$RUNNER_TEMP/tool-screens"
+      - name: Save review preview and screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-holiday-tools-preview
+          path: |
+            ${{ runner.temp }}/tool-preview
+            ${{ runner.temp }}/tool-screens
+          if-no-files-found: error
+          retention-days: 7
