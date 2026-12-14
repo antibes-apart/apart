@@ -1,0 +1,65 @@
+name: Mission D guide checks
+
+on:
+  pull_request:
+    branches: [feature/apart-mission-c-tourism-data, main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'feature/apart-mission-d-guides'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/guides-env"
+          "$RUNNER_TEMP/guides-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
+          "$RUNNER_TEMP/guides-env/bin/python" -m playwright install --with-deps chromium
+      - name: Verify permitted site changes and release reproducibility
+        run: |
+          set -e
+          git -c core.whitespace=cr-at-eol diff --check 6bafe7ccd9fd659f25765091e344d2ab804e3fba HEAD
+          mkdir "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
+          git archive c25a5237c2192622bb07d44fe194e2feefcf6ccf | tar -x -C "$RUNNER_TEMP/site-base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/site-head"
+          python="$RUNNER_TEMP/guides-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-14 --output "$RUNNER_TEMP/guide-baseline"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/guide-baseline"
+          "$python" -B _guides/build.py --as-of 2026-12-14 --release --output "$RUNNER_TEMP/guide-release"
+          for path in about.html sitemap.xml guides/antibes-public-beach-facilities.html fr/guides/plages-publiques-antibes-equipements.html; do
+            cmp "$RUNNER_TEMP/site-head/$path" "$RUNNER_TEMP/guide-release/$path"
+            mkdir -p "$RUNNER_TEMP/site-base/$(dirname "$path")"
+            cp "$RUNNER_TEMP/guide-release/$path" "$RUNNER_TEMP/site-base/$path"
+          done
+          diff -rq "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
+          "$python" -B _guides/browser_checks.py "$RUNNER_TEMP/guide-release" --release
+          "$RUNNER_TEMP/guides-env/bin/python" -B -m unittest discover -s _tourism -v
+          "$RUNNER_TEMP/guides-env/bin/python" -B -m unittest discover -s _guides -p test_guides.py -v
+      - name: Build and replay private noindex preview
+        run: |
+          set -e
+          "$RUNNER_TEMP/guides-env/bin/python" -B _guides/build.py --as-of 2026-12-14 --preview --output "$RUNNER_TEMP/guide-preview"
+          "$RUNNER_TEMP/guides-env/bin/python" -B _guides/build.py --as-of 2026-12-14 --preview --output "$RUNNER_TEMP/guide-replay"
+          diff -rq "$RUNNER_TEMP/guide-preview" "$RUNNER_TEMP/guide-replay"
+          "$RUNNER_TEMP/guides-env/bin/python" -B _guides/browser_checks.py "$RUNNER_TEMP/guide-preview" --screenshots "$RUNNER_TEMP/guide-screens"
+      - name: Save preview and screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apart-mission-d-noindex-preview
+          path: |
+            ${{ runner.temp }}/guide-preview
+            ${{ runner.temp }}/guide-screens
+          if-no-files-found: error
+          retention-days: 7

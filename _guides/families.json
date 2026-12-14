@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "public-beach-comparison",
+      "intent": "compare-public-beaches-by-sector-and-facilities",
+      "template": "comparison",
+      "parent": "/about.html",
+      "selector": {
+        "area": "area:insee:06004",
+        "categories": [
+          "beach"
+        ]
+      },
+      "evidence": {
+        "minimum_records": 4,
+        "minimum_groups": 2,
+        "group_by": "sector",
+        "max_age_days": 180,
+        "require_documented": [
+          "toilet_type",
+          "shower_count"
+        ]
+      },
+      "approval": {
+        "content_reviewed": true,
+        "index_release": true
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-public-beach-facilities.html",
+          "title": "Public beaches in Antibes and Juan-les-Pins for families",
+          "description": "Compare public beach and sector entries by area and see the toilets, showers and access information the Ville d’Antibes reports.",
+          "intro": "Start with a sector, then look for the facilities your family needs. The sectors follow the city’s worksheet. Named sections stay separate, so the record count is not a count of distinct beaches.",
+          "planning": "Check any essential facilities with the city before you go. An accessibility or label indication describes the dated source and does not guarantee access, suitability or services on your visit."
+        },
+        "fr": {
+          "route": "/fr/guides/plages-publiques-antibes-equipements.html",
+          "title": "Plages publiques en famille à Antibes et Juan-les-Pins",
+          "description": "Comparez les entrées de plages publiques par secteur et consultez les indications de la Ville d’Antibes sur les toilettes, les douches et l’accès.",
+          "intro": "Commencez par un secteur, puis repérez les équipements utiles à votre famille. Les secteurs reprennent ceux du fichier municipal. Les sections nommées restent séparées : le nombre de fiches ne correspond pas à un nombre de plages distinctes.",
+          "planning": "Vérifiez auprès de la Ville les équipements indispensables avant votre sortie. Une indication d’accessibilité ou de label est issue d’une source datée et ne garantit ni l’accès, ni l’adaptation du lieu, ni les services le jour de votre visite."
+        }
+      },
+      "facility_fields": [
+        "toilet_type",
+        "shower_count",
+        "access_listed",
+        "access_label"
+      ],
+      "visitor_notes": {
+        "place:antibes-beaches:juan-les-pins-plage-de-la-garoupe": {
+          "source": "https://www.antibes-juanlespins.com/information/actualites/le-stationnement-ameliore-a-la-garoupe",
+          "en": "La Garoupe is on the Cap d’Antibes. The municipal worksheet lists this entry under Juan-les-Pins.",
+          "fr": "La Garoupe se trouve au Cap d’Antibes. Le fichier municipal classe cette fiche dans le secteur Juan-les-Pins."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+"""Build private Apart guide previews or a gated static release from Mission C evidence."""
+import argparse
+from collections import defaultdict
+from html import escape
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree as XML
+
+SITE = Path(__file__).resolve().parents[1]
+DATA = SITE / "_tourism"
+sys.path.insert(0, str(DATA))
+from pipeline import check, dump, parse_date, read_json, snapshot  # noqa: E402
+from pipeline import entity_id, https, load_sources  # noqa: E402
+from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent
+ORIGIN = "https://www.apartantibes.com"
+LOCALES = ("en", "fr")
+LEGACY_INTENTS = {"/": "find-apartment", "/about.html": "apartment-details",
+                  "/contact.html": "contact-and-booking"}
+ROUTE = re.compile(r"/(?:fr/)?guides/[a-z0-9]+(?:-[a-z0-9]+)*\.html")
+KEY = re.compile(r"[a-z]+(?:-[a-z0-9]+)*")
+GUIDE_START = b"<!-- generated guides:start -->"
+GUIDE_END = b"<!-- generated guides:end -->"
+FACILITIES = {"toilet_type", "shower_count", "access_listed", "access_label"}
+COPY = {
+    "en": {"home": "Home", "about": "About the apartment", "booking": "Contact & Booking",
+           "menu": "Toggle menu", "shortcuts": "Contact shortcuts", "whatsapp": "Message on WhatsApp",
+           "facebook": "Visit us on Facebook", "content": "Page content", "language": "Français",
+           "planning": "Before your visit", "source": "Source record",
+           "updated": "Publisher update", "address": "Listed address", "library": "Libraries",
+           "museum": "Museum", "toilet_type": "Toilets", "shower_count": "Showers listed",
+           "access_listed": "Accessibility indication", "access_label": "Label indication",
+           "present": "Indicated by the source", "listed": "Listed · type not reported",
+           "chemical": "Chemical toilet (WC chimique)", "absent": "Recorded as absent", "unknown": "Unreported",
+           "sectors": "Choose a sector", "entries": "source entries",
+           "licence": "Open Licence 2.0", "preview": "Preview for review", "related": "Plan more of your stay"},
+    "fr": {"home": "Accueil", "about": "À propos de l’appartement", "booking": "Contact et réservation",
+           "menu": "Ouvrir ou fermer le menu", "shortcuts": "Raccourcis de contact",
+           "whatsapp": "Écrire sur WhatsApp", "facebook": "Retrouvez-nous sur Facebook",
+           "content": "Contenu de la page", "language": "English", "compare": "Comparer les lieux",
+           "planning": "Avant votre visite", "source": "Fiche source", "updated": "Mise à jour par la source",
+           "address": "Adresse indiquée", "library": "Médiathèques", "museum": "Musée",
+           "toilet_type": "Toilettes", "shower_count": "Douches indiquées",
+           "access_listed": "Indication d’accessibilité", "access_label": "Indication de label",
+           "present": "Indiqué par la source", "listed": "Indiquées · type non renseigné",
+           "chemical": "WC chimique", "absent": "Signalé comme absent", "unknown": "Non renseigné",
+           "sectors": "Choisir un secteur", "entries": "fiches source",
+           "licence": "Licence Ouverte 2.0", "preview": "Aperçu pour validation", "related": "Préparer la suite du séjour"},
+}
+
+
+def validate_manifest(manifest):
+    check(manifest["version"] == 1, "Unknown guide manifest version")
+    families = manifest["families"]
+    occupied = set(LEGACY_INTENTS) | {"/index.html", "/sitemap.xml", "/robots.txt"}
+    ids, intents, selectors, titles = set(), set(LEGACY_INTENTS.values()), set(), set()
+    for family in families:
+        key, intent = family["id"], family["intent"]
+        check(KEY.fullmatch(key) and key not in ids, f"Invalid or duplicate family ID {key}")
+        check(KEY.fullmatch(intent) and intent not in intents, f"Duplicate or invalid intent {intent}")
+        ids.add(key)
+        intents.add(intent)
+        check(family["template"] == "comparison" and family["parent"] in LEGACY_INTENTS,
+              f"{key}: unsupported template or parent")
+        categories = family["selector"]["categories"]
+        signature = family["selector"]["area"], tuple(sorted(categories))
+        check(categories and len(categories) == len(set(categories)) and signature not in selectors,
+              f"{key}: empty, repeated or overlapping comparison selector")
+        selectors.add(signature)
+        check(set(family["locales"]) == set(LOCALES), f"{key}: incomplete locale set")
+        evidence = family["evidence"]
+        facilities = family.get("facility_fields", [])
+        check(evidence["group_by"] in ("category", "sector")
+              and all(type(evidence[field]) is int and evidence[field] >= minimum for field, minimum in (
+                  ("minimum_records", 3), ("minimum_groups", 2), ("max_age_days", 1)))
+              and len(facilities) == len(set(facilities))
+              and set(evidence["require_documented"]) <= set(facilities) <= FACILITIES,
+              f"{key}: invalid evidence threshold")
+        for key, note in family.get("visitor_notes", {}).items():
+            entity_id(key)
+            check(set(note) == {"en", "fr", "source"} and https(note["source"])
+                  and all(isinstance(note[locale], str) and note[locale].strip() for locale in LOCALES),
+                  f"{family['id']}: invalid visitor note")
+        approval = family["approval"]
+        check(set(approval) == {"content_reviewed", "index_release"}
+              and all(type(value) is bool for value in approval.values()), f"{key}: invalid approvals")
+        for locale, page in family["locales"].items():
+            for field in ("title", "description", "intro", "planning"):
+                value = page[field]
+                check(isinstance(value, str) and len(value.strip()) >= 12, f"{key}: missing {locale} {field}")
+                other = family["locales"]["en" if locale == "fr" else "fr"]
+                check(value.strip().casefold() != other[field].strip().casefold(), f"{key}: untranslated {field}")
+            title = (locale, " ".join(page["title"].casefold().split()))
+            check(title not in titles, f"{key}: duplicate title")
+            titles.add(title)
+            for route in (page["route"], *page.get("aliases", [])):
+                check(ROUTE.fullmatch(route) and route.startswith("/fr/") == (locale == "fr")
+                      and route not in occupied, f"Invalid or colliding route {route}")
+                occupied.add(route)
+    return families
+
+
+def eligible_data(as_of, extra=(), *, include_beaches=True):
+    rows = [row for path in sorted((DATA / "snapshots").glob("*.json")) for row in read_json(path)]
+    if include_beaches:
+        rows.extend(beach_records(read_json(DATA / "beaches-public.json")))
+    return snapshot(as_of, rows + list(extra), load_sources(DATA / "sources.json"), view="eligible")
+
+
+def compare_records(family, data):
+    check(data["view"] == "eligible", "Guide builds require the eligible data projection")
+    as_of = parse_date(data["as_of"])
+    evidence = family["evidence"]
+    selector = family["selector"]
+    group_field = evidence["group_by"]
+    groups = defaultdict(list)
+    documented = defaultdict(set)
+    for entity in data["entities"].values():
+        if entity["kind"] not in ("place", "amenity"):
+            continue
+        fields = {}
+        for key in {"name.fr", "area", "category", "address", group_field, *family.get("facility_fields", [])}:
+            fact = entity["fields"].get(key)
+            if fact:
+                sources = [source for source in fact["provenance"]
+                           if 0 <= (as_of - parse_date(source["observed_on"])).days <= evidence["max_age_days"]
+                           and (not source["expires_on"] or as_of < parse_date(source["expires_on"]))]
+                if sources:
+                    fields[key] = {**fact, "provenance": sources}
+        values = {key: fact["value"] for key, fact in fields.items()}
+        group = values.get(group_field)
+        if (values.get("area") == selector["area"] and values.get("category") in selector["categories"]
+                and values.get("name.fr") and group):
+            groups[group].append((entity["id"], fields))
+            for field in evidence["require_documented"]:
+                if field in fields:
+                    documented[field].add(group)
+    groups = {key: sorted(rows, key=lambda row: (row[1]["name.fr"]["value"].casefold(), row[0]))
+              for key, rows in sorted(groups.items())}
+    count = sum(map(len, groups.values()))
+    blockers = []
+    if count < evidence["minimum_records"]:
+        blockers.append("insufficient eligible records")
+    if len(groups) < evidence["minimum_groups"]:
+        blockers.append("insufficient comparison groups")
+    for field in evidence["require_documented"]:
+        if len(documented[field]) < evidence["minimum_groups"]:
+            blockers.append(f"insufficient documented {field} coverage")
+    return groups, count, blockers
+
+
+def href_for(route, locale):
+    return route + ("?lang=fr" if locale == "fr" else "")
+
+
+def fragment(source, pattern):
+    pieces = re.findall(pattern, source, flags=re.S)
+    check(len(pieces) == 1, "Shared site template changed; review the generator integration")
+    return pieces[0]
+
+
+def shell(locale):
+    about = (SITE / "about.html").read_text(encoding="utf-8")
+    css = re.findall(r'<link rel="stylesheet" href="(/?styles/[^"]+)"\s*/?>', about)
+    check(len(css) == 3, "Review shared guide styles")
+    styles = "\n".join(f'<link rel="stylesheet" href="/{path.lstrip("/")}">' for path in css)
+    menu = fragment(about, r'<script src="(/?scripts/menu\.[a-f0-9]+\.js)"></script>')
+    navbar = fragment(about, r'<nav class="navbar">.*?</nav>')
+    dock = fragment(about, r'<nav class="contact-shortcuts".*?</nav>')
+    dock = re.sub(r"^[ \t]*<noscript>.*?</noscript>\n", "", dock, flags=re.M | re.S)
+    commerce = fragment(about, r'<div class="enquiry-cta" data-enquiry-surface="guide">.*?</div>')
+    cta = fragment(fragment(commerce, rf'<p lang="{locale}">.*?</p>'), r"<a .*?</a>")
+    enquiry = fragment(cta, r'<a href="([^"]+)"')
+    if locale == "fr":
+        t = COPY[locale]
+        navbar = (navbar.replace('href="/"', 'href="/?lang=fr"')
+                  .replace(">Home<", f'>{t["home"]}<').replace(">About Us<", f'>{t["about"]}<')
+                  .replace(">Contact & Booking<", f'>{t["booking"]}<')
+                  .replace('aria-label="Toggle menu"', f'aria-label="{t["menu"]}"'))
+        dock = (dock.replace("Contact shortcuts", t["shortcuts"])
+                .replace("Enquire to Book", "Demander un séjour")
+                .replace("/contact.html#enquiry", enquiry)
+                .replace("Message on WhatsApp", t["whatsapp"])
+                .replace("Visit us on Facebook", t["facebook"]))
+    navbar = (navbar.replace('href="about.html"', f'href="{href_for("/about.html", locale)}"')
+              .replace('href="contact.html"', f'href="{href_for("/contact.html", locale)}"'))
+    return styles, menu.lstrip("/"), navbar, dock, cta
+
+
+def record_sources(fields):
+    return {(p["url"], p["attribution"], p["updated_on"])
+            for fact in fields.values() for p in fact["provenance"] if p["source"] != "insee-cog"}
+
+
+def record_markup(fields, locale, facility_fields, *, shared_source=False, note=None):
+    t = COPY[locale]
+    name = escape(fields["name.fr"]["value"])
+    lines = [f'<li><h3>{name}</h3>']
+    if note:
+        lines.append(f'<p>{escape(note[locale])} <a href="{escape(note["source"])}">{t["source"]}</a></p>')
+    if "address" in fields:
+        lines.append(f'<p>{t["address"]} · {escape(fields["address"]["value"])}</p>')
+    if facility_fields:
+        lines.append("<dl>")
+        for field in facility_fields:
+            value = fields.get(field, {}).get("value")
+            if value is None:
+                label = t["unknown"]
+            elif field == "shower_count":
+                label = str(value)
+            elif type(value) is bool:
+                label = t["present" if value else "absent"]
+            else:
+                label = t[value]
+            lines.append(f'<dt>{t[field]}</dt><dd>{label}</dd>')
+        lines.append("</dl>")
+    if not shared_source:
+        for url, credit, updated in sorted(record_sources(fields), key=lambda p: (p[0], p[1], p[2] or "")):
+            date_label = f' · {t["updated"]} <time datetime="{updated}">{updated}</time>' if updated else ""
+            lines.append(f'<p>{escape(credit)}{date_label} · <a href="{escape(url)}">{t["source"]} · {name}</a></p>')
+    return "\n".join([*lines, "</li>"])
+
+
+def render(family, locale, groups, related, preview):
+    page = family["locales"][locale]
+    t = COPY[locale]
+    fmt = escape
+    other = "fr" if locale == "en" else "en"
+    styles, menu, navbar, dock, cta = shell(locale)
+    meta = '<meta name="robots" content="noindex,follow">' if preview else "\n".join([
+        f'<link rel="canonical" href="{ORIGIN}{page["route"]}">',
+        *(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{family["locales"][code]["route"]}">'
+          for code in LOCALES),
+    ])
+    facilities = family.get("facility_fields", [])
+    sources = set().union(*(record_sources(fields) for rows in groups.values() for _, fields in rows))
+    shared_source = bool(facilities and len(sources) == 1)
+    credit_markup = ""
+    if shared_source:
+        url, credit, _ = next(iter(sources))
+        credit_markup = (f'<p>{fmt(credit)}. <a href="{fmt(url)}">{t["source"]}</a> · '
+                         f'<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence">{t["licence"]}</a></p>')
+    rendered_groups = []
+    jump_links = []
+    for number, (group, rows) in enumerate(groups.items(), start=1):
+        group_id = f"comparison-group-{number}"
+        heading = fmt(t.get(group, group))
+        jump_links.append(f'<li><a href="#{group_id}">{heading} ({len(rows)})</a></li>')
+        notes = family.get("visitor_notes", {})
+        records = "\n".join(
+            record_markup(fields, locale, facilities, shared_source=shared_source, note=notes.get(key))
+            for key, fields in rows)
+        list_class = ' class="comparison-cards"' if facilities else ''
+        rendered_groups.append(
+            f'<section aria-labelledby="{group_id}"><h2 id="{group_id}" tabindex="-1">{heading}</h2>'
+            f'<ul{list_class}>{records}</ul></section>')
+    jump_nav = ""
+    if facilities:
+        count = sum(map(len, groups.values()))
+        jump_nav = (f'<p><strong>{count} {t["entries"]}</strong></p>'
+                    f'<nav class="group-links" aria-label="{t["sectors"]}"><ul>{"".join(jump_links)}</ul></nav>'
+                    + credit_markup)
+    extra = "\n".join(f'<li><a href="{entry["route"]}">{fmt(entry["title"])}</a></li>' for entry in related)
+    label = f'<p>{t["preview"]}</p>' if preview else ""
+    return f'''<!doctype html>
+<html lang="{locale}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fmt(page["title"])} | Apart Antibes</title>
+<meta name="description" content="{fmt(page["description"])}">
+{meta}
+<link rel="icon" href="/images/favicon.png">
+{styles}
+<style>
+main h1 {{ line-height: 1.2; text-wrap: balance; }}
+.group-links ul {{ display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }}
+.group-links a {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+  color: #005e69; background: #eef5f5; border: 1px solid #c9dedf; border-radius: .35rem; }}
+.comparison-cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem; list-style: none; padding: 0; }}
+.comparison-cards > li {{ border: 1px solid #d5dfdf; border-radius: .4rem; background: #fff; padding: .75rem; }}
+.comparison-cards h3 {{ margin: 0 0 .5rem; font-size: 1rem; }}
+.comparison-cards dl {{ display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; margin: 0; }}
+.comparison-cards dt {{ font-weight: 600; }}
+.comparison-cards dd {{ margin: 0; }}
+</style>
+</head>
+<body class="with-contact-dock">
+<div class="contact-dock-page" tabindex="0" role="region" aria-label="{t["content"]}">
+{navbar}
+<main class="container">
+<p><a href="{href_for(family["parent"], locale)}">{t["about"]}</a> · <a lang="{other}" href="{family["locales"][other]["route"]}">{t["language"]}</a></p>
+<h1>{fmt(page["title"])}</h1>
+{label}
+<p>{fmt(page["intro"])}</p>
+{jump_nav}
+{''.join(rendered_groups)}
+<section>
+<h2>{t["planning"]}</h2>
+<p>{fmt(page["planning"])}</p>
+</section>
+<section>
+<h2>{t["related"]}</h2>
+<div class="enquiry-cta" data-enquiry-surface="guide">{cta}</div>
+{f"<ul>{extra}</ul>" if extra else ""}
+</section>
+</main>
+</div>
+<div class="contact-dock">{dock}</div>
+<script src="/{menu}" defer></script>
+</body>
+</html>
+'''
+
+
+def base_files():
+    names = ["index.html", "about.html", "contact.html", "sitemap.xml", "robots.txt", "CNAME",
+             "README.md", "googlee070c71e8e027499.html"]
+    for folder, suffixes in (("images", {".png", ".jpg"}), ("styles", {".css"}), ("scripts", {".js"})):
+        names.extend(p.relative_to(SITE).as_posix() for p in sorted((SITE / folder).iterdir())
+                     if p.is_file() and p.suffix in suffixes)
+    return names
+
+
+def baseline_content(name):
+    data = (SITE / name).read_bytes()
+    if name not in ("index.html", "about.html", "contact.html", "sitemap.xml"):
+        return data
+    if GUIDE_START not in data and GUIDE_END not in data:
+        return data
+    check(data.count(GUIDE_START) == data.count(GUIDE_END) == 1,
+          f"{name}: invalid generated guide block")
+    start = data.index(GUIDE_START)
+    end = data.index(GUIDE_END, start) + len(GUIDE_END)
+    suffix = data[end:]
+    check(suffix.startswith((b"\r\n", b"\n")), f"{name}: invalid generated guide boundary")
+    return data[:start] + suffix.removeprefix(b"\r\n" if suffix.startswith(b"\r\n") else b"\n")
+
+
+def add_guide_block(source, anchor, content):
+    check(source.count(anchor) == 1 and GUIDE_START not in source, "Review the guide insertion point")
+    newline = b"\r\n" if b"\r\n" in source else b"\n"
+    block = newline.join([GUIDE_START, content.encode().replace(b"\n", newline), GUIDE_END, b""])
+    return source.replace(anchor, block + anchor, 1)
+
+
+def build(output, manifest, data, *, preview=False, release_requested=False):
+    check(not (preview and release_requested), "Choose preview or release")
+    families = validate_manifest(manifest)
+    output = output.resolve()
+    check(not output.is_relative_to(SITE), "Build outside the site checkout")
+    check(not output.exists(), "Build output must be a new directory")
+    report, selected = {}, []
+    for family in families:
+        groups, size, blockers = compare_records(family, data)
+        approval = family["approval"]
+        release = not blockers and all(approval.values())
+        emitted = not blockers and (preview or (release and release_requested))
+        report[family["id"]] = {"records": size, "groups": len(groups), "evidence_blockers": blockers,
+                                "release_approved": release, "emitted": emitted}
+        if emitted:
+            selected.append((family, groups))
+    with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
+        staging = Path(temporary) / "site"
+        staging.mkdir()
+        write_site(staging, selected, preview)
+        staging.rename(output)
+    return report
+
+
+def write_site(output, selected, preview):
+    for name in base_files():
+        path = output / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(baseline_content(name))
+    if preview:
+        for name in ("index.html", "about.html", "contact.html"):
+            path = output / name
+            source = path.read_bytes()
+            path.write_bytes(source.replace(b"</head>", b'<meta name="robots" content="noindex,follow">\n</head>', 1))
+
+    parent_links = defaultdict(list)
+    public_routes = []
+    for family, groups in selected:
+        for locale in LOCALES:
+            page = family["locales"][locale]
+            route = page["route"]
+            related = [other["locales"][locale] for other, _ in selected
+                       if other["id"] != family["id"] and other["parent"] == family["parent"]]
+            target = output / route.lstrip("/")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(render(family, locale, groups, related, preview), encoding="utf-8")
+            parent_links[family["parent"]].append((locale, route, page["title"]))
+            if not preview:
+                public_routes.append(route)
+                for alias in page.get("aliases", []):
+                    path = output / alias.lstrip("/")
+                    path.write_text(f'<!doctype html><html lang="{locale}"><meta charset="utf-8">'
+                                    f'<meta name="robots" content="noindex,follow">'
+                                    f'<link rel="canonical" href="{ORIGIN}{route}">'
+                                    f'<meta http-equiv="refresh" content="0; url={route}">'
+                                    f'<title>{escape(page["title"])}</title>'
+                                    f'<p><a href="{route}">{escape(page["title"])}</a></p></html>\n',
+                                    encoding="utf-8")
+    for parent, entries in parent_links.items():
+        target = output / (parent.lstrip("/") or "index.html")
+        source = target.read_bytes()
+        links = "\n".join(f'<li lang="{locale}"><a href="{route}">{escape(title)}</a></li>'
+                          for locale, route, title in entries)
+        section = f'<nav class="container" aria-label="Guides"><ul>\n{links}\n</ul></nav>'
+        target.write_bytes(add_guide_block(source, b"<footer>", section))
+    if public_routes:
+        target = output / "sitemap.xml"
+        original = target.read_bytes()
+        XML.fromstring(original)
+        new = "\n".join(f"   <url><loc>{ORIGIN}{route}</loc></url>" for route in sorted(public_routes))
+        target.write_bytes(add_guide_block(original, b"</urlset>", new))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--as-of", required=True, type=parse_date)
+    parser.add_argument("--output", required=True, type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true")
+    mode.add_argument("--release", action="store_true")
+    parser.add_argument("--beach-workbook", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.beach_workbook:
+            check(args.beach_workbook.stat().st_size <= LIMIT, "Workbook exceeds the compressed size limit")
+            verify_workbook(args.beach_workbook.read_bytes(), read_json(DATA / "beaches-public.json"))
+        print(dump(build(args.output, read_json(ROOT / "families.json"),
+                         eligible_data(args.as_of), preview=args.preview,
+                         release_requested=args.release)), end="")
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.exit(1, f"guides: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

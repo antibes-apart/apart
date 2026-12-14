@@ -191,5 +191,31 @@
     "cadence": "Rotating theoretical GTFS service windows",
     "method": "GTFS download unavailable in Cloud; verify terms, stop identity and applicability before enablement.",
     "fields": {}
+  },
+  "antibes-beaches": {
+    "publisher": "Ville d’Antibes",
+    "attribution": "Source : Ville d’Antibes, disponible sur data.gouv.fr, mise à jour du 29 juillet 2026",
+    "url": "https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins/",
+    "terms_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "policy": "licensed",
+    "licence": "Etalab-2.0",
+    "evidence_hosts": [
+      "www.data.gouv.fr",
+      "static.data.gouv.fr"
+    ],
+    "cadence": "Check the official catalogue before release.",
+    "method": "Reviewed allowlisted projection of the pinned XLSX. Public status is explicit, source sectors and named sections are preserved. Blank facility cells stay unknown.",
+    "fields": {
+      "place": [
+        "name.fr",
+        "area",
+        "category",
+        "sector",
+        "toilet_type",
+        "shower_count",
+        "access_listed",
+        "access_label"
+      ]
+    }
   }
 }
