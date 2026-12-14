@@ -96,8 +96,7 @@ def validate_manifest(manifest):
         if family["template"] == "comparison":
             validate_comparison(family, selectors)
         else:
-            check(not any(approval.values()) and family["layout"] in ("options", "steps"),
-                  f"{key}: route guides are preview-only")
+            check(family["layout"] in ("options", "steps"), f"{key}: invalid route layout")
             read_routes(family, route_sources)
         for locale, page in family["locales"].items():
             for field in ("title", "description", "intro", "planning"):
@@ -281,7 +280,6 @@ def render(family, locale, groups, related, preview):
           for code in LOCALES),
     ])
     if family["template"] == "route-guide":
-        check(preview, "Route guides cannot render outside preview")
         jump_nav, content = "", render_routes(groups, locale, family["layout"])
     else:
         jump_nav, content = comparison_content(family, groups, locale)
@@ -382,11 +380,11 @@ def build(output, manifest, data, *, preview=False, release_requested=False):
         if family["template"] == "route-guide":
             groups = read_routes(family, sources)
             size, blockers = len(groups), route_evidence_blockers(groups, data)
-            group_count, release = 1, False
+            group_count = 1
         else:
             groups, size, blockers = compare_records(family, data)
             group_count = len(groups)
-            release = not blockers and all(family["approval"].values())
+        release = not blockers and all(family["approval"].values())
         emitted = not blockers and (preview or (release and release_requested))
         report[family["id"]] = {"records": size, "groups": group_count, "evidence_blockers": blockers,
                                 "release_approved": release, "emitted": emitted}
@@ -418,11 +416,15 @@ def write_site(output, selected, preview):
             page = family["locales"][locale]
             route = page["route"]
             related = [other["locales"][locale] for other, _ in selected
-                       if other["id"] != family["id"] and other["parent"] == family["parent"]]
+                       if other["id"] != family["id"] and other["parent"] == family["parent"]
+                       and (preview or family["template"] == "route-guide" or other["template"] == "comparison")]
             target = output / route.lstrip("/")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(render(family, locale, groups, related, preview), encoding="utf-8")
-            parent_links[family["parent"]].append((locale, route, page["title"]))
+            link = (locale, route, page["title"])
+            parent_links[family["parent"]].append(link)
+            if family["template"] == "route-guide" and family["parent"] != "/":
+                parent_links["/"].append(link)
             if not preview:
                 public_routes.append(route)
                 for alias in page.get("aliases", []):

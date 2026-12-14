@@ -1,8 +1,8 @@
-# Apart Antibes car-free guides · review preview
+# Apart Antibes car-free guides
 
-Three separate travel decisions, with two languages each and one family per decision. The noindex preview links to them from About. The rail families have no canonical, hreflang or sitemap entries, and are excluded from the static archive and release build.
+Three French/English guide pairs for separate travel decisions. The owner approved these six routes for release. The homepage and About link to them, and the release adds reciprocal hreflang, self-canonicals and six entries to the site sitemap. The separate review build still serves noindex pages.
 
-| Traveller’s decision | English preview | French preview |
+| Traveller’s decision | English route | French route |
 | --- | --- | --- |
 | Getting around Antibes after arriving by train | `/guides/antibes-without-car.html` | `/fr/guides/antibes-sans-voiture.html` |
 | Choosing a Côte d’Azur TER day trip from Antibes | `/guides/french-riviera-without-car-ter.html` | `/fr/guides/cote-azur-sans-voiture-ter.html` |
@@ -22,7 +22,7 @@ A later detail-page candidate would be **choosing a Monaco–Monte-Carlo station
 
 ## Generator and verification
 
-[The route catalogue](car-free.json) stores distinct family intent, endpoints, route modes, planning copy in both languages, source URLs and review dates. The renderer reuses the existing guide shell, related links, release machinery and enquiry CTA. It checks mode-specific official sources, connected airport steps, distinct day-trip destinations, complete bilingual copy, and the eligible Antibes place IDs. Evidence expires after 120 days in preview. An expired or missing source or required place drops that entire language pair. The schema does not accept schedule fields, and the route template cannot emit into a release build.
+[The route catalogue](car-free.json) stores distinct family intent, endpoints, route modes, planning copy in both languages, source URLs and review dates. The renderer reuses the existing guide shell, related links, release machinery and enquiry CTA. It checks mode-specific official sources, connected airport steps, distinct day-trip destinations, complete bilingual copy, and the eligible Antibes place IDs. Evidence expires after 120 days. An expired or missing source or required place drops that entire language pair from new builds. The schema excludes schedule fields. Explicit content and indexing approvals and the release flag are all required for indexable output.
 
 From the repository root with Python 3.10+, Playwright and Chromium:
 
@@ -33,6 +33,7 @@ python3 -B -m unittest discover -s _guides -p 'test_*.py' -v
 python3 -B _guides/build.py --as-of 2026-12-14 --preview --output "$apart_routes/preview"
 python3 -B _guides/browser_routes.py "$apart_routes/preview" --screenshots "$apart_routes/screens"
 python3 -B _guides/build.py --as-of 2026-12-14 --release --output "$apart_routes/release"
+python3 -B _guides/browser_routes.py "$apart_routes/release" --release
 ```
 
-The browser suite enters via About at 320, 390 and 1280 px, switches languages, and activates the localized enquiry link by keyboard. No form is submitted. Requests outside loopback are blocked. It also checks the direct email and WhatsApp links when JavaScript is disabled. CI compares the static archive to deployed main `510b406f0eb16700dcbeb3d4159993d73b9fd4f2` and verifies that the explicit release build still reproduces the existing beach site byte-for-byte. The workflow produces a review artifact only.
+The browser suites enter through About and the homepage at 320, 390 and 1280 px, switch languages and activate the localized enquiry link by keyboard. They also check the direct email and WhatsApp fallback links without JavaScript. Browser checks allow only same-origin GETs. CI verifies that the static archive adds just the six guide routes and changes only generated discovery and sitemap blocks, preserving both beach pages byte-for-byte. It also verifies that the release generator reproduces the committed Pages output. Updating the checked-in HTML triggers the repository’s normal GitHub Pages build on main.

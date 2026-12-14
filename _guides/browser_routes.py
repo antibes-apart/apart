@@ -1,31 +1,45 @@
-"""Exercise the three no-car guide families via their preview About links."""
+"""Exercise the no-car guides through static or live site navigation."""
 import argparse
+from contextlib import nullcontext
 from pathlib import Path
 import shutil
 
 from playwright.sync_api import expect, sync_playwright
 
 from browser_checks import serve
-from build import site_manifest
+from build import ORIGIN, site_manifest
 
 
-def journey(browser, origin, family, locale, width, use_js, screenshots):
+def journey(browser, origin, family, locale, width, use_js, screenshots, release):
     with browser.new_context(viewport={"width": width, "height": 750}, java_script_enabled=use_js,
-                             is_mobile=width < 500, has_touch=width < 500) as context:
+                             is_mobile=width < 500, has_touch=width < 500, service_workers="block") as context:
         context.route("**/*", lambda route: route.continue_()
                       if route.request.url.startswith(origin + "/") and route.request.method == "GET"
                       else route.abort())
         site = context.new_page()
-        landing = site.goto(origin + "/about.html")
+        entry_page = "/" if release and width == 390 else "/about.html"
+        landing = site.goto(origin + entry_page)
         assert landing and landing.status == 200
         entry = family["locales"][locale]
         link = site.get_by_role("navigation", name="Guides").get_by_role("link", name=entry["title"], exact=True)
         link.focus()
-        site.keyboard.press("Enter")
+        with site.expect_navigation(wait_until="domcontentloaded") as navigation:
+            site.keyboard.press("Enter")
+        response = navigation.value
+        assert response and response.status == 200
         site.wait_for_url(origin + entry["route"])
         expect(site.locator("html")).to_have_attribute("lang", locale)
-        expect(site.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
-        expect(site.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
+        if release:
+            assert "noindex" not in response.headers.get("x-robots-tag", "").lower()
+            expect(site.locator('meta[name="robots"][content*="noindex"]')).to_have_count(0)
+            expect(site.locator('link[rel="canonical"]')).to_have_attribute("href", ORIGIN + entry["route"])
+            expect(site.locator('link[rel="alternate"][hreflang]')).to_have_count(2)
+            for lang, page in family["locales"].items():
+                expect(site.locator(f'link[rel="alternate"][hreflang="{lang}"]')).to_have_attribute(
+                    "href", ORIGIN + page["route"])
+        else:
+            expect(site.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
+            expect(site.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
         main = site.get_by_role("main")
         expect(main.get_by_role("heading", level=1)).to_have_count(1)
         expect(main.get_by_role("heading", level=3)).to_have_count(len(family["records"]))
@@ -59,21 +73,25 @@ def journey(browser, origin, family, locale, width, use_js, screenshots):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("preview", type=Path)
+    parser.add_argument("site", nargs="?", type=Path)
+    parser.add_argument("--release", action="store_true")
+    parser.add_argument("--live", action="store_true")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
+    if bool(args.site) == args.live:
+        parser.error("Supply a local site directory or --live")
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
     families = [family for family in site_manifest()["families"] if family["template"] == "route-guide"]
-    with sync_playwright() as play, serve(args.preview) as origin:
+    with sync_playwright() as play, (nullcontext(ORIGIN) if args.live else serve(args.site)) as origin:
         browser = play.chromium.launch(executable_path=shutil.which("chromium"))
         for family in families:
             for locale in ("en", "fr"):
                 for width in (320, 390, 1280):
-                    journey(browser, origin, family, locale, width, True, args.screenshots)
-                journey(browser, origin, family, locale, 320, False, None)
+                    journey(browser, origin, family, locale, width, True, args.screenshots, args.release or args.live)
+                journey(browser, origin, family, locale, 320, False, None, args.release or args.live)
         browser.close()
-    print("24 FR/EN browser journeys passed via About, locale switch and keyboard enquiry links, including six no-JS fallbacks.")
+    print("24 FR/EN browser journeys passed via site navigation, locale switch and keyboard enquiry links, including six no-JS fallbacks.")
 
 
 if __name__ == "__main__":

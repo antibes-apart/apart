@@ -3,8 +3,9 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree as XML
 
-from build import SITE, build, eligible_data, site_manifest, validate_manifest
+from build import ORIGIN, SITE, build, eligible_data, site_manifest, validate_manifest
 from test_guides import tree
 
 AS_OF = date(2026, 12, 14)
@@ -35,7 +36,6 @@ class CarFreeTests(unittest.TestCase):
         }
         for key, family in self.families.items():
             self.assertTrue(report[key]["emitted"])
-            self.assertFalse(report[key]["release_approved"])
             for locale, entry in family["locales"].items():
                 with self.subTest(family=key, locale=locale):
                     html = (path / entry["route"].lstrip("/")).read_text()
@@ -66,11 +66,41 @@ class CarFreeTests(unittest.TestCase):
         released = self.output / "release"
         report = build(released, self.manifest, self.data, release_requested=True)
         self.assertTrue(report["public-beach-comparison"]["emitted"])
-        self.assertFalse(any(report[key]["emitted"] for key in self.families))
+        self.assertTrue(all(report[key]["emitted"] for key in self.families))
         for name, body in tree(released).items():
             self.assertEqual(body, (SITE / name).read_bytes(), name)
-        self.assertFalse(any(entry["route"][1:] in tree(released)
-                             for family in self.families.values() for entry in family["locales"].values()))
+        sitemap = XML.parse(released / "sitemap.xml")
+        old_routes = {"/", "/about.html", "/contact.html", "/guides/antibes-public-beach-facilities.html",
+                      "/fr/guides/plages-publiques-antibes-equipements.html"}
+        new_routes = set()
+        for family in self.families.values():
+            for locale, entry in family["locales"].items():
+                route = entry["route"]
+                new_routes.add(route)
+                html = (released / route[1:]).read_text()
+                self.assertNotIn("noindex", html)
+                self.assertIn(f'<link rel="canonical" href="{ORIGIN}{route}">', html)
+                self.assertIn(f'<html lang="{locale}">', html)
+                for lang, alternate in family["locales"].items():
+                    self.assertIn(f'hreflang="{lang}" href="{ORIGIN}{alternate["route"]}"', html)
+                for parent in ("index.html", "about.html"):
+                    self.assertIn(f'href="{route}"', (released / parent).read_text())
+        urls = [node.text for node in sitemap.findall(".//{*}loc")]
+        self.assertCountEqual(urls, [ORIGIN + route for route in old_routes | new_routes])
+        self.assertEqual(len(new_routes), 6)
+
+    def test_release_requires_both_approvals_and_current_evidence(self):
+        family = self.families["nice-airport-antibes-train"]
+        for flag in family["approval"]:
+            sample = deepcopy(self.manifest)
+            candidate = next(entry for entry in sample["families"] if entry["id"] == family["id"])
+            candidate["approval"][flag] = False
+            report = build(self.output / flag, sample, self.data, release_requested=True)
+            self.assertFalse(report[family["id"]]["emitted"])
+        self.manifest["route_sources"]["nice-airport"]["reviewed_on"] = "2026-01-01"
+        report = build(self.output / "stale-release", self.manifest, self.data, release_requested=True)
+        self.assertFalse(report[family["id"]]["emitted"])
+        self.assertTrue(report["public-beach-comparison"]["emitted"])
 
     def test_incomplete_or_old_route_evidence_suppresses_the_pair_without_harming_others(self):
         source = self.manifest["route_sources"]["nice-airport"]
@@ -92,10 +122,9 @@ class CarFreeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(self.output / "reference", self.manifest, self.data, preview=True)
 
-    def test_invalid_route_records_and_release_override_fail_closed(self):
+    def test_invalid_route_records_fail_closed(self):
         original = site_manifest()
         for mutation in (
-            lambda f, _s: f["approval"].update(index_release=True),
             lambda f, _s: f["records"][0].update(sources=["unknown"]),
             lambda f, _s: f["records"][0].update(sources=["ter-airport"]),
             lambda f, _s: f["records"][0].update(duration=15),

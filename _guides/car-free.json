@@ -136,8 +136,8 @@
       "parent": "/about.html",
       "layout": "options",
       "approval": {
-        "content_reviewed": false,
-        "index_release": false
+        "content_reviewed": true,
+        "index_release": true
       },
       "locales": {
         "en": {
@@ -240,8 +240,8 @@
       "parent": "/about.html",
       "layout": "options",
       "approval": {
-        "content_reviewed": false,
-        "index_release": false
+        "content_reviewed": true,
+        "index_release": true
       },
       "locales": {
         "en": {
@@ -362,8 +362,8 @@
       "parent": "/about.html",
       "layout": "steps",
       "approval": {
-        "content_reviewed": false,
-        "index_release": false
+        "content_reviewed": true,
+        "index_release": true
       },
       "locales": {
         "en": {
