@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-15",
+  "expires_on": "2027-01-12",
+  "events": [
+    {
+      "id": "jazz-a-juan",
+      "name": "Jazz à Juan",
+      "dates": null,
+      "venue": "Pinède Gould, Juan-les-Pins",
+      "official": "https://jazzajuan.com/",
+      "access": "https://jazzajuan.com/informations-pratiques/",
+      "locales": {
+        "en": {
+          "route": "/guides/jazz-a-juan-visit.html",
+          "title": "Jazz à Juan: plan a visit from Antibes",
+          "description": "Plan your Jazz à Juan visit with official event updates and specific local access guidance.",
+          "intro": "For a concert at the Pinède Gould, use Juan-les-Pins as your arrival reference rather than assuming Antibes station is the closest. Check how you will get back after the concert before choosing accommodation.",
+          "planning": "Check the official ticketing separately for the concert you want. Festival sessions and other activities may not share the same access conditions."
+        },
+        "fr": {
+          "route": "/fr/guides/jazz-a-juan-depuis-antibes.html",
+          "title": "Jazz à Juan : préparer une visite depuis Antibes",
+          "description": "Préparez votre visite pour Jazz à Juan avec les informations officielles et des conseils d’accès locaux.",
+          "intro": "Pour un concert à la Pinède Gould, prenez Juan-les-Pins comme gare de référence plutôt que de supposer que la gare d’Antibes est la plus proche. Vérifiez le retour après le concert avant de choisir votre hébergement.",
+          "planning": "Consultez la billetterie officielle pour le concert choisi. Les concerts et les animations n’ont pas forcément les mêmes conditions d’accès."
+        }
+      }
+    },
+    {
+      "id": "voiles-antibes",
+      "name": "Les Voiles d’Antibes",
+      "dates": [
+        "2027-06-02",
+        "2027-06-06"
+      ],
+      "venue": "Esplanade du Bastion Saint-Jaume, Port Vauban",
+      "official": "https://www.voilesdantibes.com/",
+      "access": "https://www.voilesdantibes.com/programme/",
+      "locales": {
+        "en": {
+          "route": "/guides/voiles-antibes-visit.html",
+          "title": "Les Voiles d’Antibes: plan a visit from Antibes",
+          "description": "Plan your Les Voiles d’Antibes visit with official event updates and specific local access guidance.",
+          "intro": "From the Antibes station, plan for Port Vauban and check the organiser’s map for the entrance to the event village.",
+          "planning": "Visiting the village and entering a boat in the regatta are separate decisions. For viewing on land, check the edition’s shore-side programme; the sailing schedule does not guarantee visibility from a particular point."
+        },
+        "fr": {
+          "route": "/fr/guides/voiles-antibes-depuis-antibes.html",
+          "title": "Les Voiles d’Antibes : préparer une visite depuis Antibes",
+          "description": "Préparez votre visite pour Les Voiles d’Antibes avec les informations officielles et des conseils d’accès locaux.",
+          "intro": "Depuis la gare d’Antibes, dirigez-vous vers le port Vauban et consultez le plan de l’organisateur pour trouver l’entrée du village.",
+          "planning": "Visiter le village et inscrire un bateau à la régate sont deux choses distinctes. Depuis la terre, vérifiez le programme à quai de l’édition : le calendrier des régates ne garantit pas la visibilité depuis un point précis."
+        }
+      }
+    },
+    {
+      "id": "antibes-art-fair",
+      "name": "Antibes Art Fair",
+      "dates": null,
+      "venue": "Esplanade du Pré des Pêcheurs",
+      "official": "https://www.antibesartfair.com/",
+      "access": "https://www.antibesartfair.com/infos-pratiques/",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-art-fair-visit.html",
+          "title": "Antibes Art Fair: plan a visit from Antibes",
+          "description": "Plan your Antibes Art Fair visit with official event updates and specific local access guidance.",
+          "intro": "Use the old-town entrance by the Pré des Pêcheurs as your destination. Combine the visit with Old Antibes rather than planning around the old printed opening hours.",
+          "planning": "The fair brings together art, design and objects from different periods. Check the organiser’s current exhibitor list and ticket conditions before making a trip for a particular dealer."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-art-fair-depuis-antibes.html",
+          "title": "Antibes Art Fair : préparer une visite depuis Antibes",
+          "description": "Préparez votre visite pour Antibes Art Fair avec les informations officielles et des conseils d’accès locaux.",
+          "intro": "Rejoignez l’entrée du Vieil Antibes par le Pré des Pêcheurs. Combinez la visite avec le centre historique plutôt que de vous fier à d’anciens horaires.",
+          "planning": "Le salon associe art, design et objets de différentes époques. Vérifiez la liste actuelle des exposants et les conditions d’entrée avant de vous déplacer pour un marchand précis."
+        }
+      }
+    },
+    {
+      "id": "grasse-expo-rose",
+      "name": "ExpoRose de Grasse",
+      "dates": null,
+      "venue": "Historic centre of Grasse / Centre historique de Grasse",
+      "official": "https://www.ville-grasse.fr/exporose-2/",
+      "access": "https://www.paysdegrassetourisme.fr/chemins-parfumes-unesco/fleurs-a-parfum/",
+      "locales": {
+        "en": {
+          "route": "/guides/grasse-expo-rose-visit.html",
+          "title": "ExpoRose de Grasse: plan a visit from Antibes",
+          "description": "Plan your ExpoRose de Grasse visit with official event updates and specific local access guidance.",
+          "intro": "Plan the station-to-centre leg separately from your train from Antibes. Keep a fragrance-related visit as a separate fallback and verify its opening hours.",
+          "planning": "The public displays in streets, gardens and squares do not establish free access to every exhibition. Check the current municipal programme before paying for admission or planning around one venue."
+        },
+        "fr": {
+          "route": "/fr/guides/grasse-expo-rose-depuis-antibes.html",
+          "title": "ExpoRose de Grasse : préparer une visite depuis Antibes",
+          "description": "Préparez votre visite pour ExpoRose de Grasse avec les informations officielles et des conseils d’accès locaux.",
+          "intro": "Prévoyez séparément le trajet entre la gare et le centre après le train depuis Antibes. Gardez une visite liée au parfum comme solution de repli et vérifiez ses horaires.",
+          "planning": "Les décors dans les rues, jardins et places ne signifient pas que chaque exposition est gratuite. Consultez le programme municipal à jour avant d’acheter un billet ou de cibler un lieu."
+        }
+      }
+    }
+  ]
+}
