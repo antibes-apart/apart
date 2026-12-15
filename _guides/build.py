@@ -397,15 +397,15 @@ def build(output, manifest, data, *, preview=False, release_requested=False):
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
         staging.mkdir()
-        details = station_preview(manifest, selected, data) if preview else {}
+        details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
         write_site(staging, selected, preview, details)
         staging.rename(output)
     return report
 
 
-def station_preview(manifest, selected, data):
+def station_details(manifest, selected, data, *, preview, release_requested):
     config = manifest.get("beach_stations")
-    if not config:
+    if not config or not (preview or (release_requested and config.get("index_release") is True)):
         return {}
     beach_stations.validate(config)
     families = {family["id"]: (family["locales"], groups) for family, groups in selected}
@@ -419,7 +419,7 @@ def station_preview(manifest, selected, data):
         route = families[target][0][locale]["route"]
         comparison = comparisons.get(locale, {}).get("route")
         details[route] = "\n" + beach_stations.render(config, matched, locale, comparison, record_markup)
-        if comparison:
+        if preview and comparison:
             entry = beach_stations.link(route + beach_stations.ANCHOR, config["locales"][locale]["heading"])
             details[comparison] = f"\n<p>{entry}</p>"
     return details

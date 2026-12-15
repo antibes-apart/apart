@@ -52,7 +52,7 @@ class BeachStationTests(unittest.TestCase):
         config = self.manifest["beach_stations"]
         for date_value in ("2026-01-01", "2026-12-16"):
             config["reviewed_on"] = date_value
-            self.assert_fallback(date_value)
+            self.assert_fallback(date_value, release=True)
         config["reviewed_on"] = AS_OF.isoformat()
         entities = self.data["entities"]
         for key in list(entities):
@@ -60,9 +60,9 @@ class BeachStationTests(unittest.TestCase):
                 del entities[key]
         self.assert_fallback("missing")
 
-    def assert_fallback(self, name):
+    def assert_fallback(self, name, *, release=False):
         target = self.root / name
-        build(target, self.manifest, self.data, preview=True)
+        build(target, self.manifest, self.data, preview=not release, release_requested=release)
         html = (target / "guides/antibes-without-car.html").read_text()
         self.assertIn("The station-to-beach details need review", html)
         self.assertIn("/en/city-map", html)
@@ -83,11 +83,23 @@ class BeachStationTests(unittest.TestCase):
             text = (second / name).read_text()
             self.assertIn("WC chimique", text)
 
-    def test_release_and_nonofficial_station_source(self):
+    def test_release_changes_only_the_two_approved_guides(self):
+        output, omitted = self.root / "release", self.root / "omit"
+        build(output, self.manifest, self.data, release_requested=True)
+        self.manifest["beach_stations"]["index_release"] = False
+        build(omitted, self.manifest, self.data, release_requested=True)
+        before, after = tree(omitted), tree(output)
+        self.assertEqual(before.keys(), after.keys())
+        self.assertEqual({key for key in before if before[key] != after[key]}, TARGET)
+        for path in TARGET:
+            html = after[path].decode()
+            self.assertIn('id="beach-stations"', html)
+            self.assertNotIn("noindex", html)
+            self.assertIn(f'<link rel="canonical" href="https://www.apartantibes.com/{path}">', html)
+        for key in TARGET | COMPARATOR | {"sitemap.xml", "index.html", "about.html"}:
+            self.assertEqual(after[key], (SITE / key).read_bytes())
+
+    def test_unverified_station_source_fails_build(self):
         self.manifest["beach_stations"]["stations"][0]["source"] = "https://invalid.example/antibes"
         with self.assertRaisesRegex(ValueError, "source host"):
-            build(self.root / "invalid", self.manifest, self.data, preview=True)
-        output = self.root / "release"
-        build(output, self.manifest, self.data, release_requested=True)
-        for key in TARGET | COMPARATOR | {"sitemap.xml", "index.html", "about.html"}:
-            self.assertEqual((output / key).read_bytes(), (SITE / key).read_bytes())
+            build(self.root / "invalid", self.manifest, self.data, release_requested=True)

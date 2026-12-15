@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "index_release": true,
   "target": "antibes-car-free",
   "comparison": "public-beach-comparison",
   "reviewed_on": "2026-12-15",

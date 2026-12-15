@@ -8,7 +8,7 @@ from xml.etree import ElementTree as XML
 from build import ORIGIN, SITE, baseline_content, build, eligible_data, site_manifest, validate_manifest
 from test_guides import tree
 
-AS_OF = date(2026, 12, 14)
+AS_OF = date(2026, 12, 15)
 
 
 class CarFreeTests(unittest.TestCase):

@@ -1,4 +1,4 @@
-"""Preview a station-to-beach decision using the existing eligible comparator rows."""
+"""Render a station-to-beach decision using the existing eligible comparator rows."""
 from html import escape
 from urllib.parse import urlsplit
 
@@ -32,7 +32,7 @@ COPY = {
 
 
 def validate(config):
-    check(config["version"] == 1 and all(ID.fullmatch(config[key]) for key in ("target", "comparison"))
+    check(config["version"] == 1 and type(config["index_release"]) is bool and all(ID.fullmatch(config[key]) for key in ("target", "comparison"))
           and config["target"] != config["comparison"], "Invalid beach station comparison")
     parse_date(config["reviewed_on"])
     official(config["operator"], "www.sncf-connect.com")

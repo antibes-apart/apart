@@ -1,4 +1,4 @@
-name: Apart beach station preview
+name: Apart beach station release checks
 on:
   pull_request:
     branches: [main]
@@ -21,7 +21,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/station-env"
           "$RUNNER_TEMP/station-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
           "$RUNNER_TEMP/station-env/bin/python" -m playwright install --with-deps chromium
-      - name: Check unchanged production export and normalized data
+      - name: Check two-page production delta and normalized data
         run: |
           set -e
           base=09f313438f1eb77f898b1c147c9d03ae574bf539
@@ -29,7 +29,24 @@ jobs:
           mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
           git archive "$base" | tar -x -C "$RUNNER_TEMP/base"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
-          diff -rq "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          python3 - "$RUNNER_TEMP/base" "$RUNNER_TEMP/head" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          def files(root):
+              return {path.relative_to(root).as_posix(): path.read_bytes()
+                      for path in root.rglob("*") if path.is_file()}
+
+          old, new = (files(Path(value)) for value in sys.argv[1:])
+          assert old.keys() == new.keys()
+          changed = {"guides/antibes-without-car.html", "fr/guides/antibes-sans-voiture.html"}
+          assert {path for path in old if old[path] != new[path]} == changed
+          for path in changed:
+              stripped, count = re.subn(rb'\n<section aria-labelledby="beach-stations">.*?</section>',
+                                        b"", new[path], flags=re.S)
+              assert count == 1 and stripped == old[path], path
+          PY
           python="$RUNNER_TEMP/station-env/bin/python"
           "$python" -B _guides/build.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/release"
           diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/release"
@@ -37,7 +54,7 @@ jobs:
           "$python" -B -m unittest discover -s _guides -v
           "$python" -B -m unittest discover -s _tools -v
           node --test _tools/test_model.mjs
-      - name: Replay and test bilingual preview
+      - name: Replay preview and test the bilingual release
         run: |
           set -e
           python="$RUNNER_TEMP/station-env/bin/python"
@@ -53,15 +70,16 @@ jobs:
           as_of = date(2026, 12, 15)
           manifest = site_manifest()
           manifest["beach_stations"]["reviewed_on"] = "2026-01-01"
-          build(Path(sys.argv[1]), manifest, eligible_data(as_of), preview=True)
+          build(Path(sys.argv[1]), manifest, eligible_data(as_of), release_requested=True)
           PY
-          "$python" -B _guides/browser_beach_stations.py "$RUNNER_TEMP/preview" --fallback "$RUNNER_TEMP/fallback" --screens "$RUNNER_TEMP/screens"
-      - name: Save preview and screenshots
+          "$python" -B _guides/browser_beach_stations.py "$RUNNER_TEMP/preview"
+          "$python" -B _guides/browser_beach_stations.py "$RUNNER_TEMP/release" --release --fallback "$RUNNER_TEMP/fallback" --screens "$RUNNER_TEMP/screens"
+      - name: Save release files and screenshots
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: apart-beach-station-preview
+          name: apart-beach-station-release-evidence
           path: |
-            ${{ runner.temp }}/preview
+            ${{ runner.temp }}/release
             ${{ runner.temp }}/screens
           if-no-files-found: error
           retention-days: 7
