@@ -1,0 +1,78 @@
+name: Apart festive release checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-christmas-guides'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install review dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/festive-env"
+          "$RUNNER_TEMP/festive-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
+          "$RUNNER_TEMP/festive-env/bin/python" -m playwright install --with-deps chromium
+      - name: Verify exact release scope and existing routes
+        run: |
+          set -e
+          base=597adf852d29a86c44c6b116f7503b8aa8ffc7e6
+          git -c core.whitespace=cr-at-eol diff --check "$base" HEAD
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$base" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          python3 -B _guides/test_release_export.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          python="$RUNNER_TEMP/festive-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/release"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/release"
+          "$python" -B -m unittest discover -s _tourism -v
+          "$python" -B -m unittest discover -s _guides -v
+          "$python" -B -m unittest discover -s _tools -v
+          node --test _tools/test_model.mjs
+      - name: Build with the Pages Jekyll image and check calendar parity
+        run: |
+          set -e
+          python="$RUNNER_TEMP/festive-env/bin/python"
+          image=ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          mkdir "$RUNNER_TEMP/jekyll"
+          docker pull "$image"
+          build_pages() {
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD,dst=/src,readonly" \
+              --mount "type=bind,src=$RUNNER_TEMP/jekyll,dst=/tmp/output" \
+              --entrypoint jekyll "$image" build --safe --source /src "$@"
+          }
+          paris_today=$(TZ=Europe/Paris date +%F)
+          build_pages --destination /tmp/output/current
+          test "$paris_today" = "$(TZ=Europe/Paris date +%F)"
+          "$python" -B _guides/build.py --as-of "$paris_today" --release --render-pages --output "$RUNNER_TEMP/rendered-current"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/rendered-current" "$RUNNER_TEMP/jekyll/current"
+          printf 'time: 2026-12-23 12:00:00 +0100\n' > "$RUNNER_TEMP/jekyll/clock.yml"
+          build_pages --destination /tmp/output/stale --config /src/_config.yml,/tmp/output/clock.yml
+          "$python" -B _guides/build.py --as-of 2026-12-23 --release --render-pages --output "$RUNNER_TEMP/rendered-stale"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/rendered-stale" "$RUNNER_TEMP/jekyll/stale"
+      - name: Replay and test festive navigation
+        run: |
+          set -e
+          python="$RUNNER_TEMP/festive-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --preview --festive-candidate --output "$RUNNER_TEMP/preview"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --preview --festive-candidate --output "$RUNNER_TEMP/preview-replay"
+          diff -rq "$RUNNER_TEMP/preview" "$RUNNER_TEMP/preview-replay"
+          "$python" -B _guides/browser_festive.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/current" --stale "$RUNNER_TEMP/jekyll/stale" --screens "$RUNNER_TEMP/screens"
+      - name: Save noindex preview and screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-festive-noindex-preview
+          path: |
+            ${{ runner.temp }}/preview
+            ${{ runner.temp }}/screens
+          if-no-files-found: error
+          retention-days: 7
