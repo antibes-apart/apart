@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "trips": [
+    {
+      "id": "grasse",
+      "legs": [
+        [
+          "train",
+          "https://www.sncf-connect.com/train/trajet/antibes/grasse",
+          "Antibes station → Grasse station",
+          "Gare d’Antibes → gare de Grasse"
+        ],
+        [
+          "transfer",
+          "https://www.paysdegrassetourisme.fr/infos-pratiques/faq/",
+          "Station → old centre: check Sillages Centifolia or Line 5 before leaving. The alternative is an uphill walk; the station is not in the old centre.",
+          "Gare → centre ancien : vérifiez la navette Centifolia ou la ligne 5 de Sillages. À pied, le trajet monte ; la gare n’est pas dans le centre ancien."
+        ]
+      ],
+      "visit": "https://www.paysdegrassetourisme.fr/voyage-dans-le-monde-intemporel-du-parfum-le-musee-international-de-la-parfumerie-5970718/",
+      "add": "https://www.paysdegrassetourisme.fr/jardin-des-orangers-mip-4778782/",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2027-01-12",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-grasse-from-antibes.html",
+          "title": "A day trip to Grasse from Antibes",
+          "description": "Plan a car-free Grasse day trip from Antibes: transfers, a short itinerary and a full-day option.",
+          "intro": "Choose a short or full day in Grasse, with separate travel and visit decisions.",
+          "planning": "Check current operators’ schedules and the opening times of each visit."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-grasse-depuis-antibes.html",
+          "title": "Excursion à Grasse depuis Antibes",
+          "description": "Préparez une excursion sans voiture à Grasse depuis Antibes : correspondances, version courte et journée complète.",
+          "intro": "Choisissez une sortie courte ou une journée complète à Grasse, puis organisez les trajets et les visites.",
+          "planning": "Vérifiez les horaires à jour des transporteurs et de chaque visite."
+        }
+      },
+      "short": {
+        "en": "Start with the International Perfume Museum. For a short visit, keep the old centre as an optional loop near the museum rather than trying to combine several perfume sites.",
+        "fr": "Commencez par le Musée international de la parfumerie. Pour une sortie courte, gardez le centre ancien comme une boucle facultative près du musée plutôt que de multiplier les sites."
+      },
+      "full": {
+        "en": "Add the nearby Jardin des Orangers and time in the old centre, then return to the station. If it rains, keep the museum as your main stop and check its visiting hours.",
+        "fr": "Ajoutez le jardin des Orangers et du temps dans le centre ancien avant de redescendre à la gare. En cas de pluie, privilégiez le musée et vérifiez ses heures de visite."
+      }
+    },
+    {
+      "id": "biot",
+      "legs": [
+        [
+          "bus",
+          "https://www.envibus.fr/le-reseau/ligne/ligne-10",
+          "Start at Place Guynemer in Antibes for the direct Envibus Line 10 to Biot Village; check your travel date.",
+          "Prenez la ligne 10 Envibus depuis la place Guynemer à Antibes pour rejoindre Biot Village ; vérifiez votre jour de départ."
+        ],
+        [
+          "alternative",
+          "https://www.biot-tourisme.com/preparer-votre-voyage/comment-venir/",
+          "If you choose the train instead, the Biot station is about 4 km from the village according to its tourist office. Verify the onward connection separately.",
+          "Si vous préférez le train, l’office de tourisme situe la gare de Biot à environ 4 km du village. Vérifiez la correspondance séparément."
+        ]
+      ],
+      "visit": "https://www.biot-tourisme.com/fiches/verrerie-du-val-de-pome/",
+      "add": "https://www.biot-tourisme.com/fiches/musee-dhistoire-et-de-ceramique-biotoises/",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2027-01-12",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-biot-from-antibes.html",
+          "title": "A day trip to Biot from Antibes",
+          "description": "Plan a car-free Biot day trip from Antibes: transfers, a short itinerary and a full-day option.",
+          "intro": "Choose a short or full day in Biot, with separate travel and visit decisions.",
+          "planning": "Check current operators’ schedules and the opening times of each visit."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-biot-depuis-antibes.html",
+          "title": "Excursion à Biot depuis Antibes",
+          "description": "Préparez une excursion sans voiture à Biot depuis Antibes : correspondances, version courte et journée complète.",
+          "intro": "Choisissez une sortie courte ou une journée complète à Biot, puis organisez les trajets et les visites.",
+          "planning": "Vérifiez les horaires à jour des transporteurs et de chaque visite."
+        }
+      },
+      "short": {
+        "en": "Make one glassmaking stop, such as the Verrerie du Val de Pome, and leave time for the village lanes. Confirm live demonstrations separately.",
+        "fr": "Prévoyez un arrêt verrier, par exemple à la Verrerie du Val de Pome, puis du temps dans les ruelles. Vérifiez séparément si une démonstration est proposée."
+      },
+      "full": {
+        "en": "Pair glassmaking with the local history and ceramics museum if both are open. Check the return bus independently rather than assuming it follows the outward pattern.",
+        "fr": "Associez la verrerie au musée d’histoire et de céramique si les deux sont ouverts. Vérifiez le bus du retour séparément plutôt que de supposer qu’il suit les mêmes horaires."
+      }
+    },
+    {
+      "id": "saint-paul-de-vence",
+      "legs": [
+        [
+          "train",
+          "https://www.sncf-connect.com/train/trajet/antibes/cagnes-sur-mer",
+          "Antibes station → Cagnes-sur-Mer station",
+          "Gare d’Antibes → gare de Cagnes-sur-Mer"
+        ],
+        [
+          "transfer",
+          "https://zou.maregionsud.fr/fiches-horaires-des-bus-zou/alpes-maritimes",
+          "Transfer to ZOU bus 655 toward Saint-Paul de Vence. Check the return transfer before fixing your museum visit time.",
+          "Prenez le bus ZOU 655 vers Saint-Paul de Vence. Vérifiez la correspondance du retour avant de fixer votre heure de visite."
+        ]
+      ],
+      "visit": "https://www.saint-pauldevence.com/comment-venir/acces-et-parking/",
+      "add": "https://www.saint-pauldevence.com/fiches/musees-et-lieux-de-visites/fondation-maeght/",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2027-01-12",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-saint-paul-de-vence-from-antibes.html",
+          "title": "A day trip to Saint-Paul de Vence from Antibes",
+          "description": "Plan a car-free Saint-Paul de Vence day trip from Antibes: transfers, a short itinerary and a full-day option.",
+          "intro": "Choose a short or full day in Saint-Paul de Vence, with separate travel and visit decisions.",
+          "planning": "Check current operators’ schedules and the opening times of each visit."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-saint-paul-de-vence-depuis-antibes.html",
+          "title": "Excursion à Saint-Paul de Vence depuis Antibes",
+          "description": "Préparez une excursion sans voiture à Saint-Paul de Vence depuis Antibes : correspondances, version courte et journée complète.",
+          "intro": "Choisissez une sortie courte ou une journée complète à Saint-Paul de Vence, puis organisez les trajets et les visites.",
+          "planning": "Vérifiez les horaires à jour des transporteurs et de chaque visite."
+        }
+      },
+      "short": {
+        "en": "Choose a village-only loop if the rail-to-bus connection leaves a short visit window. Allow time for the walk from the bus stop to the village lanes.",
+        "fr": "Choisissez une boucle dans le village si la correspondance train-bus ne laisse que peu de temps sur place. Gardez une marge entre l’arrêt et les ruelles."
+      },
+      "full": {
+        "en": "For a full day, pair the village with the Fondation Maeght. The museum and village are separate stops in your plan: check the official map and walking connection, not a past seasonal shuttle.",
+        "fr": "Pour une journée complète, associez le village et la Fondation Maeght. Ce sont deux étapes distinctes : vérifiez le plan et la liaison à pied plutôt que de compter sur une ancienne navette saisonnière."
+      }
+    }
+  ]
+}
