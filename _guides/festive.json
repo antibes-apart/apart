@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "hub": {
+    "en": {
+      "route": "/guides/riviera-christmas-markets.html",
+      "title": "French Riviera Christmas markets by train",
+      "description": "Choose a Christmas market and plan two days around Antibes using official venues and programme dates.",
+      "intro": "Choose a Christmas market and plan two days around Antibes using official venues and programme dates.",
+      "planning": "Check event dates, train stops and return service for your own travel day."
+    },
+    "fr": {
+      "route": "/fr/guides/marches-noel-cote-azur-en-train.html",
+      "title": "Marchés de Noël de la Côte d’Azur en train",
+      "description": "Choisissez un marché de Noël et préparez deux jours autour d’Antibes à partir des lieux et dates officiels.",
+      "intro": "Choisissez un marché de Noël et préparez deux jours autour d’Antibes à partir des lieux et dates officiels.",
+      "planning": "Vérifiez les dates, les arrêts et le train retour pour votre jour de visite."
+    }
+  },
+  "rail_source": "trains",
+  "sources": {
+    "antibes": {
+      "url": "https://www.antibes-juanlespins.com/information/agenda/evenements-ponctuels/passez-les-fetes-de-fin-dannee-a-antibes",
+      "publisher": "Ville d’Antibes",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "antibes-year": {
+      "url": "https://www.antibesjuanlespins.com/a-voir-a-faire/sortir/agenda-tous-les-evenements/fetes-de-fin-d-annee-2032046",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "antibes-map": {
+      "url": "https://www.antibesjuanlespins.com/plan-de-ville-antibes-juan-les-pins",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "nice": {
+      "url": "https://www.nice.fr/noel-a-nice/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "nice-village": {
+      "url": "https://www.explorenicecotedazur.com/evenement/le-village-de-noel-a-nice/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "nice-transport": {
+      "url": "https://www.lignesdazur.com/uploads/plan_autour_du_tram_1_09_2025_web_ca8437fca7.pdf",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "cannes": {
+      "url": "https://cannes.com/fr/dossiers-cannes-com/annee-2026/noel-a-cannes-2026.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "cannes-map": {
+      "url": "https://www.palaisdesfestivals.com/informations-pratiques/acces-deplacement/",
+      "publisher": "Palais des festivals et des congrès",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "monaco": {
+      "url": "https://www.mairie.mc/le-village-de-noel",
+      "publisher": "Mairie de Monaco",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "monaco-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "menton": {
+      "url": "https://www.noel-menton.fr/agenda.php",
+      "publisher": "Ville de Menton",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "grasse": {
+      "url": "https://www.ville-grasse.fr/agenda/noel-a-grasse/",
+      "publisher": "Ville de Grasse",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "cagnes": {
+      "url": "https://ville.cagnes.fr/actualites-csm/marche-de-noel-du-centre-ville-12-24-decembre-2026/",
+      "publisher": "Ville de Cagnes-sur-Mer",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    },
+    "trains": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur",
+      "publisher": "TER Sud · SNCF",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22"
+    }
+  },
+  "events": [
+    {
+      "id": "antibes-christmas-market",
+      "city": "Antibes",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "antibes",
+              "scope": "market",
+              "start": "2026-12-05",
+              "end": "2027-01-03",
+              "venue": "Esplanade du Pré des Pêcheurs",
+              "title": {
+                "en": "Christmas village and chalets",
+                "fr": "Village de Noël et chalets"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "antibes",
+              "scope": "activity",
+              "start": "2026-12-05",
+              "end": "2027-01-03",
+              "venue": "Place Nationale",
+              "title": {
+                "en": "Children’s rides and craft workshops",
+                "fr": "Manèges et ateliers créatifs"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "antibes",
+              "scope": "activity",
+              "start": "2026-12-05",
+              "end": "2027-01-03",
+              "venue": "Place de Gaulle",
+              "title": {
+                "en": "Christmas circuit ride",
+                "fr": "Manège du Circuit de Noël"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "antibes",
+              "scope": "activity",
+              "start": "2026-12-19",
+              "end": "2027-01-03",
+              "venue": "Pinède Gould, Juan-les-Pins",
+              "title": {
+                "en": "Ice rink and chalets",
+                "fr": "Patinoire et chalets"
+              },
+              "ticketing": "activity-rules"
+            }
+          ]
+        }
+      ],
+      "access_source": "antibes-map",
+      "access": {
+        "en": "From the old town, use the city map to head towards Port Vauban and Pré des Pêcheurs. Plan the Juan-les-Pins rink as a separate stop.",
+        "fr": "Depuis le Vieil Antibes, repérez le port Vauban et le Pré des Pêcheurs sur le plan officiel. Prévoyez la patinoire de Juan-les-Pins comme une sortie distincte."
+      },
+      "decision": {
+        "en": "Start with the port village for chalets and rides. With children, choose one square for an activity and check its age limits. For skating, check gloves and admission on the municipal programme.",
+        "fr": "Commencez par le village du port pour les chalets et les manèges. Avec des enfants, choisissez une place et vérifiez l’âge requis. Pour la patinoire, vérifiez les gants et les conditions d’accès."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-christmas-market.html",
+          "title": "Antibes Christmas market and festive stops",
+          "description": "Plan an Antibes Christmas visit around the harbour village, the old town squares and the separate Juan-les-Pins rink.",
+          "intro": "Plan an Antibes Christmas visit around the harbour village, the old town squares and the separate Juan-les-Pins rink.",
+          "planning": "Use the dated programme to choose a venue before setting off."
+        },
+        "fr": {
+          "route": "/fr/guides/marche-noel-antibes.html",
+          "title": "Marché de Noël d’Antibes et animations",
+          "description": "Préparez une sortie de Noël entre le village du port, les places du Vieil Antibes et la patinoire distincte de Juan-les-Pins.",
+          "intro": "Préparez une sortie de Noël entre le village du port, les places du Vieil Antibes et la patinoire distincte de Juan-les-Pins.",
+          "planning": "Consultez le programme daté avant de choisir un lieu."
+        }
+      }
+    },
+    {
+      "id": "nice-christmas-market",
+      "city": "Nice",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "nice-village",
+              "scope": "market",
+              "start": "2026-11-26",
+              "end": "2027-01-03",
+              "venue": "Jardin Albert 1er · Place Masséna",
+              "title": {
+                "en": "Christmas village",
+                "fr": "Village de Noël"
+              },
+              "ticketing": "free-entry"
+            },
+            {
+              "source": "nice",
+              "scope": "activity",
+              "start": "2026-11-26",
+              "end": "2027-01-03",
+              "venue": "Espace Jacques Médecin",
+              "title": {
+                "en": "Miroir des Glaces rink",
+                "fr": "Patinoire du Miroir des Glaces"
+              },
+              "ticketing": "activity-rules"
+            }
+          ]
+        }
+      ],
+      "access_source": "nice-transport",
+      "access": {
+        "en": "Arrive at Nice-Ville. For the tram option, the line 1 map connects Gare Thiers with Masséna, beside the garden. Check the actual service and the approach to the village on your date.",
+        "fr": "Arrivez à Nice-Ville. Pour le tram, le plan de la ligne 1 relie Gare Thiers à Masséna, à côté du jardin. Vérifiez la circulation et l’accès au village pour votre date."
+      },
+      "decision": {
+        "en": "Choose the village for chalets. Treat the Miroir des Glaces as a separate activity and check its time and access rules before combining the two.",
+        "fr": "Choisissez le village pour les chalets. Le Miroir des Glaces est une activité distincte : vérifiez ses horaires et conditions avant de combiner les deux."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/nice-christmas-market.html",
+          "title": "Nice Christmas village from Antibes",
+          "description": "Plan a rail visit to the Jardin Albert 1er village and decide whether to add the separate ice rink.",
+          "intro": "Plan a rail visit to the Jardin Albert 1er village and decide whether to add the separate ice rink.",
+          "planning": "Check the village’s holiday hours and your return train separately."
+        },
+        "fr": {
+          "route": "/fr/guides/marche-noel-nice-depuis-antibes.html",
+          "title": "Village de Noël de Nice depuis Antibes",
+          "description": "Préparez le trajet en train jusqu’au village du jardin Albert 1er et décidez si vous ajoutez la patinoire.",
+          "intro": "Préparez le trajet en train jusqu’au village du jardin Albert 1er et décidez si vous ajoutez la patinoire.",
+          "planning": "Vérifiez séparément les horaires de fête du village et votre train retour."
+        }
+      }
+    },
+    {
+      "id": "cannes-christmas-market",
+      "city": "Cannes",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "cannes",
+              "scope": "market",
+              "start": "2026-11-28",
+              "end": "2027-01-03",
+              "venue": "Allées de la Liberté · Cours Félix Faure",
+              "title": {
+                "en": "Centre-town Christmas village",
+                "fr": "Village de Noël du centre-ville"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "cannes",
+              "scope": "activity",
+              "start": "2026-11-28",
+              "end": "2027-01-03",
+              "venue": "Esplanade Pantiero",
+              "title": {
+                "en": "Separate harbour funfair",
+                "fr": "Fête foraine du port"
+              },
+              "ticketing": "activity-rules"
+            },
+            {
+              "source": "cannes",
+              "scope": "activity",
+              "start": "2026-12-19",
+              "end": "2026-12-24",
+              "venue": "Place Paul Roubaud, La Bocca",
+              "title": {
+                "en": "Santa’s house in La Bocca",
+                "fr": "Maison du Père Noël à La Bocca"
+              },
+              "ticketing": "activity-rules"
+            }
+          ]
+        }
+      ],
+      "access_source": "cannes-map",
+      "access": {
+        "en": "For the centre-town village choose Cannes station, then use the Palais des Festivals as a harbour-front landmark for Allées de la Liberté. La Bocca is a separate district.",
+        "fr": "Pour le village du centre-ville, choisissez la gare de Cannes. Repérez le Palais des festivals en bord de mer pour trouver les Allées de la Liberté. La Bocca est un quartier distinct."
+      },
+      "decision": {
+        "en": "For a family outing, check age and equipment rules at the village rink. For an evening of chalets, plan the rail return first. Use the separate district programme if visiting Santa’s house.",
+        "fr": "Pour une sortie en famille, vérifiez les conditions d’âge et d’équipement de la patinoire. Pour une soirée aux chalets, préparez d’abord le retour en train. Consultez le programme de La Bocca pour la maison du Père Noël."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/cannes-christmas-market.html",
+          "title": "Cannes Christmas market from Antibes",
+          "description": "Choose between the central Christmas village, the Pantiero funfair and the separate La Bocca programme.",
+          "intro": "Choose between the central Christmas village, the Pantiero funfair and the separate La Bocca programme.",
+          "planning": "Check the specific programme for the venue you choose."
+        },
+        "fr": {
+          "route": "/fr/guides/marche-noel-cannes-depuis-antibes.html",
+          "title": "Marché de Noël de Cannes depuis Antibes",
+          "description": "Choisissez entre le village de Noël du centre-ville, la fête foraine du Pantiero et le programme de La Bocca.",
+          "intro": "Choisissez entre le village de Noël du centre-ville, la fête foraine du Pantiero et le programme de La Bocca.",
+          "planning": "Consultez le programme du lieu précis que vous choisissez."
+        }
+      }
+    },
+    {
+      "id": "monaco-christmas-village",
+      "city": "Monaco",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "monaco",
+              "scope": "market",
+              "start": "2026-12-04",
+              "end": "2027-01-03",
+              "venue": "Port Hercule",
+              "title": {
+                "en": "Christmas village",
+                "fr": "Village de Noël"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "monaco",
+              "scope": "activity",
+              "start": "2026-12-19",
+              "end": "2027-01-03",
+              "venue": "Port Hercule",
+              "title": {
+                "en": "Parade and workshop programme",
+                "fr": "Programme des parades et ateliers"
+              },
+              "ticketing": "activity-rules"
+            }
+          ]
+        }
+      ],
+      "access_source": "monaco-station",
+      "access": {
+        "en": "At Monaco–Monte-Carlo station start with the SNCF station information for Pont Sainte Dévote. Plan onward travel to Port Hercule; check the current exit and level changes locally.",
+        "fr": "À la gare Monaco–Monte-Carlo, consultez la fiche SNCF de Pont Sainte Dévote. Préparez la suite jusqu’au port Hercule et vérifiez sur place la sortie et les changements de niveau."
+      },
+      "decision": {
+        "en": "Pick a harbour visit for the chalets, or align your date with the city’s parade and workshop listings. Check the route back into the station before an evening outing.",
+        "fr": "Choisissez une visite du port pour les chalets, ou sélectionnez votre date d’après les parades et ateliers annoncés. Pour une sortie en soirée, repérez d’abord le retour à la gare."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/monaco-christmas-village.html",
+          "title": "Monaco Christmas village from Antibes",
+          "description": "Plan a Port Hercule visit by train and choose between a harbour outing and the dated family programme.",
+          "intro": "Plan a Port Hercule visit by train and choose between a harbour outing and the dated family programme.",
+          "planning": "Check station access and festive return service on the day."
+        },
+        "fr": {
+          "route": "/fr/guides/village-noel-monaco-depuis-antibes.html",
+          "title": "Village de Noël de Monaco depuis Antibes",
+          "description": "Préparez une visite du port Hercule en train et choisissez entre une balade au port et le programme familial daté.",
+          "intro": "Préparez une visite du port Hercule en train et choisissez entre une balade au port et le programme familial daté.",
+          "planning": "Vérifiez les accès à la gare et le service retour le jour même."
+        }
+      }
+    },
+    {
+      "id": "menton-festivities",
+      "city": "Menton",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "menton",
+              "scope": "programme",
+              "start": "2026-12-05",
+              "end": "2027-01-03",
+              "venue": "Menton",
+              "title": {
+                "en": "Town festivities · see individual dates",
+                "fr": "Festivités en ville · vérifier chaque date"
+              },
+              "ticketing": "check-program"
+            }
+          ]
+        }
+      ],
+      "access_source": "trains",
+      "access": {
+        "en": "Check the actual activity venue and the station you need.",
+        "fr": "Vérifiez le lieu précis de l’activité et la gare à utiliser."
+      },
+      "decision": {
+        "en": "Use individual listings to select an outing.",
+        "fr": "Choisissez la sortie à partir des fiches détaillées."
+      },
+      "locales": null
+    },
+    {
+      "id": "grasse-christmas-market",
+      "city": "Grasse",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "grasse",
+              "scope": "market",
+              "start": "2026-12-11",
+              "end": "2026-12-13",
+              "venue": "Grasse",
+              "title": {
+                "en": "Christmas market",
+                "fr": "Marché de Noël"
+              },
+              "ticketing": "check-program"
+            }
+          ]
+        }
+      ],
+      "access_source": "trains",
+      "access": {
+        "en": "Verify the onward leg from the station before travelling.",
+        "fr": "Vérifiez la correspondance depuis la gare avant de partir."
+      },
+      "decision": {
+        "en": "Check the city’s next announcement.",
+        "fr": "Consultez la prochaine annonce de la Ville."
+      },
+      "locales": null
+    },
+    {
+      "id": "cagnes-christmas-market",
+      "city": "Cagnes-sur-Mer",
+      "editions": [
+        {
+          "year": 2026,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "cagnes",
+              "scope": "market",
+              "start": "2026-12-12",
+              "end": "2026-12-24",
+              "venue": "Place de Gaulle",
+              "title": {
+                "en": "Town-centre Christmas market",
+                "fr": "Marché de Noël du centre-ville"
+              },
+              "ticketing": "check-program"
+            }
+          ]
+        }
+      ],
+      "access_source": "trains",
+      "access": {
+        "en": "Check the onward route to the town centre.",
+        "fr": "Vérifiez le trajet jusqu’au centre-ville."
+      },
+      "decision": {
+        "en": "Use the city’s page for market-specific dates.",
+        "fr": "Consultez la fiche de la Ville pour les dates du marché."
+      },
+      "locales": null
+    }
+  ]
+}

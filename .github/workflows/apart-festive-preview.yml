@@ -1,0 +1,57 @@
+name: Apart festive preview
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-christmas-guides'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install review dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/festive-env"
+          "$RUNNER_TEMP/festive-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
+          "$RUNNER_TEMP/festive-env/bin/python" -m playwright install --with-deps chromium
+      - name: Verify unchanged production and seasonal release gates
+        run: |
+          set -e
+          base=597adf852d29a86c44c6b116f7503b8aa8ffc7e6
+          git -c core.whitespace=cr-at-eol diff --check "$base" HEAD
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$base" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          diff -rq "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          python="$RUNNER_TEMP/festive-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/release"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/release"
+          "$python" -B -m unittest discover -s _tourism -v
+          "$python" -B -m unittest discover -s _guides -v
+          "$python" -B -m unittest discover -s _tools -v
+          node --test _tools/test_model.mjs
+      - name: Replay and test festive navigation
+        run: |
+          set -e
+          python="$RUNNER_TEMP/festive-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --preview --festive-candidate --output "$RUNNER_TEMP/preview"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --preview --festive-candidate --output "$RUNNER_TEMP/preview-replay"
+          diff -rq "$RUNNER_TEMP/preview" "$RUNNER_TEMP/preview-replay"
+          "$python" -B _guides/build.py --as-of 2026-12-15 --release --festive-candidate --output "$RUNNER_TEMP/candidate"
+          "$python" -B _guides/browser_festive.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/candidate" --screens "$RUNNER_TEMP/screens"
+      - name: Save noindex preview and screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-festive-noindex-preview
+          path: |
+            ${{ runner.temp }}/preview
+            ${{ runner.temp }}/screens
+          if-no-files-found: error
+          retention-days: 7
