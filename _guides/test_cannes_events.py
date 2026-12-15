@@ -57,13 +57,16 @@ class CannesPreviewTests(unittest.TestCase):
                             release_requested=True, cannes_candidate=True)
             unapproved = copy.deepcopy(self.manifest)
             unapproved.pop("cannes_release")
+            unapproved.pop("annual_release", None)
+            approved = {**self.manifest}
+            approved.pop("annual_release", None)
             build.build(root / "base", unapproved, self.snapshot, release_requested=True)
             for name, date, pages_source in (("source", "2026-12-15", True),
                                              ("fresh", "2026-12-15", False),
                                              ("stale", "2026-12-30", False),
                                              ("future-review", "2026-12-14", False)):
                 output = root / name
-                report = build.build(output, self.manifest, build.eligible_data(dt(date)),
+                report = build.build(output, approved, build.eligible_data(dt(date)),
                                      release_requested=True, render_pages=not pages_source)
                 self.assertEqual(len(sitemap(output)), 35)
                 self.assertEqual(sitemap(output) - sitemap(root / "base"),
