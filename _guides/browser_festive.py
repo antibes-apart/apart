@@ -8,9 +8,10 @@ from playwright.sync_api import expect, sync_playwright
 from browser_checks import serve
 from build import ORIGIN, site_manifest
 from festive import families
+import winter
 
 
-def explore(browser, origin, family, all_families, locale, width, use_js, candidate):
+def explore(browser, origin, family, all_families, locale, width, use_js, candidate, winter_group=None):
     with browser.new_context(viewport={"width": width, "height": 760}, java_script_enabled=use_js,
                              is_mobile=width < 500, has_touch=width < 500, service_workers="block") as context:
         requests = []
@@ -29,12 +30,17 @@ def explore(browser, origin, family, all_families, locale, width, use_js, candid
         hub = all_families[0]["locales"][locale]["route"]
         page.get_by_role("navigation", name="Guides").locator(f'a[href="{hub}"]').press("Enter")
         page.wait_for_url(origin + hub)
+        if winter_group:
+            fragment = "winter-" + winter_group
+            page.get_by_role("main").locator(f'nav a[href="#{fragment}"]').press("Enter")
+            page.wait_for_url(origin + hub + "#" + fragment)
+            expect(page.locator(f"#{fragment}")).to_be_focused()
         path = family["locales"][locale]["route"]
         if path != hub:
             with page.expect_navigation(wait_until="domcontentloaded") as navigation:
                 page.get_by_role("main").locator(f'a[href="{path}"]').press("Enter")
             assert navigation.value.status == 200
-        page.wait_for_url(origin + path)
+        page.wait_for_url(origin + path if path != hub or not winter_group else origin + hub + "#" + fragment)
         expect(page.locator("html")).to_have_attribute("lang", locale)
         expect(page.get_by_role("heading", level=1)).to_have_count(1)
         assert page.locator(".contact-dock-page").evaluate("el => el.scrollWidth <= el.clientWidth")
@@ -85,15 +91,24 @@ def main():
     parser.add_argument("preview", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--screens", type=Path)
+    parser.add_argument("--winter", action="store_true")
     args = parser.parse_args()
-    guides = families(site_manifest()["festive"])
+    manifest = site_manifest()
+    groups = {}
+    if args.winter:
+        raw = manifest["winter"]
+        guides = winter.families(raw)
+        assert guides[0]["id"] == raw["landing"]
+        groups = {row["id"]: row["category"] for row in raw["events"]}
+    else:
+        guides = families(manifest["festive"])
     with sync_playwright() as play, serve(args.preview) as pre, serve(args.candidate) as release:
         browser = play.chromium.launch(executable_path=shutil.which("chromium"))
         for guide in guides:
             for locale in ("en", "fr"):
                 for width, js in ((320, False), (390, True), (1280, True)):
-                    explore(browser, pre, guide, guides, locale, width, js, False)
-                explore(browser, release, guide, guides, locale, 390, True, True)
+                    explore(browser, pre, guide, guides, locale, width, js, False, groups.get(guide["id"]))
+                explore(browser, release, guide, guides, locale, 390, True, True, groups.get(guide["id"]))
         if args.screens:
             args.screens.mkdir(parents=True, exist_ok=True)
             page = browser.new_page(viewport={"width": 390, "height": 800}, java_script_enabled=False)

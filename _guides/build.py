@@ -16,6 +16,7 @@ from pipeline import entity_id, https, load_sources  # noqa: E402
 from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
 import beach_stations  # noqa: E402
 import festive  # noqa: E402
+import winter  # noqa: E402
 from routes import read_routes, read_sources, render_routes, route_evidence_blockers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
@@ -375,13 +376,18 @@ def add_guide_block(source, anchor, content):
     return source.replace(anchor, block + anchor, 1)
 
 
-def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False):
+def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False, winter_candidate=False):
     check(not (preview and release_requested), "Choose preview or release")
-    check(not festive_candidate or preview or release_requested, "Choose a festive preview or release candidate")
+    check(not (festive_candidate and winter_candidate), "Review one seasonal cohort at a time")
+    check(not (festive_candidate or winter_candidate) or preview or release_requested,
+          "Choose a seasonal preview or release candidate")
     families = validate_manifest(manifest)
     festive_families = festive.families(manifest["festive"]) if festive_candidate else []
     if festive_families:
         validate_manifest({**manifest, "families": [*families, *festive_families]})
+    if winter_candidate:
+        seasonal_register = [*festive.families(manifest["festive"]), *winter.families(manifest["winter"])]
+        validate_manifest({**manifest, "families": [*families, *seasonal_register]})
     output = output.resolve()
     check(not output.is_relative_to(SITE), "Build outside the site checkout")
     check(not output.exists(), "Build output must be a new directory")
@@ -403,6 +409,10 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             selected.append((family, groups))
     if festive_families:
         seasonal, statuses = festive.select(manifest["festive"], festive_families, parse_date(data["as_of"]), preview=preview)
+        report.update(statuses)
+        selected.extend(seasonal)
+    if winter_candidate:
+        seasonal, statuses = winter.select(manifest["winter"], parse_date(data["as_of"]), preview=preview)
         report.update(statuses)
         selected.extend(seasonal)
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
@@ -498,6 +508,7 @@ def site_manifest():
     manifest["route_sources"] = routes["sources"]
     manifest["beach_stations"] = read_json(ROOT / "beach-stations.json")
     manifest["festive"] = read_json(ROOT / "festive.json")
+    manifest["winter"] = read_json(ROOT / "winter.json")
     return manifest
 
 
@@ -509,7 +520,8 @@ def main():
     mode.add_argument("--preview", action="store_true")
     mode.add_argument("--release", action="store_true")
     parser.add_argument("--beach-workbook", type=Path)
-    parser.add_argument("--festive-candidate", action="store_true", help="Include seasonal pages in a disposable build")
+    parser.add_argument("--festive-candidate", action="store_true", help="Include Christmas pages in a disposable build")
+    parser.add_argument("--winter-candidate", action="store_true", help="Include winter pages in a disposable build")
     args = parser.parse_args()
     try:
         if args.beach_workbook:
@@ -517,7 +529,8 @@ def main():
             verify_workbook(args.beach_workbook.read_bytes(), read_json(DATA / "beaches-public.json"))
         print(dump(build(args.output, site_manifest(),
                          eligible_data(args.as_of), preview=args.preview,
-                         release_requested=args.release, festive_candidate=args.festive_candidate)), end="")
+                         release_requested=args.release, festive_candidate=args.festive_candidate,
+                         winter_candidate=args.winter_candidate)), end="")
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"guides: {error}\n")
 
