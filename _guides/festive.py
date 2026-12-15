@@ -11,11 +11,21 @@ OFFICIAL_HOSTS = {
     "www.antibes-juanlespins.com", "www.antibesjuanlespins.com", "www.nice.fr", "www.explorenicecotedazur.com",
     "www.lignesdazur.com", "cannes.com", "www.palaisdesfestivals.com", "www.mairie.mc",
     "www.garesetconnexions.sncf", "www.noel-menton.fr", "www.ville-grasse.fr", "ville.cagnes.fr",
-    "www.ter.sncf.com",
+    "www.ter.sncf.com", "www.nicecarnaval.com", "www.fete-du-citron.com", "www.mandelieu-tourisme.com",
+    "boutique.mandelieu-tourisme.com", "www.mandelieu.fr", "cotedazurfrance.fr", "vence.fr", "zou.maregionsud.fr",
+    "acm.mc", "www.sncf-connect.com",
 }
 SCOPES = {"market", "programme", "activity"}
 STATUSES = {"confirmed", "cancelled", "unannounced"}
-TICKETS = {"check-program", "free-entry", "activity-rules"}
+TICKETS = {"check-program", "free-entry", "activity-rules", "ticket-required", "free-reservation"}
+BOOKING_STATES = {"announced", "information", "sold-out"}
+BOOKING_COPY = {
+    "en": {"announced": "Opening announced; check the organizer", "information": "Official ticket information",
+           "sold-out": "Organizer lists this option as sold out", "stale": "Ticket status needs rechecking"},
+    "fr": {"announced": "Ouverture annoncée, à vérifier auprès de l’organisateur",
+           "information": "Informations officielles de billetterie",
+           "sold-out": "Option annoncée complète par l’organisateur", "stale": "État de la billetterie à revérifier"},
+}
 COPY = {
     "en": {
         "market": "Market or village", "programme": "Town programme", "activity": "Specific activity",
@@ -23,6 +33,7 @@ COPY = {
         "stale": "Dates need to be rechecked", "cancelled": "Edition cancelled", "unannounced": "Dates unconfirmed",
         "check-program": "Check individual entry conditions", "free-entry": "Free village entry; activities may differ",
         "activity-rules": "Check activity-specific entry rules",
+        "ticket-required": "Ticket required", "free-reservation": "Free with a reservation",
         "routes": "Compare cities and dates", "access": "From the station to the venue", "choose": "What to choose",
         "checked": "Source checked", "official": "Official programme", "more": "Local visit guide",
         "hub": "Compare other Riviera markets", "planner": "Build your itinerary", "rail": "Compare existing TER day trips",
@@ -38,6 +49,7 @@ COPY = {
         "stale": "Dates à revérifier", "cancelled": "Édition annulée", "unannounced": "Dates non confirmées",
         "check-program": "Vérifier les conditions d’entrée", "free-entry": "Village en accès libre, conditions variables pour les activités",
         "activity-rules": "Vérifier les conditions propres à l’activité",
+        "ticket-required": "Billet requis", "free-reservation": "Gratuit sur réservation",
         "routes": "Comparer les villes et les dates", "access": "De la gare au lieu de visite", "choose": "Quelle visite choisir",
         "checked": "Source vérifiée le", "official": "Programme officiel", "more": "Guide local de la visite",
         "hub": "Comparer les autres marchés de la Côte d’Azur", "planner": "Composer votre itinéraire", "rail": "Comparer les excursions en TER",
@@ -62,6 +74,13 @@ class Source:
 
 
 @dataclass(frozen=True)
+class Booking:
+    state: str
+    source: Source
+    option: dict | None
+
+
+@dataclass(frozen=True)
 class Part:
     source: Source
     scope: str
@@ -70,6 +89,7 @@ class Part:
     venue: str
     title: dict
     ticketing: str
+    booking: Booking | None = None
 
     def state(self, as_of):
         if as_of > self.end:
@@ -139,8 +159,15 @@ def load(raw):
                 check(start.year == year and start <= end and end.year <= year + 1
                       and raw_part["scope"] in SCOPES and raw_part["ticketing"] in TICKETS
                       and raw_part["venue"].strip(), f"Unverified event claim: {key}")
+                ticket = raw_part.get("booking")
+                booking = None
+                if ticket is not None:
+                    check(set(ticket) <= {"state", "source", "option"} and ticket["state"] in BOOKING_STATES,
+                          f"Invalid booking evidence: {key}")
+                    option = localized(ticket["option"]) if "option" in ticket else None
+                    booking = Booking(ticket["state"], sources[ticket["source"]], option)
                 parts.append(Part(sources[raw_part["source"]], raw_part["scope"], start, end, raw_part["venue"],
-                                  localized(raw_part["title"]), raw_part["ticketing"]))
+                                  localized(raw_part["title"]), raw_part["ticketing"], booking))
             check((status != "confirmed" or parts) and (not parts or parts[0].scope != "activity"),
                   f"Missing primary programme: {key}")
             check(status != "unannounced" or not parts, f"Unannounced edition has dates: {key}")
@@ -177,13 +204,20 @@ def time(day, locale):
     return f'<time datetime="{value}">{display}</time>'
 
 
-def card(part, locale, state, *, summarize=False):
+def card(part, locale, state, *, summarize=False, as_of=None):
     t = COPY[locale]
     heading = t[part.scope] + " · " + part.title[locale]
     dates = ""
     if state in {"upcoming", "running"}:
         dates = (f'<p>{time(part.start, locale)} – {time(part.end, locale)} · {escape(part.venue)}</p>'
                  f'<p>{t[part.ticketing]}</p>')
+        if part.booking:
+            booking = part.booking
+            status = booking.state if as_of and booking.source.current(as_of) else "stale"
+            label = BOOKING_COPY[locale][status]
+            if booking.option:
+                label = booking.option[locale] + " · " + label
+            dates += f'<p>{source_link(booking.source, label)} · {t["checked"]} {time(booking.source.reviewed_on, locale)}</p>'
     tag = "h3" if not summarize else "p"
     return (f'<{tag}>{escape(heading)}</{tag}><p>{t[state]}</p>{dates}'
             f'<p>{source_link(part.source)} · {t["checked"]} {time(part.source.reviewed_on, locale)}</p>')
