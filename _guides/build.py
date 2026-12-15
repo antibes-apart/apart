@@ -495,7 +495,7 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
             if cannes_pages_source and family["intent"] == family["id"] + "-stay-from-antibes":
                 html = ("---\nlayout: null\n---\n"
                         "{% assign cannes_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
-            elif festive_pages_source and family["template"] == "festive":
+            elif festive_pages_source and family["template"] == "festive" and not family.get("annual"):
                 html = ("---\nlayout: null\n---\n"
                         "{% assign festive_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
             if annual_pages_source and family.get("annual"):
