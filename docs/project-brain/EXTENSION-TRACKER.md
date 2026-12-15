@@ -22,3 +22,18 @@ Current main at intake: `597adf852d29a86c44c6b116f7503b8aa8ffc7e6`. It has 15 si
 Release simulation and browser CI passed 48 unit checks and 40 browser journeys at 320, 390 and 1280 px from About, including 10 no-JavaScript preview journeys. Tests covered expiry, cancellation, missing dates, deterministic source correction, clean public export and enquiry navigation without a send. Municipal evidence was reviewed 15 December and expires for this candidate on 22 December. No physical route survey or fee/service verification was attempted. No new spend, tracking, deployment or publication. Next implementation is I, winter festivals and floral escapes, using the same edition model and freshly verified official sources.
 
 [Exact CI](https://github.com/antibes-apart/apart/actions/runs/49611770219) · [Noindex preview and screenshots](https://github.com/antibes-apart/apart/actions/runs/49611770219/artifacts/16914277171).
+
+## 15 December 2026 · I ready for its release decision
+
+[Draft PR #16](https://github.com/antibes-apart/apart/pull/16) is stacked on [H draft PR #15](https://github.com/antibes-apart/apart/pull/15), base `d6fc574c405d1ba0a78b50f4bc9b2a399bdc95e5`, I head `f17be2e7ba28d189975219e629a86113cf2a0900`. [Exact owner routes, source evidence and rebase handover](https://github.com/antibes-apart/apart/blob/f17be2e7ba28d189975219e629a86113cf2a0900/_guides/WINTER.md).
+
+| Steps | Disposition |
+|---|---|
+| 61–63 | Verified multi-venue and scoped ticket metadata, static programme-overlap view and event-type fragments on the Nice owner page, and official outbound and return planning references. No published train schedules or volume data added. |
+| 64–68 | Five bilingual preview pairs qualified: Nice Carnival, Menton Lemon Festival, Mandelieu Mimosa, Tourrettes Violet Festival and WRC Rallye Monte-Carlo. Date-confirmed Tourrettes is limited to village/weekend logistics while its programme and parking plan are pending. Rally stage access, spectator zones and restrictions for 2027 remain unverified. |
+| 69 | Release checks passed in simulation. Ten potential net additions, 15 to 25 URLs on the current production baseline. No publication, merge, new account, deploy or enquiry send. H outputs and production files are byte-identical. |
+| 70 | Route owners and future exposure cohort recorded. Unknown volume remains unknown. Measure only after approved live release and keep Christmas separate. Existing 47–50 and checkpoint remain in force. |
+
+55 unit checks and 40 browser journeys from About passed, including 10 no-JavaScript preview journeys. Coverage includes overlap and filter access, date cancellation and expiry, independently stale ticket and return sources, deterministic corrections and no enquiry submission. The linked route and ticket evidence was reviewed 15 December and expires 29 December. Physical paths, event-day schedules and public deployment were not verified. Before any release, refresh sources and resolve the stack according to the handover. Mission J remains next and was not started here.
+
+[Exact CI](https://github.com/antibes-apart/apart/actions/runs/49614083058) · [Noindex preview and screenshots](https://github.com/antibes-apart/apart/actions/runs/49614083058/artifacts/16914583206).
