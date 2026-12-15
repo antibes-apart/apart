@@ -1,0 +1,147 @@
+"""Render reviewed Antibes travel claims in previews and GitHub Pages."""
+from dataclasses import replace
+from html import escape
+from urllib.parse import urlsplit
+
+from cannes_events import date_label, link
+from festive import Source, localized
+from pipeline import check, https, parse_date
+from routes import LOCALES
+
+OFFICIAL_HOSTS = {
+    "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
+    "www.envibus.fr", "www.biot-tourisme.com", "zou.maregionsud.fr", "www.saint-pauldevence.com",
+    "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr",
+}
+COHORTS = {
+    "M": {"antibes-month-1", "antibes-month-4", "antibes-month-9"},
+    "N": {"grasse", "biot", "saint-paul-de-vence"},
+    "O": {"picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path"},
+}
+ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
+DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
+RELATED = {
+    "rail": {"en": ("/guides/french-riviera-without-car-ter.html", "Compare Riviera trips by train"),
+             "fr": ("/fr/guides/cote-azur-sans-voiture-ter.html", "Comparer les excursions en TER")},
+    "itinerary": {"en": ("/tools/itinerary.html", "Build an itinerary"),
+                  "fr": ("/fr/outils/itineraire.html", "Composer un itinéraire")},
+    "local": {"en": ("/guides/antibes-without-car.html", "Antibes without a car"),
+              "fr": ("/fr/guides/antibes-sans-voiture.html", "Antibes sans voiture")},
+    "beaches": {"en": ("/guides/antibes-public-beach-facilities.html", "Compare Antibes beach facilities"),
+                "fr": ("/fr/guides/plages-publiques-antibes-equipements.html", "Comparer les équipements des plages")},
+}
+
+
+def read_sources(records):
+    sources = {}
+    for key, record in records.items():
+        url = record["url"]
+        check(https(url) and urlsplit(url).netloc in OFFICIAL_HOSTS and record["publisher"].strip(),
+              f"Unofficial travel source: {key}")
+        reviewed = parse_date(record["reviewed_on"])
+        expires = parse_date(record["expires_on"])
+        check(0 <= (expires - reviewed).days <= 30, f"Invalid travel review window: {key}")
+        sources[key] = Source(url, record["publisher"], reviewed, expires)
+    return sources
+
+
+def validate_climate(climate):
+    check(climate["station"] == "06088001" and climate["period"] == [1991, 2020] and climate["license"] == "lov2"
+          and climate["complete_years"] == 30 and climate["url"] == DATASET
+          and set(climate["monthly"]) == {"1", "4", "9"}, "Unverified climate provenance")
+    for entry in climate["monthly"].values():
+        check(type(entry["temp"]) in (float, int) and -20 < entry["temp"] < 45
+              and type(entry["rain"]) in (float, int) and 0 <= entry["rain"] < 600, "Invalid climate values")
+
+
+def climate_section(climate, month, lang):
+    entry = climate["monthly"][str(month)]
+    temp, rain = str(entry["temp"]), str(entry["rain"])
+    if lang == "fr":
+        temp, rain = temp.replace(".", ","), rain.replace(".", ",")
+        heading = "Repères climatiques historiques"
+        explanation = "Nice-Aéroport (06088001), repère régional pour 1991–2020. Ces moyennes ne prévoient pas la météo à Antibes."
+        temperature, precipitation = "Température moyenne de l’air", "Cumul mensuel moyen des précipitations"
+        license_label = "Météo-France · Licence Ouverte 2.0"
+    else:
+        heading = "Historical climate"
+        explanation = "Nice Airport (06088001), a regional reference for 1991–2020. These averages cannot forecast the weather in Antibes."
+        temperature, precipitation = "Mean air temperature", "Average monthly precipitation total"
+        license_label = "Météo-France · Open Licence 2.0"
+    return (f'<section><h2>{heading}</h2><p>{explanation}</p>'
+            f'<ul><li>{temperature} · {temp} °C</li><li>{precipitation} · {rain} mm</li></ul>'
+            f'<p>{link(DATASET, license_label)}</p></section>')
+
+
+def claim_window(claim, source):
+    if "through" not in claim:
+        return source
+    end = parse_date(claim["through"])
+    check(end >= source.reviewed_on, "Claim ended before its source review")
+    return replace(source, expires_on=min(end, source.expires_on))
+
+
+def render_claim(claim, sources, lang, today, pages_source):
+    source = claim_window(claim, sources[claim["source"]])
+    text, fallback = localized(claim["text"]), localized(claim["fallback"])
+    check(text != fallback, "Travel claim needs a distinct fallback")
+    checked = "Source vérifiée jusqu’au" if lang == "fr" else "Source review valid through"
+    fresh = f'<p>{escape(text[lang])}</p><p><small>{checked} {date_label(source.expires_on, lang)}.</small></p>'
+    stale = f'<p>{escape(fallback[lang])}</p>'
+    if pages_source:
+        markup = (f"{{% if travel_day >= {source.reviewed_on:%Y%m%d} and travel_day <= {source.expires_on:%Y%m%d} %}}"
+                  f"{fresh}{{% else %}}{stale}{{% endif %}}")
+    else:
+        markup = fresh if source.current(today) else stale
+    references = [link(source.url, source.publisher)]
+    if claim.get("orders"):
+        references.append(link(ORDERS, "Arrêtés municipaux" if lang == "fr" else "Municipal orders"))
+    return f'{markup}<p>{" · ".join(references)}</p>'
+
+
+def render(raw, guide, sources, lang, today, pages_source):
+    sections = []
+    for section in guide["sections"]:
+        heading = escape(localized(section["title"])[lang])
+        check(section["claims"], "Travel section needs reviewed evidence")
+        cards = "".join(render_claim(claim, sources, lang, today, pages_source) for claim in section["claims"])
+        sections.append(f'<section><h2>{heading}</h2>{cards}</section>')
+    if guide.get("month"):
+        sections.append(climate_section(raw["climate"], guide["month"], lang))
+    related = []
+    for key in guide["related"]:
+        if key in RELATED:
+            route, title = RELATED[key][lang]
+        else:
+            record = raw["guides"][key]["locales"][lang]
+            route, title = record["route"], record["title"]
+        related.append(f"<li>{link(route, title)}</li>")
+    heading = "Pour compléter votre séjour" if lang == "fr" else "More for your stay"
+    return "".join(sections) + f'<section><h2>{heading}</h2><ul>{"".join(related)}</ul></section>'
+
+
+def select(raw, scope, today, *, pages_source):
+    check(raw["version"] == 1, "Unknown travel guide schema")
+    guides = raw["guides"]
+    check(set(guides) == set().union(*COHORTS.values()), "Unexpected travel guide owner")
+    routes = {key: {lang: page["route"] for lang, page in guide["locales"].items()}
+              for key, guide in guides.items()}
+    check(scope == {"version": 1, "routes": routes}, "Travel release scope must pin the exact canonical routes")
+    sources = read_sources(raw["sources"])
+    validate_climate(raw["climate"])
+    result, report = [], {}
+    for key, guide in guides.items():
+        check(key in COHORTS[guide["cohort"]] and set(guide["locales"]) == set(LOCALES)
+              and guide["sections"] and all(not page.get("aliases") for page in guide["locales"].values()),
+              f"Invalid travel guide: {key}")
+        check(guide.get("month") == (int(key.rsplit("-", 1)[1]) if guide["cohort"] == "M" else None),
+              "Mismatched climate month")
+        copy = {lang: render(raw, guide, sources, lang, today, pages_source) for lang in LOCALES}
+        family = {"id": key, "intent": f'{key}-travel-guide', "template": "travel", "parent": "/about.html",
+                  "locales": guide["locales"], "travel_pages_source": pages_source,
+                  "approval": {"content_reviewed": True, "index_release": False}}
+        result.append((family, copy))
+        windows = [claim_window(claim, sources[claim["source"]]) for section in guide["sections"] for claim in section["claims"]]
+        report[key] = {"cohort": guide["cohort"], "current_claims": sum(window.current(today) for window in windows),
+                       "release_candidate": True}
+    return result, report

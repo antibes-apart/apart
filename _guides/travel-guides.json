@@ -1,0 +1,675 @@
+{
+  "version": 1,
+  "sources": {
+    "picasso": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "fort-carre": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "coastal-closure": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/securisation-dune-partie-du-sentier-du-littoral-1",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2026-12-22"
+    },
+    "la-salis": {
+      "url": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-de-la-salis",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "grasse-train": {
+      "url": "https://www.sncf-connect.com/train/trajet/antibes/grasse",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "grasse-transfer": {
+      "url": "https://sillages.paysdegrasse.fr/se-deplacer-entre-la-gare-sncf-et-le-centre%E2%80%91ville/",
+      "publisher": "Sillages",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "grasse-short": {
+      "url": "https://www.paysdegrassetourisme.fr/voyage-dans-le-monde-intemporel-du-parfum-le-musee-international-de-la-parfumerie-5970718/",
+      "publisher": "Pays de Grasse Tourisme",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "grasse-full": {
+      "url": "https://musees.paysdegrasse.fr/infos-pratiques",
+      "publisher": "Musées de Grasse",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "biot-bus": {
+      "url": "https://www.envibus.fr/le-reseau/ligne/ligne-10",
+      "publisher": "Envibus",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "biot-alternative": {
+      "url": "https://www.biot-tourisme.com/preparer-votre-voyage/comment-venir/",
+      "publisher": "Biot Tourisme",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "biot-short": {
+      "url": "https://www.biot-tourisme.com/fiches/verrerie-du-val-de-pome/",
+      "publisher": "Biot Tourisme",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "biot-full": {
+      "url": "https://www.biot-tourisme.com/fiches/musee-dhistoire-et-de-ceramique-biotoises/",
+      "publisher": "Biot Tourisme",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "saint-paul-de-vence-train": {
+      "url": "https://www.sncf-connect.com/train/trajet/antibes/cagnes-sur-mer",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "saint-paul-de-vence-transfer": {
+      "url": "https://zou.maregionsud.fr/fiches-horaires-des-bus-zou/alpes-maritimes",
+      "publisher": "ZOU !",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "saint-paul-de-vence-short": {
+      "url": "https://www.saint-pauldevence.com/comment-venir/acces-et-parking/",
+      "publisher": "Saint-Paul de Vence Tourisme",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "saint-paul-de-vence-full": {
+      "url": "https://www.saint-pauldevence.com/fiches/musees-et-lieux-de-visites/fondation-maeght/",
+      "publisher": "Saint-Paul de Vence Tourisme",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "climate": {
+    "station": "06088001",
+    "period": [
+      1991,
+      2020
+    ],
+    "license": "lov2",
+    "complete_years": 30,
+    "monthly": {
+      "1": {
+        "temp": 9.5,
+        "rain": 73.5
+      },
+      "4": {
+        "temp": 14.1,
+        "rain": 68.8
+      },
+      "9": {
+        "temp": 21.2,
+        "rain": 81
+      }
+    },
+    "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
+  },
+  "guides": {
+    "antibes-month-1": {
+      "cohort": "M",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-january.html",
+          "title": "Antibes in January",
+          "description": "Plan an Antibes stay in January with month-specific activities and historical climate context.",
+          "intro": "Build a short old-town stay around an indoor visit, with an outdoor harbour walk as an option rather than the anchor.",
+          "planning": "Check openings and conditions for the exact day. Historical air temperatures offer context for packing."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-janvier.html",
+          "title": "Antibes en janvier",
+          "description": "Préparez un séjour à Antibes en janvier, selon les activités du mois et le climat historique.",
+          "intro": "Prévoyez d’abord une visite au sec dans le Vieil Antibes, puis ajoutez une balade au port si les conditions s’y prêtent.",
+          "planning": "Vérifiez les ouvertures et les conditions du jour. Les températures de l’air historiques donnent un repère pour préparer vos affaires."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose your outing",
+            "fr": "Choisir votre sortie"
+          },
+          "claims": [
+            {
+              "source": "picasso",
+              "text": {
+                "en": "The city lists the Picasso Museum as closed on 1 January, with separate morning and afternoon visits in winter. If the indoor slot falls through, switch to a harbour and old-town walk when weather allows.",
+                "fr": "La Ville indique que le musée Picasso ferme le 1er janvier et ouvre par plages distinctes le matin et l’après-midi en hiver. Si la visite ne convient pas, prévoyez une balade au port et dans le Vieil Antibes si la météo le permet."
+              },
+              "fallback": {
+                "en": "Check holiday and winter opening with the museum before counting on an indoor visit. Keep the harbour walk as a weather-dependent alternative.",
+                "fr": "Vérifiez les ouvertures hivernales et les jours fériés auprès du musée avant de prévoir une visite au sec. Gardez la balade au port si la météo le permet."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "picasso-museum-antibes",
+        "itinerary"
+      ],
+      "month": 1
+    },
+    "antibes-month-4": {
+      "cohort": "M",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-april.html",
+          "title": "Antibes in April",
+          "description": "Plan an Antibes stay in April with month-specific activities and historical climate context.",
+          "intro": "Choose between a short walk and a longer coastal outing. Check the current access information before choosing where to turn back.",
+          "planning": "Check openings and conditions for the exact day. Historical air temperatures offer context for packing."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-avril.html",
+          "title": "Antibes en avril",
+          "description": "Préparez un séjour à Antibes en avril, selon les activités du mois et le climat historique.",
+          "intro": "Choisissez entre une promenade courte et une sortie plus longue sur le littoral. Vérifiez les accès avant de décider où faire demi-tour.",
+          "planning": "Vérifiez les ouvertures et les conditions du jour. Les températures de l’air historiques donnent un repère pour préparer vos affaires."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose your outing",
+            "fr": "Choisir votre sortie"
+          },
+          "claims": [
+            {
+              "source": "coastal-closure",
+              "text": {
+                "en": "The municipal closure notice makes an out-and-back walk a better starting plan than a through-route. Check which sections you can use before setting off.",
+                "fr": "L’avis municipal de fermeture invite à prévoir un aller-retour plutôt qu’une traversée. Vérifiez les tronçons accessibles avant le départ."
+              },
+              "fallback": {
+                "en": "Choose a short outing with an easy turnaround. If the coast is unsuitable, use an old-town walk instead.",
+                "fr": "Choisissez une sortie courte qui permet de faire demi-tour. Si le littoral ne convient pas, prévoyez une balade dans le Vieil Antibes."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "cap-antibes-coastal-path",
+        "itinerary"
+      ],
+      "month": 4
+    },
+    "antibes-month-9": {
+      "cohort": "M",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-september.html",
+          "title": "Antibes in September",
+          "description": "Plan an Antibes stay in September with month-specific activities and historical climate context.",
+          "intro": "Plan shore days differently for the first and second half of September. A waterfront walk can be worthwhile even if bathing services change.",
+          "planning": "Check openings and conditions for the exact day. Historical air temperatures offer context for packing."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-septembre.html",
+          "title": "Antibes en septembre",
+          "description": "Préparez un séjour à Antibes en septembre, selon les activités du mois et le climat historique.",
+          "intro": "Distinguez début et fin septembre pour vos journées au bord de l’eau. La promenade reste une option même si les services de baignade changent.",
+          "planning": "Vérifiez les ouvertures et les conditions du jour. Les températures de l’air historiques donnent un repère pour préparer vos affaires."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose your outing",
+            "fr": "Choisir votre sortie"
+          },
+          "claims": [
+            {
+              "source": "la-salis",
+              "text": {
+                "en": "Check the supervision period for your specific beach and dates. The municipal La Salis listing gives a seasonal window. Check the current season before relying on it and keep a shore walk as a fallback.",
+                "fr": "Vérifiez les dates de surveillance propres à votre plage. La fiche municipale de la Salis indique une période saisonnière. Confirmez la saison en cours et gardez une promenade en bord de mer comme solution de repli."
+              },
+              "fallback": {
+                "en": "Choose a beach only after checking current lifeguard information. Keep a waterfront walk for days when swimming conditions or services are unsuitable.",
+                "fr": "Choisissez la plage après avoir vérifié les informations à jour sur la surveillance. Gardez une promenade en bord de mer si les conditions ou les services de baignade ne conviennent pas."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "beaches",
+        "itinerary"
+      ],
+      "month": 9
+    },
+    "grasse": {
+      "cohort": "N",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-grasse-from-antibes.html",
+          "title": "A day trip to Grasse from Antibes",
+          "description": "Plan a car-free Grasse day trip from Antibes: transfers, a short itinerary and a full-day option.",
+          "intro": "Choose a short or full day in Grasse, with separate travel and visit decisions.",
+          "planning": "Confirm the return as well as the outward trip. Check the accessibility of each leg for your needs."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-grasse-depuis-antibes.html",
+          "title": "Excursion à Grasse depuis Antibes",
+          "description": "Préparez une excursion sans voiture à Grasse depuis Antibes : correspondances, version courte et journée complète.",
+          "intro": "Choisissez une sortie courte ou une journée complète à Grasse, puis organisez les trajets et les visites.",
+          "planning": "Vérifiez l’aller et le retour. Renseignez-vous sur l’accessibilité de chaque étape selon vos besoins."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Travel and transfers",
+            "fr": "Trajets et correspondances"
+          },
+          "claims": [
+            {
+              "source": "grasse-train",
+              "text": {
+                "en": "Antibes station → Grasse station",
+                "fr": "Gare d’Antibes → gare de Grasse"
+              },
+              "fallback": {
+                "en": "Check the operator’s current route and stops before setting out.",
+                "fr": "Vérifiez le trajet et les arrêts actuels auprès du transporteur avant de partir."
+              }
+            },
+            {
+              "source": "grasse-transfer",
+              "text": {
+                "en": "Check the Sillages bus connection between Grasse station and the town centre before leaving.",
+                "fr": "Vérifiez auprès de Sillages la liaison en bus entre la gare et le centre de Grasse avant de partir."
+              },
+              "fallback": {
+                "en": "Check the operator’s current route and stops before setting out.",
+                "fr": "Vérifiez le trajet et les arrêts actuels auprès du transporteur avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Short visit",
+            "fr": "Version courte"
+          },
+          "claims": [
+            {
+              "source": "grasse-short",
+              "text": {
+                "en": "Start with the International Perfume Museum. For a short visit, keep the old centre as an optional loop near the museum rather than trying to combine several perfume sites.",
+                "fr": "Commencez par le Musée international de la parfumerie. Pour une sortie courte, gardez le centre ancien comme une boucle facultative près du musée plutôt que de multiplier les sites."
+              },
+              "fallback": {
+                "en": "Build the short visit around one indoor perfume stop and check holiday opening.",
+                "fr": "Prévoyez une seule visite au sec autour du parfum, puis vérifiez les ouvertures des jours fériés."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Full day",
+            "fr": "Journée complète"
+          },
+          "claims": [
+            {
+              "source": "grasse-full",
+              "text": {
+                "en": "Add the Musée d’Art et d’Histoire de Provence and an old-town loop. Check opening for both museums separately. If it rains, keep the perfume museum as the anchor and shorten the outdoor section.",
+                "fr": "Ajoutez le Musée d’Art et d’Histoire de Provence et une boucle dans le centre ancien. Vérifiez les ouvertures des deux musées séparément. S’il pleut, privilégiez le musée du parfum et raccourcissez la balade."
+              },
+              "fallback": {
+                "en": "For a full day, add the old centre if weather allows. Verify any outdoor stop before counting on it.",
+                "fr": "Pour une journée complète, ajoutez le centre ancien si la météo le permet. Vérifiez les visites extérieures avant de les prévoir."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "itinerary"
+      ]
+    },
+    "biot": {
+      "cohort": "N",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-biot-from-antibes.html",
+          "title": "A day trip to Biot from Antibes",
+          "description": "Plan a car-free Biot day trip from Antibes: transfers, a short itinerary and a full-day option.",
+          "intro": "Choose a short or full day in Biot, with separate travel and visit decisions.",
+          "planning": "Confirm the return as well as the outward trip. Check the accessibility of each leg for your needs."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-biot-depuis-antibes.html",
+          "title": "Excursion à Biot depuis Antibes",
+          "description": "Préparez une excursion sans voiture à Biot depuis Antibes : correspondances, version courte et journée complète.",
+          "intro": "Choisissez une sortie courte ou une journée complète à Biot, puis organisez les trajets et les visites.",
+          "planning": "Vérifiez l’aller et le retour. Renseignez-vous sur l’accessibilité de chaque étape selon vos besoins."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Travel and transfers",
+            "fr": "Trajets et correspondances"
+          },
+          "claims": [
+            {
+              "source": "biot-bus",
+              "text": {
+                "en": "Start at Place Guynemer in Antibes for the direct Envibus Line 10 to Biot Village; check your travel date.",
+                "fr": "Prenez la ligne 10 Envibus depuis la place Guynemer à Antibes pour rejoindre Biot Village ; vérifiez votre jour de départ."
+              },
+              "fallback": {
+                "en": "Check the operator’s current route and stops before setting out.",
+                "fr": "Vérifiez le trajet et les arrêts actuels auprès du transporteur avant de partir."
+              }
+            },
+            {
+              "source": "biot-alternative",
+              "text": {
+                "en": "If you choose the train, check how to get from Biot station to Biot Village before leaving.",
+                "fr": "Si vous prenez le train, vérifiez la liaison entre la gare de Biot et le village avant de partir."
+              },
+              "fallback": {
+                "en": "Check the operator’s current route and stops before setting out.",
+                "fr": "Vérifiez le trajet et les arrêts actuels auprès du transporteur avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Short visit",
+            "fr": "Version courte"
+          },
+          "claims": [
+            {
+              "source": "biot-short",
+              "text": {
+                "en": "Make one glassmaking stop, such as the Verrerie du Val de Pome, and leave time for the village lanes. Confirm live demonstrations separately.",
+                "fr": "Prévoyez un arrêt verrier, par exemple à la Verrerie du Val de Pome, puis du temps dans les ruelles. Vérifiez séparément si une démonstration est proposée."
+              },
+              "fallback": {
+                "en": "Choose one glassmaking visit and confirm demonstrations before travelling.",
+                "fr": "Choisissez une visite autour du verre et confirmez les démonstrations avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Full day",
+            "fr": "Journée complète"
+          },
+          "claims": [
+            {
+              "source": "biot-full",
+              "text": {
+                "en": "Pair glassmaking with the local history and ceramics museum if both are open. Check the return bus independently rather than assuming it follows the outward pattern.",
+                "fr": "Associez la verrerie au musée d’histoire et de céramique si les deux sont ouverts. Vérifiez le bus du retour séparément plutôt que de supposer qu’il suit les mêmes horaires."
+              },
+              "fallback": {
+                "en": "Add a second indoor stop only after confirming both opening times and your return route.",
+                "fr": "Ajoutez une seconde visite au sec après avoir vérifié les deux ouvertures et le trajet du retour."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "itinerary"
+      ]
+    },
+    "saint-paul-de-vence": {
+      "cohort": "N",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-saint-paul-de-vence-from-antibes.html",
+          "title": "A day trip to Saint-Paul de Vence from Antibes",
+          "description": "Plan a car-free Saint-Paul de Vence day trip from Antibes: transfers, a short itinerary and a full-day option.",
+          "intro": "Choose a short or full day in Saint-Paul de Vence, with separate travel and visit decisions.",
+          "planning": "Confirm the return as well as the outward trip. Check the accessibility of each leg for your needs."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-saint-paul-de-vence-depuis-antibes.html",
+          "title": "Excursion à Saint-Paul de Vence depuis Antibes",
+          "description": "Préparez une excursion sans voiture à Saint-Paul de Vence depuis Antibes : correspondances, version courte et journée complète.",
+          "intro": "Choisissez une sortie courte ou une journée complète à Saint-Paul de Vence, puis organisez les trajets et les visites.",
+          "planning": "Vérifiez l’aller et le retour. Renseignez-vous sur l’accessibilité de chaque étape selon vos besoins."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Travel and transfers",
+            "fr": "Trajets et correspondances"
+          },
+          "claims": [
+            {
+              "source": "saint-paul-de-vence-train",
+              "text": {
+                "en": "Antibes station → Cagnes-sur-Mer station",
+                "fr": "Gare d’Antibes → gare de Cagnes-sur-Mer"
+              },
+              "fallback": {
+                "en": "Check the operator’s current route and stops before setting out.",
+                "fr": "Vérifiez le trajet et les arrêts actuels auprès du transporteur avant de partir."
+              }
+            },
+            {
+              "source": "saint-paul-de-vence-transfer",
+              "text": {
+                "en": "Transfer to ZOU bus 655 toward Saint-Paul de Vence. Check the return transfer before fixing your museum visit time.",
+                "fr": "Prenez le bus ZOU 655 vers Saint-Paul de Vence. Vérifiez la correspondance du retour avant de fixer votre heure de visite."
+              },
+              "fallback": {
+                "en": "Check the operator’s current route and stops before setting out.",
+                "fr": "Vérifiez le trajet et les arrêts actuels auprès du transporteur avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Short visit",
+            "fr": "Version courte"
+          },
+          "claims": [
+            {
+              "source": "saint-paul-de-vence-short",
+              "text": {
+                "en": "Choose a village-only loop if the rail-to-bus connection leaves a short visit window. Allow time for the walk from the bus stop to the village lanes.",
+                "fr": "Choisissez une boucle dans le village si la correspondance train-bus ne laisse que peu de temps sur place. Gardez une marge entre l’arrêt et les ruelles."
+              },
+              "fallback": {
+                "en": "Keep the village as the main stop if your transfer leaves a short visit window.",
+                "fr": "Gardez le village comme étape principale si la correspondance laisse peu de temps sur place."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Full day",
+            "fr": "Journée complète"
+          },
+          "claims": [
+            {
+              "source": "saint-paul-de-vence-full",
+              "text": {
+                "en": "For a full day, pair the village with the Fondation Maeght. The museum and village are separate stops in your plan: check the official map and walking connection, not a past seasonal shuttle.",
+                "fr": "Pour une journée complète, associez le village et la Fondation Maeght. Ce sont deux étapes distinctes : vérifiez le plan et la liaison à pied plutôt que de compter sur une ancienne navette saisonnière."
+              },
+              "fallback": {
+                "en": "Plan a second visit only after checking the connection from the village and your return to Antibes.",
+                "fr": "Prévoyez une seconde visite après avoir vérifié le trajet depuis le village et le retour à Antibes."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "itinerary"
+      ]
+    },
+    "picasso-museum-antibes": {
+      "cohort": "O",
+      "locales": {
+        "en": {
+          "route": "/guides/picasso-museum-antibes.html",
+          "title": "Picasso Museum: plan your visit",
+          "description": "Plan a visit to Picasso Museum with official access details and practical alternatives.",
+          "intro": "Plan the museum as your main Old Antibes visit, not an all-day indoor itinerary. Let the official ticket and admission page determine your final slot.",
+          "planning": "Verify opening, entry and mobility information for your own visit. Keep a second option if access changes."
+        },
+        "fr": {
+          "route": "/fr/guides/picasso-museum-antibes.html",
+          "title": "Musée Picasso : préparer la visite",
+          "description": "Préparez votre visite : Musée Picasso, accès officiel et alternatives pratiques.",
+          "intro": "Faites du musée votre visite principale du Vieil Antibes, sans en faire un programme au sec pour toute la journée. Choisissez votre créneau d’après la billetterie officielle.",
+          "planning": "Vérifiez les ouvertures, les conditions d’accès et vos besoins de mobilité. Gardez une seconde option si l’accès change."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Tickets and openings",
+            "fr": "Billets et ouvertures"
+          },
+          "claims": [
+            {
+              "source": "picasso",
+              "text": {
+                "en": "The municipal museum page lists a usual Monday closure. Check the e-ticket page for your date and allow time for the old-town approach.",
+                "fr": "La page municipale indique une fermeture habituelle le lundi. Vérifiez la billetterie pour votre date et prévoyez le trajet dans le Vieil Antibes."
+              },
+              "fallback": {
+                "en": "Check current opening and ticket terms before assigning the museum a slot. Keep a short old-town alternative if weather permits.",
+                "fr": "Vérifiez les ouvertures et la billetterie avant de fixer la visite. Gardez une promenade dans le Vieil Antibes si la météo le permet."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "antibes-month-1",
+        "itinerary"
+      ]
+    },
+    "fort-carre-antibes": {
+      "cohort": "O",
+      "locales": {
+        "en": {
+          "route": "/guides/fort-carre-antibes.html",
+          "title": "Fort Carré in Antibes: plan your visit",
+          "description": "Plan a visit to Fort Carré in Antibes with official access details and practical alternatives.",
+          "intro": "Decide whether you want to visit the monument or make a separate outing near the port.",
+          "planning": "Verify opening, entry and mobility information for your own visit. Keep a second option if access changes."
+        },
+        "fr": {
+          "route": "/fr/guides/fort-carre-antibes.html",
+          "title": "Fort Carré d’Antibes : préparer la visite",
+          "description": "Préparez votre visite : Fort Carré d’Antibes, accès officiel et alternatives pratiques.",
+          "intro": "Choisissez entre la visite du monument et une sortie indépendante près du port.",
+          "planning": "Vérifiez les ouvertures, les conditions d’accès et vos besoins de mobilité. Gardez une seconde option si l’accès change."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Monument and park access",
+            "fr": "Accès au monument et au parc"
+          },
+          "claims": [
+            {
+              "source": "fort-carre",
+              "text": {
+                "en": "The city lists a regular Monday closure for the monument. Follow the municipal pedestrian directions and check luggage restrictions. Check the park separately if you plan to skip the monument.",
+                "fr": "La Ville indique que le monument ferme habituellement le lundi. Suivez l’accès piéton municipal et vérifiez les restrictions de bagages. Vérifiez l’accès au parc séparément si vous renoncez au monument."
+              },
+              "fallback": {
+                "en": "Read the latest pedestrian access and visiting conditions for the monument and surrounding park before setting out.",
+                "fr": "Consultez les dernières conditions d’accès piéton et de visite du monument et du parc avant le départ."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "local",
+        "itinerary"
+      ]
+    },
+    "cap-antibes-coastal-path": {
+      "cohort": "O",
+      "locales": {
+        "en": {
+          "route": "/guides/cap-antibes-coastal-path.html",
+          "title": "Cap d’Antibes coastal path: plan your visit",
+          "description": "Plan a visit to Cap d’Antibes coastal path with official access details and practical alternatives.",
+          "intro": "Plan by section. Pick a turnaround point and a separate fallback before choosing a coast walk.",
+          "planning": "Respect posted barriers and turn back where required. If you need a step-free outing, verify an alternative route in advance."
+        },
+        "fr": {
+          "route": "/fr/guides/cap-antibes-coastal-path.html",
+          "title": "Sentier du littoral du Cap d’Antibes : préparer la visite",
+          "description": "Préparez votre visite : Sentier du littoral du Cap d’Antibes, accès officiel et alternatives pratiques.",
+          "intro": "Prévoyez la sortie par tronçons. Choisissez un point de demi-tour et une autre promenade au besoin.",
+          "planning": "Respectez les barrières et faites demi-tour si nécessaire. Si vous avez besoin d’un parcours sans marches, vérifiez une autre promenade à l’avance."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Check the western section",
+            "fr": "Vérifier le tronçon ouest"
+          },
+          "claims": [
+            {
+              "source": "coastal-closure",
+              "text": {
+                "en": "The city lists a partial closure on the western section through 31 May 2027. Check posted barriers and any newer municipal orders on your travel day.",
+                "fr": "La Ville indique une fermeture partielle du tronçon ouest jusqu’au 31 mai 2027. Vérifiez les barrières sur place et les arrêtés plus récents le jour de la visite."
+              },
+              "fallback": {
+                "en": "Check the current municipal orders and posted barriers before choosing a section. A previous end date does not establish that the path is open.",
+                "fr": "Consultez les arrêtés à jour et les barrières avant de choisir un tronçon. La fin d’un ancien arrêté ne signifie pas que le sentier est ouvert."
+              },
+              "through": "2027-05-31",
+              "orders": true
+            }
+          ]
+        }
+      ],
+      "related": [
+        "antibes-month-4",
+        "itinerary"
+      ]
+    }
+  }
+}
