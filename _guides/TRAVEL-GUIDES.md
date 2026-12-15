@@ -28,4 +28,15 @@ The Grasse itinerary owns ordinary day-trip logistics. ExpoRose in K owns the ev
 
 Generate a noindex build with `python3 -B _guides/build.py --as-of 2026-12-16 --preview --travel-candidate --output /tmp/apart-travel-preview`. Serve the result over local HTTP and open `/about.html`. The exact branch workflow compares the candidate to its PR base, checks the corresponding archived source and runs the Pages Jekyll image under actual Paris time and fresh/stale fixture clocks. Browser journeys check the localized alternate, linked planning guide and existing enquiry entry point without submissions.
 
-If #21 goes first, rebase this candidate onto the new main and retain both registration paths in `_guides/build.py`. The travel registration runs after selection of existing cohorts and validates the combined set against collisions. The travel template carries its own Paris date prefix. Regenerate About and the sitemap through the generator after the rebase. Preserve the H, J and K/L templates byte for byte. Rerun the same scope and browser checks against the new main and require the same eighteen additions before release approval. The deployment and separate measurement gates are tracked in Project Brain.
+If #21 goes first, rebase this candidate onto the new main. A local integration trial against #21 at `915bfdac2c8ce705e3493508e2e61eb6acd1c43b` combined both generator registration paths without a conflict in `_guides/build.py`. About and the sitemap are generated files. If they conflict, start from the new base versions and regenerate them from the combined generator.
+
+```sh
+git restore --source=HEAD --staged --worktree about.html sitemap.xml
+apart_rebase=$(mktemp -d)
+python3 -B _guides/build.py --as-of 2026-12-16 --release --output "$apart_rebase/site"
+cp "$apart_rebase/site/about.html" "$apart_rebase/site/sitemap.xml" .
+git add about.html sitemap.xml
+git rebase --continue
+```
+
+On the rebased branch, update `test_scoped_release_and_stable_fallback` in `_guides/test_annual_events.py`. Replace its fixed counts of 35 and 49 with the fresh sitemap count equalling the baseline count plus the fourteen annual routes. Its exact URL addition check stays in place. The trial verified 49 → 67 with byte-identical existing public files apart from About and the sitemap. Rerun the candidate workflow against the new main after any rebase. The deployment and separate measurement gates are tracked in Project Brain.
