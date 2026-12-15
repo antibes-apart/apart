@@ -16,19 +16,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Stage exact export before generated files are committed
-        run: |
-          if [ ! -e guides/jazz-a-juan-visit.html ]; then
-            python3 -B _guides/build.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/annual-stage"
-            python3 -B _guides/annual_export.py "$RUNNER_TEMP/annual-stage" --emit
-          fi
       - name: Install preview dependencies
-        if: ${{ hashFiles('guides/jazz-a-juan-visit.html') != '' }}
         run: |
           python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
           python3 -m playwright install --with-deps chromium
       - name: Replay preview and test unchanged production
-        if: ${{ hashFiles('guides/jazz-a-juan-visit.html') != '' }}
         run: |
           python3 -B -m unittest discover -s _guides -v
           python3 -B _guides/build.py --as-of 2026-12-15 --preview --annual-candidate --output "$RUNNER_TEMP/cannes"
@@ -36,7 +28,6 @@ jobs:
           diff -rq "$RUNNER_TEMP/cannes" "$RUNNER_TEMP/cannes-replay"
           python3 -B _guides/browser_annual.py "$RUNNER_TEMP/cannes"
       - name: Verify the exact Pages source and rendered release
-        if: ${{ hashFiles('guides/jazz-a-juan-visit.html') != '' }}
         run: |
           set -e
           python3 -B _guides/build.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/cannes-source"
@@ -59,7 +50,6 @@ jobs:
           done
           python3 -B _guides/browser_annual.py "$RUNNER_TEMP/jekyll/fresh" --release
       - name: Save noindex preview
-        if: ${{ hashFiles('guides/jazz-a-juan-visit.html') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: apart-annual-noindex-preview
