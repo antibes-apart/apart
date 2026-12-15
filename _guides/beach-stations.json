@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "target": "antibes-car-free",
+  "comparison": "public-beach-comparison",
+  "reviewed_on": "2026-12-15",
+  "operator": "https://www.sncf-connect.com/train/horaires/antibes/juan-les-pins",
+  "locales": {
+    "en": {
+      "heading": "Which station for a beach trip?",
+      "map": "https://www.antibesjuanlespins.com/en/city-map",
+      "tourism": "https://www.antibesjuanlespins.com/en/discover/the-must-sees/the-beaches",
+      "planner": "/tools/itinerary.html"
+    },
+    "fr": {
+      "heading": "Quelle gare choisir pour aller à la plage ?",
+      "map": "https://www.antibesjuanlespins.com/plan-de-ville-antibes-juan-les-pins",
+      "tourism": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "planner": "/fr/outils/itineraire.html"
+    }
+  },
+  "stations": [
+    {
+      "name": "Antibes",
+      "sector": "Antibes",
+      "source": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/antibes-87757674",
+      "en": "Start here for Port Vauban and the Gravette, or continue past the old town towards the Ponteil.",
+      "fr": "Descendez ici pour le port Vauban et la Gravette, ou poursuivez au-delà du Vieil Antibes vers le Ponteil.",
+      "beaches": [
+        {
+          "id": "place:antibes-beaches:antibes-plage-de-la-gravette",
+          "source": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-de-la-gravette",
+          "en": "Beach access from Port Vauban. The municipal listing points to Quai Henri Rambaud.",
+          "fr": "Accès à la plage par le port Vauban. La fiche municipale indique le quai Henri Rambaud."
+        },
+        {
+          "id": "place:antibes-beaches:antibes-plage-du-ponteil",
+          "source": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-du-ponteil",
+          "en": "On the seafront beyond the old town towards the Cap. Use the municipal beach address to check your onward route.",
+          "fr": "Sur le front de mer, au-delà de la vieille ville vers le Cap. Vérifiez votre trajet à partir de l’adresse municipale de la plage."
+        }
+      ]
+    },
+    {
+      "name": "Juan-les-Pins",
+      "sector": "Juan-les-Pins",
+      "source": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/juan-les-pins-87757666",
+      "en": "Choose this stop for the Juan-les-Pins seafront. The station is on Avenue de l’Esterel. Check the route to the specific beach section before you leave.",
+      "fr": "Choisissez cet arrêt pour le front de mer de Juan-les-Pins. La gare se trouve avenue de l’Esterel. Vérifiez le trajet jusqu’à la section de plage choisie avant de partir.",
+      "beaches": [
+        {
+          "id": "place:antibes-beaches:juan-les-pins-plage-dulys-1",
+          "source": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-dulys",
+          "en": "Dulys I is in the Dulys area. The city lists Rue Sainte Marguerite for that area.",
+          "fr": "Dulys I se trouve dans le secteur Dulys. La Ville indique la rue Sainte Marguerite pour ce secteur."
+        },
+        {
+          "id": "place:antibes-beaches:juan-les-pins-plage-dulys-2",
+          "source": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-dulys",
+          "en": "Dulys II is a separate section in the city’s facilities file. Use the Dulys listing for the area and check the entry point for this section.",
+          "fr": "Dulys II est une section distincte dans le fichier des équipements de la Ville. Consultez la fiche Dulys pour repérer le secteur, puis vérifiez l’entrée de cette section."
+        }
+      ]
+    }
+  ]
+}
