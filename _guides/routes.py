@@ -124,22 +124,25 @@ def route_evidence_blockers(records, data):
     return blockers
 
 
-def render_routes(records, locale, layout):
+def render_route_card(record, locale):
     labels = COPY[locale]
-    cards = []
-    for record in records:
-        copy = {key: escape(value) for key, value in record.locales[locale].items()}
-        links = " · ".join(f'<a href="{escape(source.url)}">{escape(source.label[locale])}</a>'
-                           for source in record.sources)
-        checked = ", ".join(sorted({source.reviewed_on for source in record.sources}))
-        cards.append(f'''<li>
+    copy = {key: escape(value) for key, value in record.locales[locale].items()}
+    links = " · ".join(f'<a href="{escape(source.url)}">{escape(source.label[locale])}</a>'
+                       for source in record.sources)
+    checked = ", ".join(sorted({source.reviewed_on for source in record.sources}))
+    return f'''<li>
 <h3>{copy["title"]}</h3>
 <p>{labels[record.mode]} · {escape(record.origin)} → {escape(record.destination)}</p>
 <p><strong>{labels["on_arrival"]}</strong> · {copy["on_arrival"]}</p>
 <p><strong>{labels["planning"]}</strong> · {copy["planning"]}</p>
 <p>{labels["checked"]} {checked} · {links}</p>
-</li>''')
+</li>'''
+
+
+def render_routes(records, locale, layout):
+    labels = COPY[locale]
+    cards = "".join(render_route_card(record, locale) for record in records)
     heading = labels["steps" if layout == "steps" else "stops"]
     tag = 'ol' if layout == "steps" else 'ul'
     opening = ' class="comparison-cards"' if layout == "options" else ''
-    return f'<section><h2>{heading}</h2><{tag}{opening}>{"".join(cards)}</{tag}></section>'
+    return f'<section><h2>{heading}</h2><{tag}{opening}>{cards}</{tag}></section>'

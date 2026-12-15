@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from xml.etree import ElementTree as XML
 
-from build import ORIGIN, SITE, build, eligible_data, site_manifest, validate_manifest
+from build import ORIGIN, SITE, baseline_content, build, eligible_data, site_manifest, validate_manifest
 from test_guides import tree
 
 AS_OF = date(2026, 12, 14)
@@ -70,8 +70,9 @@ class CarFreeTests(unittest.TestCase):
         for name, body in tree(released).items():
             self.assertEqual(body, (SITE / name).read_bytes(), name)
         sitemap = XML.parse(released / "sitemap.xml")
-        old_routes = {"/", "/about.html", "/contact.html", "/guides/antibes-public-beach-facilities.html",
-                      "/fr/guides/plages-publiques-antibes-equipements.html"}
+        existing = {node.text for node in XML.fromstring(baseline_content("sitemap.xml")).findall(".//{*}loc")}
+        beaches = {ORIGIN + "/guides/antibes-public-beach-facilities.html",
+                   ORIGIN + "/fr/guides/plages-publiques-antibes-equipements.html"}
         new_routes = set()
         for family in self.families.values():
             for locale, entry in family["locales"].items():
@@ -86,7 +87,7 @@ class CarFreeTests(unittest.TestCase):
                 for parent in ("index.html", "about.html"):
                     self.assertIn(f'href="{route}"', (released / parent).read_text())
         urls = [node.text for node in sitemap.findall(".//{*}loc")]
-        self.assertCountEqual(urls, [ORIGIN + route for route in old_routes | new_routes])
+        self.assertCountEqual(urls, existing | beaches | {ORIGIN + route for route in new_routes})
         self.assertEqual(len(new_routes), 6)
 
     def test_release_requires_both_approvals_and_current_evidence(self):

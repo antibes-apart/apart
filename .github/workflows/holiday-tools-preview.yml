@@ -1,0 +1,80 @@
+name: Apart holiday tools release checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-holiday-tools'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools-env"
+          "$RUNNER_TEMP/tools-env/bin/python" -m pip install openpyxl==3.1.5 playwright==1.62.0
+          "$RUNNER_TEMP/tools-env/bin/python" -m playwright install --with-deps chromium
+      - name: Check exact release archive and run model tests
+        run: |
+          set -e
+          base=7543d758f40185270dc8cfc9bc5f9ec9381ad316
+          git -c core.whitespace=cr-at-eol diff --check "$base" HEAD
+          mkdir "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head"
+          git archive "$base" | tar -x -C "$RUNNER_TEMP/site-base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/site-head"
+          PYTHONPATH=_tools python3 -B - "$RUNNER_TEMP/site-base" "$RUNNER_TEMP/site-head" <<'PY'
+          from pathlib import Path
+          import sys
+          from build_tools import strip_tools_block
+
+          def files(root):
+              return {path.relative_to(root).as_posix(): path.read_bytes()
+                      for path in root.rglob("*") if path.is_file()}
+
+          base, head = (files(Path(root)) for root in sys.argv[1:])
+          added = {"tools/itinerary.html", "tools/holiday-budget.html", "fr/outils/itineraire.html",
+                   "fr/outils/budget-vacances.html", "tools/holiday-tools.css", "tools/holiday-tools.js", "tools/model.js"}
+          revised = {"index.html", "about.html", "sitemap.xml"}
+          assert head.keys() - base.keys() == added
+          assert not base.keys() - head.keys()
+          assert {name for name in base if base[name] != head[name]} == revised
+          for name in revised:
+              assert strip_tools_block(head[name]) == base[name], name
+          PY
+          python="$RUNNER_TEMP/tools-env/bin/python"
+          "$python" -B _guides/build.py --as-of 2026-12-14 --release --output "$RUNNER_TEMP/guide-release"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/site-head" "$RUNNER_TEMP/guide-release"
+          "$python" -B _tools/build_tools.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/tool-release"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/site-head" "$RUNNER_TEMP/tool-release"
+          "$python" -B -m unittest discover -s _tourism -v
+          "$python" -B -m unittest discover -s _guides -v
+          "$python" -B -m unittest discover -s _tools -v
+          TZ=Pacific/Honolulu node --test _tools/test_model.mjs
+      - name: Test release and review output
+        run: |
+          set -e
+          python="$RUNNER_TEMP/tools-env/bin/python"
+          "$python" -B _tools/build_tools.py --as-of 2026-12-15 --output "$RUNNER_TEMP/tool-preview"
+          "$python" -B _tools/build_tools.py --as-of 2026-12-15 --output "$RUNNER_TEMP/tool-replay"
+          diff -rq "$RUNNER_TEMP/tool-preview" "$RUNNER_TEMP/tool-replay"
+          "$python" -B _tools/browser_tools.py "$RUNNER_TEMP/tool-preview"
+          "$python" -B _tools/browser_tools.py "$RUNNER_TEMP/tool-release" --release --screenshots "$RUNNER_TEMP/tool-screens"
+      - name: Save release candidate and review evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-holiday-tools-release-evidence
+          path: |
+            ${{ runner.temp }}/tool-release
+            ${{ runner.temp }}/tool-screens
+          if-no-files-found: error
+          retention-days: 7

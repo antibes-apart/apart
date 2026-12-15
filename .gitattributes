@@ -3,3 +3,4 @@
 /.gitattributes export-ignore
 /_guides export-ignore
 /.github export-ignore
+/_tools export-ignore

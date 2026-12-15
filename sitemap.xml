@@ -12,6 +12,12 @@
       <loc>https://www.apartantibes.com/contact.html</loc>
       <priority>0.8</priority>
    </url>
+<!-- generated travel tools:start -->
+   <url><loc>https://www.apartantibes.com/fr/outils/budget-vacances.html</loc></url>
+   <url><loc>https://www.apartantibes.com/fr/outils/itineraire.html</loc></url>
+   <url><loc>https://www.apartantibes.com/tools/holiday-budget.html</loc></url>
+   <url><loc>https://www.apartantibes.com/tools/itinerary.html</loc></url>
+<!-- generated travel tools:end -->
 <!-- generated guides:start -->
    <url><loc>https://www.apartantibes.com/fr/guides/aeroport-nice-antibes-en-train.html</loc></url>
    <url><loc>https://www.apartantibes.com/fr/guides/antibes-sans-voiture.html</loc></url>
