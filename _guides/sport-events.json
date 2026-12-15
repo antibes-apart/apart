@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-15",
+  "expires_on": "2027-01-12",
+  "events": [
+    {
+      "id": "monte-carlo-masters",
+      "name": "Rolex Monte-Carlo Masters",
+      "dates": [
+        "2027-04-03",
+        "2027-04-11"
+      ],
+      "venue": "Monte-Carlo Country Club",
+      "official": "https://montecarlotennismasters.com/en/dates-and-tickets-2027/",
+      "access": "https://montecarlotennismasters.com/en/practical-information/travel-options/",
+      "locales": {
+        "en": {
+          "route": "/guides/monte-carlo-masters-from-antibes.html",
+          "title": "Rolex Monte-Carlo Masters: travel and stays from Antibes",
+          "description": "Plan your Rolex Monte-Carlo Masters stay from Antibes with event access and trip guidance.",
+          "intro": "For one day of tennis, pick your ticket first, then plan the train and the final leg to the Country Club. Check whether your train serves the tournament stop for your actual travel direction and date; do not assume it works both ways.",
+          "planning": "For more than one session, compare the cost in travel time of commuting from Antibes each day with staying closer. Check the tournament schedule again before selecting return trains."
+        },
+        "fr": {
+          "route": "/fr/guides/monte-carlo-masters-depuis-antibes.html",
+          "title": "Rolex Monte-Carlo Masters : accès et séjour depuis Antibes",
+          "description": "Préparez votre séjour pour Rolex Monte-Carlo Masters depuis Antibes avec des conseils d’accès et de trajet.",
+          "intro": "Pour une journée de tennis, choisissez d’abord votre billet, puis le train et le dernier trajet jusqu’au Country Club. Vérifiez la desserte de la halte du tournoi dans votre sens et pour votre date : ne supposez pas qu’elle fonctionne dans les deux sens.",
+          "planning": "Pour plusieurs sessions, comparez le temps des allers-retours quotidiens depuis Antibes avec un séjour plus proche. Revérifiez le programme avant de choisir vos trains retour."
+        }
+      }
+    },
+    {
+      "id": "monaco-grand-prix",
+      "name": "Grand Prix de Monaco F1",
+      "dates": [
+        "2027-06-03",
+        "2027-06-06"
+      ],
+      "venue": "Monaco",
+      "official": "https://acm.mc/epreuves/formula-1-grand-prix-de-monaco/evenement/presentation-de-lepreuve/",
+      "access": "https://acm.mc/epreuves/formula-1-grand-prix-de-monaco/infos-pratiques/venir-au-formula-1-grand-prix-de-monaco/",
+      "locales": {
+        "en": {
+          "route": "/guides/monaco-grand-prix-from-antibes.html",
+          "title": "Grand Prix de Monaco F1: travel and stays from Antibes",
+          "description": "Plan your Grand Prix de Monaco F1 stay from Antibes with event access and trip guidance.",
+          "intro": "Use your ticket’s grandstand and entrance to choose your station exit. Reserve time for the last leg and check current access restrictions before your travel day.",
+          "planning": "Decide whether you need one day or a multi-day stay around the sessions on your own ticket. Booking accommodation does not grant circuit entry; check the official return trains separately."
+        },
+        "fr": {
+          "route": "/fr/guides/monaco-grand-prix-depuis-antibes.html",
+          "title": "Grand Prix de Monaco F1 : accès et séjour depuis Antibes",
+          "description": "Préparez votre séjour pour Grand Prix de Monaco F1 depuis Antibes avec des conseils d’accès et de trajet.",
+          "intro": "Utilisez la tribune et l’entrée indiquées sur votre billet pour choisir la sortie de gare. Gardez une marge pour le dernier trajet et vérifiez les restrictions d’accès avant le départ.",
+          "planning": "Décidez si vous restez une journée ou plusieurs selon les sessions de votre billet. Un hébergement ne donne pas accès au circuit ; vérifiez séparément le train retour."
+        }
+      }
+    },
+    {
+      "id": "nice-cannes-marathon",
+      "name": "Marathon Nice–Cannes",
+      "dates": [
+        "2027-11-07",
+        "2027-11-07"
+      ],
+      "venue": "Nice → Cannes",
+      "official": "https://www.marathon06.com/2027/epreuves/marathon/",
+      "access": "https://www.marathon06.com/2027/infos/faq.htm",
+      "locales": {
+        "en": {
+          "route": "/guides/nice-cannes-marathon-from-antibes.html",
+          "title": "Marathon Nice–Cannes: travel and stays from Antibes",
+          "description": "Plan your Marathon Nice–Cannes stay from Antibes with event access and trip guidance.",
+          "intro": "Plan the Antibes–Nice morning leg separately from the Cannes–Antibes return: the full marathon starts in Nice and finishes in Cannes, not at the same station.",
+          "planning": "The 2027 organizer says a race bib is valid for train travel between Nice and Cannes on race day. Spectators should arrange their own tickets. Use the organizer’s final map for your meeting point, and allow time for race-day changes."
+        },
+        "fr": {
+          "route": "/fr/guides/nice-cannes-marathon-depuis-antibes.html",
+          "title": "Marathon Nice–Cannes : accès et séjour depuis Antibes",
+          "description": "Préparez votre séjour pour Marathon Nice–Cannes depuis Antibes avec des conseils d’accès et de trajet.",
+          "intro": "Planifiez séparément l’aller Antibes–Nice du matin et le retour Cannes–Antibes : le marathon complet part de Nice et se termine à Cannes, pas à la même gare.",
+          "planning": "Pour 2027, l’organisateur précise que le dossard vaut titre de train entre Nice et Cannes le jour de la course. Les spectateurs doivent prévoir leur propre billet. Choisissez un point de rendez-vous d’après le plan final et prévoyez une marge pour les modifications du jour."
+        }
+      }
+    }
+  ]
+}
