@@ -14,6 +14,7 @@ sys.path.insert(0, str(DATA))
 from pipeline import check, dump, parse_date, read_json, snapshot  # noqa: E402
 from pipeline import entity_id, https, load_sources  # noqa: E402
 from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
+import beach_stations  # noqa: E402
 from routes import read_routes, read_sources, render_routes, route_evidence_blockers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
@@ -206,10 +207,10 @@ def record_sources(fields):
             for fact in fields.values() for p in fact["provenance"] if p["source"] != "insee-cog"}
 
 
-def record_markup(fields, locale, facility_fields, *, shared_source=False, note=None):
+def record_markup(fields, locale, facility_fields, *, shared_source=False, note=None, level=3):
     t = COPY[locale]
     name = escape(fields["name.fr"]["value"])
-    lines = [f'<li><h3>{name}</h3>']
+    lines = [f'<li><h{level}>{name}</h{level}>']
     if note:
         lines.append(f'<p>{escape(note[locale])} <a href="{escape(note["source"])}">{t["source"]}</a></p>')
     if "address" in fields:
@@ -268,7 +269,7 @@ def comparison_content(family, groups, locale):
     return jump_nav, "".join(rendered_groups)
 
 
-def render(family, locale, groups, related, preview):
+def render(family, locale, groups, related, preview, detail=""):
     page = family["locales"][locale]
     t = COPY[locale]
     fmt = escape
@@ -316,7 +317,7 @@ main h1 {{ line-height: 1.2; text-wrap: balance; }}
 <p><a href="{href_for(family["parent"], locale)}">{t["about"]}</a> · <a lang="{other}" href="{family["locales"][other]["route"]}">{t["language"]}</a></p>
 <h1>{fmt(page["title"])}</h1>
 {label}
-<p>{fmt(page["intro"])}</p>
+<p>{fmt(page["intro"])}</p>{detail}
 {jump_nav}
 {content}
 <section>
@@ -396,12 +397,35 @@ def build(output, manifest, data, *, preview=False, release_requested=False):
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
         staging.mkdir()
-        write_site(staging, selected, preview)
+        details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
+        write_site(staging, selected, preview, details)
         staging.rename(output)
     return report
 
 
-def write_site(output, selected, preview):
+def station_details(manifest, selected, data, *, preview, release_requested):
+    config = manifest.get("beach_stations")
+    if not config or not (preview or (release_requested and config.get("index_release") is True)):
+        return {}
+    beach_stations.validate(config)
+    families = {family["id"]: (family["locales"], groups) for family, groups in selected}
+    target, comparator = config["target"], config["comparison"]
+    if target not in families:
+        return {}
+    comparisons, rows = families.get(comparator, ({}, {}))
+    matched = beach_stations.groups_for(config, data["as_of"], rows)
+    details = {}
+    for locale in LOCALES:
+        route = families[target][0][locale]["route"]
+        comparison = comparisons.get(locale, {}).get("route")
+        details[route] = "\n" + beach_stations.render(config, matched, locale, comparison, record_markup)
+        if preview and comparison:
+            entry = beach_stations.link(route + beach_stations.ANCHOR, config["locales"][locale]["heading"])
+            details[comparison] = f"\n<p>{entry}</p>"
+    return details
+
+
+def write_site(output, selected, preview, details):
     for name in base_files():
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -423,7 +447,7 @@ def write_site(output, selected, preview):
                        and (preview or family["template"] == "route-guide" or other["template"] == "comparison")]
             target = output / route.lstrip("/")
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(family, locale, groups, related, preview), encoding="utf-8")
+            target.write_text(render(family, locale, groups, related, preview, details.get(route, "")), encoding="utf-8")
             link = (locale, route, page["title"])
             parent_links[family["parent"]].append(link)
             if family["template"] == "route-guide" and family["parent"] != "/":
@@ -460,6 +484,7 @@ def site_manifest():
     check(routes["version"] == 1, "Unknown car-free route schema")
     manifest["families"].extend(routes["families"])
     manifest["route_sources"] = routes["sources"]
+    manifest["beach_stations"] = read_json(ROOT / "beach-stations.json")
     return manifest
 
 
