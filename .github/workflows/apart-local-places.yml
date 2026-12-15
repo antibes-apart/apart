@@ -1,0 +1,27 @@
+name: Apart Mission O preview checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/apart-local-places-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install openpyxl==3.1.5
+          python3 -B -m unittest discover -s _guides -v
+          python3 -B _guides/build.py --as-of 2026-12-15 --preview --place-candidate --output "$RUNNER_TEMP/local-places"
+          python3 -B _guides/build.py --as-of 2026-12-15 --preview --place-candidate --output "$RUNNER_TEMP/replay"
+          diff -rq "$RUNNER_TEMP/local-places" "$RUNNER_TEMP/replay"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-local-places-noindex
+          path: ${{ runner.temp }}/local-places
+          retention-days: 7
