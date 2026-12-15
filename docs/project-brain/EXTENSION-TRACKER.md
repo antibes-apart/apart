@@ -50,3 +50,12 @@ The owner approved the five EN/FR Christmas guide pairs. [PR #15](https://github
 Current evidence was reviewed on 15 December and is valid through 22 December. Each Pages build uses the Paris civil date. Fresh date cards display their source cutoff, and a later build uses evergreen planning and official links when dated claims expire, become stale or are withdrawn. Between builds the served pages retain the last static snapshot. Revalidate primary sources before extending the cutoff or introducing a new edition. [Source and build notes](https://github.com/antibes-apart/apart/blob/660034ddee00c97fc3a86aef1ea8e77efa805437/_guides/FESTIVE.md).
 
 [Mission I PR #16](https://github.com/antibes-apart/apart/pull/16) remains an open draft at `f17be2e7ba28d189975219e629a86113cf2a0900`. Its next release step is to rebase its own commits from the H preview onto the new main, retarget its base and retest its URL delta against the 25-entry production baseline. Mission J has not started.
+
+
+## 15 December 2026 · Direct execution while Codex was unavailable
+
+The ten Mission H Christmas pages now each returned HTTP 200 on the custom domain, and all ten appeared in the live 25-entry sitemap. That supersedes the earlier missing HTTP verification, not the Google indexing status. Existing follow-ups and the monitoring schedule are unchanged.
+
+[Mission J draft PR #17](https://github.com/antibes-apart/apart/pull/17), head `f0e6e0f11c5da509c04af72cdebab715a2e555ae`, independently branched from the deployed H commit. Steps 71–78 delivered a reusable guide template and five FR/EN pairs (MIPIM, Festival de Cannes, Cannes Lions, MIPCOM and Cannes Yachting Festival). MIPIM shows no numerical dates because its official organiser and the Palais disagree on the start date. Steps 79–80 are in preview and verification: 56 local checks passed across guides, tourism, tools and planner, including 5 new checks. Browser CI and public release are not confirmed. All 10 preview URLs are noindex and absent from the production sitemap. [Scope and next gates](https://github.com/antibes-apart/apart/blob/f0e6e0f11c5da509c04af72cdebab715a2e555ae/_guides/CANNES-EVENTS.md). No change to calculator, calendar or booking mechanism.
+
+Next: validate exact-head browser checks, reconcile any independent work on Mission J and progress the next distinct eligible candidate without duplicating this PR. Keep I and J previews separate.
