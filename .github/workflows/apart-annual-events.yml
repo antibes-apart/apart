@@ -46,7 +46,10 @@ jobs:
               --entrypoint jekyll "$image" build --safe --source /src \
               --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
             python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$RUNNER_TEMP/rendered-$label"
-            diff -rq --exclude=_checks "$RUNNER_TEMP/rendered-$label" "$RUNNER_TEMP/jekyll/$label"
+            if ! diff -rq --exclude=_checks "$RUNNER_TEMP/rendered-$label" "$RUNNER_TEMP/jekyll/$label"; then
+              diff -u "$RUNNER_TEMP/rendered-$label/guides/voiles-antibes-visit.html" "$RUNNER_TEMP/jekyll/$label/guides/voiles-antibes-visit.html" || true
+              exit 1
+            fi
           done
           python3 -B _guides/browser_annual.py "$RUNNER_TEMP/jekyll/fresh" --release
       - name: Save noindex preview
