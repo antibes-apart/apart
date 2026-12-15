@@ -4,8 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from xml.etree import ElementTree as XML
 
-import annual_events
 import build
+import annual_events
 
 
 def dt(text):
