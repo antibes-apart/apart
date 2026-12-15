@@ -95,3 +95,21 @@ Mission L exact-head `3aeba72ad41d49c276ed640c7adc7942965f4101` [CI 49647286243]
 ### Mission O initial cohort · 15 December 2026
 
 [Draft PR #23](https://github.com/antibes-apart/apart/pull/23) exact `17865aaea4566b24921f0fa60b442ca09dc57010`, six EN/FR noindex candidates; [exact CI 49653370624](https://github.com/antibes-apart/apart/actions/runs/49653370624) passed closure and stale evidence tests, release isolation and reproducible preview. Steps 121–126: source-scoped place renderer with both Monday museum closures, Picasso ticket/slot planning, Fort Carré public approach and park/monument distinction, and Cap coastal path partial western closure with the official order register and a shorter 22 December source review cutoff. No promise of end-to-end access, stroller suitability, rates, opening hours or route completion. Existing itinerary and Send Inquiry untouched. 127–128 remain withheld pending market seasonal rules and distinct rainy-day evidence. 129–130 require scoped release and measurements; no production alteration. Reconcile K/L, M, N and O release paths before opening more independent branches.
+
+### Combined M + N + O production candidate · 16 December 2026
+
+[Draft PR #24](https://github.com/antibes-apart/apart/pull/24) at `83aa159e483058abafa0549fba571f6d0b34db47`, based on live J `8b2d4bb275c237baab8370ad19db12c5fb4ee28c`. It pins the 18 EN/FR routes from the qualified #20, #22 and #23 preview pairs. The archive comparison verified 35 → 53 unique sitemap URLs and a public diff limited to the eighteen additions, About discovery and sitemap. The tested routes, official register and [integration instructions](https://github.com/antibes-apart/apart/blob/83aa159e483058abafa0549fba571f6d0b34db47/_guides/TRAVEL-GUIDES.md) are in the draft. No production rollout occurred.
+
+| Steps | Disposition |
+|---|---|
+| 101–108 | Three qualified month pairs retain the historical regional climate reference and use separately expiring local claims. January museum closure, April coast alternative and September shore planning each have a distinct decision. No future supervision date is carried forward. February and November remain queued. |
+| 111–118 | Three qualified day-trip pairs deepen Grasse, Biot and Saint-Paul de Vence. Sillages and Musées de Grasse supply the revised Grasse transfer and second visit. Route legs and attractions have independent fallback. Lérins and Èze remain queued. |
+| 121–128 | Three qualified place pairs clarify Picasso admission, Fort Carré monument versus park, and the Cap coastal path. The western closure is sourced to the municipal notice and order, with a shorter 22 December review window. The market and rainy-day candidates remain queued. |
+| 109, 119, 129 | Candidate validation complete locally. Scoped approval, any rebase, and exact release and custom-domain verification are pending. |
+| 110, 120, 130 | The M/N/O candidate counts and routes are recorded. Start separate 7/14/28-day measurement only after actual exposure. Earlier steps and checkpoint dates carry forward. |
+
+Local checks passed 62 automated tests and 144 browser journeys from About at 320/390/1280 px, including JavaScript-disabled review, fresh and stale journeys. Production Jekyll parity passed with the actual Paris build time and two fixture dates. The focused source-change test changed only the Biot pair. The candidate preserves the same inquiry entry point and sent no inquiry. Most evidence was reviewed on 16 December and is valid through 12 January, excluding the shorter coastal window. Pages selects fallback at build time, so the served snapshot retains its prior content until rebuilt.
+
+[PR #21](https://github.com/antibes-apart/apart/pull/21) is still a separate draft at `915bfdac2c8ce705e3493508e2e61eb6acd1c43b`. A local integration trial at that head verified 49 → 67 and fresh/stale and actual-clock Jekyll parity, plus 43 guide tests. The code rebased cleanly. Regenerate About and sitemap, then update the annual test’s fixed total-count expectation after any K/L merge. The release gate applies to the rebased exact head. No I routes were added.
+
+[CI run 49671762270](https://github.com/antibes-apart/apart/actions/runs/49671762270) passed on the exact candidate head. [Noindex review build](https://github.com/antibes-apart/apart/actions/runs/49671762270/artifacts/16941159823).
