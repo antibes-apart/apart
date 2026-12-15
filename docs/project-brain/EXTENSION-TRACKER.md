@@ -37,3 +37,16 @@ Release simulation and browser CI passed 48 unit checks and 40 browser journeys 
 55 unit checks and 40 browser journeys from About passed, including 10 no-JavaScript preview journeys. Coverage includes overlap and filter access, date cancellation and expiry, independently stale ticket and return sources, deterministic corrections and no enquiry submission. The linked route and ticket evidence was reviewed 15 December and expires 29 December. Physical paths, event-day schedules and public deployment were not verified. Before any release, refresh sources and resolve the stack according to the handover. Mission J remains next and was not started here.
 
 [Exact CI](https://github.com/antibes-apart/apart/actions/runs/49614083058) · [Noindex preview and screenshots](https://github.com/antibes-apart/apart/actions/runs/49614083058/artifacts/16914583206).
+
+## 15 December 2026 · H deployed to GitHub Pages
+
+The owner approved the five EN/FR Christmas guide pairs. [PR #15](https://github.com/antibes-apart/apart/pull/15) passed [exact-head CI](https://github.com/antibes-apart/apart/actions/runs/49616083617) at `55ee383295d6076b8682d86e12dd8b1911ab5edf` and was squash merged as `660034ddee00c97fc3a86aef1ea8e77efa805437`. The merge tree matches the tested head. [GitHub Pages run 49616574709](https://github.com/antibes-apart/apart/actions/runs/49616574709) succeeded with build `1468820271` and deployment `8577182296` at 19:35 Paris.
+
+| Step | Disposition |
+|---|---|
+| 59 | Deployed exactly [the ten approved canonical routes](https://github.com/antibes-apart/apart/blob/660034ddee00c97fc3a86aef1ea8e77efa805437/_guides/festive-release.json). The tested site contains 25 unique sitemap entries, up from 15. Only About and the sitemap changed among existing public files. CI passed 51 automated checks and 70 browser journeys from About, including bilingual no-JavaScript and 320/390/1280 px checks, Jekyll build parity, reciprocal alternates and the enquiry entry point without sending. |
+| 60 | The Pages deployment is the initial exposure checkpoint. Direct custom-domain HTTP, live sitemap and Google indexing remain unverified. The Cloud proxy denied the connection and the public web reader could not access the URLs. Review H separately at 7/14/28 days on 22 and 29 December and 12 January, while keeping steps 47–50 and the existing Search Console checkpoint. |
+
+Current evidence was reviewed on 15 December and is valid through 22 December. Each Pages build uses the Paris civil date. Fresh date cards display their source cutoff, and a later build uses evergreen planning and official links when dated claims expire, become stale or are withdrawn. Between builds the served pages retain the last static snapshot. Revalidate primary sources before extending the cutoff or introducing a new edition. [Source and build notes](https://github.com/antibes-apart/apart/blob/660034ddee00c97fc3a86aef1ea8e77efa805437/_guides/FESTIVE.md).
+
+[Mission I PR #16](https://github.com/antibes-apart/apart/pull/16) remains an open draft at `f17be2e7ba28d189975219e629a86113cf2a0900`. Its next release step is to rebase its own commits from the H preview onto the new main, retarget its base and retest its URL delta against the 25-entry production baseline. Mission J has not started.
