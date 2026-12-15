@@ -6,6 +6,8 @@ const controls = byId('controls');
 const status = byId('tool-status');
 const output = byId('output');
 const result = byId('result');
+const fallback = byId('tool-fallback');
+const jump = byId('customize-jump');
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -16,7 +18,8 @@ function element(tag, text) {
 function show(children) {
   output.replaceChildren(...children);
   result.hidden = false;
-  status.textContent = copy.ready;
+  status.textContent = '';
+  byId('result-title').focus();
 }
 
 function discardResult() {
@@ -33,6 +36,8 @@ function readyToPlan() {
   const starter = byId('starter');
   if (starter && evidenceCurrent(starter.dataset.reviewUntil, new Date())) return true;
   if (starter) starter.hidden = true;
+  if (fallback) fallback.hidden = true;
+  if (jump) jump.hidden = true;
   controls.hidden = true;
   discardResult();
   status.textContent = copy.unavailable;
@@ -44,6 +49,8 @@ function plan() {
   const date = byId('first-day');
   date.removeAttribute('aria-invalid');
   date.setAttribute('aria-describedby', 'date-help');
+  const errorMessage = byId('first-day-error');
+  errorMessage.hidden = true;
   let trip;
   try {
     if (!date.validity.valid) throw new RangeError('first-day');
@@ -52,9 +59,10 @@ function plan() {
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
     discardResult();
-    status.textContent = copy.date_error;
+    errorMessage.textContent = copy.date_error;
+    errorMessage.hidden = false;
     date.setAttribute('aria-invalid', 'true');
-    date.setAttribute('aria-describedby', 'date-help tool-status');
+    date.setAttribute('aria-describedby', 'date-help first-day-error');
     date.focus();
     return;
   }
@@ -119,6 +127,8 @@ if (version === 1 && controls && (tool === 'budget' || readyToPlan())) {
     if (field) field.disabled = false;
   }
   controls.hidden = false;
+  fallback.hidden = true;
+  if (jump) jump.hidden = false;
   byId('calculate').addEventListener('click', tool === 'plan' ? plan : estimate);
   byId('print').addEventListener('click', () => {
     if (tool !== 'plan' || readyToPlan()) window.print();
@@ -127,12 +137,17 @@ if (version === 1 && controls && (tool === 'budget' || readyToPlan())) {
     if (!event.target.matches('input, select')) return;
     event.target.removeAttribute('aria-invalid');
     const error = byId(event.target.id + '-error');
-    if (error) error.hidden = true;
+    if (error) {
+      error.hidden = true;
+      error.textContent = '';
+    }
+    if (event.target.id === 'first-day') event.target.setAttribute('aria-describedby', 'date-help');
     if (!result.hidden) {
       discardResult();
       status.textContent = copy.changed;
     }
   });
+  if (tool === 'plan') window.addEventListener('beforeprint', readyToPlan);
   // Browsers may restore form control values when revisiting a page; never persist our own.
   window.addEventListener('pageshow', event => {
     if (event.persisted) discardResult();

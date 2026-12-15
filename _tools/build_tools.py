@@ -56,27 +56,28 @@ def planner(t, locale, cards, expires):
         return f'<p role="status">{t["unavailable"]}</p>'
     markup = []
     for key in CARDS:
-        markup.append(render_route_card(cards[key], locale).replace("<li>", f'<li id="{key}">', 1))
+        markup.append(render_route_card(cards[key], locale).replace("<li>", f'<li id="{key}" tabindex="-1">', 1))
     starters = "".join(
         f'<li>{escape(label)} <a href="#{key}">{escape(cards[key].locales[locale]["title"])}</a></li>'
         for label, key in zip(t["starters"], CARDS)
     )
     return f"""
+<p id="customize-jump" hidden><a href="#controls">{t["customize"]}</a></p>
 <section id="starter" class="tool-sheet" data-review-until="{expires}">
 <h2>{t["starter"]}</h2>
 <ol>{starters}</ol>
 <p>{t["snapshot"]} <time datetime="{expires}">{expires}</time>. {t["confirm"]}</p>
 <ul class="route-library">{"".join(markup)}</ul>
 </section>
-<fieldset hidden id="controls">
+<fieldset hidden id="controls" tabindex="-1">
 <legend>{t["customize"]}</legend>
 {select(t["days"], "days", [(i, str(i)) for i in (1, 2, 3)])}
 {select(t["pace"], "pace", list(t["paces"].items()))}
 {select(t["party"], "party", list(t["parties"].items()))}
-<label>{t["date"]}<input id="first-day" aria-describedby="date-help" type="date" min="2000-01-01" max="2099-12-29"></label>
+<label>{t["date"]}<input id="first-day" aria-describedby="date-help" autocomplete="off" type="date" min="2000-01-01" max="2099-12-29"></label>
 <p id="date-help">{t["date_help"]}</p>
+<p id="first-day-error" class="field-error" hidden></p>
 <button id="calculate" type="button">{t["run_plan"]}</button>
-<button id="print" type="button">{t["print"]}</button>
 </fieldset>"""
 
 
@@ -91,7 +92,7 @@ def budget(t):
 <p id="budget-help">{t["budget_help"]}</p>
 <ul class="costs">{rows}</ul>
 <div hidden id="controls"><button id="calculate" type="button">{t["run_budget"]}</button>
-<button id="print" type="button">{t["print"]}</button></div>
+</div>
 </section>"""
 
 
@@ -101,6 +102,7 @@ def render(kind, locale, t, cards, pages, expires):
     sibling = "budget" if kind == "plan" else "plan"
     local = t[locale]
     options = planner(local, locale, cards, expires) if kind == "plan" else budget(local)
+    fallback = f'<p id="tool-fallback">{local[kind + "_fallback"]}</p>' if kind == "budget" or cards else ""
     config = json.dumps({"version": 1, "tool": kind, "locale": locale, "copy": local,
                          "costs": COSTS, "routes": list(cards)},
                         ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -108,25 +110,28 @@ def render(kind, locale, t, cards, pages, expires):
 <html lang="{locale}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
 <title>{local[kind]} | Apart Antibes</title>
 {styles}
 <link rel="stylesheet" href="/tools/holiday-tools.css">
 </head>
 <body class="with-contact-dock">
 <div class="contact-dock-page" tabindex="0" role="region" aria-label="{local["page"]}">
+<a class="tool-skip" href="#tool-content">{local["skip"]}</a>
 {navbar}
-<main class="container tool-main">
+<main class="container tool-main" id="tool-content" tabindex="-1">
 <p class="tool-nav"><a href="{href_for("/about.html", locale)}">{local["about"]}</a>
 <a href="{PATHS[locale][sibling]}">{local[sibling]}</a>
 <a href="{PATHS[other][kind]}" lang="{other}">{local["language"]}</a></p>
 <h1>{local[kind]}</h1>
-<p>{local[kind + "_intro"]}</p>
-<p>{local["privacy"]}</p>
-<noscript><p>{local[kind + "_fallback"]}</p></noscript>
+<p class="tool-intro">{local[kind + "_intro"]}</p>
+<p class="tool-privacy">{local["privacy"]}</p>
+{fallback}
 {options}
 <p id="tool-status" role="status"></p>
 <section class="tool-sheet result" id="result" aria-labelledby="result-title" hidden>
-<h2 id="result-title">{local["result"]}</h2><div id="output"></div>
+<h2 id="result-title" tabindex="-1">{local["result"]}</h2><div id="output"></div>
+<button id="print" type="button">{local["print"]}</button>
 </section>
 <section class="tool-links"><h2>{local["guides"]}</h2><ul>{guide_links(pages, locale)}</ul>
 <p>{cta}</p></section>

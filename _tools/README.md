@@ -9,16 +9,16 @@ Review only. The generator writes a disposable site outside the checkout. Its ho
 
 ## Input and output contract
 
-The version 1 page payload provides the tool ID, language, copy, approved route IDs and category IDs. A single browser module calls the pure model functions. DOM output uses localized text nodes and copies the already rendered route cards. There is no form submission, analytics, URL state, storage or itinerary/budget transfer to the enquiry form.
+The version 1 page payload provides the tool ID, language, copy, approved route IDs and category IDs. A single browser module calls the pure model functions. DOM output uses localized text nodes and copies the already rendered route cards. There is no form submission, analytics, URL state, storage or itinerary/budget transfer to the enquiry form. Tool navigation sends no referrer.
 
 | Tool | Inputs | Outputs |
 | --- | --- | --- |
 | Itinerary | One to three full outing days, local or varied pace, general/family preference, optional first full outing date | Numbered days, optional civil dates, route IDs or a free day, and checks for breaks, families, operators and facilities |
 | Budget | EUR amounts per party and stay, by accommodation, transport, activities, meals and extras. Decimal comma or point is accepted. Blank means unknown and explicit zero means no cost. | Per-category values in integer cents, known subtotal when at least one cost is known, full total only when every value is known, or field errors |
 
-Dates use Antibes civil days. The model adds calendar days using UTC arithmetic to avoid DST shifts. Dates do not drive fares, opening hours, timetable lookup, check-in or availability. The print layouts hide contact controls and preference fields. The planner accepts no personal fields. The budget printout can include only the costs entered for the calculation. Visitors can use their browser's print-to-PDF option to share their selected output.
+Dates use Antibes civil days. The model adds calendar days using UTC arithmetic to avoid DST shifts. Dates do not drive fares, opening hours, timetable lookup, check-in or availability. The print layouts keep the itinerary or budget result and omit contact controls and preference fields. The itinerary rechecks source freshness when printing. The planner accepts no personal fields. The budget printout can include only the costs entered for the calculation. Visitors can use their browser's print-to-PDF option to share their selected output.
 
-The dated, pre-rendered starter plans and printable budget worksheet remain usable with JavaScript disabled. Date-labelled custom itineraries and calculations require JavaScript. An old offline snapshot without scripting still shows its evidence review date and source-check guidance.
+The dated, pre-rendered starter plans and printable budget worksheet remain usable with JavaScript disabled or when the enhancement script fails to load. Date-labelled custom itineraries and calculations require JavaScript. An old offline snapshot without scripting still shows its evidence review date and source-check guidance.
 
 ## Evidence and rebuilds
 
@@ -40,3 +40,11 @@ python3 -m http.server --bind 127.0.0.1 --directory "$apart_tools/site" 3000
 ```
 
 Open `/` or `/about.html` and choose a tool under Travel tools. CI saves the static preview and screenshots as a review artifact. The browser suite allows same-origin GETs only and enters both languages via site navigation at 320, 390 and 1280 pixels. It checks keyboard enquiry navigation, JavaScript-disabled fallbacks, print rendering, query isolation and expired-source handling. CI also compares the public export and regenerated release against production main `7543d758f40185270dc8cfc9bc5f9ec9381ad316`.
+
+## Release-readiness evidence
+
+The skip link, planner shortcut and result heading provide direct keyboard navigation. Chromium exposes localized form labels and error descriptions in its accessibility tree. Invalid input returns focus to the field, while recalculation moves focus to the result heading. A persistent polite status reports invalidated results and stale route data. This covers observed browser accessibility behaviour. VoiceOver, NVDA and TalkBack speech output still require a manual device check.
+
+The browser suite verifies the same routes with and without JavaScript, samples tagged PDFs, and checks cold loads at 400 kbps down with 400 ms latency. It caps the tool load at 48 KiB of uncompressed same-origin response bodies and verifies the worksheet and starter fallback when the French enhancement script is blocked. This is an emulation, so the measurements do not describe production or real mobile networks.
+
+The review ZIP includes four example PDFs with synthetic inputs. Visitors' output stays in their browser. Use browser print-to-PDF for intentional sharing. The tools do not add a share URL, automatic clipboard write or external sharing service.
