@@ -23,6 +23,10 @@ On completion verify exact commit, tests, preview, scope and rollback; update th
 | F. Production expansion | 41–46 | DEPLOYED + REVIEW — [PR #14](https://github.com/antibes-apart/apart/pull/14) | Steps 41–43 deployed. Step 44 read-only review prepared, step 45 closed with no proposal to expand, step 46 synthetic trial verified. Direct public-domain verification and the existing Search Console read remain pending. |
 | G. Continuous optimization | 47–50 | TODO | Project-only monitoring and repeatable roadmap decisions without recurring manual exports |
 
+## Owner-approved extension, steps 51–150
+
+The [execution extension](Apart-Antibes-Execution-51-150.md) and its [50-candidate manifest](Apart-Antibes-50-Page-Candidates.csv) supplement this plan. The [append-only extension tracker](EXTENSION-TRACKER.md) records implementation and release outcomes. Existing steps 1–50 and the Search Console checkpoint remain in effect. Candidate rows and provisional source references require validation before use. Publication requires the existing scoped approval.
+
 ## A — Booking enquiry launch candidate
 
 01. Pin the exact repo and production host; inventory existing deploy mechanism, 3 sitemap routes and contact paths. Record known Search Console findings without repeating broad audit.
