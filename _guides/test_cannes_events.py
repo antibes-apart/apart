@@ -44,17 +44,62 @@ class CannesPreviewTests(unittest.TestCase):
             self.assertEqual(len(routes), 10)
             self.assertEqual(len(set(routes)), 10)
 
-    def test_release_prohibits_candidate_flag_and_keeps_all_routes_out(self):
+    def test_release_scoped_fresh_and_expired(self):
+        data = self.manifest["cannes"]
+        routes = {p["route"] for e in data["events"] for p in e["locales"].values()}
+        from xml.etree import ElementTree as XML
+        def sitemap(directory):
+            return {n.text for n in XML.parse(directory / "sitemap.xml").findall(".//{*}loc")}
         with TemporaryDirectory() as work:
-            output = Path(work) / "release"
+            root = Path(work)
             with self.assertRaisesRegex(ValueError, "preview-only"):
-                build.build(output, self.manifest, self.snapshot, release_requested=True, cannes_candidate=True)
-            self.assertFalse(output.exists())
-            build.build(output, self.manifest, self.snapshot, release_requested=True)
-            for event in self.manifest["cannes"]["events"]:
-                for page in event["locales"].values():
-                    self.assertFalse((output / page["route"][1:]).exists())
-                    self.assertNotIn(page["route"], (output / "sitemap.xml").read_text())
+                build.build(root / "bad", self.manifest, self.snapshot,
+                            release_requested=True, cannes_candidate=True)
+            unapproved = copy.deepcopy(self.manifest)
+            unapproved.pop("cannes_release")
+            build.build(root / "base", unapproved, self.snapshot, release_requested=True)
+            for name, date, pages_source in (("source", "2026-12-15", True),
+                                             ("fresh", "2026-12-15", False),
+                                             ("stale", "2026-12-30", False),
+                                             ("future-review", "2026-12-14", False)):
+                output = root / name
+                report = build.build(output, self.manifest, build.eligible_data(dt(date)),
+                                     release_requested=True, render_pages=not pages_source)
+                self.assertEqual(len(sitemap(output)), 35)
+                self.assertEqual(sitemap(output) - sitemap(root / "base"),
+                                 {build.ORIGIN + p for p in routes})
+                for event in data["events"]:
+                    self.assertTrue(report[event["id"]]["release_approved"])
+                    for lang, page in event["locales"].items():
+                        p = page["route"]
+                        html = (output / p[1:]).read_text()
+                        self.assertIn(f'rel="canonical" href="{build.ORIGIN}{p}"', html)
+                        for other, alt in event["locales"].items():
+                            self.assertIn(f'hreflang="{other}" href="{build.ORIGIN}{alt["route"]}"', html)
+                        self.assertNotIn("noindex", html)
+                        self.assertIn('data-enquiry-surface="guide"', html)
+                        self.assertIn('/contact.html', html)
+                        if event["id"] == "mipim" or name in {"stale", "future-review"}:
+                            self.assertNotIn("<time", html)
+                        elif not pages_source:
+                            self.assertIn("<time", html)
+                        if pages_source:
+                            self.assertIn("site.time", html)
+                            self.assertIn("cannes_day <= 20261229", html)
+                if name == "source":
+                    for p in (root / "base").rglob("*"):
+                        if p.is_file() and p.name not in {"about.html", "sitemap.xml"}:
+                            self.assertEqual(p.read_bytes(), (output / p.relative_to(root / "base")).read_bytes())
+
+    def test_release_rejects_unpinned_route_or_mipim_date(self):
+        invalid = copy.deepcopy(self.manifest)
+        invalid["cannes_release"]["routes"]["film"]["fr"] = "/wrong.html"
+        with self.assertRaisesRegex(ValueError, "pin the exact cohort"):
+            cannes_events.select(invalid["cannes"], dt("2026-12-15"), approval=invalid["cannes_release"])
+        invalid = copy.deepcopy(self.manifest)
+        invalid["cannes"]["events"][0]["dates"] = ["2027-03-15", "2027-03-16"]
+        with self.assertRaisesRegex(ValueError, "date-free"):
+            cannes_events.select(invalid["cannes"], dt("2026-12-15"), approval=invalid["cannes_release"])
 
     def test_source_disagreement_omits_mipim_date(self):
         pages, report = cannes_events.select(self.manifest["cannes"], dt("2026-12-15"))

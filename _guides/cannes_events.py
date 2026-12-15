@@ -1,5 +1,6 @@
 """Source-reviewed bilingual Cannes event travel previews (Mission J)."""
 from html import escape
+from datetime import timedelta
 from urllib.parse import urlsplit
 
 from pipeline import check, parse_date
@@ -41,11 +42,20 @@ def date_label(day, locale):
     return f'<time datetime="{day.isoformat()}">{label}</time>'
 
 
-def select(raw, as_of):
+def select(raw, as_of, *, approval=None, pages_source=False):
     check(raw["version"] == 1, "Unknown Cannes evidence schema")
     reviewed, expires = (parse_date(raw[key]) for key in ("reviewed_on", "expires_on"))
     check(0 <= (expires - reviewed).days <= 30, "Invalid Cannes source review window")
     fresh = reviewed <= as_of <= expires
+    check(not pages_source or approval is not None, "Pages source needs Cannes release approval")
+    if approval is not None:
+        approved_routes = {e["id"]: {lang: page["route"] for lang, page in e["locales"].items()}
+                           for e in raw["events"]}
+        check(approval == {"version": 1, "routes": approved_routes}
+              and set(approved_routes) == {"mipim", "film", "lions", "mipcom", "yacht"},
+              "Cannes release approval must pin the exact cohort")
+        check(next(e for e in raw["events"] if e["id"] == "mipim")["dates"] is None,
+              "MIPIM must remain date-free")
     sources = raw["sources"]
     for key, (name, url) in sources.items():
         parsed = urlsplit(url)
@@ -71,28 +81,41 @@ def select(raw, as_of):
         for locale, page in event["locales"].items():
             check(page["access"].strip(), f"Missing {locale} access guidance: {key}")
             t = COPY[locale]
-            if state == "confirmed":
-                schedule = f'{t["dates"]}: {date_label(start, locale)} – {date_label(end, locale)}.'
-            else:
-                schedule = t[state]
             official = link(sources[event["source"]][1], t["official"])
             extra = " · ".join(link(sources[k][1], sources[k][0]) for k in event["extra"])
             if extra:
                 official += " · " + extra
             rail = " · ".join(link(sources[k][1], t[k]) for k in ("out", "back"))
             rail += " · " + link(t["guide"], t["compare"])
-            venue = "" if state == "stale" else f'{escape(event["venue"])}. '
-            access = t["stale"] if state == "stale" else escape(page["access"])
-            body[locale] = (
-                f'<section><h2>{t["venue"]}</h2><p>{venue}{schedule}</p>'
-                f'<p>{official}</p></section>'
-                f'<section><h2>{t["access"]}</h2><p>{access}</p></section>'
-                f'<section><h2>{t["travel"]}</h2><p>{t["rail"]}</p><p>{rail}</p></section>'
-            )
+
+            def edition_html(day):
+                active = reviewed <= day <= expires and (bounds is None or day <= end)
+                if active and bounds is not None:
+                    schedule = f'{t["dates"]}: {date_label(start, locale)} – {date_label(end, locale)}.'
+                else:
+                    schedule = t["unconfirmed"] if active else t["stale"]
+                venue = f'{escape(event["venue"])}. ' if active else ""
+                access = escape(page["access"]) if active else t["stale"]
+                return (f'<section><h2>{t["venue"]}</h2><p>{venue}{schedule}</p>'
+                        f'<p>{official}</p></section>'
+                        f'<section><h2>{t["access"]}</h2><p>{access}</p></section>')
+
+            if pages_source:
+                deadline = expires if bounds is None else min(expires, end)
+                active = edition_html(reviewed)
+                stale = edition_html(expires + timedelta(days=1))
+                if active == stale:
+                    edition = stale
+                else:
+                    edition = (f"{{% if cannes_day >= {reviewed:%Y%m%d} and cannes_day <= {deadline:%Y%m%d} %}}"
+                               + active + "{% else %}" + stale + "{% endif %}")
+            else:
+                edition = edition_html(as_of)
+            body[locale] = edition + f'<section><h2>{t["travel"]}</h2><p>{t["rail"]}</p><p>{rail}</p></section>'
         family = {"id": key, "intent": f"{key}-stay-from-antibes", "template": "festive",
                   "parent": "/about.html", "locales": event["locales"],
-                  "approval": {"content_reviewed": False, "index_release": False}}
+                  "approval": {"content_reviewed": approval is not None, "index_release": approval is not None}}
         selected.append((family, body))
-        report[key] = {"edition_state": state, "emitted": True, "release_approved": False,
+        report[key] = {"edition_state": state, "emitted": True, "release_approved": approval is not None,
                        "evidence_reviewed": reviewed.isoformat(), "evidence_expires": expires.isoformat()}
     return selected, report

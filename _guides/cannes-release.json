@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "routes": {
+    "mipim": {
+      "en": "/guides/mipim-cannes-from-antibes.html",
+      "fr": "/fr/guides/mipim-cannes-depuis-antibes.html"
+    },
+    "film": {
+      "en": "/guides/cannes-film-festival-from-antibes.html",
+      "fr": "/fr/guides/festival-cannes-depuis-antibes.html"
+    },
+    "lions": {
+      "en": "/guides/cannes-lions-from-antibes.html",
+      "fr": "/fr/guides/cannes-lions-depuis-antibes.html"
+    },
+    "mipcom": {
+      "en": "/guides/mipcom-cannes-from-antibes.html",
+      "fr": "/fr/guides/mipcom-cannes-depuis-antibes.html"
+    },
+    "yacht": {
+      "en": "/guides/cannes-yachting-festival-from-antibes.html",
+      "fr": "/fr/guides/cannes-yachting-festival-depuis-antibes.html"
+    }
+  }
+}

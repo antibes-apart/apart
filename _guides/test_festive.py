@@ -34,6 +34,7 @@ class FestiveTests(unittest.TestCase):
         baseline = self.root / "ordinary"
         unapproved = deepcopy(self.manifest)
         unapproved.pop("festive_release")
+        unapproved.pop("cannes_release", None)
         build(baseline, unapproved, eligible_data(AS_OF), release_requested=True)
         old, new = tree(baseline), tree(candidate)
         self.assertEqual(set(new) - set(old), self.routes)

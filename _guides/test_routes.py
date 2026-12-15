@@ -89,7 +89,9 @@ class CarFreeTests(unittest.TestCase):
         urls = [node.text for node in sitemap.findall(".//{*}loc")]
         festive = {ORIGIN + path for pair in self.manifest["festive_release"]["routes"].values()
                    for path in pair.values()}
-        self.assertCountEqual(urls, existing | beaches | festive | {ORIGIN + route for route in new_routes})
+        cannes = {ORIGIN + path for pair in self.manifest["cannes_release"]["routes"].values()
+                  for path in pair.values()}
+        self.assertCountEqual(urls, existing | beaches | festive | cannes | {ORIGIN + route for route in new_routes})
         self.assertEqual(len(new_routes), 6)
 
     def test_release_requires_both_approvals_and_current_evidence(self):

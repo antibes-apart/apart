@@ -21,6 +21,7 @@ def main():
     worker = Thread(target=server.serve_forever, daemon=True)
     worker.start()
     base = f"http://127.0.0.1:{server.server_port}"
+    release = "--release" in sys.argv[2:]
     count = 0
     try:
         with sync_playwright() as pw:
@@ -34,7 +35,11 @@ def main():
                         assert page.url == base + info["route"]
                         assert page.locator("html").get_attribute("lang") == locale
                         assert page.locator("main h1").inner_text() == info["title"]
-                        assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
+                        if release:
+                            assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://www.apartantibes.com" + info["route"]
+                            assert not page.locator('meta[name="robots"][content*="noindex"]').count()
+                        else:
+                            assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
                         assert page.locator(".contact-dock").is_visible()
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                         assert "contact.html" in page.locator("main .enquiry-cta a").get_attribute("href")
