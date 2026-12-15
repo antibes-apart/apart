@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "station": "06088001",
+  "period": [
+    1991,
+    2020
+  ],
+  "license": "lov2",
+  "complete_years": 30,
+  "months": [
+    {
+      "month": 1,
+      "temp": 9.5,
+      "rain": 73.5,
+      "source": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-january.html",
+          "title": "Antibes in January",
+          "description": "Plan an Antibes stay in january with month-specific activities and historical climate context.",
+          "intro": "Build a short old-town stay around an indoor visit, with an outdoor harbour walk as an option rather than the anchor.",
+          "planning": "The Musée Picasso lists a 1 January closure and separate morning and afternoon opening periods in winter. Check your exact day before using it as a holiday-week backup."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-janvier.html",
+          "title": "Antibes en janvier",
+          "description": "Préparez un séjour à Antibes en janvier, selon les activités du mois et le climat historique.",
+          "intro": "Prévoyez d’abord une visite au sec dans le Vieil Antibes, puis ajoutez une balade au port si les conditions s’y prêtent.",
+          "planning": "Le Musée Picasso indique une fermeture le 1er janvier et des plages de visite distinctes le matin et l’après-midi en hiver. Vérifiez le jour choisi avant de prévoir cette solution de repli."
+        }
+      }
+    },
+    {
+      "month": 4,
+      "temp": 14.1,
+      "rain": 68.8,
+      "source": "https://www.antibes-juanlespins.com/information/actualites/securisation-dune-partie-du-sentier-du-littoral-1",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-april.html",
+          "title": "Antibes in April",
+          "description": "Plan an Antibes stay in april with month-specific activities and historical climate context.",
+          "intro": "Choose between a shorter walk and a longer coastal outing. Check the municipal access map before treating the Cap d’Antibes path as a continuous route.",
+          "planning": "Have an old-town alternative if the coastal path is partly closed. April air-temperature averages do not tell you whether swimming is suitable."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-avril.html",
+          "title": "Antibes en avril",
+          "description": "Préparez un séjour à Antibes en avril, selon les activités du mois et le climat historique.",
+          "intro": "Choisissez entre promenade courte et sortie plus longue sur le littoral. Vérifiez le plan municipal avant de considérer le sentier du Cap d’Antibes comme un parcours continu.",
+          "planning": "Gardez une solution dans le Vieil Antibes si le sentier est partiellement fermé. Les moyennes de température de l’air en avril ne disent pas si la baignade est adaptée."
+        }
+      }
+    },
+    {
+      "month": 9,
+      "temp": 21.2,
+      "rain": 81,
+      "source": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-de-la-salis",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-september.html",
+          "title": "Antibes in September",
+          "description": "Plan an Antibes stay in september with month-specific activities and historical climate context.",
+          "intro": "Plan shore days differently for the first and second half of September. A waterfront walk can be worthwhile even if bathing services change.",
+          "planning": "Check the lifeguard period for the specific beach; La Salis lists daily coverage only through mid-September. Water-quality monitoring is not the same as lifeguard coverage. Keep an alternative for unsettled weather."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-septembre.html",
+          "title": "Antibes en septembre",
+          "description": "Préparez un séjour à Antibes en septembre, selon les activités du mois et le climat historique.",
+          "intro": "Distinguez début et fin septembre pour vos journées au bord de l’eau. La promenade reste une option même si les services de baignade changent.",
+          "planning": "Vérifiez la surveillance de la plage choisie : à la Salis, la fiche indique une présence quotidienne jusqu’à la mi-septembre. Le suivi de la qualité de l’eau ne garantit pas la présence de sauveteurs. Prévoyez une alternative si la météo change."
+        }
+      }
+    }
+  ]
+}
