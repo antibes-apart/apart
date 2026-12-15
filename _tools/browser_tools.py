@@ -1,13 +1,15 @@
 """Open the review tools from the homepage or About using a GET-only browser."""
 import argparse
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from build_tools import PATHS
+from build_tools import ORIGIN, PATHS
 from browser_checks import serve
 
 RUN_DATE = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
@@ -29,7 +31,32 @@ def ax_node(cdp, selector):
     return cdp.send("Accessibility.getPartialAXTree", {"nodeId": node, "fetchRelatives": False})["nodes"][0]
 
 
-def journey(browser, origin, kind, locale, width, js, screenshots):
+def metadata(page, kind, locale, release):
+    if release:
+        expect(page.locator('meta[name="robots"][content*="noindex"]')).to_have_count(0)
+        expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", ORIGIN + PATHS[locale][kind])
+        expect(page.locator('link[rel="alternate"][hreflang]')).to_have_count(2)
+        for lang in PATHS:
+            expect(page.locator(f'link[rel="alternate"][hreflang="{lang}"]')).to_have_attribute(
+                "href", ORIGIN + PATHS[lang][kind])
+    else:
+        expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
+        expect(page.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
+
+
+def check_tool_requests(origin, urls):
+    allowed_paths = {entry for routes in PATHS.values() for entry in routes.values()} | {
+        "/tools/holiday-tools.js", "/tools/holiday-tools.css", "/tools/model.js",
+        "/images/facebook.png", "/images/whatsapp.png", "/styles/menu.css", "/styles/style.css",
+        "/styles/contact-shortcuts.css", "/favicon.ico", "/images/favicon.png"
+    }
+    for url in urls:
+        path = urlsplit(url).path
+        assert url.startswith(origin + "/"), url
+        assert path in allowed_paths or re.fullmatch(r"/scripts/menu\.[a-f0-9]+\.js", path), path
+
+
+def journey(browser, origin, kind, locale, width, js, screenshots, release):
     with browser.new_context(viewport={"width": width, "height": 760}, java_script_enabled=js,
                              is_mobile=width < 500, has_touch=width < 500, service_workers="block",
                              timezone_id="America/Los_Angeles") as context:
@@ -50,11 +77,17 @@ def journey(browser, origin, kind, locale, width, js, screenshots):
         assert page.goto(origin + start).status == 200
         path = PATHS[locale][kind]
         link = page.get_by_role("navigation", name="Travel tools").locator(f'a[href="{path}"]')
-        link.press("Enter")
+        with page.expect_navigation(wait_until="load") as navigation:
+            link.press("Enter")
+        response = navigation.value
+        assert response is not None and response.status == 200
+        if release:
+            assert "noindex" not in response.headers.get("x-robots-tag", "").lower()
         page.wait_for_url(origin + path)
         expect(page.locator("html")).to_have_attribute("lang", locale)
-        expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
-        expect(page.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
+        metadata(page, kind, locale, release)
+        check_tool_requests(origin, page.evaluate("performance.getEntriesByType('resource').map(entry => entry.name)"))
+        navigation_requests = len(requests)
         expect(page.get_by_role("heading", level=1)).to_have_count(1)
         assert page.locator(".contact-dock-page").evaluate("el => el.scrollWidth <= el.clientWidth")
         keyboard = page.keyboard
@@ -154,6 +187,7 @@ def journey(browser, origin, kind, locale, width, js, screenshots):
         expect(page.locator("html")).to_have_attribute("lang", opposite)
         page.go_back()
         page.wait_for_url(re.compile(re.escape(origin + path) + r"(?:#controls)?$"))
+        check_tool_requests(origin, (request.url for request in requests[navigation_requests:]))
         enquiry = "/contact.html" + ("?lang=fr" if locale == "fr" else "") + "#enquiry"
         cta = page.locator(".tool-links").locator(f'a[href="{enquiry}"]')
         key_click(page, cta)
@@ -171,7 +205,7 @@ def journey(browser, origin, kind, locale, width, js, screenshots):
         assert "referer" not in contact.all_headers()
 
 
-def stale_and_query(browser, origin):
+def stale_and_query(browser, origin, release):
     page = browser.new_page()
     page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/")
                and route.request.method == "GET" else route.abort())
@@ -189,7 +223,7 @@ def stale_and_query(browser, origin):
     expect(page.locator("#tool-status")).to_contain_text("evidence refresh")
     page.goto(origin + PATHS["en"]["budget"] + "?lodging=175")
     expect(page.locator("#lodging")).to_have_value("")
-    expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
+    metadata(page, "budget", "en", release)
     page.close()
 
 
@@ -235,23 +269,31 @@ def constrained_network(browser, origin, site):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("preview", type=Path)
+    parser.add_argument("site", type=Path, nargs="?")
+    parser.add_argument("--release", action="store_true")
+    parser.add_argument("--live", action="store_true")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
+    if bool(args.site) == args.live:
+        parser.error("Supply a directory or --live")
+    release = args.release or args.live
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as play, serve(args.preview) as origin:
+    with sync_playwright() as play, (nullcontext(ORIGIN) if args.live else serve(args.site)) as origin:
         browser = play.chromium.launch(executable_path=shutil.which("chromium"))
         for kind in ("plan", "budget"):
             for locale in ("en", "fr"):
                 for width in (320, 390, 1280):
                     for js in (True, False):
-                        journey(browser, origin, kind, locale, width, js, args.screenshots)
-        stale_and_query(browser, origin)
-        constrained_network(browser, origin, args.preview)
+                        journey(browser, origin, kind, locale, width, js, args.screenshots, release)
+        stale_and_query(browser, origin, release)
+        if args.site:
+            constrained_network(browser, origin, args.site)
         browser.close()
     print("24 keyboard and browser journeys passed, with accessibility-tree and tagged print checks.")
-    print("Expired-source, query isolation, four constrained loads and module-loss fallback checks passed.")
+    print("Expired-source and query isolation checks passed.")
+    if args.site:
+        print("Four constrained loads and module-loss fallback checks passed.")
 
 
 if __name__ == "__main__":

@@ -343,6 +343,9 @@ def base_files():
     for folder, suffixes in (("images", {".png", ".jpg"}), ("styles", {".css"}), ("scripts", {".js"})):
         names.extend(p.relative_to(SITE).as_posix() for p in sorted((SITE / folder).iterdir())
                      if p.is_file() and p.suffix in suffixes)
+    for folder in ("tools", "fr/outils"):
+        names.extend(path.relative_to(SITE).as_posix() for path in sorted((SITE / folder).glob("*"))
+                     if path.is_file() and path.suffix in {".html", ".js", ".css"})
     return names
 
 
@@ -401,7 +404,7 @@ def build(output, manifest, data, *, preview=False, release_requested=False):
 def write_site(output, selected, preview):
     for name in base_files():
         path = output / name
-        path.parent.mkdir(exist_ok=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(baseline_content(name))
     if preview:
         for name in ("index.html", "about.html", "contact.html"):

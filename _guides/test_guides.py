@@ -92,8 +92,8 @@ class GuidesTests(unittest.TestCase):
         alias = (target / "guides/antibes-beach-comparison.html").read_text()
         self.assertIn(f'canonical" href="{ORIGIN}/{EN}"', alias)
         sitemap = XML.parse(target / "sitemap.xml")
-        self.assertEqual({n.text for n in sitemap.findall(".//{*}loc")},
-                         {ORIGIN + "/" + name for name in ("", "about.html", "contact.html", EN, FR)})
+        existing = {n.text for n in XML.fromstring(baseline_content("sitemap.xml")).findall(".//{*}loc")}
+        self.assertEqual({n.text for n in sitemap.findall(".//{*}loc")}, existing | {ORIGIN + "/" + EN, ORIGIN + "/" + FR})
         self.assertIn(f'href="/{EN}"', (target / "about.html").read_text())
 
     def test_checked_in_release_is_reproducible_with_the_garoupe_note(self):

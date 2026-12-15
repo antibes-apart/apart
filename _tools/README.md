@@ -1,6 +1,6 @@
 # Apart Antibes trip-planning tools
 
-Review only. The generator writes a disposable site outside the checkout. Its homepage and About include four tool links. No tool path or asset is in the published tree, Git archive or sitemap. The preview uses the same localized enquiry links as the guide pages.
+The generator writes a site outside the checkout. Home and About link to the four localized tools. The default build keeps these pages noindex. The owner-approved release build emits self-canonicals, reciprocal FR/EN alternates and four sitemap entries. Production uses checked-in static files and the existing GitHub Pages workflow. The tools use the same localized enquiry links as the guide pages.
 
 | Tool | English | French |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The dated, pre-rendered starter plans and printable budget worksheet remain usab
 
 ## Evidence and rebuilds
 
-The selected stops reference existing IDs in `_guides/car-free.json`. The builder uses the guide renderer's typed validation, eligible tourism projection, dated operator evidence and shared route card. It copies the published guides byte-for-byte so updates in a preview cannot overwrite live advice. The preview reads only committed snapshots and performs no network fetches. A builder run fails closed for itinerary content when any chosen stop is ineligible, missing or stale. The enhanced planner also drops expired starter content at runtime using the Europe/Paris day. Re-review operator statements and eligible records before regenerating a preview outside the 120-day evidence window.
+The selected stops reference existing IDs in `_guides/car-free.json`. The builder uses the guide renderer's typed validation, eligible tourism projection, dated operator evidence and shared route card. It copies the published guides byte-for-byte so updates in a preview cannot overwrite live advice. The build reads only committed snapshots and performs no network fetches. A release build requires current starter evidence. A builder run fails closed for itinerary content when any chosen stop is ineligible, missing or stale. The enhanced planner also drops expired starter content at runtime using the Europe/Paris day. Re-review operator statements and eligible records before regenerating a preview outside the 120-day evidence window.
 
 There are no lodging tariffs or published cost ranges in the verified route catalogue. The calculator starts with blank costs and estimates neither prices nor dates. Unknown categories remain unknown. Genuine future tariffs would need currency, scope, applicability, source and review dates before use.
 
@@ -32,14 +32,14 @@ From the checkout with Python, Node, Playwright and Chromium available:
 
 ```sh
 apart_tools=$(mktemp -d)
-python3 -B _tools/build_tools.py --as-of 2026-12-14 --output "$apart_tools/site"
+python3 -B _tools/build_tools.py --as-of 2026-12-15 --output "$apart_tools/site"
 python3 -B -m unittest discover -s _tools -v
 TZ=Pacific/Honolulu node --test _tools/test_model.mjs
 python3 -B _tools/browser_tools.py "$apart_tools/site" --screenshots "$apart_tools/screens"
 python3 -m http.server --bind 127.0.0.1 --directory "$apart_tools/site" 3000
 ```
 
-Open `/` or `/about.html` and choose a tool under Travel tools. CI saves the static preview and screenshots as a review artifact. The browser suite allows same-origin GETs only and enters both languages via site navigation at 320, 390 and 1280 pixels. It checks keyboard enquiry navigation, JavaScript-disabled fallbacks, print rendering, query isolation and expired-source handling. CI also compares the public export and regenerated release against production main `7543d758f40185270dc8cfc9bc5f9ec9381ad316`.
+Open `/` or `/about.html` and choose a tool under Travel tools. CI saves the static release candidate, screenshots and tagged sample PDFs as a review artifact. The browser suite allows same-origin GETs only and enters both languages via site navigation at 320, 390 and 1280 pixels. It checks keyboard enquiry navigation, JavaScript-disabled fallbacks, print rendering, query isolation and expired-source handling. CI verifies that the approved release adds four pages and three assets, with generated discovery and sitemap blocks as the only changes to existing public files. The regenerated tools and guides must each reproduce the checked-in release. To recreate that output, add `--release` to the build command. To test a reachable custom domain with read-only requests, run `python3 -B _tools/browser_tools.py --live`.
 
 ## Release-readiness evidence
 

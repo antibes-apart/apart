@@ -2,11 +2,12 @@ from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree as XML
 from unittest.mock import patch
 
-from build_tools import PATHS, SITE, build, site_manifest
+from build_tools import ORIGIN, PATHS, SITE, build, site_manifest, strip_tools_block
 
-AS_OF = date(2026, 12, 14)
+AS_OF = date(2026, 12, 15)
 
 
 def tree(root):
@@ -24,7 +25,7 @@ class ToolsBuildTests(unittest.TestCase):
         build(first, AS_OF)
         build(second, AS_OF)
         self.assertEqual(tree(first), tree(second))
-        self.assertEqual((first / "sitemap.xml").read_bytes(), (SITE / "sitemap.xml").read_bytes())
+        self.assertEqual((first / "sitemap.xml").read_bytes(), strip_tools_block((SITE / "sitemap.xml").read_bytes()))
         for guide in (*SITE.glob("guides/*.html"), *SITE.glob("fr/guides/*.html")):
             self.assertEqual((first / guide.relative_to(SITE)).read_bytes(), guide.read_bytes())
         for locale, paths in PATHS.items():
@@ -38,6 +39,29 @@ class ToolsBuildTests(unittest.TestCase):
                 self.assertNotIn(path, (first / "sitemap.xml").read_text())
                 for parent in ("index.html", "about.html"):
                     self.assertIn(f'href="{path}"', (first / parent).read_text())
+
+    def test_release_has_only_four_indexable_tool_urls(self):
+        target = self.root / "release"
+        build(target, AS_OF, release=True)
+        sitemap = (target / "sitemap.xml").read_bytes()
+        original = [node.text for node in XML.fromstring(strip_tools_block(sitemap)).findall(".//{*}loc")]
+        additions = [ORIGIN + route for paths in PATHS.values() for route in paths.values()]
+        self.assertEqual(len(original), 11)
+        self.assertCountEqual([node.text for node in XML.fromstring(sitemap).findall(".//{*}loc")], original + additions)
+        for locale, paths in PATHS.items():
+            for kind, route in paths.items():
+                html = (target / route[1:]).read_text()
+                self.assertNotIn("noindex", html)
+                self.assertIn(f'<html lang="{locale}">', html)
+                self.assertIn(f'<link rel="canonical" href="{ORIGIN}{route}">', html)
+                for alternate, alternate_paths in PATHS.items():
+                    self.assertIn(f'hreflang="{alternate}" href="{ORIGIN}{alternate_paths[kind]}"', html)
+        for path, data in tree(target).items():
+            self.assertEqual(data, (SITE / path).read_bytes(), path)
+
+    def test_stale_starters_block_indexable_release(self):
+        with self.assertRaisesRegex(ValueError, "Refresh starter"):
+            build(self.root / "stale-release", date(2027, 4, 15), release=True)
 
     def test_one_evidence_edit_updates_both_tool_languages(self):
         manifest = site_manifest()

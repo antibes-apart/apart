@@ -1,8 +1,9 @@
-"""Build the review-only holiday tools beside unchanged, published guides."""
+"""Build the holiday tools for noindex review or an explicit static release."""
 import argparse
 from datetime import timedelta
 from html import escape
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -10,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "_guides"))
-from build import SITE, base_files, eligible_data, href_for, shell, site_manifest, validate_manifest
+from build import GUIDE_START, ORIGIN, SITE, base_files, eligible_data, href_for, shell, site_manifest, validate_manifest
 from routes import LOCALES, read_routes, read_sources, render_route_card, route_evidence_blockers
 from pipeline import parse_date
 
@@ -19,6 +20,8 @@ PATHS = {
     "fr": {"plan": "/fr/outils/itineraire.html", "budget": "/fr/outils/budget-vacances.html"},
 }
 CARDS = ("old-town-gravette", "ponteil-salis", "cannes-waterfront")
+TOOLS_START = b"<!-- generated travel tools:start -->"
+TOOLS_END = b"<!-- generated travel tools:end -->"
 COSTS = ("lodging", "transport", "activities", "meals", "extras")
 
 
@@ -96,7 +99,7 @@ def budget(t):
 </section>"""
 
 
-def render(kind, locale, t, cards, pages, expires):
+def render(kind, locale, t, cards, pages, expires, *, release):
     styles, menu, navbar, dock, cta = shell(locale)
     other = "fr" if locale == "en" else "en"
     sibling = "budget" if kind == "plan" else "plan"
@@ -106,10 +109,18 @@ def render(kind, locale, t, cards, pages, expires):
     config = json.dumps({"version": 1, "tool": kind, "locale": locale, "copy": local,
                          "costs": COSTS, "routes": list(cards)},
                         ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    if release:
+        seo = "\n".join([
+            f'<link rel="canonical" href="{ORIGIN}{PATHS[locale][kind]}">',
+            *(f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}{PATHS[lang][kind]}">' for lang in LOCALES),
+        ])
+    else:
+        seo = '<meta name="robots" content="noindex,follow">'
     return f"""<!doctype html>
 <html lang="{locale}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,follow">
+{seo}
+<meta name="description" content="{escape(local[kind + "_intro"])}">
 <meta name="referrer" content="no-referrer">
 <title>{local[kind]} | Apart Antibes</title>
 {styles}
@@ -144,12 +155,31 @@ def render(kind, locale, t, cards, pages, expires):
 """
 
 
-def build(output, as_of):
+def strip_tools_block(source):
+    block = re.escape(TOOLS_START) + rb".*?" + re.escape(TOOLS_END) + rb"\r?\n"
+    source, removed = re.subn(block, b"", source, flags=re.S)
+    if removed > 1 or TOOLS_START in source or TOOLS_END in source:
+        raise ValueError("Invalid travel-tools discovery block")
+    return source
+
+
+def generated_tools_block(source, anchor, content):
+    source = strip_tools_block(source)
+    if source.count(anchor) != 1:
+        raise ValueError("Missing travel-tools insertion point")
+    newline = b"\r\n" if b"\r\n" in source else b"\n"
+    rendered = newline.join([TOOLS_START, content.encode().replace(b"\n", newline), TOOLS_END, b""])
+    return source.replace(anchor, rendered + anchor, 1)
+
+
+def build(output, as_of, *, release=False):
     output = output.resolve()
     if output.exists() or output.is_relative_to(SITE):
         raise ValueError("Choose a new output directory outside the checkout")
     copy = json.loads((ROOT / "copy.json").read_text())
     cards, pages, expires = inputs(as_of)
+    if release and not cards:
+        raise ValueError("Refresh starter itinerary evidence before releasing the tools")
     with TemporaryDirectory(dir=output.parent) as work:
         target = Path(work) / "site"
         public = [*base_files(), *(path.relative_to(SITE).as_posix()
@@ -162,18 +192,30 @@ def build(output, as_of):
             for kind, route in PATHS[locale].items():
                 path = target / route[1:]
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(render(kind, locale, copy, cards, pages, expires), encoding="utf-8")
-        for filename in ("holiday-tools.css", "holiday-tools.js", "model.mjs"):
-            shutil.copyfile(ROOT / filename, target / "tools" / filename)
-        # Preview discovery only. Use a separate marker so the live guide blocks stay byte-identical.
+                path.write_text(render(kind, locale, copy, cards, pages, expires, release=release), encoding="utf-8")
+        for source, asset in (("holiday-tools.css", "holiday-tools.css"),
+                              ("holiday-tools.js", "holiday-tools.js"), ("model.mjs", "model.js")):
+            shutil.copyfile(ROOT / source, target / "tools" / asset)
+        # Keep both generators independently reproducible. The tools block comes before the guides block.
         links = "".join(f'<li lang="{locale}"><a href="{path}">{escape(copy[locale][key])}</a></li>'
                         for locale in LOCALES for key, path in PATHS[locale].items())
         for name in ("index.html", "about.html"):
             path = target / name
             source = path.read_bytes()
-            nav = f'<nav aria-label="Travel tools" class="container"><ul>{links}</ul></nav>'.encode()
-            path.write_bytes(source.replace(b"</head>", b'<meta name="robots" content="noindex,follow">\n</head>', 1)
-                             .replace(b"<footer>", nav + b"\n<footer>", 1))
+            nav = f'<nav aria-label="Travel tools" class="container"><ul>{links}</ul></nav>'
+            anchor = GUIDE_START if GUIDE_START in source else b"<footer>"
+            source = generated_tools_block(source, anchor, nav)
+            if not release:
+                source = source.replace(b"</head>", b'<meta name="robots" content="noindex,follow">\n</head>', 1)
+            path.write_bytes(source)
+        sitemap = target / "sitemap.xml"
+        source = sitemap.read_bytes()
+        routes = sorted(route for paths in PATHS.values() for route in paths.values()) if release else []
+        entries = "\n".join(f"   <url><loc>{ORIGIN}{route}</loc></url>" for route in routes)
+        if release:
+            sitemap.write_bytes(generated_tools_block(source, GUIDE_START, entries))
+        else:
+            sitemap.write_bytes(strip_tools_block(source))
         target.rename(output)
 
 
@@ -181,5 +223,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", type=parse_date, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--release", action="store_true")
     args = parser.parse_args()
-    build(args.output, args.as_of)
+    build(args.output, args.as_of, release=args.release)

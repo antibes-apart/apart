@@ -1,4 +1,4 @@
-import {budget, evidenceCurrent, itinerary} from './model.mjs';
+import {budget, evidenceCurrent, itinerary} from './model.js';
 
 const byId = id => document.getElementById(id);
 const {version, tool, locale, copy, costs, routes} = JSON.parse(byId('tool-data').textContent);
