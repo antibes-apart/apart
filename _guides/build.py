@@ -17,6 +17,7 @@ from beaches import LIMIT, beach_records, verify_workbook  # noqa: E402
 import beach_stations  # noqa: E402
 import festive  # noqa: E402
 import cannes_events  # noqa: E402
+import sport_events  # noqa: E402
 from routes import read_routes, read_sources, render_routes, route_evidence_blockers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
@@ -377,7 +378,8 @@ def add_guide_block(source, anchor, content):
 
 
 def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False, render_pages=False,
-          cannes_candidate=False):
+          cannes_candidate=False, sport_candidate=False):
+    check(not sport_candidate or preview, "Sport events candidate is preview-only")
     check(not cannes_candidate or preview, "Cannes candidate is preview-only")
     check(not (preview and release_requested), "Choose preview or release")
     check(not festive_candidate or preview or release_requested, "Choose a festive preview or release candidate")
@@ -423,6 +425,12 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
                                                approval=cannes_approval, pages_source=cannes_source)
         validate_manifest({**manifest, "families": [*families, *festive_families, *(f for f, _ in cannes)]})
         selected.extend(cannes)
+        report.update(statuses)
+    if sport_candidate:
+        sport, statuses = sport_events.select(manifest["sport_events"], parse_date(data["as_of"]))
+        validate_manifest({**manifest, "families": [*families, *(f for f, _ in selected if f not in families),
+                                                   *(f for f, _ in sport)]})
+        selected.extend(sport)
         report.update(statuses)
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
@@ -527,6 +535,7 @@ def site_manifest():
     manifest["festive_release"] = read_json(ROOT / "festive-release.json")
     manifest["cannes"] = read_json(ROOT / "cannes-events.json")
     manifest["cannes_release"] = read_json(ROOT / "cannes-release.json")
+    manifest["sport_events"] = read_json(ROOT / "sport-events.json")
     return manifest
 
 
@@ -541,6 +550,7 @@ def main():
     parser.add_argument("--render-pages", action="store_true", help="Render a dated HTML fixture instead of Pages source templates")
     parser.add_argument("--festive-candidate", action="store_true", help="Include seasonal pages in a disposable build")
     parser.add_argument("--cannes-candidate", action="store_true", help="Include Cannes guides in noindex preview only")
+    parser.add_argument("--sport-candidate", action="store_true", help="Include sporting event noindex previews")
     args = parser.parse_args()
     try:
         if args.beach_workbook:
@@ -549,7 +559,8 @@ def main():
         print(dump(build(args.output, site_manifest(),
                          eligible_data(args.as_of), preview=args.preview,
                          release_requested=args.release, festive_candidate=args.festive_candidate,
-                         render_pages=args.render_pages, cannes_candidate=args.cannes_candidate)), end="")
+                         render_pages=args.render_pages, cannes_candidate=args.cannes_candidate,
+                         sport_candidate=args.sport_candidate)), end="")
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"guides: {error}\n")
 

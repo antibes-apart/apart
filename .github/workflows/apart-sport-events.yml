@@ -1,0 +1,27 @@
+name: Apart Mission L preview checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/apart-sport-events-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install openpyxl==3.1.5
+          python3 -B -m unittest discover -s _guides -v
+          python3 -B _guides/build.py --as-of 2026-12-15 --preview --sport-candidate --output "$RUNNER_TEMP/sport-events"
+          python3 -B _guides/build.py --as-of 2026-12-15 --preview --local-candidate --output "$RUNNER_TEMP/replay"
+          diff -rq "$RUNNER_TEMP/sport-events" "$RUNNER_TEMP/replay"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-sport-events-noindex
+          path: ${{ runner.temp }}/sport-events
+          retention-days: 7
