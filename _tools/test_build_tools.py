@@ -46,7 +46,10 @@ class ToolsBuildTests(unittest.TestCase):
         sitemap = (target / "sitemap.xml").read_bytes()
         original = [node.text for node in XML.fromstring(strip_tools_block(sitemap)).findall(".//{*}loc")]
         additions = [ORIGIN + route for paths in PATHS.values() for route in paths.values()]
-        self.assertEqual(len(original), 11)
+        festive_routes = {ORIGIN + route for pair in site_manifest()["festive_release"]["routes"].values()
+                          for route in pair.values()}
+        self.assertEqual(len(set(original) - festive_routes), 11)
+        self.assertTrue(festive_routes <= set(original))
         self.assertCountEqual([node.text for node in XML.fromstring(sitemap).findall(".//{*}loc")], original + additions)
         for locale, paths in PATHS.items():
             for kind, route in paths.items():

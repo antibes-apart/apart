@@ -10,7 +10,7 @@ from build import ORIGIN, site_manifest
 from festive import families
 
 
-def explore(browser, origin, family, all_families, locale, width, use_js, candidate):
+def explore(browser, origin, family, all_families, locale, width, use_js, candidate, stale=False):
     with browser.new_context(viewport={"width": width, "height": 760}, java_script_enabled=use_js,
                              is_mobile=width < 500, has_touch=width < 500, service_workers="block") as context:
         requests = []
@@ -48,6 +48,11 @@ def explore(browser, origin, family, all_families, locale, width, use_js, candid
             expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")
             expect(page.locator('link[rel="canonical"], link[hreflang]')).to_have_count(0)
 
+        if stale:
+            expect(page.locator('time[datetime]')).to_have_count(0)
+            label = "Dates à revérifier" if locale == "fr" else "Dates need to be rechecked"
+            assert page.get_by_role("main").get_by_text(label, exact=True).count() > 0
+
         opposite = "fr" if locale == "en" else "en"
         page.get_by_role("main").locator(f'a[lang="{opposite}"]').press("Enter")
         page.wait_for_url(origin + family["locales"][opposite]["route"])
@@ -84,6 +89,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("preview", type=Path)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--stale", type=Path)
     parser.add_argument("--screens", type=Path)
     args = parser.parse_args()
     guides = families(site_manifest()["festive"])
@@ -93,7 +99,12 @@ def main():
             for locale in ("en", "fr"):
                 for width, js in ((320, False), (390, True), (1280, True)):
                     explore(browser, pre, guide, guides, locale, width, js, False)
-                explore(browser, release, guide, guides, locale, 390, True, True)
+                    explore(browser, release, guide, guides, locale, width, js, True)
+        if args.stale:
+            with serve(args.stale) as stale:
+                for guide in guides:
+                    for locale in ("en", "fr"):
+                        explore(browser, stale, guide, guides, locale, 320, False, True, stale=True)
         if args.screens:
             args.screens.mkdir(parents=True, exist_ok=True)
             page = browser.new_page(viewport={"width": 390, "height": 800}, java_script_enabled=False)
@@ -104,7 +115,9 @@ def main():
                     page.goto(pre + guide["locales"][locale]["route"])
                     page.screenshot(path=args.screens / f'{guide["id"]}-{locale}.png')
         browser.close()
-    print("30 preview journeys and 10 release simulations passed from About. No enquiry was sent.")
+    print("30 preview and 30 release journeys passed from About. No enquiry was sent.")
+    if args.stale:
+        print("10 stale fallback journeys passed with JavaScript disabled.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "routes": {
+    "riviera-christmas-markets": {
+      "en": "/guides/riviera-christmas-markets.html",
+      "fr": "/fr/guides/marches-noel-cote-azur-en-train.html"
+    },
+    "antibes-christmas-market": {
+      "en": "/guides/antibes-christmas-market.html",
+      "fr": "/fr/guides/marche-noel-antibes.html"
+    },
+    "nice-christmas-market": {
+      "en": "/guides/nice-christmas-market.html",
+      "fr": "/fr/guides/marche-noel-nice-depuis-antibes.html"
+    },
+    "cannes-christmas-market": {
+      "en": "/guides/cannes-christmas-market.html",
+      "fr": "/fr/guides/marche-noel-cannes-depuis-antibes.html"
+    },
+    "monaco-christmas-village": {
+      "en": "/guides/monaco-christmas-village.html",
+      "fr": "/fr/guides/village-noel-monaco-depuis-antibes.html"
+    }
+  }
+}

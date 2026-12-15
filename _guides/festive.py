@@ -1,6 +1,6 @@
 """Source-reviewed recurring events. Dates are inclusive local civil dates."""
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from urllib.parse import urlsplit
 
@@ -31,6 +31,7 @@ COPY = {
         "day2": "Day 2 · Pick one rail outing from the comparison. Choose your return train before leaving and recheck it for holiday changes.",
         "scope": "Each date range belongs to the programme shown. Check individual activity details and holiday changes before travelling.",
         "next": "Use the official programme to check whether a new edition has been announced.",
+        "cutoff": "Source review valid through",
     },
     "fr": {
         "market": "Marché ou village", "programme": "Programme de la ville", "activity": "Activité précise",
@@ -46,6 +47,7 @@ COPY = {
         "day2": "Jour 2 · Choisissez une excursion en train dans le comparatif. Repérez votre retour avant de partir, puis vérifiez les changements liés aux fêtes.",
         "scope": "Chaque période correspond au programme indiqué. Vérifiez le détail des activités et les changements des jours fériés avant le départ.",
         "next": "Consultez le programme officiel pour savoir si une nouvelle édition a été annoncée.",
+        "cutoff": "Validité de la vérification des sources jusqu’au",
     },
 }
 
@@ -100,6 +102,7 @@ class Event:
     access: dict
     decision: dict
     locales: dict | None
+    fallback: dict | None
 
     def eligible(self, as_of):
         return self.edition.state(as_of) in {"running", "upcoming"} and self.access_source.current(as_of)
@@ -147,7 +150,8 @@ def load(raw):
             editions[year] = Edition(year, status, tuple(parts))
         check(editions, f"Missing edition: {key}")
         events.append(Event(key, record["city"], editions[max(editions)], sources[record["access_source"]],
-                            localized(record["access"]), localized(record["decision"]), record["locales"]))
+                            localized(record["access"]), localized(record["decision"]), record["locales"],
+                            localized(record["fallback"]) if "fallback" in record else None))
     return sources, events
 
 
@@ -177,19 +181,21 @@ def time(day, locale):
     return f'<time datetime="{value}">{display}</time>'
 
 
-def card(part, locale, state, *, summarize=False):
+def card(part, locale, state, *, summarize=False, approved=False):
     t = COPY[locale]
     heading = t[part.scope] + " · " + part.title[locale]
     dates = ""
     if state in {"upcoming", "running"}:
         dates = (f'<p>{time(part.start, locale)} – {time(part.end, locale)} · {escape(part.venue)}</p>'
                  f'<p>{t[part.ticketing]}</p>')
+    if dates and approved:
+        dates += f'<p>{t["cutoff"]} {time(part.source.expires_on, locale)}.</p>'
     tag = "h3" if not summarize else "p"
     return (f'<{tag}>{escape(heading)}</{tag}><p>{t[state]}</p>{dates}'
             f'<p>{source_link(part.source)} · {t["checked"]} {time(part.source.reviewed_on, locale)}</p>')
 
 
-def locale_content(key, locale, raw, sources, events, visible, as_of):
+def locale_content(key, locale, raw, sources, events, visible, as_of, *, approved=False):
     t = COPY[locale]
     rail = source_link(sources[raw["rail_source"]], t["operator"])
     planner_path = "/fr/outils/itineraire.html" if locale == "fr" else "/tools/itinerary.html"
@@ -202,7 +208,7 @@ def locale_content(key, locale, raw, sources, events, visible, as_of):
         for event in events:
             edition = event.edition
             state = edition.state(as_of)
-            primary = card(edition.parts[0], locale, state, summarize=True) if edition.parts else t[state]
+            primary = card(edition.parts[0], locale, state, summarize=True, approved=approved) if edition.parts else t[state]
             detail = ""
             if event.locales and event.id in visible:
                 detail = "<p>" + anchor(event.locales[locale]["route"], t["more"] + " · " + event.city) + "</p>"
@@ -214,13 +220,14 @@ def locale_content(key, locale, raw, sources, events, visible, as_of):
     edition = event.edition
     state = edition.state(as_of)
     if state in {"running", "upcoming"}:
-        parts = "".join(f'<li>{card(part, locale, part.state(as_of))}</li>' for part in edition.parts)
+        parts = "".join(f'<li>{card(part, locale, part.state(as_of), approved=approved)}</li>' for part in edition.parts)
         schedule = f'<ul class="comparison-cards">{parts}</ul>'
         decision = f'<section><h2>{t["choose"]}</h2><p>{escape(event.decision[locale])}</p></section>'
     else:
         authority = source_link(edition.parts[0].source, t["official"]) if edition.parts else ""
         schedule = f'<p>{t[state]}. {t["next"]} {authority}</p>'
-        decision = ""
+        decision = (f'<section><h2>{t["choose"]}</h2><p>{escape(event.fallback[locale])}</p></section>'
+                    if approved and event.fallback else "")
     access = escape(event.access[locale]) if event.access_source.current(as_of) else t["stale"]
     hub = anchor(raw["hub"][locale]["route"], t["hub"]) if "riviera-christmas-markets" in visible else ""
     return (f'<section><h2>{t["official"]} · {edition.year}</h2><p>{t["scope"]}</p>{schedule}</section>'
@@ -247,3 +254,53 @@ def select(raw, families, as_of, *, preview):
             copy = {locale: locale_content(key, locale, raw, sources, events, visible, as_of) for locale in LOCALES}
             picked.append((family, copy))
     return picked, report
+
+
+def approved_families(raw, approval):
+    approved = families(raw)
+    routes = {family["id"]: {locale: page["route"] for locale, page in family["locales"].items()}
+              for family in approved}
+    check(approval["version"] == 1 and len(routes) == 5 and routes == approval["routes"],
+          "Festive routes do not match the scoped production allowlist")
+    return approved
+
+
+def pages_timeline(render, sources, parts):
+    # Each state changes only at one of these boundaries, inclusive Paris civil days.
+    days = {date(1900, 1, 1)}
+    for source in sources:
+        days.update((source.reviewed_on, source.expires_on + timedelta(days=1)))
+    for part in parts:
+        days.update((part.start, part.end + timedelta(days=1)))
+    states = []
+    for day in sorted(days):
+        html = render(day)
+        if not states or html != states[-1][1]:
+            states.append((day, html))
+    if len(states) == 1:
+        return states[0][1]
+    blocks = []
+    for index, ((_, html), (next_day, _)) in enumerate(zip(states, states[1:])):
+        token = "if" if index == 0 else "elsif"
+        blocks.append(f"{{% {token} festive_day < {next_day:%Y%m%d} %}}{html}")
+    return "".join(blocks) + "{% else %}" + states[-1][1] + "{% endif %}"
+
+
+def approved_content(raw, families, as_of, *, pages_source):
+    sources, events = load(raw)
+    visible = {family["id"] for family in families}
+    selected, report = [], {}
+    for family in families:
+        key = family["id"]
+        relevant = [event for event in events if event.id == key] if key != "riviera-christmas-markets" else events
+        relevant_sources = [event.access_source for event in relevant]
+        parts = [part for event in relevant for part in event.edition.parts]
+        relevant_sources.extend(part.source for part in parts)
+        pages = {}
+        for locale in LOCALES:
+            def render(day):
+                return locale_content(key, locale, raw, sources, events, visible, day, approved=True)
+            pages[locale] = pages_timeline(render, relevant_sources, parts) if pages_source else render(as_of)
+        selected.append((family, pages))
+        report[key] = {"release_approved": True, "emitted": True}
+    return selected, report

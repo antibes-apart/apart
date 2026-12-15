@@ -375,11 +375,14 @@ def add_guide_block(source, anchor, content):
     return source.replace(anchor, block + anchor, 1)
 
 
-def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False):
+def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False, render_pages=False):
     check(not (preview and release_requested), "Choose preview or release")
     check(not festive_candidate or preview or release_requested, "Choose a festive preview or release candidate")
     families = validate_manifest(manifest)
-    festive_families = festive.families(manifest["festive"]) if festive_candidate else []
+    approval = manifest.get("festive_release") if release_requested and not festive_candidate else None
+    festive_families = (festive.approved_families(manifest["festive"], approval) if approval
+                        else festive.families(manifest["festive"]) if festive_candidate else [])
+    pages_source = bool(approval) and not render_pages
     if festive_families:
         validate_manifest({**manifest, "families": [*families, *festive_families]})
     output = output.resolve()
@@ -402,14 +405,19 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
         if emitted:
             selected.append((family, groups))
     if festive_families:
-        seasonal, statuses = festive.select(manifest["festive"], festive_families, parse_date(data["as_of"]), preview=preview)
+        as_of = parse_date(data["as_of"])
+        if approval:
+            seasonal, statuses = festive.approved_content(manifest["festive"], festive_families, as_of,
+                                                         pages_source=pages_source)
+        else:
+            seasonal, statuses = festive.select(manifest["festive"], festive_families, as_of, preview=preview)
         report.update(statuses)
         selected.extend(seasonal)
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
         staging.mkdir()
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
-        write_site(staging, selected, preview, details)
+        write_site(staging, selected, preview, details, festive_pages_source=pages_source)
         staging.rename(output)
     return report
 
@@ -436,7 +444,7 @@ def station_details(manifest, selected, data, *, preview, release_requested):
     return details
 
 
-def write_site(output, selected, preview, details):
+def write_site(output, selected, preview, details, *, festive_pages_source=False):
     for name in base_files():
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -459,7 +467,11 @@ def write_site(output, selected, preview, details):
                        and (preview or family["template"] == "route-guide" or other["template"] == "comparison")]
             target = output / route.lstrip("/")
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(family, locale, groups, related, preview, details.get(route, "")), encoding="utf-8")
+            html = render(family, locale, groups, related, preview, details.get(route, ""))
+            if festive_pages_source and family["template"] == "festive":
+                html = ("---\nlayout: null\n---\n"
+                        "{% assign festive_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
+            target.write_text(html, encoding="utf-8")
             link = (locale, route, page["title"])
             parent_links[family["parent"]].append(link)
             if family["template"] == "route-guide" and family["parent"] != "/":
@@ -498,6 +510,7 @@ def site_manifest():
     manifest["route_sources"] = routes["sources"]
     manifest["beach_stations"] = read_json(ROOT / "beach-stations.json")
     manifest["festive"] = read_json(ROOT / "festive.json")
+    manifest["festive_release"] = read_json(ROOT / "festive-release.json")
     return manifest
 
 
@@ -509,6 +522,7 @@ def main():
     mode.add_argument("--preview", action="store_true")
     mode.add_argument("--release", action="store_true")
     parser.add_argument("--beach-workbook", type=Path)
+    parser.add_argument("--render-pages", action="store_true", help="Render a dated HTML fixture instead of Pages source templates")
     parser.add_argument("--festive-candidate", action="store_true", help="Include seasonal pages in a disposable build")
     args = parser.parse_args()
     try:
@@ -517,7 +531,8 @@ def main():
             verify_workbook(args.beach_workbook.read_bytes(), read_json(DATA / "beaches-public.json"))
         print(dump(build(args.output, site_manifest(),
                          eligible_data(args.as_of), preview=args.preview,
-                         release_requested=args.release, festive_candidate=args.festive_candidate)), end="")
+                         release_requested=args.release, festive_candidate=args.festive_candidate,
+                         render_pages=args.render_pages)), end="")
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"guides: {error}\n")
 

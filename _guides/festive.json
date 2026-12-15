@@ -187,6 +187,10 @@
           "intro": "Préparez une sortie de Noël entre le village du port, les places du Vieil Antibes et la patinoire distincte de Juan-les-Pins.",
           "planning": "Consultez le programme daté avant de choisir un lieu."
         }
+      },
+      "fallback": {
+        "en": "Use the town-centre map to compare an old-town outing with a separate Juan-les-Pins stop. Check which sites will have activities before choosing a route.",
+        "fr": "Utilisez le plan du centre-ville pour comparer une sortie dans le Vieil Antibes avec un déplacement distinct à Juan-les-Pins. Repérez les sites d’animation avant de choisir votre trajet."
       }
     },
     {
@@ -248,6 +252,10 @@
           "intro": "Préparez le trajet en train jusqu’au village du jardin Albert 1er et décidez si vous ajoutez la patinoire.",
           "planning": "Vérifiez séparément les horaires de fête du village et votre train retour."
         }
+      },
+      "fallback": {
+        "en": "Plan the rail arrival at Nice-Ville separately from the onward city leg. Once the programme is confirmed, choose between the village and any separate activity before checking the route.",
+        "fr": "Préparez séparément l’arrivée à Nice-Ville et la suite en ville. Une fois le programme confirmé, choisissez le village ou une activité distincte avant de vérifier le trajet."
       }
     },
     {
@@ -321,6 +329,10 @@
           "intro": "Choisissez entre le village de Noël du centre-ville, la fête foraine du Pantiero et le programme de La Bocca.",
           "planning": "Consultez le programme du lieu précis que vous choisissez."
         }
+      },
+      "fallback": {
+        "en": "Plan central Cannes and La Bocca as separate destinations. Check which district hosts your chosen activity before choosing a station or a return route.",
+        "fr": "Prévoyez le centre de Cannes et La Bocca comme deux destinations distinctes. Vérifiez le quartier de votre activité avant de choisir une gare ou le trajet retour."
       }
     },
     {
@@ -382,6 +394,10 @@
           "intro": "Préparez une visite du port Hercule en train et choisissez entre une balade au port et le programme familial daté.",
           "planning": "Vérifiez les accès à la gare et le service retour le jour même."
         }
+      },
+      "fallback": {
+        "en": "Confirm the harbour venue, then check the station exit and level changes for the date you travel. Choose a daytime or evening return only once the operator shows a suitable service.",
+        "fr": "Confirmez le lieu au port, puis vérifiez la sortie de gare et les changements de niveau pour votre date. Choisissez un retour de jour ou de soirée après consultation de l’opérateur."
       }
     },
     {

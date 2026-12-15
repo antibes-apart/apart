@@ -1,3 +1,4 @@
+from copy import deepcopy
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -31,7 +32,9 @@ class FestiveTests(unittest.TestCase):
         root, preview = self.generate("preview", preview=True)
         candidate, preview_release = self.generate("candidate")
         baseline = self.root / "ordinary"
-        build(baseline, self.manifest, eligible_data(AS_OF), release_requested=True)
+        unapproved = deepcopy(self.manifest)
+        unapproved.pop("festive_release")
+        build(baseline, unapproved, eligible_data(AS_OF), release_requested=True)
         old, new = tree(baseline), tree(candidate)
         self.assertEqual(set(new) - set(old), self.routes)
         self.assertEqual(len(self.routes), 10)
@@ -57,7 +60,8 @@ class FestiveTests(unittest.TestCase):
         self.assertCountEqual(released, existing + [f"{ORIGIN}/{path}" for path in self.routes])
         self.assertEqual((len(existing), len(released)), (15, 25))
         for file, data in old.items():
-            self.assertEqual(data, (SITE / file).read_bytes(), file)
+            if file not in {"about.html", "sitemap.xml"}:
+                self.assertEqual(data, (SITE / file).read_bytes(), file)
 
     def test_scope_and_dates(self):
         target, _ = self.generate("scope", preview=True)
@@ -126,3 +130,43 @@ class FestiveTests(unittest.TestCase):
         self.raw["sources"]["antibes"]["url"] = "https://example.org/noel"
         with self.assertRaisesRegex(ValueError, "Unofficial event source"):
             self.generate("bad", preview=True)
+
+
+    def test_approved_routes_are_durable_and_withdraw_claims(self):
+        actual = self.root / "source"
+        report = build(actual, self.manifest, eligible_data(AS_OF), release_requested=True)
+        for family in festive.families(self.raw):
+            self.assertTrue(report[family["id"]]["release_approved"])
+        for route in self.routes:
+            source = (actual / route).read_text()
+            self.assertTrue(source.startswith("---\nlayout: null\n---"))
+            self.assertIn("site.time | date:", source)
+            self.assertEqual(source, (SITE / route).read_text())
+        for scenario, as_of, text in (("stale", date(2026, 12, 23), "Dates need to be rechecked"),
+                                       ("closed", date(2027, 1, 4), "Edition ended")):
+            output = self.root / scenario
+            build(output, self.manifest, eligible_data(as_of), release_requested=True, render_pages=True)
+            self.assertTrue(self.routes <= tree(output).keys())
+            body = (output / "guides/antibes-christmas-market.html").read_text()
+            self.assertIn(text, body)
+            self.assertNotIn('datetime="2026-12-05"', body)
+            self.assertIn('rel="canonical"', body)
+            self.assertEqual((actual / "sitemap.xml").read_bytes(), (output / "sitemap.xml").read_bytes())
+
+    def test_cancelled_approved_route_keeps_canonical_and_access_links(self):
+        event = next(value for value in self.raw["events"] if value["city"] == "Monaco")
+        event["editions"][0]["status"] = "cancelled"
+        output = self.root / "cancelled-approved"
+        build(output, self.manifest, eligible_data(AS_OF), release_requested=True, render_pages=True)
+        for path in ("guides/monaco-christmas-village.html", "fr/guides/village-noel-monaco-depuis-antibes.html"):
+            html = (output / path).read_text()
+            self.assertIn("annulée" if path.startswith("fr") else "cancelled", html)
+            self.assertIn(f'rel="canonical" href="{ORIGIN}/{path}"', html)
+            self.assertIn("contact.html", html)
+            self.assertNotIn('datetime="2026-12-04"', html)
+            self.assertIn(f"{ORIGIN}/{path}", (output / "sitemap.xml").read_text())
+
+    def test_allowlist_rejects_unapproved_route_rename(self):
+        self.raw["hub"]["en"]["route"] = "/guides/fake-christmas-owner.html"
+        with self.assertRaisesRegex(ValueError, "scoped production allowlist"):
+            build(self.root / "renamed", self.manifest, eligible_data(AS_OF), release_requested=True)

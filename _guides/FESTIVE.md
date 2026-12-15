@@ -1,6 +1,6 @@
 # Mission H · Christmas markets and festive trips
 
-Reconciled against Apart main `597adf852d29a86c44c6b116f7503b8aa8ffc7e6`, with 15 sitemap URLs. This branch adds five FR/EN preview pairs. The default preview and release commands retain their former behaviour. All seasonal output stays in disposable build directories. A release simulation can test indexable files and sitemap changes, while the manifest reports publication approval as false. There are no committed public seasonal pages or deploy changes.
+This release adds the five approved FR/EN pairs to the previous 15-URL sitemap. [The release allowlist](festive-release.json) pins the exact routes. About provides discovery; each guide links to its translation, the itinerary planner and the existing enquiry flow. The separate review build still serves noindex pages.
 
 | Step | Intent and page decision | English | French |
 |---:|---|---|---|
@@ -32,15 +32,19 @@ Dated public searches on 15 December returned official and commercial results in
 | 57 | Cannes Christmas market from Antibes | marché de Noël Cannes depuis Antibes | null | Pick central market, funfair or district event |
 | 58 | Monaco Christmas village from Antibes | village de Noël Monaco depuis Antibes | null | Plan the harbour outing and return approach |
 
-These are seasonal owners. They link back to the unchanged general rail plans and itinerary tool. Cancelled, expired, unannounced and stale editions withdraw current dated claims. Preview retains a plain official-source fallback; release simulation excludes ineligible pairs. A simulation with fewer than two qualified city details omits the whole cluster to preserve the comparison and navigation. No future edition has been asserted.
+These guides keep their canonical URLs across editions. Cancelled, expired, unannounced and stale editions withdraw dated claims and show official links and evergreen planning information. The hub distinguishes the review status for each destination. No future edition has been asserted.
 
 ## Build and evidence
 
 ```sh
 festive_review=$(mktemp -d)
 python3 -B _guides/build.py --as-of 2026-12-15 --preview --festive-candidate --output "$festive_review/preview"
-python3 -B _guides/build.py --as-of 2026-12-15 --release --festive-candidate --output "$festive_review/candidate"
-python3 -B _guides/browser_festive.py "$festive_review/preview" "$festive_review/candidate"
+python3 -B _guides/build.py --release --output "$festive_review/release"
+python3 -B _guides/build.py --as-of 2026-12-23 --release --render-pages --output "$festive_review/stale"
 ```
 
-Use the preview for review. About links to the hub, and the hub links to each local decision page. Existing shared enquiry navigation is tested without submission. The simulation adds 10 self-canonical URLs, with reciprocal FR/EN alternates and 25 total sitemap URLs. The deployed count is still 15. Exact production release and initial exposure cohort are pending owner decision. If an approved release happens, record its exact head, Pages deployment, separate public-domain checks and the existing 7/14/28-day gate dates. Next implementation is Mission I using the same edition model, with fresh official source checks.
+The ordinary release generates Jekyll sources. The existing GitHub Pages build selects the content for the civil date in Europe/Paris and serves static HTML. Fresh dated claims display their review cutoff. A served page is a snapshot of the last Pages build. On a later build the dated claims disappear if review has expired, even when the event is still running. Verify official sources again before extending a review. The pinned dates above apply to local QA only.
+
+The release check compares the exact two changed existing public files and ten new files, verifies all 25 sitemap URLs, and compares Jekyll output against the generator with the actual civil date and a stale fixture. Browser checks begin at About in both languages, test mobile, desktop and no-JavaScript navigation, and open the existing enquiry path without submitting.
+
+Mission I is in its own draft, stacked on the last H preview. After the H squash, Mission I can replay only its own commits with `git rebase --onto origin/main d6fc574c405d1ba0a78b50f4bc9b2a399bdc95e5 feature/apart-winter-guides`, then retarget to main and re-run its scope and URL baseline checks against the released H routes.
