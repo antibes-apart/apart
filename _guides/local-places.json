@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "places": [
+    {
+      "id": "picasso-museum-antibes",
+      "source": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "weekly": [
+        "monday"
+      ],
+      "closure_until": null,
+      "fees": "official-only",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2027-01-12",
+      "locales": {
+        "en": {
+          "route": "/guides/picasso-museum-antibes.html",
+          "title": "Picasso Museum: plan your visit",
+          "description": "Plan a visit to Picasso Museum with official access details and practical alternatives.",
+          "intro": "Plan the museum as your main Old Antibes visit, not an all-day indoor itinerary. Let the official ticket and admission page determine your final slot.",
+          "planning": "Head to Place Mariéjol. If the museum is shut, plan a harbour and old-town walk when weather allows; do not assume Fort Carré opens on Mondays."
+        },
+        "fr": {
+          "route": "/fr/guides/picasso-museum-antibes.html",
+          "title": "Musée Picasso : préparer la visite",
+          "description": "Préparez votre visite : Musée Picasso, accès officiel et alternatives pratiques.",
+          "intro": "Faites du musée votre visite principale du Vieil Antibes, sans en faire un programme au sec pour toute la journée. Choisissez votre créneau d’après la billetterie officielle.",
+          "planning": "Rejoignez la place Mariéjol. Si le musée est fermé, prévoyez le port et le Vieil Antibes si la météo le permet ; ne comptez pas non plus sur le Fort Carré le lundi."
+        }
+      }
+    },
+    {
+      "id": "fort-carre-antibes",
+      "source": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
+      "weekly": [
+        "monday"
+      ],
+      "closure_until": null,
+      "fees": "official-only",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2027-01-12",
+      "locales": {
+        "en": {
+          "route": "/guides/fort-carre-antibes.html",
+          "title": "Fort Carré in Antibes: plan your visit",
+          "description": "Plan a visit to Fort Carré in Antibes with official access details and practical alternatives.",
+          "intro": "From central Antibes, plan for the port-side approach, then follow the municipal pedestrian directions to the fort. Admission to the monument and access to the surrounding grounds are separate checks.",
+          "planning": "Check the city’s advice before going with luggage; the fort lists restrictions and no luggage storage. If you skip the monument, check the park's separate conditions before choosing it as an alternative."
+        },
+        "fr": {
+          "route": "/fr/guides/fort-carre-antibes.html",
+          "title": "Fort Carré d’Antibes : préparer la visite",
+          "description": "Préparez votre visite : Fort Carré d’Antibes, accès officiel et alternatives pratiques.",
+          "intro": "Depuis le centre d’Antibes, dirigez-vous vers le port, puis suivez l’accès piéton indiqué par la Ville. L’entrée du monument et l’accès au parc se vérifient séparément.",
+          "planning": "Vérifiez les consignes municipales si vous arrivez avec des bagages : le fort indique des restrictions et l’absence de consigne. Si vous renoncez au monument, vérifiez séparément les conditions d’accès au parc."
+        }
+      }
+    },
+    {
+      "id": "cap-antibes-coastal-path",
+      "source": "https://www.antibes-juanlespins.com/information/actualites/securisation-dune-partie-du-sentier-du-littoral-1",
+      "weekly": [],
+      "closure_until": "2027-05-31",
+      "fees": "official-only",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-22",
+      "locales": {
+        "en": {
+          "route": "/guides/cap-antibes-coastal-path.html",
+          "title": "Cap d’Antibes coastal path: plan your visit",
+          "description": "Plan a visit to Cap d’Antibes coastal path with official access details and practical alternatives.",
+          "intro": "Treat the route as a set of sections, not a continuous through-walk from Garoupe to Villa Eilenroc. Compare the municipality’s closure map with any newer orders for your day of travel.",
+          "planning": "Use the posted barriers as the final decision point; never go around them. Do not rely on the path for a stroller or step-free outing. An old-town walk is an alternative if conditions are unsuitable."
+        },
+        "fr": {
+          "route": "/fr/guides/cap-antibes-coastal-path.html",
+          "title": "Sentier du littoral du Cap d’Antibes : préparer la visite",
+          "description": "Préparez votre visite : Sentier du littoral du Cap d’Antibes, accès officiel et alternatives pratiques.",
+          "intro": "Préparez votre marche par tronçons, sans prévoir une traversée continue de la Garoupe à la villa Eilenroc. Comparez la carte municipale de fermeture avec les arrêtés plus récents pour votre jour de visite.",
+          "planning": "Respectez les barrières sur place et ne les contournez pas. Ne comptez pas sur ce sentier pour un parcours en poussette ou sans marches. Si les conditions ne conviennent pas, choisissez plutôt le Vieil Antibes."
+        }
+      }
+    }
+  ]
+}
