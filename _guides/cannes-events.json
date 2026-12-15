@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-15",
+  "expires_on": "2026-12-29",
+  "sources": {
+    "mipim": [
+      "MIPIM",
+      "https://www.mipim.com/"
+    ],
+    "palaisM": [
+      "Palais des Festivals",
+      "https://www.palaisdesfestivals.com/evenements/professionnel/mipim/"
+    ],
+    "film": [
+      "Festival de Cannes",
+      "https://www.festival-cannes.com/en/2026/submission-for-films-for-the-2027-official-selection-is-now-open/"
+    ],
+    "accred": [
+      "Festival de Cannes · accréditations",
+      "https://www.festival-cannes.com/en/take-part/accreditations/"
+    ],
+    "lions": [
+      "Cannes Lions",
+      "https://www.canneslions.com/festival/plan-your-trip"
+    ],
+    "mipcom": [
+      "MIPCOM Cannes",
+      "https://www.mipcom.com/en-gb/practical-information/faq.html"
+    ],
+    "yacht": [
+      "Cannes Yachting Festival",
+      "https://www.cannesyachtingfestival.com/en-gb/practical-information/plan-your-visit.html"
+    ],
+    "out": [
+      "SNCF Connect · Antibes → Cannes",
+      "https://www.sncf-connect.com/train/horaires/antibes/cannes"
+    ],
+    "back": [
+      "SNCF Connect · Cannes → Antibes",
+      "https://www.sncf-connect.com/train/horaires/cannes/antibes"
+    ]
+  },
+  "events": [
+    {
+      "id": "mipim",
+      "name": "MIPIM Cannes",
+      "source": "mipim",
+      "extra": [
+        "palaisM"
+      ],
+      "dates": null,
+      "venue": "Palais des Festivals",
+      "locales": {
+        "en": {
+          "route": "/guides/mipim-cannes-from-antibes.html",
+          "title": "MIPIM Cannes: staying in Antibes and travelling by train",
+          "description": "Plan a stay in Antibes for MIPIM Cannes: venue, event access and the rail journey to Cannes.",
+          "intro": "Plan your lodging and travel for MIPIM Cannes without assuming event access comes with accommodation.",
+          "access": "Check whether your first meeting is at the Palais or another official location. The organiser and the Palais currently show different start dates; use your registration and confirmed appointments before booking nights.",
+          "planning": "Staying in Antibes makes sense if your Cannes meetings fit into one arrival and one return each day. If they run late or are spread across venues, compare with staying closer."
+        },
+        "fr": {
+          "route": "/fr/guides/mipim-cannes-depuis-antibes.html",
+          "title": "MIPIM Cannes : séjourner à Antibes et venir en train",
+          "description": "Préparez votre séjour à Antibes pour MIPIM Cannes : lieu, accès à l’événement et trajet en train vers Cannes.",
+          "intro": "Préparez votre hébergement et vos trajets pour MIPIM Cannes, sans confondre réservation du séjour et accès à l’événement.",
+          "access": "Vérifiez si votre premier rendez-vous est au Palais ou dans un autre lieu officiel. L’organisateur et le Palais n’affichent pas la même date de début : basez vos nuitées sur votre inscription et vos rendez-vous confirmés.",
+          "planning": "Antibes peut convenir si vos rendez-vous à Cannes tiennent dans un aller-retour par jour. S’ils finissent tard ou sont répartis sur plusieurs sites, comparez avec un logement plus proche."
+        }
+      }
+    },
+    {
+      "id": "film",
+      "name": "Festival de Cannes",
+      "source": "film",
+      "extra": [
+        "accred"
+      ],
+      "dates": [
+        "2027-05-11",
+        "2027-05-22"
+      ],
+      "venue": "Palais des Festivals",
+      "locales": {
+        "en": {
+          "route": "/guides/cannes-film-festival-from-antibes.html",
+          "title": "Festival de Cannes: staying in Antibes and travelling by train",
+          "description": "Plan a stay in Antibes for Festival de Cannes: venue, event access and the rail journey to Cannes.",
+          "intro": "Plan your lodging and travel for Festival de Cannes without assuming event access comes with accommodation.",
+          "access": "Check your accreditation and the location of each screening before choosing trains. Accommodation does not include entry, accreditation or a ticket.",
+          "planning": "Plan around your latest confirmed screening, not just its start time. If you have not secured access, avoid building your stay around a specific screening."
+        },
+        "fr": {
+          "route": "/fr/guides/festival-cannes-depuis-antibes.html",
+          "title": "Festival de Cannes : séjourner à Antibes et venir en train",
+          "description": "Préparez votre séjour à Antibes pour Festival de Cannes : lieu, accès à l’événement et trajet en train vers Cannes.",
+          "intro": "Préparez votre hébergement et vos trajets pour Festival de Cannes, sans confondre réservation du séjour et accès à l’événement.",
+          "access": "Vérifiez votre accréditation et le lieu de chaque projection avant de choisir vos trains. L’hébergement ne comprend ni accès, ni accréditation, ni billet.",
+          "planning": "Partez de l’heure de fin de la dernière projection confirmée, et non de son heure de début. Sans accès confirmé, évitez d’organiser le séjour autour d’une projection précise."
+        }
+      }
+    },
+    {
+      "id": "lions",
+      "name": "Cannes Lions",
+      "source": "lions",
+      "extra": [],
+      "dates": [
+        "2027-06-21",
+        "2027-06-25"
+      ],
+      "venue": "Palais des Festivals",
+      "locales": {
+        "en": {
+          "route": "/guides/cannes-lions-from-antibes.html",
+          "title": "Cannes Lions: staying in Antibes and travelling by train",
+          "description": "Plan a stay in Antibes for Cannes Lions: venue, event access and the rail journey to Cannes.",
+          "intro": "Plan your lodging and travel for Cannes Lions without assuming event access comes with accommodation.",
+          "access": "Check what your delegate pass covers and map your first and last session. Some official programming takes place away from the Palais.",
+          "planning": "Build in time between stages and check the return before accepting evening meetings. An apartment based in Antibes is not a substitute for a festival pass."
+        },
+        "fr": {
+          "route": "/fr/guides/cannes-lions-depuis-antibes.html",
+          "title": "Cannes Lions : séjourner à Antibes et venir en train",
+          "description": "Préparez votre séjour à Antibes pour Cannes Lions : lieu, accès à l’événement et trajet en train vers Cannes.",
+          "intro": "Préparez votre hébergement et vos trajets pour Cannes Lions, sans confondre réservation du séjour et accès à l’événement.",
+          "access": "Vérifiez ce que couvre votre pass et repérez votre première et votre dernière session. Une partie du programme officiel se déroule en dehors du Palais.",
+          "planning": "Prévoyez du temps entre les lieux et vérifiez le retour avant d’accepter un rendez-vous en soirée. Un logement à Antibes ne remplace pas un pass pour le festival."
+        }
+      }
+    },
+    {
+      "id": "mipcom",
+      "name": "MIPCOM Cannes",
+      "source": "mipcom",
+      "extra": [],
+      "dates": [
+        "2027-10-18",
+        "2027-10-21"
+      ],
+      "venue": "Palais des Festivals",
+      "locales": {
+        "en": {
+          "route": "/guides/mipcom-cannes-from-antibes.html",
+          "title": "MIPCOM Cannes: staying in Antibes and travelling by train",
+          "description": "Plan a stay in Antibes for MIPCOM Cannes: venue, event access and the rail journey to Cannes.",
+          "intro": "Plan your lodging and travel for MIPCOM Cannes without assuming event access comes with accommodation.",
+          "access": "This is a professional content market. Confirm badge delivery or collection with the organiser and allow a buffer before your first meeting.",
+          "planning": "For a short meeting schedule, match your stay to appointment dates rather than the whole market. For a late screening, check the return separately."
+        },
+        "fr": {
+          "route": "/fr/guides/mipcom-cannes-depuis-antibes.html",
+          "title": "MIPCOM Cannes : séjourner à Antibes et venir en train",
+          "description": "Préparez votre séjour à Antibes pour MIPCOM Cannes : lieu, accès à l’événement et trajet en train vers Cannes.",
+          "intro": "Préparez votre hébergement et vos trajets pour MIPCOM Cannes, sans confondre réservation du séjour et accès à l’événement.",
+          "access": "C’est un marché professionnel de contenus. Confirmez auprès de l’organisateur la réception ou le retrait du badge et gardez une marge avant le premier rendez-vous.",
+          "planning": "Pour quelques rendez-vous, alignez le séjour sur leurs dates plutôt que sur toute la durée du marché. Pour une projection tardive, vérifiez le retour séparément."
+        }
+      }
+    },
+    {
+      "id": "yacht",
+      "name": "Cannes Yachting Festival",
+      "source": "yacht",
+      "extra": [],
+      "dates": [
+        "2027-09-07",
+        "2027-09-12"
+      ],
+      "venue": "Vieux Port · Port Canto",
+      "locales": {
+        "en": {
+          "route": "/guides/cannes-yachting-festival-from-antibes.html",
+          "title": "Cannes Yachting Festival: staying in Antibes and travelling by train",
+          "description": "Plan a stay in Antibes for Cannes Yachting Festival: venue, event access and the rail journey to Cannes.",
+          "intro": "Plan your lodging and travel for Cannes Yachting Festival without assuming event access comes with accommodation.",
+          "access": "There are two festival ports. Identify your first boat or appointment in the organiser’s map and check ticket and transfer arrangements for your day.",
+          "planning": "If you want to visit both ports, plan their order and start the return from the second one rather than assuming it is by the same entrance."
+        },
+        "fr": {
+          "route": "/fr/guides/cannes-yachting-festival-depuis-antibes.html",
+          "title": "Cannes Yachting Festival : séjourner à Antibes et venir en train",
+          "description": "Préparez votre séjour à Antibes pour Cannes Yachting Festival : lieu, accès à l’événement et trajet en train vers Cannes.",
+          "intro": "Préparez votre hébergement et vos trajets pour Cannes Yachting Festival, sans confondre réservation du séjour et accès à l’événement.",
+          "access": "Le festival occupe deux ports. Repérez votre premier bateau ou rendez-vous sur le plan officiel, puis vérifiez les billets et les correspondances pour votre jour de visite.",
+          "planning": "Pour visiter les deux ports, choisissez leur ordre puis prévoyez le retour depuis le deuxième, plutôt que de supposer qu’il est près de la même entrée."
+        }
+      }
+    }
+  ]
+}
