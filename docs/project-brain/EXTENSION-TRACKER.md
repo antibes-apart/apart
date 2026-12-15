@@ -71,3 +71,9 @@ The owner approved live publication. The release candidate [PR #17](https://gith
 ### Mission K candidate · steps 81–90 · 15 December 2026
 
 [Draft PR #18](https://github.com/antibes-apart/apart/pull/18), exact `e16cb9c6698bf5fef64751fcecd7ca8e82307345` based on live J. Reusable annual event records and official source allowlist, current/unknown/stale date states, localized discovery and inquiry. Four qualified pairs in preview: Jazz à Juan, Les Voiles d’Antibes, Antibes Art Fair and Grasse ExpoRose. Only Voiles has confirmed next dates (2–6 June 2027); other candidates omit dates. Step 87 summer fireworks held until official upcoming programme and viewing zones are available. Scope excludes old dates, projected volumes, release and new commercial mechanisms. Exact focused CI pending; no addition to 35 live sitemap URLs. Next after preview checks: validate scope and prepare eligible release or continue Mission L without blocking on 87.
+
+Mission K exact-head [CI 49646721287](https://github.com/antibes-apart/apart/actions/runs/49646721287) passed deterministic replay, guide suite and artifact; no production exposure.
+
+### Mission L initial cohort · 15 December 2026
+
+[Draft PR #19](https://github.com/antibes-apart/apart/pull/19) exact `92ba06fe5c94191d590fd1cd1b49bcc8e9807dab`, direct J base, separate from K. Steps 91–95/97: six EN/FR noindex candidates covering Monte-Carlo Masters (3–11 April 2027), Monaco F1 (3–6 June), Nice–Cannes marathon (7 November). Differentiated decisions: tennis ticket/day vs multi-day and rail direction; F1 entrance by ticket and return; marathon split start/finish and runner vs spectator train proof. No confirmed temporary stop, parking cost/closure promise or precise finish pin. 96/98 hold as reserves pending distinct decision evidence; 99 remains gated. Focused exact CI pending. No new public routes or change to 35-entry production sitemap. Monitor separate sport cohort only after scoped release (100).
