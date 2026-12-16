@@ -36,6 +36,26 @@
     "cap-antibes-coastal-path": {
       "en": "/guides/cap-antibes-coastal-path.html",
       "fr": "/fr/guides/cap-antibes-coastal-path.html"
+    },
+    "antibes-provencal-market": {
+      "en": "/guides/antibes-provencal-market.html",
+      "fr": "/fr/guides/marche-provencal-antibes.html"
+    },
+    "antibes-rainy-day": {
+      "en": "/guides/antibes-rainy-day.html",
+      "fr": "/fr/guides/antibes-quand-il-pleut.html"
+    },
+    "lerins": {
+      "en": "/guides/day-trip-lerins-from-antibes.html",
+      "fr": "/fr/guides/excursion-iles-lerins-depuis-antibes.html"
+    },
+    "eze": {
+      "en": "/guides/day-trip-eze-from-antibes.html",
+      "fr": "/fr/guides/excursion-eze-depuis-antibes.html"
+    },
+    "antibes-month-2": {
+      "en": "/guides/antibes-in-february.html",
+      "fr": "/fr/guides/antibes-en-fevrier.html"
     }
   }
 }

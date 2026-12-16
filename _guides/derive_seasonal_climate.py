@@ -30,5 +30,5 @@ if __name__ == "__main__":
     print("Source SHA256:", hashlib.sha256(path.read_bytes()).hexdigest())
     with gzip.open(path, "rt", encoding="utf-8-sig") as file:
         rows = list(csv.DictReader(file, delimiter=";"))
-    for month in (1, 4, 9):
+    for month in (1, 2, 4, 9):
         print(month, *(derive(rows, "06088001", month, metric) for metric in ("TM", "RR")))

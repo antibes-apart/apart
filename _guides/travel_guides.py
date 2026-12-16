@@ -11,12 +11,15 @@ from routes import LOCALES
 OFFICIAL_HOSTS = {
     "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
     "www.envibus.fr", "www.biot-tourisme.com", "zou.maregionsud.fr", "www.saint-pauldevence.com",
+    "www.cannes.com", "www.cannes-ilesdelerins.com", "www.explorenicecotedazur.com",
+    "autourdemoi.lignesdazur.com", "www.nice.fr", "www.fete-du-citron.com",
     "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
-    "M": {"antibes-month-1", "antibes-month-4", "antibes-month-9"},
-    "N": {"grasse", "biot", "saint-paul-de-vence"},
-    "O": {"picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path"},
+    "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9"},
+    "N": {"grasse", "biot", "saint-paul-de-vence", "lerins", "eze"},
+    "O": {"picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
+          "antibes-provencal-market", "antibes-rainy-day"},
 }
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
@@ -48,7 +51,7 @@ def read_sources(records):
 def validate_climate(climate):
     check(climate["station"] == "06088001" and climate["period"] == [1991, 2020] and climate["license"] == "lov2"
           and climate["complete_years"] == 30 and climate["url"] == DATASET
-          and set(climate["monthly"]) == {"1", "4", "9"}, "Unverified climate provenance")
+          and set(climate["monthly"]) == {"1", "2", "4", "9"}, "Unverified climate provenance")
     for entry in climate["monthly"].values():
         check(type(entry["temp"]) in (float, int) and -20 < entry["temp"] < 45
               and type(entry["rain"]) in (float, int) and 0 <= entry["rain"] < 600, "Invalid climate values")
