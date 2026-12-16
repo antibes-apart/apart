@@ -41,3 +41,8 @@ Five remaining distinct intents, ten candidate URLs: February package as a month
 ## Mission P: accommodation decisions
 
 Steps 131–136: three bilingual comparison pairs for Nice, Cannes and Juan-les-Pins. Normalized arrival/shore/daily-use axes each backed by sources for both sides, distinct circumstance to choose the other place and explicit disclosure of central Antibes apartment-owner perspective. Each owns a where-to-stay decision, not a local route, beach directory or single event. No rates, rank, absolute commute claims or claimed search volumes. Menton and Monaco remain pending independent enough decisions and verification; no duplicate mutation of existing routes. Step 139 staged scope only: 87 → 93; Step 140 starts on verified live release, not from preview.
+
+
+### Mission P Eastern follow-through
+
+Steps 137–138: comparison pairs for Menton and Monaco. Menton fits when gardens/old town and repeat visits toward the Italian border drive the stay; compare its central/Garavan rail stops. Monaco wins for repeat neighbourhood visits or evenings rather than a single rail outing; use current official station exits and public lift map, and refer readers to official entry checks without interpreting current rules. Sources independently expire. Neither claims accommodation tariffs, train times, legal eligibility or search volume. Step 139 exact proposed sitemap 93 → 97, only About/sitemap existing HTML touched. Step 140 requires actual launch and search evidence.

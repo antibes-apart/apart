@@ -258,6 +258,54 @@
       "publisher": "SNCF Gares & Connexions",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "menton-stations": {
+      "url": "https://www.menton-riviera-merveilles.fr/sorganiser/venir-chez-nous/",
+      "publisher": "Office de tourisme Menton, Riviera & Merveilles",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "menton-east-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/menton/vintimille",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "menton-shore": {
+      "url": "https://www.menton-riviera-merveilles.fr/offres/esplanade-des-sablettes-menton-fr-3834108/",
+      "publisher": "Office de tourisme Menton, Riviera & Merveilles",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "menton-gardens": {
+      "url": "https://www.menton-riviera-merveilles.fr/sinspirer/routes-thematiques/route-de-la-belle-epoque/",
+      "publisher": "Office de tourisme Menton, Riviera & Merveilles",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "monaco-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/monaco/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "monaco-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "monaco-map": {
+      "url": "https://www.visitmonaco.com/Documents-Site/Plan%20touristique%20Monaco.pdf",
+      "publisher": "Direction du Tourisme et des Congrès de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "monaco-entry": {
+      "url": "https://monservicepublic.gouv.mc/content/download/48067/file/welcomeofficeFR.pdf?inLanguage=fre-FR&version=1#page=18",
+      "publisher": "Gouvernement princier de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1597,6 +1645,292 @@
         "itinerary",
         "beaches",
         "local"
+      ]
+    },
+    "antibes-vs-menton": {
+      "cohort": "P",
+      "comparison": {
+        "other": "Menton",
+        "decision": {
+          "antibes": {
+            "en": "Choose central Antibes when Old Antibes is your evening base and most excursions are towards Cannes or west of Nice, with Menton as a single planned outing.",
+            "fr": "Choisissez le centre d’Antibes si vous passez vos soirées dans le Vieil Antibes, avec surtout des sorties vers Cannes ou à l’ouest de Nice et une seule excursion à Menton."
+          },
+          "other": {
+            "en": "Choose Menton when the old town, Garavan gardens and repeat outings toward Ventimiglia are the point of the stay. Compare the exact address with your preferred station.",
+            "fr": "Choisissez Menton si le centre ancien, les jardins de Garavan et plusieurs sorties vers Vintimille motivent le séjour. Comparez l’adresse exacte avec la gare qui vous convient."
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-vs-menton-where-to-stay.html",
+          "title": "Antibes or Menton: where to stay?",
+          "description": "Compare Menton and Antibes as a Riviera base without assumptions about accommodation rates or train times.",
+          "intro": "Decide which side of the Riviera your plan keeps returning to: Menton and the Italian-border area, or Old Antibes and the coast to its west.",
+          "planning": "Put your repeat visits, outbound leg and return beside each address before booking."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-ou-menton-ou-loger.html",
+          "title": "Antibes ou Menton : où loger ?",
+          "description": "Comparez Menton et Antibes comme points de chute sur la Riviera, sans supposer de tarifs ni d’horaires de train.",
+          "intro": "Repérez le côté de la Riviera qui revient dans votre programme : Menton et les environs de la frontière italienne, ou le Vieil Antibes et le littoral à l’ouest.",
+          "planning": "Comparez vos visites répétées et vos trajets aller et retour pour chaque adresse avant de réserver."
+        }
+      },
+      "sections": [
+        {
+          "axis": "arrival",
+          "title": {
+            "en": "Choose the station by your destinations",
+            "fr": "Choisir la gare d’après les destinations"
+          },
+          "claims": [
+            {
+              "source": "menton-stations",
+              "text": {
+                "en": "Menton’s tourist office distinguishes the town-centre station from Menton-Garavan on the Italian-border side. Select the stop by your address and actual train, not the town name alone.",
+                "fr": "L’office de tourisme distingue la gare du centre de Menton de Menton-Garavan, côté frontière italienne. Choisissez l’arrêt d’après l’adresse et votre train, pas uniquement le nom de la ville."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "antibes-station",
+              "text": {
+                "en": "For the Old Antibes base, compare the Antibes station approach and the last part to your address before treating a late return as easy.",
+                "fr": "Pour un séjour dans le Vieil Antibes, comparez l’accès à la gare d’Antibes et le dernier trajet vers le logement avant de compter sur un retour tardif."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "shore",
+          "title": {
+            "en": "Pick your repeat waterfront walk",
+            "fr": "Choisir sa promenade au bord de l’eau"
+          },
+          "claims": [
+            {
+              "source": "menton-shore",
+              "text": {
+                "en": "In Menton, the Esplanade des Sablettes sits by the old town between the Old Port and Garavan. Start with that particular stretch rather than assuming all waterfront addresses give the same outing.",
+                "fr": "À Menton, l’esplanade des Sablettes longe le centre ancien entre le Vieux Port et Garavan. Comparez ce secteur précis plutôt que de supposer que toutes les adresses du littoral offrent la même promenade."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "antibes-beaches",
+              "text": {
+                "en": "In central Antibes, compare a harbour or old-town walk with the separate sandy-beach outing towards Ponteil or Salis.",
+                "fr": "Dans le centre d’Antibes, distinguez une promenade au port ou dans le centre ancien d’une sortie vers les plages de sable du Ponteil ou de la Salis."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "daily",
+          "title": {
+            "en": "Gardens and the east versus a western base",
+            "fr": "Jardins à l’est ou point de chute plus à l’ouest"
+          },
+          "claims": [
+            {
+              "source": "menton-gardens",
+              "text": {
+                "en": "If gardens are the reason for the stay, compare the specific sites along Garavan. Check each venue’s opening and approach before building a multi-stop day.",
+                "fr": "Si les jardins motivent le séjour, comparez les sites précis du côté de Garavan. Vérifiez l’ouverture et l’accès de chacun avant de prévoir plusieurs visites."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "menton-east-rail",
+              "text": {
+                "en": "For a second outing toward Italy, check Menton–Ventimiglia on your date, then book accommodation after comparing your actual return. A stay elsewhere does not remove any travel formalities.",
+                "fr": "Pour une autre sortie vers l’Italie, vérifiez Menton–Vintimille à votre date et comparez le retour avant de réserver le logement. Le lieu du séjour ne dispense pas des formalités de voyage."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "antibes-old",
+              "text": {
+                "en": "If you want to come back repeatedly to old-town lanes and Antibes harbour and spend more of the trip west, treat Menton as a separate day rather than riding back and forth every evening.",
+                "fr": "Si vous souhaitez retrouver régulièrement les ruelles et le port d’Antibes et passer davantage de temps vers l’ouest, gardez Menton comme excursion plutôt que de multiplier les retours du soir."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "beaches"
+      ]
+    },
+    "antibes-vs-monaco": {
+      "cohort": "P",
+      "comparison": {
+        "other": "Monaco",
+        "decision": {
+          "antibes": {
+            "en": "Choose central Antibes if Monaco is one carefully planned visit and most evenings end around the Antibes harbour and old town.",
+            "fr": "Choisissez le centre d’Antibes si Monaco est une seule sortie bien préparée et que la plupart des soirées se terminent autour du port et du Vieil Antibes."
+          },
+          "other": {
+            "en": "Choose Monaco when two or more parts of your stay are in Monaco-Ville, Monte-Carlo or Larvotto and you do not want each evening to end with a cross-border train return. Check the actual walk from your address.",
+            "fr": "Choisissez Monaco si plusieurs moments du séjour se déroulent à Monaco-Ville, Monte-Carlo ou au Larvotto et que vous ne voulez pas terminer chaque soirée par un retour transfrontalier en train. Vérifiez le trajet depuis l’adresse précise."
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-vs-monaco-where-to-stay.html",
+          "title": "Antibes or Monaco: where to stay?",
+          "description": "Compare Monaco and Antibes as a Riviera base without assumptions about accommodation rates or train times.",
+          "intro": "The useful difference is not a hotel ranking. It is whether you want to repeat Monaco neighbourhoods and evenings, or treat the principality as an outing from a French old-town base.",
+          "planning": "Put your repeat visits, outbound leg and return beside each address before booking."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-ou-monaco-ou-loger.html",
+          "title": "Antibes ou Monaco : où loger ?",
+          "description": "Comparez Monaco et Antibes comme points de chute sur la Riviera, sans supposer de tarifs ni d’horaires de train.",
+          "intro": "La différence utile n’est pas un classement des hébergements. Demandez-vous si vous voulez multiplier les visites et soirées à Monaco, ou faire de la principauté une sortie depuis un centre ancien côté français.",
+          "planning": "Comparez vos visites répétées et vos trajets aller et retour pour chaque adresse avant de réserver."
+        }
+      },
+      "sections": [
+        {
+          "axis": "arrival",
+          "title": {
+            "en": "Station exit and border practicalities",
+            "fr": "Sortie de gare et passage de la frontière"
+          },
+          "claims": [
+            {
+              "source": "monaco-station",
+              "text": {
+                "en": "Monaco–Monte-Carlo station has different exits. Match your exit to your neighbourhood and verify lift access for your exact route rather than assuming a short map distance is level.",
+                "fr": "La gare de Monaco–Monte-Carlo a plusieurs sorties. Choisissez celle de votre quartier et vérifiez les ascenseurs pour votre trajet précis plutôt que de supposer qu’une courte distance sur le plan est sans dénivelé."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "monaco-return",
+              "text": {
+                "en": "From an Antibes base, plan a train back independently of your trip out, especially if your Monaco visit ends in the evening.",
+                "fr": "Depuis Antibes, vérifiez le train retour séparément de l’aller, surtout si votre visite à Monaco se termine en soirée."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "monaco-entry",
+              "text": {
+                "en": "Crossing into Monaco is still part of your travel plan even if you sleep in France. Check current entry documents with the competent authority for your nationality and itinerary; this guide does not determine eligibility.",
+                "fr": "Le passage vers Monaco fait partie du voyage même si vous dormez en France. Vérifiez les documents d’entrée actuels auprès de l’autorité compétente pour votre nationalité et votre itinéraire ; ce guide ne détermine pas vos droits d’entrée."
+              },
+              "fallback": {
+                "en": "Check current official entry requirements for your situation before travelling.",
+                "fr": "Vérifiez les conditions d’entrée officielles à jour pour votre situation avant le départ."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "shore",
+          "title": {
+            "en": "Larvotto or Antibes beach routines",
+            "fr": "Larvotto ou plages d’Antibes au quotidien"
+          },
+          "claims": [
+            {
+              "source": "monaco-map",
+              "text": {
+                "en": "If Larvotto is your main waterfront stop, compare an address near it with the journey from Monaco-Ville or elsewhere in Monaco. They are separate parts of the plan.",
+                "fr": "Si le Larvotto est votre principal arrêt au bord de l’eau, comparez un logement proche avec le trajet depuis Monaco-Ville ou un autre quartier. Ce sont des secteurs distincts."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "antibes-beaches",
+              "text": {
+                "en": "On the Antibes side, compare your address with the actual daily walk to Ponteil or Salis rather than assuming the two bases have the same beach routine.",
+                "fr": "Côté Antibes, comparez l’adresse avec le trajet à pied vers le Ponteil ou la Salis plutôt que de supposer que les deux séjours offrent la même routine balnéaire."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "daily",
+          "title": {
+            "en": "Repeat local sights or make one outing",
+            "fr": "Revenir aux visites sur place ou faire une excursion"
+          },
+          "claims": [
+            {
+              "source": "monaco-map",
+              "text": {
+                "en": "Separate Monaco-Ville from a Monte-Carlo evening when planning repeated visits. The official map shows public lifts and escalators; check availability rather than assuming a step-free trip.",
+                "fr": "Pour plusieurs visites, distinguez Monaco-Ville d’une soirée à Monte-Carlo. Le plan officiel signale les ascenseurs et escalators publics ; vérifiez leur disponibilité sans supposer un parcours sans marches."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            },
+            {
+              "source": "antibes-old",
+              "text": {
+                "en": "If the harbour and the old lanes are where you want to return on most evenings, Antibes can be the base and Monaco one dedicated rail day.",
+                "fr": "Si vous voulez retrouver le port et les ruelles anciennes la plupart des soirs, Antibes peut servir de base et Monaco de sortie en train sur une journée."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing your base.",
+                "fr": "Vérifiez les informations actuelles dans la source liée avant de choisir votre point de chute."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "beaches"
       ]
     }
   }
