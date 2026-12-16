@@ -8,6 +8,7 @@ from festive import Source, localized
 from pipeline import check, https, parse_date
 from routes import LOCALES
 from stay_comparisons import comparison_section, validate_comparison
+from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
     "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
@@ -25,6 +26,7 @@ COHORTS = {
           "antibes-provencal-market", "antibes-rainy-day"},
     "P": {"antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins",
           "antibes-vs-menton", "antibes-vs-monaco"},
+    "Q": {"antibes-with-toddlers", "free-things-to-do-antibes"},
 }
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
@@ -109,6 +111,9 @@ def render_claim(claim, sources, lang, today, pages_source):
 
 def render(raw, guide, sources, lang, today, pages_source):
     sections = [comparison_section(guide["comparison"], lang)] if guide["cohort"] == "P" else []
+    if guide["cohort"] == "Q":
+        sections.append(profile_section(guide["profile"], lang,
+                                        lambda claim: render_claim(claim, sources, lang, today, pages_source)))
     for section in guide["sections"]:
         heading = escape(localized(section["title"])[lang])
         check(section["claims"], "Travel section needs reviewed evidence")
@@ -152,6 +157,8 @@ def select(raw, scope, today, *, pages_source):
                   "approval": {"content_reviewed": True, "index_release": False}}
         result.append((family, copy))
         windows = [claim_window(claim, sources[claim["source"]]) for section in guide["sections"] for claim in section["claims"]]
+        if guide["cohort"] == "Q":
+            windows += [claim_window(claim, sources[claim["source"]]) for claim in guide["profile"]["evidence"]]
         report[key] = {"cohort": guide["cohort"], "current_claims": sum(window.current(today) for window in windows),
                        "release_candidate": True}
     return result, report
