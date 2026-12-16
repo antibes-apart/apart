@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "sources": {
+    "eprix-programme": {
+      "url": "https://acm.mc/en/epreuves/monaco-e-prix/event/programme/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eprix-ticket-launch": {
+      "url": "https://acm.mc/en/a-new-era-awaits-you/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eprix-fan-venue": {
+      "url": "https://acm.mc/en/epreuves/monaco-e-prix/event/presentation-of-the-event/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "monaco-e-prix": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/monaco-e-prix-from-antibes.html",
+          "title": "Monaco E-Prix from Antibes: Saturday or Sunday?",
+          "description": "Compare the traditional Formula E race and the E-Prix Unleashed sprint. Pick a day, ticket and realistic return from Monaco.",
+          "intro": "Choose the race format first, then plan the rest of the day. Formula E is a separate event from the Monaco Formula 1 Grand Prix; do not use the F1 programme or an F1 ticket for this visit.",
+          "planning": "Check the programme and ticket for the date you choose. A short race is not a short day out: keep time for arrival, venue entry and the return to Antibes."
+        },
+        "fr": {
+          "route": "/fr/guides/monaco-e-prix-depuis-antibes.html",
+          "title": "Monaco E-Prix depuis Antibes : samedi ou dimanche ?",
+          "description": "Comparer la course traditionnelle de Formule E et le sprint E-Prix Unleashed. Choisir son jour, son billet et son retour depuis Monaco.",
+          "intro": "Choisissez d’abord le format de course, puis organisez le reste de la journée. La Formule E est distincte du Grand Prix de Formule 1 de Monaco : ne vous fiez ni à son programme ni à ses billets pour cette sortie.",
+          "planning": "Vérifiez le programme et le billet pour le jour choisi. Une course courte ne veut pas dire une sortie courte : prévoyez du temps pour l’arrivée, l’accès au site et le retour à Antibes."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose Saturday for the traditional race, Sunday for the sprint",
+            "fr": "Samedi pour la course traditionnelle, dimanche pour le sprint"
+          },
+          "claims": [
+            {
+              "source": "eprix-programme",
+              "text": {
+                "en": "The 2027 programme lists the traditional E-Prix on Saturday 1 May and the 25-minute E-Prix Unleashed sprint on Sunday 2 May. Both days have qualifying on the published programme. Choose Saturday if you want the traditional format, or Sunday for the sprint; confirm the latest programme before making fixed plans.",
+                "fr": "Le programme 2027 prévoit l’E-Prix traditionnel le samedi 1er mai et le sprint E-Prix Unleashed de 25 minutes le dimanche 2 mai. Les deux jours comportent des qualifications au programme publié. Choisissez le samedi pour le format traditionnel ou le dimanche pour le sprint ; revérifiez le programme avant de fixer vos horaires."
+              },
+              "fallback": {
+                "en": "Compare the two race formats on the organiser’s current programme. Check which sessions are on the day you want, rather than assuming either day follows last year’s programme.",
+                "fr": "Comparez les deux formats sur le programme à jour de l’organisateur. Vérifiez les séances du jour souhaité plutôt que de reprendre le programme de l’année précédente."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Match a one-day or weekend ticket to the format you want",
+            "fr": "Choisir un billet journée ou week-end selon le format"
+          },
+          "claims": [
+            {
+              "source": "eprix-ticket-launch",
+              "text": {
+                "en": "The Automobile Club de Monaco has opened public grandstand sales and lists one-day tickets and a two-day pass. A single day is enough if only one format interests you; choose the weekend only if you want both and have checked both return journeys. Check live availability before making non-refundable plans.",
+                "fr": "L’Automobile Club de Monaco a ouvert la vente publique en tribune et propose des billets journée et un forfait deux jours. Un jour suffit si un seul format vous intéresse ; choisissez le week-end si vous souhaitez voir les deux et avez vérifié les deux trajets de retour. Vérifiez les places disponibles avant tout engagement non remboursable."
+              },
+              "fallback": {
+                "en": "Check official ticket availability for the date and grandstand you want. Confirm both return journeys if you plan to commute from Antibes twice.",
+                "fr": "Vérifiez la billetterie officielle pour le jour et la tribune souhaités. Confirmez les deux trajets de retour si vous comptez faire deux allers-retours depuis Antibes."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Use the Fan Village as an optional stop, not the grandstand entrance",
+            "fr": "Le Fan Village est une étape possible, pas l’entrée de votre tribune"
+          },
+          "claims": [
+            {
+              "source": "eprix-fan-venue",
+              "text": {
+                "en": "The organiser places the Formula E Fan Village on Quai Antoine Ier. If it is on your plan, use the event’s current map and your own ticket to identify the grandstand entrance separately. Do not assume Fan Village access includes a grandstand seat or that the F1 event map applies.",
+                "fr": "L’organisateur situe le Fan Village de Formule E sur le quai Antoine-Ier. Si vous voulez y passer, repérez séparément l’entrée de votre tribune sur le plan de l’événement et votre billet. Ne présumez pas que l’accès à le Fan Village inclut une place en tribune ni que le plan de la F1 s’applique."
+              },
+              "fallback": {
+                "en": "Check the current Formula E visitor map for side venues and your ticketed entrance, then verify the return train for that exact date.",
+                "fr": "Vérifiez le plan Formule E à jour pour les espaces annexes et votre entrée en tribune, puis vérifiez le train de retour pour cette date précise."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "antibes-vs-monaco"
+      ]
+    }
+  }
+}
