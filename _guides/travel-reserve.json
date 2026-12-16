@@ -36,6 +36,36 @@
       "publisher": "Envibus",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "vence-chapel": {
+      "url": "https://vence.fr/la-chapelle-du-rosaire-chef-doeuvre-dart-sacre-concu-par-matisse-2/",
+      "publisher": "Mairie de Vence",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "vence-matisse-walk": {
+      "url": "https://vence.fr/parcours-de-la-chapelle-du-rosaire-sur-les-pas-de-matisse/",
+      "publisher": "Mairie de Vence",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "vence-museum": {
+      "url": "https://vence.fr/musee-de-vence/",
+      "publisher": "Mairie de Vence",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "vence-bus-09": {
+      "url": "https://autourdemoi.lignesdazur.com/en/schedules/line/09",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "vence-practical": {
+      "url": "https://www.explorenicecotedazur.com/explorer/villes-villages/moyen-pays/vence/informations-pratiques/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -207,6 +237,111 @@
         "rail",
         "picasso-museum-antibes",
         "biot"
+      ]
+    },
+    "vence": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-vence-matisse-from-antibes.html",
+          "title": "Vence day trip from Antibes: Matisse chapel or old town?",
+          "description": "Decide whether to plan around the Chapelle du Rosaire in Vence or keep a flexible old-town outing, and check the right bus branch from Cagnes.",
+          "intro": "If Matisse’s chapel is the reason for the trip, choose the day around its visitor openings. If you have a short window, keep the old town as the main outing and add the chapel only when opening and transport fit.",
+          "planning": "Vence and Saint-Paul-de-Vence are different stops. Plan the Chapelle du Rosaire in Vence, not the Fondation Maeght in Saint-Paul."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-vence-matisse-depuis-antibes.html",
+          "title": "Vence depuis Antibes : chapelle Matisse ou vieille ville ?",
+          "description": "Choisir entre une visite centrée sur la chapelle du Rosaire et une sortie souple dans le Vieux-Vence. Repérer le bon bus depuis Cagnes-sur-Mer.",
+          "intro": "Si la chapelle Matisse motive la sortie, choisissez la date selon ses ouvertures aux visiteurs. Si vous avez peu de temps, privilégiez la vieille ville et ajoutez la chapelle seulement si l’ouverture et les transports s’y prêtent.",
+          "planning": "Vence et Saint-Paul-de-Vence sont deux destinations. La chapelle du Rosaire se trouve à Vence, pas à la Fondation Maeght de Saint-Paul."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Anchor the trip around the chapel only if it is open",
+            "fr": "Faire de la chapelle l’étape principale seulement si elle est ouverte"
+          },
+          "claims": [
+            {
+              "source": "vence-chapel",
+              "text": {
+                "en": "Vence’s municipal listing identifies the Chapelle du Rosaire on avenue Henri Matisse. The chapel was designed as a whole by Matisse, including the stained glass and ceramics. Visitor entry is separate from religious services: check the official visitor information for your exact day before making it the centre of your trip.",
+                "fr": "La Ville situe la chapelle du Rosaire avenue Henri-Matisse. Matisse a conçu cet ensemble, notamment ses vitraux et ses céramiques. La visite est distincte des offices religieux : vérifiez les informations de visite du jour choisi avant de prévoir le déplacement autour de la chapelle."
+              },
+              "fallback": {
+                "en": "Confirm visitor admission for your day directly with the chapel before planning around an interior visit. If you cannot confirm, start with the old town.",
+                "fr": "Confirmez auprès de la chapelle l’accès aux visiteurs à votre date avant de prévoir une visite intérieure. À défaut, commencez par la vieille ville."
+              }
+            },
+            {
+              "source": "vence-matisse-walk",
+              "text": {
+                "en": "The town describes a Matisse-themed walking route linking the Musée de Vence and the chapel. Use it as an optional outward-and-back leg, and check the route conditions rather than assuming every section suits a stroller or different mobility needs.",
+                "fr": "La Ville décrit un parcours sur les pas de Matisse qui relie le musée de Vence et la chapelle. Gardez-le comme aller-retour facultatif et vérifiez les conditions du parcours plutôt que de présumer qu’il convient à une poussette ou à tous les besoins de mobilité."
+              },
+              "fallback": {
+                "en": "Check the town walking map before adding the chapel leg; keep the outing within the old town if that route is unsuitable.",
+                "fr": "Vérifiez le plan piéton de la Ville avant d’ajouter la chapelle ; restez dans la vieille ville si ce parcours ne vous convient pas."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Keep an old-town option that does not depend on the chapel",
+            "fr": "Prévoir une alternative dans la vieille ville sans dépendre de la chapelle"
+          },
+          "claims": [
+            {
+              "source": "vence-museum",
+              "text": {
+                "en": "The Musée de Vence is inside the Château de Villeneuve. Check the current exhibition before choosing it as your indoor visit; it is a separate venue, not the chapel and not a promise of a particular Matisse work.",
+                "fr": "Le musée de Vence occupe le château de Villeneuve. Vérifiez l’exposition en cours avant de le choisir comme sortie en intérieur : c’est un autre lieu que la chapelle, sans garantie d’y voir une œuvre précise de Matisse."
+              },
+              "fallback": {
+                "en": "If the chapel does not work for your day, check the museum’s current exhibition and opening before switching to it.",
+                "fr": "Si la chapelle ne convient pas à votre journée, vérifiez l’exposition et l’ouverture du musée avant de le choisir."
+              }
+            },
+            {
+              "source": "vence-practical",
+              "text": {
+                "en": "The tourist office describes the historic centre’s lanes and fountain squares. If neither indoor venue is confirmed, make this the shorter outing rather than travelling out to a closed door.",
+                "fr": "L’office de tourisme décrit les ruelles et les places à fontaines du centre historique. Si aucune visite intérieure n’est confirmée, faites-en votre sortie courte plutôt que de rejoindre un site fermé."
+              },
+              "fallback": {
+                "en": "Use the tourist office town map for an old-town-only itinerary when the longer visit does not work.",
+                "fr": "Utilisez le plan de la Ville donné par l’office de tourisme pour rester dans la vieille ville si la visite longue ne convient pas."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "At Cagnes station, select the Vence branch of line 09",
+            "fr": "À la gare de Cagnes, choisir la branche de la ligne 09 qui va à Vence"
+          },
+          "claims": [
+            {
+              "source": "vence-bus-09",
+              "text": {
+                "en": "Check Lignes d’Azur line 09 from Gare Cagnes-sur-Mer and choose a departure that lists Halte Routière de l’Ara, Vence. The same number also lists Le Gué or Shopping Promenade short-turns; do not assume every 09 reaches Vence. Check the return branch and train connection for your exact date.",
+                "fr": "À l’arrêt Gare Cagnes-sur-Mer, consultez la ligne 09 de Lignes d’Azur et choisissez un passage desservant Halte Routière de l’Ara à Vence. La même ligne comporte aussi des trajets limités au Gué ou à Shopping Promenade : tous les bus 09 ne vont pas à Vence. Vérifiez la branche de retour et la correspondance avec le train pour votre date."
+              },
+              "fallback": {
+                "en": "Use the operator’s current itinerary to verify that both buses serve Vence and match your rail connection; do not rely on line number alone.",
+                "fr": "Vérifiez sur l’itinéraire actuel de l’exploitant que les deux bus desservent Vence et correspondent à votre train : ne vous fiez pas au seul numéro de ligne."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "saint-paul-de-vence"
       ]
     }
   }
