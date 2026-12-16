@@ -306,6 +306,42 @@
       "publisher": "Gouvernement princier de Monaco",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "ponteil-play": {
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/lenvironnement/les-espaces-verts-urbains-une-ville-jardin/espaces-boises-parcs-jardins/aire-de-jeux-ponteil",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "ilette-garden": {
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/lenvironnement/les-espaces-verts-urbains-une-ville-jardin/espaces-boises-parcs-jardins/jardin-de-lilette",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "beach-facilities": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "thuret-admission": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-balades-et-jardins/les-parcs-et-jardins/le-jardin-botanique-de-la-villa-thuret",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "port-ramparts": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/antibes-la-cite-des-remparts",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "fort-exterior": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-balades-et-jardins/les-balades/la-balade-autour-du-fort-carre",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1931,6 +1967,166 @@
         "itinerary",
         "rail",
         "beaches"
+      ]
+    },
+    "antibes-with-toddlers": {
+      "cohort": "Q",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-with-toddlers.html",
+          "title": "Antibes with toddlers: short outings and nap breaks",
+          "description": "Choose a short outing in Antibes with a toddler. Check the playground age, toilets and stroller route before heading out.",
+          "intro": "Pick one morning stop and keep the afternoon optional. Leave time to turn back for a nap rather than planning around the whole family keeping the same pace.",
+          "planning": "If you need space for a travel cot, ask us about the apartment layout before planning your stay. Do not assume baby equipment is provided."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-avec-enfants-en-bas-age.html",
+          "title": "Antibes avec des enfants en bas âge : petites sorties et sieste",
+          "description": "Choisir une courte sortie à Antibes avec un tout-petit : âge conseillé pour les jeux, toilettes et itinéraire avec poussette.",
+          "intro": "Choisissez une sortie le matin et gardez l’après-midi libre. Prévoyez de pouvoir rentrer pour la sieste plutôt que de compter sur le même rythme pour toute la famille.",
+          "planning": "Si vous avez besoin de place pour un lit parapluie, demandez-nous la configuration de l’appartement avant votre séjour. Ne présumez pas que le matériel bébé est fourni."
+        }
+      },
+      "profile": {
+        "constraint": "nap-window",
+        "default": {
+          "en": "For a child who wants to play, make the Ponteil playground the only morning stop. Decide on the spot whether to continue along the seafront or turn back.",
+          "fr": "Pour un enfant qui a envie de jouer, faites de l’aire du Ponteil votre seule étape du matin. Décidez sur place de prolonger la promenade en bord de mer ou de rentrer."
+        },
+        "switch": {
+          "en": "For a younger child or a short nap window, choose a short out-and-back near the Jardin de l’Ilette instead of depending on playground equipment. If the route is crowded or the surface is awkward for your stroller, turn back at the first convenient point.",
+          "fr": "Pour un enfant plus jeune ou si la sieste approche, préférez un court aller-retour près du jardin de l’Ilette sans compter sur les jeux. En cas d’affluence ou de revêtement peu pratique avec votre poussette, rebroussez chemin dès que possible."
+        },
+        "evidence": [
+          {
+            "source": "ponteil-play",
+            "text": {
+              "en": "The town lists the Ponteil playground by the beach car park, with equipment from age two. That does not confirm a step-free route from your starting point.",
+              "fr": "La Ville situe l’aire de jeux près du parking du Ponteil, en bord de plage, et indique des jeux à partir de deux ans. Cela ne garantit pas un chemin sans marches depuis votre point de départ."
+            },
+            "fallback": {
+              "en": "Check the town listing for the playground, recommended age and access before leaving.",
+              "fr": "Vérifiez sur la fiche municipale l’aire de jeux, l’âge indiqué et l’accès avant de partir."
+            }
+          },
+          {
+            "source": "ilette-garden",
+            "text": {
+              "en": "The municipal listing places the small Jardin de l’Ilette beside the Pierre Merli promenade. Use the promenade as your short outing rather than assuming the garden gate is open.",
+              "fr": "La fiche municipale situe le petit jardin de l’Ilette au bord de la promenade Pierre-Merli. Faites de la promenade votre courte sortie sans compter sur l’ouverture du jardin."
+            },
+            "fallback": {
+              "en": "Use the town map to select a short waterfront route and check access on the day.",
+              "fr": "Repérez une courte promenade en bord de mer sur le plan de la Ville et vérifiez l’accès le jour même."
+            }
+          }
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Check toilets before you settle in",
+            "fr": "Vérifier les toilettes avant de s’installer"
+          },
+          "claims": [
+            {
+              "source": "beach-facilities",
+              "text": {
+                "en": "The tourist office lists toilets at Ponteil beach. Check that they are open when you arrive; we have not verified a changing table or year-round hours.",
+                "fr": "L’office de tourisme indique des toilettes à la plage du Ponteil. Vérifiez leur ouverture en arrivant : nous n’avons pas confirmé de table à langer ni d’horaires à l’année."
+              },
+              "fallback": {
+                "en": "Use the tourist office beach listings to check current toilet provision before committing to the longer outing.",
+                "fr": "Consultez les fiches des plages de l’office de tourisme pour vérifier les toilettes avant de prolonger la sortie."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "beaches",
+        "antibes-rainy-day"
+      ]
+    },
+    "free-things-to-do-antibes": {
+      "cohort": "Q",
+      "locales": {
+        "en": {
+          "route": "/guides/free-things-to-do-antibes.html",
+          "title": "Free things to do in Antibes: walks and a garden",
+          "description": "Choose between a no-admission old-town walk and an individual garden visit. Know what could still cost money.",
+          "intro": "A free visit is not a free day out. Decide whether you want to avoid attraction tickets only, or also avoid transport and parking by choosing a walk from where you stay.",
+          "planning": "Use the route choice below rather than assuming every gate, tour or indoor venue is free."
+        },
+        "fr": {
+          "route": "/fr/guides/activites-gratuites-antibes.html",
+          "title": "Activités gratuites à Antibes : balades et jardin",
+          "description": "Choisir une balade gratuite dans la vieille ville ou une visite individuelle du jardin. Identifier ce qui peut rester payant.",
+          "intro": "Une visite gratuite ne veut pas dire une journée sans frais. Décidez si vous voulez éviter seulement les billets d’entrée, ou aussi le transport et le stationnement en partant à pied de votre hébergement.",
+          "planning": "Choisissez un parcours ci-dessous sans présumer que toutes les visites, les salles et tous les accès sont gratuits."
+        }
+      },
+      "profile": {
+        "constraint": "no-admission",
+        "default": {
+          "en": "Starting in central Antibes? Make a short out-and-back along the old-town waterfront your plan. Set your turnaround on the public side rather than making an enclosed attraction the goal.",
+          "fr": "Vous partez du centre d’Antibes ? Prévoyez un aller-retour en bord de mer dans la vieille ville. Choisissez un point de demi-tour sur l’espace public au lieu de viser un site fermé."
+        },
+        "switch": {
+          "en": "If a weekday garden is more appealing, check the individual visit rules before going out to the Cap. For a strict no-spend day, return to the waterfront option if getting to the garden would require paid transport or parking.",
+          "fr": "Si vous préférez un jardin en semaine, vérifiez les modalités de visite individuelle avant de partir vers le Cap. Si vous ne voulez rien dépenser, gardez la balade en bord de mer lorsque rejoindre le jardin nécessite un trajet ou un parking payant."
+        },
+        "evidence": [
+          {
+            "source": "port-ramparts",
+            "text": {
+              "en": "The tourist office describes the old-town ramparts walk and the Nomade at the bastion. Enjoy the outside route; access inside the bastion is subject to opening times.",
+              "fr": "L’office de tourisme décrit la balade sur les remparts et le Nomade au bastion. Profitez du parcours extérieur : l’accès à l’intérieur du bastion dépend des horaires."
+            },
+            "fallback": {
+              "en": "Check the tourist office for the current waterfront route and any restrictions at the bastion.",
+              "fr": "Vérifiez auprès de l’office de tourisme le parcours en bord de mer et les restrictions éventuelles au bastion."
+            }
+          },
+          {
+            "source": "thuret-admission",
+            "text": {
+              "en": "The tourist office lists free admission for individual visits to the Villa Thuret botanical garden. Check current opening before you go; this does not cover guided or group visits.",
+              "fr": "L’office de tourisme indique l’entrée libre pour les visites individuelles du jardin botanique de la villa Thuret. Vérifiez l’ouverture avant de partir : les visites guidées ou de groupe ne sont pas incluses."
+            },
+            "fallback": {
+              "en": "Check current individual admission and opening conditions before treating the garden as a free stop.",
+              "fr": "Vérifiez les conditions d’entrée individuelle et d’ouverture avant de compter sur la gratuité du jardin."
+            }
+          }
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Do not count extras as free",
+            "fr": "Les dépenses à prévoir séparément"
+          },
+          "claims": [
+            {
+              "source": "fort-exterior",
+              "text": {
+                "en": "The tourist office distinguishes the public outdoor walk around Fort Carré from limited access within its walls. Do not include an interior visit, transport, parking or refreshments in the no-admission plan. There is no verified free indoor stop in this itinerary.",
+                "fr": "L’office de tourisme distingue la balade publique extérieure du Fort Carré de l’accès limité à l’intérieur des remparts. Ne comptez ni la visite intérieure, ni le transport, ni le parking, ni les consommations dans ce parcours sans billet. Cet itinéraire ne propose pas de lieu intérieur dont la gratuité ait été vérifiée."
+              },
+              "fallback": {
+                "en": "Look up the outside walk separately; check any fees for indoor visits and getting there before you leave.",
+                "fr": "Consultez séparément le parcours extérieur et vérifiez les frais d’entrée et de déplacement avant de partir."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "fort-carre-antibes",
+        "antibes-with-toddlers"
       ]
     }
   }
