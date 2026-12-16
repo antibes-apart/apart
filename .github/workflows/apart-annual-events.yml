@@ -1,0 +1,61 @@
+name: Apart K and L annual event release checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-annual-events-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install preview dependencies
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Replay preview and test unchanged production
+        run: |
+          python3 -B -m unittest discover -s _guides -v
+          python3 -B _guides/build.py --as-of 2026-12-15 --preview --annual-candidate --output "$RUNNER_TEMP/cannes"
+          python3 -B _guides/build.py --as-of 2026-12-15 --preview --annual-candidate --output "$RUNNER_TEMP/cannes-replay"
+          diff -rq "$RUNNER_TEMP/cannes" "$RUNNER_TEMP/cannes-replay"
+          python3 -B _guides/browser_annual.py "$RUNNER_TEMP/cannes"
+      - name: Verify the exact Pages source and rendered release
+        run: |
+          set -e
+          python3 -B _guides/build.py --as-of 2026-12-15 --release --output "$RUNNER_TEMP/cannes-source"
+          python3 -B _guides/annual_export.py "$RUNNER_TEMP/cannes-source"
+          git archive HEAD | tar -x -C "$(mkdir -p "$RUNNER_TEMP/archive"; echo "$RUNNER_TEMP/archive")"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/archive" "$RUNNER_TEMP/cannes-source"
+          image=ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          mkdir "$RUNNER_TEMP/jekyll"
+          docker pull "$image"
+          for label in fresh stale; do
+            case "$label" in fresh) day=2026-12-15;; *) day=2027-01-13;; esac
+            printf 'time: %s 12:00:00 +0100\n' "$day" > "$RUNNER_TEMP/jekyll/clock.yml"
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD,dst=/src,readonly" \
+              --mount "type=bind,src=$RUNNER_TEMP/jekyll,dst=/tmp/output" \
+              --entrypoint jekyll "$image" build --safe --source /src \
+              --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
+            python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$RUNNER_TEMP/rendered-$label"
+            if ! diff -rq --exclude=_checks "$RUNNER_TEMP/rendered-$label" "$RUNNER_TEMP/jekyll/$label"; then
+              diff -u "$RUNNER_TEMP/rendered-$label/guides/voiles-antibes-visit.html" "$RUNNER_TEMP/jekyll/$label/guides/voiles-antibes-visit.html" || true
+              exit 1
+            fi
+          done
+          python3 -B _guides/browser_annual.py "$RUNNER_TEMP/jekyll/fresh" --release
+      - name: Save noindex preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-annual-noindex-preview
+          path: ${{ runner.temp }}/cannes
+          if-no-files-found: error
+          retention-days: 7

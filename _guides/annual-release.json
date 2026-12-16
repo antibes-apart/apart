@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "routes": {
+    "jazz-a-juan": {
+      "en": "/guides/jazz-a-juan-visit.html",
+      "fr": "/fr/guides/jazz-a-juan-depuis-antibes.html"
+    },
+    "voiles-antibes": {
+      "en": "/guides/voiles-antibes-visit.html",
+      "fr": "/fr/guides/voiles-antibes-depuis-antibes.html"
+    },
+    "antibes-art-fair": {
+      "en": "/guides/antibes-art-fair-visit.html",
+      "fr": "/fr/guides/antibes-art-fair-depuis-antibes.html"
+    },
+    "grasse-expo-rose": {
+      "en": "/guides/grasse-expo-rose-visit.html",
+      "fr": "/fr/guides/grasse-expo-rose-depuis-antibes.html"
+    },
+    "monte-carlo-masters": {
+      "en": "/guides/monte-carlo-masters-from-antibes.html",
+      "fr": "/fr/guides/monte-carlo-masters-depuis-antibes.html"
+    },
+    "monaco-grand-prix": {
+      "en": "/guides/monaco-grand-prix-from-antibes.html",
+      "fr": "/fr/guides/monaco-grand-prix-depuis-antibes.html"
+    },
+    "nice-cannes-marathon": {
+      "en": "/guides/nice-cannes-marathon-from-antibes.html",
+      "fr": "/fr/guides/nice-cannes-marathon-depuis-antibes.html"
+    }
+  }
+}
