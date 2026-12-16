@@ -102,6 +102,78 @@
       "publisher": "Ville d’Antibes Juan-les-Pins · Arrêtés municipaux",
       "reviewed_on": "2026-12-16",
       "expires_on": "2026-12-22"
+    },
+    "halles": {
+      "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "market-holiday": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/les-marches-durant-les-fetes-de-fin-dannee",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-01"
+    },
+    "peynet": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-peynet-et-du-dessin-humoristique/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "posidonia": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/un-patrimoine-vivant/posidonia-espace-mer-et-littoral/tarifs-et-infos",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/cannes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-ferries": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/transports/se-deplacer-dans-cannes/liaisons-maritimes.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "honorat-ferry": {
+      "url": "https://www.cannes-ilesdelerins.com/fr/billetterie/",
+      "publisher": "Planaria / Île Saint-Honorat",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eze-access": {
+      "url": "https://www.explorenicecotedazur.com/explorer/villes-villages/littoral/eze/comment-venir/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eze-bus": {
+      "url": "https://autourdemoi.lignesdazur.com/fr/schedules/line/83",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eze-garden": {
+      "url": "https://www.explorenicecotedazur.com/culture/jardin-exotique-deze/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "nice-february": {
+      "url": "https://www.nice.fr/le-carnaval-de-nice/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "menton-february": {
+      "url": "https://www.fete-du-citron.com/",
+      "publisher": "Fête du Citron · Menton",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -124,6 +196,10 @@
       "9": {
         "temp": 21.2,
         "rain": 81
+      },
+      "2": {
+        "temp": 9.8,
+        "rain": 53.6
       }
     },
     "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
@@ -699,6 +775,349 @@
         "antibes-month-4",
         "itinerary"
       ]
+    },
+    "antibes-provencal-market": {
+      "cohort": "O",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-provencal-market.html",
+          "title": "Antibes Provençal market: plan a food shop",
+          "description": "Antibes Provençal market: plan a food shop: local decisions and official sources to prepare your stay.",
+          "intro": "Use the food market for the first grocery stop of a self-catering stay. Buy what you can carry home before adding a longer old-town visit.",
+          "planning": "If the stalls are closed, plan groceries separately and keep the old-town walk as a different stop."
+        },
+        "fr": {
+          "route": "/fr/guides/marche-provencal-antibes.html",
+          "title": "Marché provençal d’Antibes : préparer ses courses",
+          "description": "Marché provençal d’Antibes : préparer ses courses : conseils pratiques et sources officielles pour préparer votre séjour.",
+          "intro": "Faites du marché alimentaire votre premier arrêt de courses si vous cuisinez sur place. Achetez ce que vous pouvez rapporter avant d’ajouter une longue visite du Vieil Antibes.",
+          "planning": "Si les étals sont fermés, prévoyez les courses ailleurs et gardez la promenade dans le Vieil Antibes comme étape distincte."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Find the right market",
+            "fr": "Repérer le bon marché"
+          },
+          "claims": [
+            {
+              "source": "halles",
+              "text": {
+                "en": "The food stalls are under the Cours Masséna hall. The normal schedule excludes Mondays from September through May. The craft market is a separate visit, so do not use its hours to plan groceries.",
+                "fr": "Les étals alimentaires se trouvent sous la halle du cours Masséna. Le marché ne se tient habituellement pas le lundi de septembre à mai. Le marché artisanal est une visite distincte : ne vous fiez pas à ses horaires pour faire vos courses."
+              },
+              "fallback": {
+                "en": "Check the city’s food-market listing for the day, location and hours before going.",
+                "fr": "Vérifiez le lieu, le jour et les horaires du marché alimentaire auprès de la Ville."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Holiday exceptions",
+            "fr": "Exceptions pendant les fêtes"
+          },
+          "claims": [
+            {
+              "source": "market-holiday",
+              "text": {
+                "en": "The city announces an exceptional food-market opening on Monday 21 December 2026, 07:30–14:00.",
+                "fr": "La Ville annonce une ouverture exceptionnelle du marché alimentaire le lundi 21 décembre 2026, de 7 h 30 à 14 h."
+              },
+              "fallback": {
+                "en": "Check the municipal holiday notice for exceptions to the normal food-market schedule.",
+                "fr": "Vérifiez les exceptions aux horaires habituels du marché alimentaire dans l’avis municipal."
+              },
+              "through": "2026-12-21"
+            },
+            {
+              "source": "market-holiday",
+              "text": {
+                "en": "The city’s holiday notice lists closures on 25 December 2026 and 1 January 2027.",
+                "fr": "L’avis municipal indique une fermeture le 25 décembre 2026 et le 1er janvier 2027."
+              },
+              "fallback": {
+                "en": "Check the current notice before planning a holiday grocery stop.",
+                "fr": "Consultez l’avis à jour avant de prévoir des courses un jour de fête."
+              },
+              "through": "2027-01-01"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary"
+      ]
+    },
+    "antibes-rainy-day": {
+      "cohort": "O",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-rainy-day.html",
+          "title": "What to do in Antibes when it rains",
+          "description": "What to do in Antibes when it rains: local decisions and official sources to prepare your stay.",
+          "intro": "Choose one indoor stop first: the shorter the available window, the less sense it makes to cross town between visits.",
+          "planning": "If neither place suits your day, keep the indoor block flexible rather than relying on an outdoor cliff path as your fallback."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-quand-il-pleut.html",
+          "title": "Que faire à Antibes quand il pleut",
+          "description": "Que faire à Antibes quand il pleut : conseils pratiques et sources officielles pour préparer votre séjour.",
+          "intro": "Choisissez d’abord une visite au sec : plus le créneau est court, moins il est utile de traverser la ville entre deux visites.",
+          "planning": "Si aucun lieu ne convient ce jour-là, gardez un créneau couvert flexible plutôt que de compter sur le sentier en bord de falaise."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "A short Old Antibes visit",
+            "fr": "Un créneau court dans le Vieil Antibes"
+          },
+          "claims": [
+            {
+              "source": "peynet",
+              "text": {
+                "en": "For a compact town-centre stop, check Musée Peynet and its humorous drawing collection. Ask about the current opening before you set off; this is not a weather-proof promise for every day.",
+                "fr": "Pour un court arrêt en centre-ville, pensez au musée Peynet et au dessin humoristique. Vérifiez l’ouverture du jour avant de partir."
+              },
+              "fallback": {
+                "en": "Use the museum’s current page to confirm whether an indoor visit fits your date.",
+                "fr": "Consultez la page du musée pour confirmer qu’une visite au sec est possible ce jour-là."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "A separate family outing by the Cap",
+            "fr": "Une sortie familiale distincte vers le Cap"
+          },
+          "claims": [
+            {
+              "source": "posidonia",
+              "text": {
+                "en": "If your group prefers marine exhibits, make Posidonia the main outing rather than combining it with several Old Antibes stops. The city lists Envibus Line 2 to its terminus; check the visit period and both bus directions.",
+                "fr": "Pour un groupe intéressé par le milieu marin, faites de Posidonia la sortie principale au lieu de multiplier les visites dans le Vieil Antibes. La Ville indique la ligne 2 d’Envibus jusqu’au terminus : vérifiez la période de visite et les deux trajets."
+              },
+              "fallback": {
+                "en": "Check Posidonia’s own opening periods and access before travelling to the Cap.",
+                "fr": "Vérifiez les périodes d’ouverture et les accès de Posidonia avant de vous déplacer vers le Cap."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "picasso-museum-antibes"
+      ]
+    },
+    "lerins": {
+      "cohort": "N",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-lerins-from-antibes.html",
+          "title": "Lérins Islands day trip from Antibes",
+          "description": "Lérins Islands day trip from Antibes: local decisions and official sources to prepare your stay.",
+          "intro": "Choose your island before looking up the ferry. Use Cannes as a practical rail-and-boat option, not an assumption that every crossing starts there.",
+          "planning": "If the sailing or return no longer works, keep a mainland alternative. Do not book the shortest possible rail-to-boat connection."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-iles-lerins-depuis-antibes.html",
+          "title": "Excursion aux îles de Lérins depuis Antibes",
+          "description": "Excursion aux îles de Lérins depuis Antibes : conseils pratiques et sources officielles pour préparer votre séjour.",
+          "intro": "Choisissez votre île avant de chercher un bateau. Cannes est une option pratique en train puis bateau, sans supposer que toutes les liaisons partent de là.",
+          "planning": "Si la traversée ou le retour ne convient plus, gardez une solution sur le continent. Évitez les correspondances train-bateau trop serrées."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Rail and boat are separate legs",
+            "fr": "Le train et le bateau sont deux étapes"
+          },
+          "claims": [
+            {
+              "source": "cannes-rail",
+              "text": {
+                "en": "Check train service from Antibes to Cannes, then allow time to reach the boarding point shown by your ferry company.",
+                "fr": "Vérifiez le train entre Antibes et Cannes, puis gardez une marge pour rejoindre le point d’embarquement indiqué par la compagnie."
+              },
+              "fallback": {
+                "en": "Verify the train and ferry separately for your visit date.",
+                "fr": "Vérifiez séparément le train et le bateau pour le jour de votre visite."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose one island for a short day",
+            "fr": "Choisir une île pour une sortie courte"
+          },
+          "claims": [
+            {
+              "source": "cannes-ferries",
+              "text": {
+                "en": "Cannes lists separate ferry services for Sainte-Marguerite and Saint-Honorat. Sainte-Marguerite is an option for a landscape-focused walk; do not assume one ticket serves both islands.",
+                "fr": "Cannes indique des liaisons distinctes pour Sainte-Marguerite et Saint-Honorat. Sainte-Marguerite se prête à une promenade axée sur le paysage : ne supposez pas qu’un billet dessert les deux îles."
+              },
+              "fallback": {
+                "en": "Verify operators and island destinations with Cannes before buying.",
+                "fr": "Vérifiez les compagnies et les îles desservies auprès de Cannes avant l’achat."
+              }
+            },
+            {
+              "source": "honorat-ferry",
+              "text": {
+                "en": "For a longer Saint-Honorat outing, plan a walk around the island and an abbey-focused visit. Check the official ferry booking and last return before committing; do not build a two-island itinerary on an assumed inter-island transfer.",
+                "fr": "Pour un séjour plus long sur Saint-Honorat, prévoyez une promenade et une visite axée sur l’abbaye. Vérifiez la réservation officielle et le dernier retour avant de partir, sans compter sur une correspondance entre les deux îles."
+              },
+              "fallback": {
+                "en": "Check the operator’s current conditions for Saint-Honorat and its return crossing.",
+                "fr": "Consultez les conditions du transporteur pour Saint-Honorat et la traversée retour."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "itinerary"
+      ]
+    },
+    "eze": {
+      "cohort": "N",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-eze-from-antibes.html",
+          "title": "Èze Village day trip from Antibes",
+          "description": "Èze Village day trip from Antibes: local decisions and official sources to prepare your stay.",
+          "intro": "Treat the seaside rail stop and hilltop village as different destinations. Plan for the uphill transfer before choosing activities.",
+          "planning": "Keep the rail and road legs flexible; no through ticket, step-free route or tight connection is implied."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-eze-depuis-antibes.html",
+          "title": "Excursion à Èze Village depuis Antibes",
+          "description": "Excursion à Èze Village depuis Antibes : conseils pratiques et sources officielles pour préparer votre séjour.",
+          "intro": "Distinguez la gare du bord de mer et le village perché. Prévoyez la montée avant de choisir vos visites.",
+          "planning": "Gardez de la souplesse entre train et bus : ni billet combiné, ni parcours sans marches, ni correspondance serrée ne sont garantis."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Connect the station and village",
+            "fr": "Relier la gare et le village"
+          },
+          "claims": [
+            {
+              "source": "eze-access",
+              "text": {
+                "en": "Plan the Antibes rail leg to Èze-sur-Mer, then check Lignes d’Azur Line 83 for the hilltop village. The station is not the visit destination if you want the old lanes.",
+                "fr": "Prévoyez le train depuis Antibes jusqu’à Èze-sur-Mer, puis vérifiez la ligne 83 de Lignes d’Azur pour monter au village. La gare n’est pas le point de visite si vous visez les ruelles anciennes."
+              },
+              "fallback": {
+                "en": "Confirm the station and onward route with the tourism office and operator.",
+                "fr": "Vérifiez la gare d’arrivée et le trajet suivant auprès de l’office de tourisme et du transporteur."
+              }
+            },
+            {
+              "source": "eze-bus",
+              "text": {
+                "en": "Look up the bus back toward the rail stop before planning a visit late in the day. Do not treat the steep walking path as an automatic substitute.",
+                "fr": "Recherchez le bus vers la gare avant de prévoir une visite tardive. Ne comptez pas sur le sentier en pente comme solution automatique."
+              },
+              "fallback": {
+                "en": "Check the operator’s route and return for the chosen date.",
+                "fr": "Consultez le réseau et vérifiez le retour pour le jour choisi."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Village only or add the garden",
+            "fr": "Village seul ou avec le jardin"
+          },
+          "claims": [
+            {
+              "source": "eze-garden",
+              "text": {
+                "en": "For a short visit, focus on the village lanes. For a longer stop, add the Jardin Exotique if access and weather fit; confirm its conditions separately.",
+                "fr": "Pour une visite courte, privilégiez les ruelles du village. Avec davantage de temps, ajoutez le Jardin exotique si l’accès et la météo le permettent ; vérifiez ses conditions séparément."
+              },
+              "fallback": {
+                "en": "Check the garden’s current access before including it.",
+                "fr": "Vérifiez l’accès au jardin avant de l’ajouter."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "itinerary"
+      ]
+    },
+    "antibes-month-2": {
+      "cohort": "M",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-february.html",
+          "title": "Antibes in February",
+          "description": "Antibes in February: local decisions and official sources to prepare your stay.",
+          "intro": "Use Antibes as a base for one regional festival day and keep a separate flexible day in town. Two large outings on the same day make a late return harder to plan.",
+          "planning": "Use regional historical averages for packing, then check the forecast and return train on the day. A february date does not guarantee festival tickets."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-fevrier.html",
+          "title": "Antibes en février",
+          "description": "Antibes en février : conseils pratiques et sources officielles pour préparer votre séjour.",
+          "intro": "Prenez Antibes comme base pour une journée de festival dans la région et gardez une journée flexible sur place. Deux grandes sorties le même jour compliquent le retour.",
+          "planning": "Utilisez les moyennes régionales pour préparer vos affaires, puis vérifiez la prévision et le train retour le jour même. Un séjour en février ne garantit pas de billet de festival."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose a festival day, not two rushed stops",
+            "fr": "Choisir une journée de festival sans multiplier les étapes"
+          },
+          "claims": [
+            {
+              "source": "nice-february",
+              "text": {
+                "en": "Nice announces its 2027 carnival from 9 to 28 February. If the parade is your priority, start with the event ticket and then choose your rail return to Antibes.",
+                "fr": "Nice annonce son carnaval 2027 du 9 au 28 février. Si le défilé est votre priorité, choisissez votre billet avant de fixer le retour en train vers Antibes."
+              },
+              "fallback": {
+                "en": "Check Nice’s current carnival dates and conditions before planning a trip.",
+                "fr": "Vérifiez auprès de Nice les dates et conditions actuelles du carnaval."
+              }
+            },
+            {
+              "source": "menton-february",
+              "text": {
+                "en": "Menton announces its 2027 Fête du Citron from 13 to 28 February. If citrus displays are your priority, use a separate day rather than combining both towns by default.",
+                "fr": "Menton annonce sa Fête du Citron 2027 du 13 au 28 février. Si les décors d’agrumes sont votre priorité, prévoyez une journée distincte plutôt que d’enchaîner les deux villes."
+              },
+              "fallback": {
+                "en": "Check the organiser’s current programme and conditions.",
+                "fr": "Vérifiez le programme et les conditions auprès de l’organisateur."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "antibes-rainy-day"
+      ],
+      "month": 2
     }
   }
 }

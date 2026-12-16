@@ -19,15 +19,17 @@ def sitemap(contents):
 
 def verify(base, head):
     before, after = files(base), files(head)
-    routes = {path for pair in site_manifest()["travel_release"]["routes"].values() for path in pair.values()}
-    assert len(routes) == 18
-    assert set(after) - set(before) == {route[1:] for route in routes}
+    routes = {route for pair in site_manifest()["travel_release"]["routes"].values() for route in pair.values()}
+    previous, candidate = (sitemap(site["sitemap.xml"]) for site in (before, after))
+    origins = {ORIGIN + route: route for route in routes}
+    delta = {origins[url] for url in candidate - previous}
+    assert len(routes) == 28 and len(delta) == 10
+    assert set(after) - set(before) == {route[1:] for route in delta}
     assert not set(before) - set(after)
     changed = {name for name in before if before[name] != after[name]}
     assert changed == {"about.html", "sitemap.xml"}, changed
-    previous, candidate = (sitemap(site["sitemap.xml"]) for site in (before, after))
-    assert candidate == previous | {ORIGIN + route for route in routes}
-    print(f"Verified {len(previous)} → {len(candidate)} unique sitemap URLs and 18 allowed files.")
+    assert previous <= candidate and (len(previous), len(candidate)) == (77, 87)
+    print(f"Verified {len(previous)} → {len(candidate)} unique sitemap URLs and ten allowed files.")
 
 
 if __name__ == "__main__":

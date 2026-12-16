@@ -37,7 +37,7 @@ class TravelGuideTests(unittest.TestCase):
         fresh, _ = self.generate("fresh")
         stale, _ = self.generate("stale", STALE)
         old, new = tree(base), tree(fresh)
-        self.assertEqual(len(self.paths), 18)
+        self.assertEqual(len(self.paths), 28)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
@@ -103,6 +103,31 @@ class TravelGuideTests(unittest.TestCase):
         actual = {name for name, content in tree(after).items() if content != tree(unaffected)[name]}
         self.assertEqual(actual, {route[1:] for route in self.routes["biot"].values()})
         self.assertIn("Verrerie du Val de Pome", (after / "guides/day-trip-biot-from-antibes.html").read_text())
+
+
+    def test_followup_market_exception_withdraws_and_regular_policy_remains(self):
+        before, _ = self.generate("holiday", "2026-12-21")
+        after, _ = self.generate("after-holiday", "2026-12-22")
+        expired, _ = self.generate("expired", STALE)
+        for locale, path in self.routes["antibes-provencal-market"].items():
+            page = path[1:]
+            self.assertIn("21 December 2026" if locale == "en" else "21 décembre 2026",
+                          (before / page).read_text())
+            self.assertNotIn("21 December 2026" if locale == "en" else "21 décembre 2026",
+                             (after / page).read_text())
+            self.assertIn("September through May" if locale == "en" else "septembre à mai",
+                          (after / page).read_text())
+            self.assertNotIn("September through May" if locale == "en" else "septembre à mai",
+                             (expired / page).read_text())
+
+    def test_february_open_climate_survives_expiry_without_festival_dates(self):
+        fresh, _ = self.generate("feb-fresh")
+        stale, _ = self.generate("feb-stale", STALE)
+        path = self.routes["antibes-month-2"]["en"][1:]
+        self.assertIn("from 9 to 28 February", (fresh / path).read_text())
+        self.assertNotIn("from 9 to 28 February", (stale / path).read_text())
+        self.assertIn("9.8 °C", (stale / path).read_text())
+        self.assertIn("53.6 mm", (stale / path).read_text())
 
     def test_invalid_routes_and_sources_fail_closed(self):
         self.routes["biot"]["en"] = self.routes["grasse"]["en"]
