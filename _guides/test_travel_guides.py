@@ -37,7 +37,7 @@ class TravelGuideTests(unittest.TestCase):
         fresh, _ = self.generate("fresh")
         stale, _ = self.generate("stale", STALE)
         old, new = tree(base), tree(fresh)
-        self.assertEqual(len(self.paths), 34)
+        self.assertEqual(len(self.paths), 38)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
@@ -132,7 +132,8 @@ class TravelGuideTests(unittest.TestCase):
 
     def test_comparison_balanced_distinct_and_owner_transparent(self):
         fresh, _ = self.generate("comparison")
-        for key in ("antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins"):
+        for key in ("antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins",
+                    "antibes-vs-menton", "antibes-vs-monaco"):
             for locale, path in self.routes[key].items():
                 html = (fresh / path[1:]).read_text()
                 self.assertIn('class="stay-comparison"', html)
@@ -142,6 +143,22 @@ class TravelGuideTests(unittest.TestCase):
         self.manifest["travel_guides"]["guides"]["antibes-vs-cannes"]["sections"][0]["axis"] = "score"
         with self.assertRaisesRegex(ValueError, "comparison axis"):
             self.generate("invalid-axis")
+
+
+    def test_eastern_comparisons_keep_distinct_choices_without_stale_transport_claims(self):
+        fresh, _ = self.generate("east-fresh")
+        stale, _ = self.generate("east-stale", STALE)
+        for key, stays, access in (
+            ("antibes-vs-menton", "Garavan gardens", "town-centre station"),
+            ("antibes-vs-monaco", "cross-border train return", "station has different exits"),
+        ):
+            path = self.routes[key]["en"][1:]
+            old = (fresh / path).read_text()
+            new = (stale / path).read_text()
+            self.assertIn(stays, old)
+            self.assertIn(stays, new)
+            self.assertIn(access, old)
+            self.assertNotIn(access, new)
 
     def test_invalid_routes_and_sources_fail_closed(self):
         self.routes["biot"]["en"] = self.routes["grasse"]["en"]
