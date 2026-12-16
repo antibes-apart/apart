@@ -18,6 +18,7 @@ import beach_stations  # noqa: E402
 import festive  # noqa: E402
 import cannes_events  # noqa: E402
 import annual_events  # noqa: E402
+import winter  # noqa: E402
 from routes import read_routes, read_sources, render_routes, route_evidence_blockers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
@@ -382,11 +383,13 @@ def add_guide_block(source, anchor, content):
 
 
 def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False, render_pages=False,
-          cannes_candidate=False, annual_candidate=False):
+          cannes_candidate=False, annual_candidate=False, winter_candidate=False):
     check(not annual_candidate or preview, "Annual events candidate requires preview")
     check(not cannes_candidate or preview, "Cannes candidate is preview-only")
     check(not (preview and release_requested), "Choose preview or release")
-    check(not festive_candidate or preview or release_requested, "Choose a festive preview or release candidate")
+    check(not (festive_candidate and winter_candidate), "Review one seasonal cohort at a time")
+    check(not (festive_candidate or winter_candidate) or preview or release_requested,
+          "Choose a seasonal preview or release candidate")
     families = validate_manifest(manifest)
     approval = manifest.get("festive_release") if release_requested and not festive_candidate else None
     festive_families = (festive.approved_families(manifest["festive"], approval) if approval
@@ -394,6 +397,9 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
     pages_source = bool(approval) and not render_pages
     if festive_families:
         validate_manifest({**manifest, "families": [*families, *festive_families]})
+    if winter_candidate:
+        seasonal_register = [*festive.families(manifest["festive"]), *winter.families(manifest["winter"])]
+        validate_manifest({**manifest, "families": [*families, *seasonal_register]})
     output = output.resolve()
     check(not output.is_relative_to(SITE), "Build outside the site checkout")
     check(not output.exists(), "Build output must be a new directory")
@@ -439,6 +445,18 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
                                                    *(f for f, _ in annual)]})
         selected.extend(annual)
         report.update(statuses)
+    winter_approval = manifest.get("winter_release") if release_requested and not (festive_candidate or winter_candidate) else None
+    winter_source = bool(winter_approval) and not render_pages
+    if winter_approval or winter_candidate:
+        as_of = parse_date(data["as_of"])
+        if winter_approval:
+            seasonal, statuses = winter.approved(manifest["winter"], winter_approval, as_of, pages_source=winter_source)
+        else:
+            seasonal, statuses = winter.select(manifest["winter"], as_of, preview=preview)
+        report.update(statuses)
+        validate_manifest({**manifest, "families": [*(family for family, _ in selected),
+                                                    *(family for family, _ in seasonal)]})
+        selected.extend(seasonal)
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
         staging.mkdir()
@@ -453,7 +471,7 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             report.update(status)
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
         write_site(staging, selected, preview, details, festive_pages_source=pages_source, cannes_pages_source=cannes_source,
-                   annual_pages_source=annual_source)
+                   annual_pages_source=annual_source, winter_pages_source=winter_source)
         staging.rename(output)
     return report
 
@@ -481,7 +499,7 @@ def station_details(manifest, selected, data, *, preview, release_requested):
 
 
 def write_site(output, selected, preview, details, *, festive_pages_source=False, cannes_pages_source=False,
-               annual_pages_source=False):
+               annual_pages_source=False, winter_pages_source=False):
     for name in base_files():
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -509,7 +527,10 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
             if cannes_pages_source and family["intent"] == family["id"] + "-stay-from-antibes":
                 html = ("---\nlayout: null\n---\n"
                         "{% assign cannes_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
-            elif festive_pages_source and family["template"] == "festive" and not family.get("annual"):
+            elif winter_pages_source and family.get("winter"):
+                html = ("---\nlayout: null\n---\n"
+                        "{% assign winter_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
+            elif festive_pages_source and family["template"] == "festive" and not (family.get("annual") or family.get("winter")):
                 html = ("---\nlayout: null\n---\n"
                         "{% assign festive_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
             if annual_pages_source and family.get("annual"):
@@ -561,6 +582,9 @@ def site_manifest():
     manifest["cannes_release"] = read_json(ROOT / "cannes-release.json")
     manifest["annual_events"] = read_json(ROOT / "annual-events.json")
     manifest["annual_release"] = read_json(ROOT / "annual-release.json")
+    manifest["winter"] = read_json(ROOT / "winter.json")
+    if (ROOT / "winter-release.json").is_file():
+        manifest["winter_release"] = read_json(ROOT / "winter-release.json")
     return manifest
 
 
@@ -577,6 +601,7 @@ def main():
     parser.add_argument("--festive-candidate", action="store_true", help="Include seasonal pages in a disposable build")
     parser.add_argument("--cannes-candidate", action="store_true", help="Include Cannes guides in noindex preview only")
     parser.add_argument("--annual-candidate", action="store_true", help="Include annual event preview")
+    parser.add_argument("--winter-candidate", action="store_true", help="Include winter pages in a disposable build")
     args = parser.parse_args()
     if args.travel_candidate and not args.preview:
         parser.error("--travel-candidate requires --preview")
@@ -590,7 +615,8 @@ def main():
         print(dump(build(args.output, manifest,
                          eligible_data(args.as_of), preview=args.preview,
                          release_requested=args.release, festive_candidate=args.festive_candidate,
-                         render_pages=args.render_pages, cannes_candidate=args.cannes_candidate, annual_candidate=args.annual_candidate)), end="")
+                         render_pages=args.render_pages, cannes_candidate=args.cannes_candidate, annual_candidate=args.annual_candidate,
+                         winter_candidate=args.winter_candidate)), end="")
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"guides: {error}\n")
 

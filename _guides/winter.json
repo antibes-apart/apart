@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "landing": "nice-carnival",
+  "sources": {
+    "nice": {
+      "url": "https://www.nicecarnaval.com/edition-2027/",
+      "publisher": "Carnaval de Nice",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-program": {
+      "url": "https://www.nicecarnaval.com/edition-2027/programme-officiel/",
+      "publisher": "Carnaval de Nice",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-flower": {
+      "url": "https://www.nicecarnaval.com/evenements/batailles-de-fleurs/",
+      "publisher": "Carnaval de Nice",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-rules": {
+      "url": "https://www.nicecarnaval.com/actualite/carnaval-de-nice-2027-decouvrez-le-programme-et-les-grandes-nouveautes-de-ledition-vive-lamour/",
+      "publisher": "Carnaval de Nice",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-transit": {
+      "url": "https://www.lignesdazur.com/plans-du-reseau/",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton": {
+      "url": "https://www.fete-du-citron.com/",
+      "publisher": "Fête du Citron · Office de tourisme",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-exhibit": {
+      "url": "https://www.fete-du-citron.com/Exposition-de-motifs-d-agrumes.html",
+      "publisher": "Fête du Citron",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-parades": {
+      "url": "https://www.fete-du-citron.com/corsos-des-fruits-dor.html",
+      "publisher": "Fête du Citron",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-tickets": {
+      "url": "https://www.fete-du-citron.com/billetterie-Fete-du-Citron",
+      "publisher": "Fête du Citron",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-station": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/OCE87756486",
+      "publisher": "TER Sud · SNCF",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/menton",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "mimosa": {
+      "url": "https://www.mandelieu-tourisme.com/evenementiel/mimosa/fete-mimosa/",
+      "publisher": "Office de tourisme de Mandelieu-La Napoule",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "mimosa-parade": {
+      "url": "https://boutique.mandelieu-tourisme.com/fete-mimosa.html",
+      "publisher": "Billetterie officielle de Mandelieu Tourisme",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "mimosa-access": {
+      "url": "https://www.mandelieu.fr/17209-le-reseau-de-transport-de-cannes-pays-de-lerins-palm-bus.htm",
+      "publisher": "Ville de Mandelieu-La Napoule",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "mimosa-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/mandelieu-la-napoule",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "violets": {
+      "url": "https://cotedazurfrance.fr/offres/fete-des-violettes-tourrettes-sur-loup-fr-2945918/",
+      "publisher": "Comité régional du tourisme Côte d’Azur France",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "vence": {
+      "url": "https://vence.fr/transports-au-depart-de-vence/",
+      "publisher": "Ville de Vence",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "zou": {
+      "url": "https://zou.maregionsud.fr/",
+      "publisher": "ZOU! Région Sud",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "rally": {
+      "url": "https://acm.mc/epreuves/rallye-automobile-monte-carlo/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "rally-course": {
+      "url": "https://acm.mc/epreuves/rallye-automobile-monte-carlo/evenement/parcours/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "monaco-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "monaco-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/monaco",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    }
+  },
+  "events": [
+    {
+      "id": "nice-carnival",
+      "city": "Nice",
+      "category": "carnival",
+      "editions": [
+        {
+          "year": 2027,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "nice",
+              "scope": "programme",
+              "start": "2027-02-09",
+              "end": "2027-02-28",
+              "venue": "Nice",
+              "title": {
+                "en": "Carnival city programme",
+                "fr": "Programme du Carnaval en ville"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "nice-flower",
+              "scope": "activity",
+              "start": "2027-02-17",
+              "end": "2027-02-17",
+              "venue": "Place Masséna",
+              "title": {
+                "en": "Flower Battle · standing option",
+                "fr": "Bataille de Fleurs · option en promenoir"
+              },
+              "ticketing": "free-reservation",
+              "booking": {
+                "state": "announced",
+                "source": "nice-rules"
+              }
+            },
+            {
+              "source": "nice-program",
+              "scope": "activity",
+              "start": "2027-02-27",
+              "end": "2027-02-27",
+              "venue": "Place Masséna",
+              "title": {
+                "en": "Final illuminated parade · standing option",
+                "fr": "Corso illuminé de clôture · option en promenoir"
+              },
+              "ticketing": "free-reservation",
+              "booking": {
+                "state": "announced",
+                "source": "nice"
+              }
+            }
+          ]
+        }
+      ],
+      "access_source": "nice-transit",
+      "return_source": "nice-rail",
+      "access": {
+        "en": "Choose Nice-Ville for central Nice. From the station, use the city tram map towards Masséna and check temporary stop changes and the entrance for your ticket zone.",
+        "fr": "Choisissez Nice-Ville pour le centre. Depuis la gare, consultez le plan du tram vers Masséna, les éventuels arrêts déplacés et l’entrée de votre secteur."
+      },
+      "decision": {
+        "en": "Compare a daytime Flower Battle with an illuminated parade. The free standing options announced for 2027 still require reservations. Check the organizer’s seating and zone rules separately.",
+        "fr": "Comparez une Bataille de Fleurs en journée avec un corso illuminé. Les promenoirs gratuits annoncés pour 2027 restent sur réservation. Vérifiez séparément les règles des tribunes et des secteurs."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/nice-carnival.html",
+          "title": "Nice Carnival from Antibes",
+          "description": "Choose a carnival session, verify its admission rules and compare winter festival dates from an Antibes base.",
+          "intro": "Choose a carnival session, verify its admission rules and compare winter festival dates from an Antibes base.",
+          "planning": "Check the organizer and your return route before deciding when to travel."
+        },
+        "fr": {
+          "route": "/fr/guides/carnaval-nice-depuis-antibes.html",
+          "title": "Carnaval de Nice depuis Antibes",
+          "description": "Choisissez une séance du Carnaval, vérifiez son accès et comparez les dates des fêtes d’hiver depuis Antibes.",
+          "intro": "Choisissez une séance du Carnaval, vérifiez son accès et comparez les dates des fêtes d’hiver depuis Antibes.",
+          "planning": "Consultez l’organisateur et vérifiez votre retour avant de choisir votre date."
+        }
+      }
+    },
+    {
+      "id": "menton-lemon-festival",
+      "city": "Menton",
+      "category": "flowers",
+      "editions": [
+        {
+          "year": 2027,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "menton",
+              "scope": "programme",
+              "start": "2027-02-13",
+              "end": "2027-02-28",
+              "venue": "Menton",
+              "title": {
+                "en": "Lemon Festival programme",
+                "fr": "Programme de la Fête du Citron"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "menton-exhibit",
+              "scope": "activity",
+              "start": "2027-02-13",
+              "end": "2027-02-28",
+              "venue": "Jardins Biovès",
+              "title": {
+                "en": "Citrus sculpture exhibition",
+                "fr": "Exposition de motifs d’agrumes"
+              },
+              "ticketing": "ticket-required",
+              "booking": {
+                "state": "information",
+                "source": "menton-exhibit"
+              }
+            },
+            {
+              "source": "menton-parades",
+              "scope": "activity",
+              "start": "2027-02-14",
+              "end": "2027-02-14",
+              "venue": "Promenade du Soleil",
+              "title": {
+                "en": "Golden Fruit Parade · example date",
+                "fr": "Corso des Fruits d’or · exemple de date"
+              },
+              "ticketing": "ticket-required",
+              "booking": {
+                "state": "information",
+                "source": "menton-parades",
+                "option": {
+                  "en": "Grandstand seats",
+                  "fr": "Places en tribune"
+                }
+              }
+            },
+            {
+              "source": "menton-parades",
+              "scope": "activity",
+              "start": "2027-02-21",
+              "end": "2027-02-21",
+              "venue": "Promenade du Soleil",
+              "title": {
+                "en": "Golden Fruit Parade · example date",
+                "fr": "Corso des Fruits d’or · exemple de date"
+              },
+              "ticketing": "ticket-required",
+              "booking": {
+                "state": "information",
+                "source": "menton-parades",
+                "option": {
+                  "en": "Grandstand seats",
+                  "fr": "Places en tribune"
+                }
+              }
+            },
+            {
+              "source": "menton-parades",
+              "scope": "activity",
+              "start": "2027-02-28",
+              "end": "2027-02-28",
+              "venue": "Promenade du Soleil",
+              "title": {
+                "en": "Golden Fruit Parade · final listed Sunday",
+                "fr": "Corso des Fruits d’or · dernier dimanche annoncé"
+              },
+              "ticketing": "ticket-required",
+              "booking": {
+                "state": "information",
+                "source": "menton-parades",
+                "option": {
+                  "en": "Grandstand seats",
+                  "fr": "Places en tribune"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "access_source": "menton-station",
+      "return_source": "menton-rail",
+      "access": {
+        "en": "Use Menton station for the town centre. Keep Jardins Biovès and the Promenade du Soleil parade entrance as separate destinations, and check event controls before leaving.",
+        "fr": "Choisissez la gare de Menton pour le centre-ville. Repérez séparément les jardins Biovès et l’entrée du corso sur la promenade du Soleil. Vérifiez les restrictions avant de partir."
+      },
+      "decision": {
+        "en": "Choose the Biovès exhibition if your dates are flexible. For the seafront parade, check the ticket and gate for your specific session, then leave room for crowds on the return.",
+        "fr": "Choisissez l’exposition des jardins Biovès si vos dates sont souples. Pour le corso du bord de mer, vérifiez le billet et l’accès de votre séance, puis prévoyez une marge au retour."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/menton-lemon-festival.html",
+          "title": "Menton Lemon Festival from Antibes",
+          "description": "Compare the Jardins Biovès exhibition with a ticketed seafront parade and plan the Menton rail return.",
+          "intro": "Compare the Jardins Biovès exhibition with a ticketed seafront parade and plan the Menton rail return.",
+          "planning": "Check the organizer and your return route before deciding when to travel."
+        },
+        "fr": {
+          "route": "/fr/guides/fete-citron-menton-depuis-antibes.html",
+          "title": "Fête du Citron à Menton depuis Antibes",
+          "description": "Comparez l’exposition des jardins Biovès avec un corso sur billet en bord de mer et préparez le retour en train.",
+          "intro": "Comparez l’exposition des jardins Biovès avec un corso sur billet en bord de mer et préparez le retour en train.",
+          "planning": "Consultez l’organisateur et vérifiez votre retour avant de choisir votre date."
+        }
+      }
+    },
+    {
+      "id": "mandelieu-mimosa-festival",
+      "city": "Mandelieu-La Napoule",
+      "category": "flowers",
+      "editions": [
+        {
+          "year": 2027,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "mimosa",
+              "scope": "programme",
+              "start": "2027-02-10",
+              "end": "2027-02-14",
+              "venue": "Capitou · centre-ville · La Napoule",
+              "title": {
+                "en": "Mimosa Festival town programme",
+                "fr": "Programme de la Fête du Mimosa"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "mimosa-parade",
+              "scope": "activity",
+              "start": "2027-02-14",
+              "end": "2027-02-14",
+              "venue": "La Napoule",
+              "title": {
+                "en": "Grand Corso Fleuri · grandstand option",
+                "fr": "Grand Corso Fleuri · option en tribune"
+              },
+              "ticketing": "ticket-required",
+              "booking": {
+                "state": "information",
+                "source": "mimosa-parade"
+              }
+            }
+          ]
+        }
+      ],
+      "access_source": "mimosa-access",
+      "return_source": "mimosa-rail",
+      "access": {
+        "en": "Use the town’s Palm Bus information for Cannes station to central Mandelieu and Capitou. For a La Napoule venue, check the local rail stop and your onward leg separately.",
+        "fr": "Consultez le réseau Palm Bus pour relier la gare de Cannes au centre de Mandelieu et à Capitou. Pour une animation à La Napoule, vérifiez séparément la gare et le trajet jusqu’au lieu."
+      },
+      "decision": {
+        "en": "Choose the central or Capitou programme for town festivities, the seafront parade for the Corso, or a separately listed Tanneron outing for the countryside. Confirm the excursion’s meeting point and conditions with the organizer.",
+        "fr": "Choisissez le centre ou Capitou pour les fêtes en ville, le front de mer pour le corso, ou une sortie distincte au Tanneron. Vérifiez le lieu de rendez-vous et les conditions de cette excursion."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/mandelieu-mimosa-festival.html",
+          "title": "Mandelieu Mimosa Festival from Antibes",
+          "description": "Decide between town festivities, the La Napoule flower parade and a separate countryside outing.",
+          "intro": "Decide between town festivities, the La Napoule flower parade and a separate countryside outing.",
+          "planning": "Check the organizer and your return route before deciding when to travel."
+        },
+        "fr": {
+          "route": "/fr/guides/fete-mimosa-mandelieu.html",
+          "title": "Fête du Mimosa à Mandelieu depuis Antibes",
+          "description": "Choisissez entre les animations en ville, le corso de La Napoule et une sortie distincte dans les collines.",
+          "intro": "Choisissez entre les animations en ville, le corso de La Napoule et une sortie distincte dans les collines.",
+          "planning": "Consultez l’organisateur et vérifiez votre retour avant de choisir votre date."
+        }
+      }
+    },
+    {
+      "id": "violet-festival-tourrettes",
+      "city": "Tourrettes-sur-Loup",
+      "category": "flowers",
+      "editions": [
+        {
+          "year": 2027,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "violets",
+              "scope": "programme",
+              "start": "2027-03-06",
+              "end": "2027-03-07",
+              "venue": "Centre du village",
+              "title": {
+                "en": "Violet Festival weekend · detailed programme pending",
+                "fr": "Week-end de la Fête des Violettes · programme détaillé à venir"
+              },
+              "ticketing": "check-program"
+            }
+          ]
+        }
+      ],
+      "access_source": "vence",
+      "return_source": "zou",
+      "access": {
+        "en": "For a car-free plan, check the Vence–Grasse bus corridor via Tourrettes and verify both legs for the festival weekend. If driving, wait for the municipality’s event parking and access plan.",
+        "fr": "Sans voiture, consultez l’axe de bus Vence–Grasse via Tourrettes et vérifiez l’aller et le retour pour le week-end. En voiture, attendez le plan communal de circulation et de stationnement."
+      },
+      "decision": {
+        "en": "The village-centre weekend is announced. Wait for the detailed parade and access notice before fixing a return time or buying any onward ticket.",
+        "fr": "Le week-end au centre du village est annoncé. Attendez le détail du corso et de l’accès avant de fixer un horaire de retour ou d’acheter un billet de correspondance."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/violet-festival-tourrettes.html",
+          "title": "Violet Festival in Tourrettes-sur-Loup",
+          "description": "Plan for the announced village weekend and compare a bus transfer via Vence with driving once the access plan is issued.",
+          "intro": "Plan for the announced village weekend and compare a bus transfer via Vence with driving once the access plan is issued.",
+          "planning": "Check the organizer and your return route before deciding when to travel."
+        },
+        "fr": {
+          "route": "/fr/guides/fete-violettes-tourrettes-sur-loup.html",
+          "title": "Fête des Violettes à Tourrettes-sur-Loup",
+          "description": "Préparez le week-end annoncé au village et comparez la correspondance via Vence à la voiture quand le plan d’accès sera publié.",
+          "intro": "Préparez le week-end annoncé au village et comparez la correspondance via Vence à la voiture quand le plan d’accès sera publié.",
+          "planning": "Consultez l’organisateur et vérifiez votre retour avant de choisir votre date."
+        }
+      }
+    },
+    {
+      "id": "monte-carlo-rally",
+      "city": "Monaco",
+      "category": "motorsport",
+      "editions": [
+        {
+          "year": 2027,
+          "status": "confirmed",
+          "parts": [
+            {
+              "source": "rally",
+              "scope": "programme",
+              "start": "2027-01-21",
+              "end": "2027-01-24",
+              "venue": "Monaco · Alpes du Sud",
+              "title": {
+                "en": "WRC Rallye Monte-Carlo edition",
+                "fr": "Édition WRC du Rallye Monte-Carlo"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "rally-course",
+              "scope": "activity",
+              "start": "2027-01-21",
+              "end": "2027-01-21",
+              "venue": "Quai Albert 1er, Monaco",
+              "title": {
+                "en": "Scheduled ceremonial start",
+                "fr": "Départ officiel annoncé"
+              },
+              "ticketing": "check-program"
+            },
+            {
+              "source": "rally-course",
+              "scope": "activity",
+              "start": "2027-01-24",
+              "end": "2027-01-24",
+              "venue": "Quai Albert 1er, Monaco",
+              "title": {
+                "en": "Scheduled awards ceremony",
+                "fr": "Remise des prix annoncée"
+              },
+              "ticketing": "check-program"
+            }
+          ]
+        }
+      ],
+      "access_source": "monaco-station",
+      "return_source": "monaco-rail",
+      "access": {
+        "en": "For the harbour ceremonies, use Monaco–Monte-Carlo station as your rail reference and confirm the approach to Quai Albert 1er. A mountain stage needs its own confirmed spectator access plan.",
+        "fr": "Pour les cérémonies du port, repérez la gare de Monaco–Monte-Carlo et vérifiez l’accès au quai Albert 1er. Une spéciale en montagne exige un plan d’accès spectateurs confirmé à part."
+      },
+      "decision": {
+        "en": "Choose a harbour ceremony if you want one destination from Antibes. The WRC stages range beyond Monaco. Treat spectator zones, road restrictions and admission as unknown until the organizer specifies them for this edition.",
+        "fr": "Choisissez une cérémonie du port si vous souhaitez une seule destination depuis Antibes. Les spéciales du WRC vont au-delà de Monaco. Attendez les consignes de cette édition pour connaître les zones spectateurs, les restrictions et l’accès."
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/monte-carlo-rally.html",
+          "title": "Monte-Carlo Rally spectator trip from Antibes",
+          "description": "Choose a scheduled Port Hercule ceremony or research a separate mountain-stage plan using the official course.",
+          "intro": "Choose a scheduled Port Hercule ceremony or research a separate mountain-stage plan using the official course.",
+          "planning": "Check the organizer and your return route before deciding when to travel."
+        },
+        "fr": {
+          "route": "/fr/guides/rallye-monte-carlo-depuis-antibes.html",
+          "title": "Voir le Rallye Monte-Carlo depuis Antibes",
+          "description": "Choisissez une cérémonie annoncée au port Hercule ou préparez séparément une spéciale en montagne à partir du parcours officiel.",
+          "intro": "Choisissez une cérémonie annoncée au port Hercule ou préparez séparément une spéciale en montagne à partir du parcours officiel.",
+          "planning": "Consultez l’organisateur et vérifiez votre retour avant de choisir votre date."
+        }
+      }
+    }
+  ]
+}

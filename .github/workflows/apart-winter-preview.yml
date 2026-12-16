@@ -1,0 +1,52 @@
+name: Apart winter guide release checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'release/apart-winter-guides'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install browser and data tools
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify release scope and regressions
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          mkdir "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
+          git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/main"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
+          python3 -B _guides/verify_winter_export.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
+          python3 -B _guides/build.py --as-of 2026-12-16 --release --output "$RUNNER_TEMP/source"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/source"
+          python3 -B -m unittest discover -s _tourism -v
+          python3 -B -m unittest discover -s _guides -v
+          python3 -B -m unittest discover -s _tools -v
+          node --test _tools/test_model.mjs
+      - name: Verify the Paris build clock and dated claim withdrawal
+        run: |
+          docker pull ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          bash _guides/verify_winter_pages.sh "$RUNNER_TEMP/jekyll"
+      - name: Test bilingual previews and rendered Pages from About
+        run: |
+          python3 -B _guides/build.py --as-of 2026-12-16 --preview --winter-candidate --output "$RUNNER_TEMP/preview"
+          python3 -B _guides/browser_festive.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh" --stale "$RUNNER_TEMP/jekyll/stale" --winter
+      - name: Save the noindex preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-winter-guides-noindex
+          path: ${{ runner.temp }}/preview
+          if-no-files-found: error
+          retention-days: 7
