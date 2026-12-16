@@ -17,6 +17,7 @@ OFFICIAL_HOSTS = {
     "autourdemoi.lignesdazur.com", "www.nice.fr", "www.fete-du-citron.com",
     "www.antibesjuanlespins.com", "www.nice.aeroport.fr", "www.garesetconnexions.sncf",
     "www.menton-riviera-merveilles.fr", "www.visitmonaco.com", "monservicepublic.gouv.mc",
+    "www.monacoyachtshow.com",
     "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
@@ -27,6 +28,7 @@ COHORTS = {
     "P": {"antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins",
           "antibes-vs-menton", "antibes-vs-monaco"},
     "Q": {"antibes-with-toddlers", "free-things-to-do-antibes"},
+    "R": {"monaco-yacht-show"},
 }
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
