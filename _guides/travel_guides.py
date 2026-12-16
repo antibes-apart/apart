@@ -7,12 +7,14 @@ from cannes_events import date_label, link
 from festive import Source, localized
 from pipeline import check, https, parse_date
 from routes import LOCALES
+from stay_comparisons import comparison_section, validate_comparison
 
 OFFICIAL_HOSTS = {
     "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
     "www.envibus.fr", "www.biot-tourisme.com", "zou.maregionsud.fr", "www.saint-pauldevence.com",
     "www.cannes.com", "www.cannes-ilesdelerins.com", "www.explorenicecotedazur.com",
     "autourdemoi.lignesdazur.com", "www.nice.fr", "www.fete-du-citron.com",
+    "www.antibesjuanlespins.com", "www.nice.aeroport.fr", "www.garesetconnexions.sncf",
     "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
@@ -20,6 +22,7 @@ COHORTS = {
     "N": {"grasse", "biot", "saint-paul-de-vence", "lerins", "eze"},
     "O": {"picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
           "antibes-provencal-market", "antibes-rainy-day"},
+    "P": {"antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins"},
 }
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
@@ -103,7 +106,7 @@ def render_claim(claim, sources, lang, today, pages_source):
 
 
 def render(raw, guide, sources, lang, today, pages_source):
-    sections = []
+    sections = [comparison_section(guide["comparison"], lang)] if guide["cohort"] == "P" else []
     for section in guide["sections"]:
         heading = escape(localized(section["title"])[lang])
         check(section["claims"], "Travel section needs reviewed evidence")
@@ -139,6 +142,8 @@ def select(raw, scope, today, *, pages_source):
               f"Invalid travel guide: {key}")
         check(guide.get("month") == (int(key.rsplit("-", 1)[1]) if guide["cohort"] == "M" else None),
               "Mismatched climate month")
+        if guide["cohort"] == "P":
+            validate_comparison(guide)
         copy = {lang: render(raw, guide, sources, lang, today, pages_source) for lang in LOCALES}
         family = {"id": key, "intent": f'{key}-travel-guide', "template": "travel", "parent": "/about.html",
                   "locales": guide["locales"], "travel_pages_source": pages_source,

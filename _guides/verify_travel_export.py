@@ -23,13 +23,13 @@ def verify(base, head):
     previous, candidate = (sitemap(site["sitemap.xml"]) for site in (before, after))
     origins = {ORIGIN + route: route for route in routes}
     delta = {origins[url] for url in candidate - previous}
-    assert len(routes) == 28 and len(delta) == 10
+    assert len(routes) == 34 and len(delta) == 6
     assert set(after) - set(before) == {route[1:] for route in delta}
     assert not set(before) - set(after)
     changed = {name for name in before if before[name] != after[name]}
     assert changed == {"about.html", "sitemap.xml"}, changed
-    assert previous <= candidate and (len(previous), len(candidate)) == (77, 87)
-    print(f"Verified {len(previous)} → {len(candidate)} unique sitemap URLs and ten allowed files.")
+    assert previous <= candidate and (len(previous), len(candidate)) == (87, 93)
+    print(f"Verified {len(previous)} → {len(candidate)} unique sitemap URLs and six allowed files.")
 
 
 if __name__ == "__main__":

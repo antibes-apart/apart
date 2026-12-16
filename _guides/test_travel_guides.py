@@ -37,7 +37,7 @@ class TravelGuideTests(unittest.TestCase):
         fresh, _ = self.generate("fresh")
         stale, _ = self.generate("stale", STALE)
         old, new = tree(base), tree(fresh)
-        self.assertEqual(len(self.paths), 28)
+        self.assertEqual(len(self.paths), 34)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
@@ -128,6 +128,20 @@ class TravelGuideTests(unittest.TestCase):
         self.assertNotIn("from 9 to 28 February", (stale / path).read_text())
         self.assertIn("9.8 °C", (stale / path).read_text())
         self.assertIn("53.6 mm", (stale / path).read_text())
+
+
+    def test_comparison_balanced_distinct_and_owner_transparent(self):
+        fresh, _ = self.generate("comparison")
+        for key in ("antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins"):
+            for locale, path in self.routes[key].items():
+                html = (fresh / path[1:]).read_text()
+                self.assertIn('class="stay-comparison"', html)
+                self.assertIn("published by the owner" if locale == "en" else "publié par le propriétaire", html)
+                self.assertIn("Central Antibes" if locale == "en" else "Centre d’Antibes", html)
+                self.assertIn("data-enquiry-surface", html)
+        self.manifest["travel_guides"]["guides"]["antibes-vs-cannes"]["sections"][0]["axis"] = "score"
+        with self.assertRaisesRegex(ValueError, "comparison axis"):
+            self.generate("invalid-axis")
 
     def test_invalid_routes_and_sources_fail_closed(self):
         self.routes["biot"]["en"] = self.routes["grasse"]["en"]

@@ -174,6 +174,90 @@
       "publisher": "Fête du Citron · Menton",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "antibes-old": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/antibes-la-cite-des-remparts",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "antibes-beaches": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "antibes-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "nice-airport-tram": {
+      "url": "https://www.nice.aeroport.fr/acces/transports-en-commun",
+      "publisher": "Aéroport Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "nice-airport-rail": {
+      "url": "https://www.nice.aeroport.fr/acces/trains",
+      "publisher": "Aéroport Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "nice-urban": {
+      "url": "https://www.explorenicecotedazur.com/explorer/villes-villages/littoral/nice/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "nice-shore": {
+      "url": "https://www.nice.fr/profiter-de-lete-a-nice/page/2/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-palais": {
+      "url": "https://www.cannes.com/fr/mairie/annuaire-pratique/autres/palais-des-festivals-et-des-congres.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-station": {
+      "url": "https://www.cannes.com/fr/mairie/annuaire-pratique/autres/gare-ferroviaire-de-cannes.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-rail-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/cannes/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-shore": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/plages-mer-nautisme/plages.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "juan-district": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/antibes-juan-les-pins-ville-mediterraneenne/une-ville-3-lieux-3-entites/juan-les-pins-la-fureur-de-vivre",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "juan-evening": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/visiter-antibes-en/visiter-antibes-juan-les-pins-en-1-jour",
+      "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "juan-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/juan-pins",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1118,6 +1202,402 @@
         "antibes-rainy-day"
       ],
       "month": 2
+    },
+    "antibes-vs-nice": {
+      "cohort": "P",
+      "comparison": {
+        "other": "Nice",
+        "decision": {
+          "antibes": {
+            "en": "Choose central Antibes if the plan is an Old Antibes evening on foot, sand at the Ponteil or Salis and a separately planned day in Nice.",
+            "fr": "Choisissez le centre d’Antibes si vous voulez passer vos soirées à pied dans le Vieil Antibes, trouver du sable au Ponteil ou à la Salis et réserver une journée distincte à Nice."
+          },
+          "other": {
+            "en": "Choose Nice if an airport-to-city tram and several full days in Nice matter more than keeping a sandy beach in the immediate plan.",
+            "fr": "Choisissez Nice si le tram depuis l’aéroport et plusieurs journées sur place comptent davantage qu’une plage de sable dans le programme immédiat."
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-vs-nice-where-to-stay.html",
+          "title": "Antibes or Nice: where to stay?",
+          "description": "Compare Antibes and Nice as a place to stay, with different reasons to choose each base.",
+          "intro": "This choice is mostly about where you want to spend your evenings: inside a larger city or around an old-town harbour and beach stops.",
+          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-ou-nice-ou-loger.html",
+          "title": "Antibes ou Nice : où loger ?",
+          "description": "Comparez Antibes et Nice comme lieu de séjour et voyez quand chaque option convient le mieux.",
+          "intro": "Ce choix dépend surtout de vos soirées : dans une grande ville ou autour d’un port ancien et de plages proches du centre.",
+          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché."
+        }
+      },
+      "sections": [
+        {
+          "axis": "arrival",
+          "title": {
+            "en": "Airport arrival and the first evening",
+            "fr": "Arrivée à l’aéroport et première soirée"
+          },
+          "claims": [
+            {
+              "source": "nice-airport-tram",
+              "text": {
+                "en": "Nice: the airport tram connects both terminals with the city centre and the port. Compare where that tram drops you against your accommodation address.",
+                "fr": "Nice : le tram relie les deux terminaux au centre et au port. Comparez l’arrêt avec l’adresse de votre logement."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "nice-airport-rail",
+              "text": {
+                "en": "Antibes: use the airport’s Nice Saint-Augustin station guidance and check the onward train separately. A usable arrival depends on both legs on your date.",
+                "fr": "Antibes : consultez l’accès à Nice Saint-Augustin depuis l’aéroport, puis vérifiez le train séparément. La correspondance dépend des deux trajets le jour choisi."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "shore",
+          "title": {
+            "en": "Sand or the Promenade",
+            "fr": "Sable ou Promenade"
+          },
+          "claims": [
+            {
+              "source": "antibes-beaches",
+              "text": {
+                "en": "At Antibes, the tourist office identifies the Ponteil–Salis side as a practical sandy-beach choice near the old town.",
+                "fr": "À Antibes, l’office de tourisme désigne le secteur Ponteil–Salis comme une option de plage sableuse près du centre ancien."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "nice-shore",
+              "text": {
+                "en": "In Nice, check the exact beach if you care about how it feels underfoot; the city describes pebble slopes on the Promenade shore.",
+                "fr": "À Nice, vérifiez la plage précise si le revêtement compte pour vous : la Ville signale des pentes de galets sur le littoral de la Promenade."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "daily",
+          "title": {
+            "en": "What to do between outings",
+            "fr": "Que faire entre les excursions"
+          },
+          "claims": [
+            {
+              "source": "nice-urban",
+              "text": {
+                "en": "Nice has a broader urban day built around different neighbourhoods, the waterfront and cultural stops. Base yourself there if these are repeated plans, rather than commuting back for each evening.",
+                "fr": "Nice offre une journée plus urbaine, entre quartiers, front de mer et culture. Logez-y si ce sont vos projets de plusieurs jours, plutôt que de refaire le trajet chaque soir."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "antibes-old",
+              "text": {
+                "en": "Antibes gives the old-town lanes and harbour a larger role in a slower stay; compare the exact walk back instead of assuming every address tagged Antibes is central.",
+                "fr": "Antibes fait davantage de place aux ruelles et au port dans un séjour plus tranquille ; vérifiez le retour à pied plutôt que de supposer que toute adresse dite Antibes est centrale."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "beaches"
+      ]
+    },
+    "antibes-vs-cannes": {
+      "cohort": "P",
+      "comparison": {
+        "other": "Cannes",
+        "decision": {
+          "antibes": {
+            "en": "Choose Antibes if Old Antibes sets the rhythm of the stay and Cannes is a single outing with a sensible rail return.",
+            "fr": "Choisissez Antibes si le Vieil Antibes donne le rythme du séjour et que Cannes est une seule sortie avec un retour en train adapté."
+          },
+          "other": {
+            "en": "Choose central Cannes if you have several starts or late finishes at the Palais, or want your beach days and evenings centred on the Croisette.",
+            "fr": "Choisissez le centre de Cannes si vous commencez tôt ou finissez tard plusieurs jours au Palais, ou si vos plages et soirées doivent rester autour de la Croisette."
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-vs-cannes-where-to-stay.html",
+          "title": "Antibes or Cannes: where to stay?",
+          "description": "Compare Antibes and Cannes as a place to stay, with different reasons to choose each base.",
+          "intro": "Choose the city where your repeat commitments are. A single sightseeing day in Cannes and several early starts at the Palais are different plans.",
+          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-ou-cannes-ou-loger.html",
+          "title": "Antibes ou Cannes : où loger ?",
+          "description": "Comparez Antibes et Cannes comme lieu de séjour et voyez quand chaque option convient le mieux.",
+          "intro": "Choisissez la ville où reviennent vos rendez-vous. Une journée de visite à Cannes et plusieurs débuts de journée au Palais sont deux projets différents.",
+          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché."
+        }
+      },
+      "sections": [
+        {
+          "axis": "arrival",
+          "title": {
+            "en": "Daily commute or one rail outing",
+            "fr": "Navette quotidienne ou sortie en train"
+          },
+          "claims": [
+            {
+              "source": "cannes-station",
+              "text": {
+                "en": "Cannes station is already in the city, near the Palais and Croisette. This makes one Antibes-to-Cannes visit workable without making a daily commute the better base.",
+                "fr": "La gare de Cannes est en ville, près du Palais et de la Croisette. Cela facilite une excursion depuis Antibes sans faire nécessairement du trajet quotidien le meilleur choix."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "cannes-rail-return",
+              "text": {
+                "en": "For a stay in Antibes, check Cannes-to-Antibes return trains against the actual end of the last activity. Do not rely on an assumed late train.",
+                "fr": "Si vous logez à Antibes, vérifiez le retour Cannes–Antibes par rapport à la fin réelle de la dernière activité. Ne comptez pas sur un train tardif supposé."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "shore",
+          "title": {
+            "en": "Both can work for a sand-first stay",
+            "fr": "Le sable est possible dans les deux villes"
+          },
+          "claims": [
+            {
+              "source": "cannes-shore",
+              "text": {
+                "en": "Cannes lists sandy public options along its coast. Choose the exact stretch if your day is built around the Croisette.",
+                "fr": "Cannes recense des possibilités publiques de plage de sable sur son littoral. Choisissez le secteur précis si votre journée s’organise autour de la Croisette."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "antibes-beaches",
+              "text": {
+                "en": "Antibes also has sandy beaches near the old town; sand alone is not a reason to choose one of these two places.",
+                "fr": "Antibes a aussi des plages de sable près du Vieil Antibes : le sable seul ne départage pas ces deux choix."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "daily",
+          "title": {
+            "en": "Palais days or old-town evenings",
+            "fr": "Journées au Palais ou soirées dans le Vieil Antibes"
+          },
+          "claims": [
+            {
+              "source": "cannes-palais",
+              "text": {
+                "en": "If the Palais is your daily centre of gravity, plan lodging by the venue rather than adding a second city each morning and evening.",
+                "fr": "Si le Palais est votre point fixe quotidien, cherchez un logement près du site plutôt que d’ajouter une deuxième ville matin et soir."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "antibes-old",
+              "text": {
+                "en": "If the old lanes are the recurring plan, put the accommodation where your evenings end and use Cannes as an outing.",
+                "fr": "Si les ruelles anciennes reviennent chaque soir dans votre programme, logez près de votre point de retour et gardez Cannes comme excursion."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "beaches"
+      ]
+    },
+    "antibes-vs-juan-les-pins": {
+      "cohort": "P",
+      "comparison": {
+        "other": "Juan-les-Pins",
+        "decision": {
+          "antibes": {
+            "en": "Choose central Antibes if the routine you want is the old lanes, market or harbour at the end of the day.",
+            "fr": "Choisissez le centre d’Antibes si vous voulez retrouver les ruelles anciennes, le marché ou le port en fin de journée."
+          },
+          "other": {
+            "en": "Choose Juan-les-Pins when walking back from its beach, dinner or a Pinède evening is the priority. Check your exact street for the amount of evening activity you want.",
+            "fr": "Choisissez Juan-les-Pins si le retour à pied depuis sa plage, un dîner ou une soirée à la Pinède compte le plus. Vérifiez la rue choisie selon l’animation que vous recherchez."
+          }
+        }
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-vs-juan-les-pins-where-to-stay.html",
+          "title": "Antibes or Juan-les-Pins: where to stay?",
+          "description": "Compare Antibes and Juan-les-Pins as a place to stay, with different reasons to choose each base.",
+          "intro": "These are two areas of the same commune. When this guide says Antibes, it means the old-town and central area rather than the whole municipality.",
+          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-ou-juan-les-pins-ou-loger.html",
+          "title": "Antibes ou Juan-les-Pins : où loger ?",
+          "description": "Comparez Antibes et Juan-les-Pins comme lieu de séjour et voyez quand chaque option convient le mieux.",
+          "intro": "Ce sont deux secteurs de la même commune. Dans ce guide, Antibes désigne le centre et le Vieil Antibes, et non toute la commune.",
+          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché."
+        }
+      },
+      "sections": [
+        {
+          "axis": "arrival",
+          "title": {
+            "en": "Two station names, one commune",
+            "fr": "Deux noms de gare, une seule commune"
+          },
+          "claims": [
+            {
+              "source": "antibes-station",
+              "text": {
+                "en": "For the old-town side, start with Antibes station and compare the last walk to your address.",
+                "fr": "Pour le côté Vieil Antibes, partez de la gare d’Antibes et comparez la dernière marche jusqu’à l’adresse."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "juan-station",
+              "text": {
+                "en": "For the resort side, check Juan-les-Pins station as a different stop. Verify whether your actual train calls there before choosing it.",
+                "fr": "Pour le côté station balnéaire, vérifiez l’arrêt Juan-les-Pins, distinct d’Antibes. Regardez si votre train y marque l’arrêt."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "shore",
+          "title": {
+            "en": "Which shore is in your daily routine?",
+            "fr": "Quel littoral voulez-vous au quotidien ?"
+          },
+          "claims": [
+            {
+              "source": "antibes-beaches",
+              "text": {
+                "en": "On the Antibes side, compare your address with the Ponteil and Salis beaches; do not assume the centre is right on the sand.",
+                "fr": "Côté Antibes, comparez l’adresse aux plages du Ponteil et de la Salis : le centre n’est pas nécessairement au bord du sable."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "juan-district",
+              "text": {
+                "en": "Juan-les-Pins developed as the resort side, with sandy beaches and the Pinède. It is the stronger fit if the beach is your frequent arrival and departure point.",
+                "fr": "Juan-les-Pins s’est développé comme secteur balnéaire, avec des plages de sable et la Pinède. C’est le choix plus adapté si la plage est votre point d’aller-retour fréquent."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        },
+        {
+          "axis": "daily",
+          "title": {
+            "en": "Pick your evening, not the municipality label",
+            "fr": "Choisir sa soirée, pas le nom de la commune"
+          },
+          "claims": [
+            {
+              "source": "antibes-old",
+              "text": {
+                "en": "The old-town routine is built around lanes and the harbour. Compare exact streets if you want to end there on foot.",
+                "fr": "Le rythme du centre ancien s’organise autour des ruelles et du port. Comparez les rues précises si vous voulez y finir vos journées à pied."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "juan-evening",
+              "text": {
+                "en": "Juan-les-Pins is a good fit for a seafront dinner or evening around the Pinède. Opening and local activity vary; check your dates rather than assuming a constant nightlife pattern.",
+                "fr": "Juan-les-Pins convient à un dîner au bord de l’eau ou à une soirée près de la Pinède. Les ouvertures et l’animation varient : vérifiez vos dates plutôt que de supposer une vie nocturne constante."
+              },
+              "fallback": {
+                "en": "Check the linked source for current details before choosing an address.",
+                "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "beaches",
+        "local"
+      ]
     }
   }
 }

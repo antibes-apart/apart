@@ -36,3 +36,8 @@ The completed rebase regenerated About and the sitemap, retained K/L output and 
 ## December 16 reserve follow-through
 
 Five remaining distinct intents, ten candidate URLs: February package as a month-level practical plan plus Open Licence station values 9.8 °C / 53.6 mm from the same 30 qualified years; Lérins independent outbound/return ferry decision; Èze-sur-Mer station versus hilltop village; Provençal grocery market; and rainy-day time-budget choices separate from the Picasso guide. The December 21 exception is retired after the date. Existing 18 guide sources, itinerary, inquiries, booking controls and existing production pages unchanged except About links and sitemap. Release verification expects 77 → 87.
+
+
+## Mission P: accommodation decisions
+
+Steps 131–136: three bilingual comparison pairs for Nice, Cannes and Juan-les-Pins. Normalized arrival/shore/daily-use axes each backed by sources for both sides, distinct circumstance to choose the other place and explicit disclosure of central Antibes apartment-owner perspective. Each owns a where-to-stay decision, not a local route, beach directory or single event. No rates, rank, absolute commute claims or claimed search volumes. Menton and Monaco remain pending independent enough decisions and verification; no duplicate mutation of existing routes. Step 139 staged scope only: 87 → 93; Step 140 starts on verified live release, not from preview.
