@@ -342,6 +342,18 @@
       "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "archaeology-winter": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-darcheologie/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "exflora-winter": {
+      "url": "https://www.antibes-juanlespins.com/information/annuaire-des-equipements/parc-exflora",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -368,6 +380,11 @@
       "2": {
         "temp": 9.8,
         "rain": 53.6
+      },
+      "11": {
+        "temp": 13.3,
+        "rain": 140.3,
+        "rain_station": "06004002"
       }
     },
     "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
@@ -2127,6 +2144,89 @@
         "itinerary",
         "fort-carre-antibes",
         "antibes-with-toddlers"
+      ]
+    },
+    "antibes-month-11": {
+      "cohort": "M",
+      "month": 11,
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-in-november.html",
+          "title": "Antibes in November: winter openings and two holiday dates",
+          "description": "Choose November museum days in Antibes and pack with historical climate context. Check separate November 1 and 11 exceptions.",
+          "intro": "Plan your indoor outing around the day of the week, not just the weather. A November Sunday and the two public holidays do not have the same opening patterns.",
+          "planning": "Keep a spare morning. Historic rainfall cannot predict whether it will rain during your stay."
+        },
+        "fr": {
+          "route": "/fr/guides/antibes-en-novembre.html",
+          "title": "Antibes en novembre : horaires d’hiver et deux jours fériés",
+          "description": "Choisir les jours de visite à Antibes en novembre et préparer son séjour : exceptions des 1er et 11 novembre et repères climatiques.",
+          "intro": "Choisissez le jour de votre visite en intérieur, pas seulement la météo. Un dimanche de novembre et les deux jours fériés du mois ne suivent pas les mêmes ouvertures.",
+          "planning": "Gardez une matinée de rechange. Les pluies historiques ne prévoient pas la météo de votre séjour."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose an archaeology museum day",
+            "fr": "Choisir le jour pour le musée d’Archéologie"
+          },
+          "claims": [
+            {
+              "source": "archaeology-winter",
+              "text": {
+                "en": "The town lists Tuesday to Saturday from November to February, with a midday break, and specifies a November 1 closure. Do not rely on Sunday opening. The schedule does not confirm November 11; ask the museum before choosing that date.",
+                "fr": "La Ville indique une ouverture du mardi au samedi de novembre à février, avec une pause à midi, et une fermeture le 1er novembre. Ne comptez pas sur une ouverture le dimanche. Le calendrier ne confirme pas le 11 novembre : vérifiez cette date auprès du musée."
+              },
+              "fallback": {
+                "en": "Check winter opening days and public-holiday exceptions before planning around this museum.",
+                "fr": "Vérifiez les jours d’ouverture hivernale et les exceptions de jours fériés avant de prévoir cette visite."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Check Posidonia separately",
+            "fr": "Vérifier Posidonia séparément"
+          },
+          "claims": [
+            {
+              "source": "posidonia",
+              "text": {
+                "en": "The town lists Posidonia closed on both November 1 and November 11. Choose another day for the marine centre and check access before heading to the Cap. Do not assume its holiday rules apply to other museums.",
+                "fr": "La Ville indique que Posidonia ferme les 1er et 11 novembre. Gardez un autre jour pour cet espace consacré à la mer et vérifiez l’accès avant de rejoindre le Cap. N’appliquez pas ses règles de jours fériés aux autres musées."
+              },
+              "fallback": {
+                "en": "Check Posidonia’s own holiday notice and access, then verify the opening of any replacement venue independently.",
+                "fr": "Vérifiez les jours fériés et l’accès indiqués par Posidonia, puis confirmez séparément l’ouverture de votre lieu de remplacement."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Keep one short outdoor fallback",
+            "fr": "Garder une courte sortie en plein air en réserve"
+          },
+          "claims": [
+            {
+              "source": "exflora-winter",
+              "text": {
+                "en": "The town publishes separate weekday and weekend or public-holiday hours for Parc Exflora in autumn and winter. If weather allows, check the gate before a short daytime visit. If it is wet or the park is closed, move the indoor outing to a verified open day.",
+                "fr": "La Ville publie des horaires d’automne-hiver pour le parc Exflora, différents en semaine, le week-end et les jours fériés. Si le temps le permet, vérifiez l’ouverture du portail avant une courte visite de jour. S’il pleut ou si le parc est fermé, décalez la visite en intérieur à un jour d’ouverture confirmé."
+              },
+              "fallback": {
+                "en": "Check the park gate and the forecast before choosing the outdoor fallback.",
+                "fr": "Vérifiez l’ouverture du parc et la météo avant de garder cette sortie en plein air."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "antibes-rainy-day"
       ]
     }
   }

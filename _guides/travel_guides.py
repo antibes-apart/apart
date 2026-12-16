@@ -20,7 +20,7 @@ OFFICIAL_HOSTS = {
     "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
-    "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9"},
+    "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11"},
     "N": {"grasse", "biot", "saint-paul-de-vence", "lerins", "eze"},
     "O": {"picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
           "antibes-provencal-market", "antibes-rainy-day"},
@@ -58,8 +58,10 @@ def read_sources(records):
 def validate_climate(climate):
     check(climate["station"] == "06088001" and climate["period"] == [1991, 2020] and climate["license"] == "lov2"
           and climate["complete_years"] == 30 and climate["url"] == DATASET
-          and set(climate["monthly"]) == {"1", "2", "4", "9"}, "Unverified climate provenance")
-    for entry in climate["monthly"].values():
+          and set(climate["monthly"]) == {"1", "2", "4", "9", "11"}, "Unverified climate provenance")
+    for month, entry in climate["monthly"].items():
+        check(entry.get("rain_station") == ("06004002" if month == "11" else None),
+              "Unverified rainfall station")
         check(type(entry["temp"]) in (float, int) and -20 < entry["temp"] < 45
               and type(entry["rain"]) in (float, int) and 0 <= entry["rain"] < 600, "Invalid climate values")
 
@@ -78,6 +80,15 @@ def climate_section(climate, month, lang):
         explanation = "Nice Airport (06088001), a regional reference for 1991–2020. These averages cannot forecast the weather in Antibes."
         temperature, precipitation = "Mean air temperature", "Average monthly precipitation total"
         license_label = "Météo-France · Open Licence 2.0"
+    if entry.get("rain_station"):
+        if lang == "fr":
+            explanation = ("1991–2020 : température de l’air à Nice-Aéroport (06088001), repère régional ; "
+                           "pluie à Antibes–Garoupe (06004002), repère local. Les deux séries ont 30 années "
+                           "complètes pour novembre. Ces moyennes ne prévoient pas votre météo.")
+        else:
+            explanation = ("1991–2020: air temperature from Nice Airport (06088001), a regional reference; "
+                           "rainfall from Antibes–Garoupe (06004002), a local reference. Each series has 30 "
+                           "complete Novembers. These averages cannot forecast your weather.")
     return (f'<section><h2>{heading}</h2><p>{explanation}</p>'
             f'<ul><li>{temperature} · {temp} °C</li><li>{precipitation} · {rain} mm</li></ul>'
             f'<p>{link(DATASET, license_label)}</p></section>')

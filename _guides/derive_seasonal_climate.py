@@ -32,3 +32,5 @@ if __name__ == "__main__":
         rows = list(csv.DictReader(file, delimiter=";"))
     for month in (1, 2, 4, 9):
         print(month, *(derive(rows, "06088001", month, metric) for metric in ("TM", "RR")))
+    print(11, "06088001 TM", derive(rows, "06088001", 11, "TM"),
+          "06004002 RR", derive(rows, "06004002", 11, "RR"))
