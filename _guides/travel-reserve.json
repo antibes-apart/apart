@@ -66,6 +66,42 @@
       "publisher": "Office de tourisme Nice Côte d’Azur",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "villefranche-platforms": {
+      "url": "https://www.villefranche-sur-mer.fr/ma-ville/transports-stationnement-villefranche-sur-mer/transports/trains/",
+      "publisher": "Mairie de Villefranche-sur-Mer",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "villefranche-marinieres-access": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/villefranche-mer/intermodalites",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "villefranche-heritage": {
+      "url": "https://www.explorenicecotedazur.com/explorer/villes-villages/littoral/villefranche-sur-mer/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "villefranche-port": {
+      "url": "https://www.explorenicecotedazur.com/structure/port-de-la-sante-villefranche-sur-mer/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "villefranche-citadel": {
+      "url": "https://www.villefranche-sur-mer.fr/culture/la-citadelle/chantier-de-renovation/",
+      "publisher": "Mairie de Villefranche-sur-Mer",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "villefranche-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/villefranche-sur-mer/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -342,6 +378,122 @@
         "itinerary",
         "rail",
         "saint-paul-de-vence"
+      ]
+    },
+    "villefranche-sur-mer": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-villefranche-sur-mer-from-antibes.html",
+          "title": "Villefranche-sur-Mer from Antibes: Marinières beach or old town?",
+          "description": "Choose a beach outing or a harbour and old-town visit by train. Know why platform lifts do not settle the last stretch to the shore.",
+          "intro": "Start with the outing you actually want: time at the Marinières beach or a harbour walk and a look at the old town. Leave the other as an option rather than planning to cover both before the return train.",
+          "planning": "If steps matter, verify the entire route before setting out, not just the railway station. This guide does not establish a step-free trip."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-villefranche-sur-mer-depuis-antibes.html",
+          "title": "Villefranche-sur-Mer depuis Antibes : plage des Marinières ou vieille ville ?",
+          "description": "Choisir entre plage et balade au port en venant en train. Distinguer les ascenseurs de la gare du dernier trajet vers le rivage.",
+          "intro": "Commencez par la sortie qui vous intéresse vraiment : la plage des Marinières ou le port et la vieille ville. Gardez l’autre en option plutôt que de vouloir faire les deux avant le train de retour.",
+          "planning": "Si les marches sont un critère, vérifiez tout le parcours avant de partir, et pas seulement la gare. Ce guide ne confirme pas d’itinéraire sans marches."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Beach first: platform lifts are not beach access",
+            "fr": "La plage d’abord : les ascenseurs ne desservent pas la plage"
+          },
+          "claims": [
+            {
+              "source": "villefranche-platforms",
+              "text": {
+                "en": "The town lists two lifts to access the railway platforms. If you have luggage, a stroller or need to avoid stairs, check the station facilities for your travel day and check the route beyond the station separately.",
+                "fr": "La Ville indique deux ascenseurs pour accéder aux quais ferroviaires. Si vous avez des bagages, une poussette ou devez éviter les marches, vérifiez les équipements de la gare pour votre jour de voyage et l’itinéraire au-delà de la gare séparément."
+              },
+              "fallback": {
+                "en": "Confirm platform access and lift operation with the station before planning a trip that depends on lifts.",
+                "fr": "Confirmez auprès de la gare l’accès aux quais et le fonctionnement des ascenseurs si votre trajet en dépend."
+              }
+            },
+            {
+              "source": "villefranche-marinieres-access",
+              "text": {
+                "en": "SNCF identifies stairs to the Marinières beach by the Marinières promenade. That does not rule out other routes, but we have not verified a continuous step-free route from the train to the beach. If the access is unclear, change the plan before leaving Antibes.",
+                "fr": "La SNCF indique un escalier d’accès à la plage au niveau de la promenade des Marinières. Cela n’exclut pas d’autres accès, mais nous n’avons pas vérifié de parcours entièrement sans marches du train à la plage. Si l’accès reste incertain, changez de plan avant de quitter Antibes."
+              },
+              "fallback": {
+                "en": "Check the current station-to-beach connection. Choose a different outing if you cannot confirm a route suitable for your needs.",
+                "fr": "Vérifiez la liaison actuelle entre la gare et la plage. Choisissez une autre sortie si vous ne pouvez pas confirmer un accès adapté."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Old town first: decide how far uphill to go",
+            "fr": "La vieille ville d’abord : décider jusqu’où monter"
+          },
+          "claims": [
+            {
+              "source": "villefranche-port",
+              "text": {
+                "en": "For a short outing, make Port de la Santé your waterfront landmark north of the Citadelle rather than a visit inside the fortress. The harbour is not the same destination as the beach, and the walk from the station still needs its own route check.",
+                "fr": "Pour une sortie courte, prenez le port de la Santé, au nord de la citadelle, comme repère au bord de l’eau plutôt que de prévoir une visite à l’intérieur de la forteresse. Le port et la plage sont deux destinations différentes, et le trajet depuis la gare reste à vérifier."
+              },
+              "fallback": {
+                "en": "Mark the harbour and the beach separately on a current visitor map and check your way back to the station.",
+                "fr": "Repérez séparément le port et la plage sur un plan à jour, et vérifiez le retour vers la gare."
+              }
+            },
+            {
+              "source": "villefranche-heritage",
+              "text": {
+                "en": "The tourist office describes cobbled lanes and narrow stairways in the old town. If you want a shorter visit, keep the harbour as the main stop and add only the uphill streets that suit your group.",
+                "fr": "L’office de tourisme décrit des ruelles pavées et des escaliers étroits dans la vieille ville. Pour une sortie courte, gardez le port comme étape principale et ne montez que dans les rues qui conviennent à votre groupe."
+              },
+              "fallback": {
+                "en": "Keep the waterfront as the main stop unless you have checked the old-town route against your group’s needs.",
+                "fr": "Gardez le bord de l’eau comme étape principale tant que le parcours dans la vieille ville n’est pas confirmé pour votre groupe."
+              }
+            },
+            {
+              "source": "villefranche-citadel",
+              "text": {
+                "en": "The town documents restoration work at the Citadelle. Treat an interior visit as an optional extra and check the current notice, not an assumed part of your waterfront plan.",
+                "fr": "La Ville documente un chantier de restauration de la citadelle. Gardez la visite intérieure en option et vérifiez les avis en cours au lieu de l’intégrer d’office à votre balade."
+              },
+              "fallback": {
+                "en": "Check current Citadelle access before adding an interior visit; keep a harbour-only alternative.",
+                "fr": "Vérifiez l’accès actuel à la citadelle avant de prévoir une visite intérieure ; gardez la balade au port en alternative."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Check the return before you add a second stop",
+            "fr": "Vérifier le retour avant d’ajouter une deuxième étape"
+          },
+          "claims": [
+            {
+              "source": "villefranche-return",
+              "text": {
+                "en": "Use SNCF’s Villefranche-sur-Mer to Antibes timetable for the date of your outing before deciding how far to go. Leave time to reverse the route you actually used; do not rely on a beach exit or lift you have not checked.",
+                "fr": "Consultez les horaires SNCF de Villefranche-sur-Mer vers Antibes pour le jour de votre sortie avant de décider jusqu’où aller. Gardez le temps de refaire le trajet réellement emprunté, sans compter sur une sortie de plage ou un ascenseur non vérifié."
+              },
+              "fallback": {
+                "en": "Check the station, last usable return and your walking route on the date you travel.",
+                "fr": "Vérifiez le jour de votre trajet la gare, le dernier retour utilisable et le parcours à pied."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "beaches"
       ]
     }
   }
