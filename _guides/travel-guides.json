@@ -96,6 +96,12 @@
       "publisher": "Saint-Paul de Vence Tourisme",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "municipal-orders": {
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager",
+      "publisher": "Ville d’Antibes Juan-les-Pins · Arrêtés municipaux",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2026-12-22"
     }
   },
   "climate": {
@@ -609,12 +615,23 @@
             {
               "source": "fort-carre",
               "text": {
-                "en": "The city lists a regular Monday closure for the monument. Follow the municipal pedestrian directions and check luggage restrictions. Check the park separately if you plan to skip the monument.",
-                "fr": "La Ville indique que le monument ferme habituellement le lundi. Suivez l’accès piéton municipal et vérifiez les restrictions de bagages. Vérifiez l’accès au parc séparément si vous renoncez au monument."
+                "en": "The city lists a regular Monday closure for the monument. Use the municipal access plan and check the day’s approach and luggage rules before leaving. Verify park access separately.",
+                "fr": "La Ville indique une fermeture habituelle du monument le lundi. Consultez le plan municipal et vérifiez les conditions d’accès et les consignes de bagages du jour avant de partir. Vérifiez l’accès au parc séparément."
               },
               "fallback": {
                 "en": "Read the latest pedestrian access and visiting conditions for the monument and surrounding park before setting out.",
                 "fr": "Consultez les dernières conditions d’accès piéton et de visite du monument et du parc avant le départ."
+              }
+            },
+            {
+              "source": "municipal-orders",
+              "text": {
+                "en": "The city lists a works order for circulation in the Port Vauban–Fort Carré area. Check the latest orders and posted signs before choosing your approach.",
+                "fr": "La Ville publie un arrêté de circulation lié aux travaux dans le secteur Port Vauban–Fort Carré. Consultez les arrêtés récents et la signalisation avant de choisir votre accès."
+              },
+              "fallback": {
+                "en": "Check the local orders and posted signs for your approach.",
+                "fr": "Vérifiez les arrêtés locaux et la signalisation pour votre accès."
               }
             }
           ]
@@ -662,6 +679,18 @@
               },
               "through": "2027-05-31",
               "orders": true
+            },
+            {
+              "source": "municipal-orders",
+              "through": "2026-12-18",
+              "text": {
+                "en": "A separate municipal order lists a coastal-path works closure through 18 December 2026. Check the order and posted signs before choosing a section.",
+                "fr": "Un arrêté municipal distinct indique une fermeture liée à des travaux sur le sentier jusqu’au 18 décembre 2026. Consultez cet arrêté et la signalisation avant de choisir un tronçon."
+              },
+              "fallback": {
+                "en": "Check for other current works affecting the section you plan to visit.",
+                "fr": "Vérifiez si d’autres travaux affectent actuellement le tronçon choisi."
+              }
             }
           ]
         }

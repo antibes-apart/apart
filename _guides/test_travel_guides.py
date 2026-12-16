@@ -80,6 +80,20 @@ class TravelGuideTests(unittest.TestCase):
         self.assertIn("demonstrations", (all_stale / biot).read_text())
         self.assertNotIn("1991–2020", (all_stale / biot).read_text())
 
+    def test_separate_coastal_works_and_fort_approach_expire_independently(self):
+        fresh, _ = self.generate("orders")
+        after_works, _ = self.generate("after-works", "2026-12-19")
+        after_review, _ = self.generate("after-review", "2026-12-23")
+        coast = "guides/cap-antibes-coastal-path.html"
+        fort = "guides/fort-carre-antibes.html"
+        self.assertIn("through 18 December 2026", (fresh / coast).read_text())
+        self.assertNotIn("through 18 December 2026", (after_works / coast).read_text())
+        self.assertIn("31 May 2027", (after_works / coast).read_text())
+        self.assertNotIn("31 May 2027", (after_review / coast).read_text())
+        self.assertIn("works order for circulation", (after_works / fort).read_text())
+        self.assertNotIn("works order for circulation", (after_review / fort).read_text())
+        self.assertIn("regular Monday closure", (after_review / fort).read_text())
+
     def test_source_change_affects_only_two_language_owners(self):
         before, _ = self.generate("before")
         self.manifest["travel_guides"]["sources"]["biot-bus"]["expires_on"] = FRESH

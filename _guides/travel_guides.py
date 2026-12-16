@@ -11,7 +11,7 @@ from routes import LOCALES
 OFFICIAL_HOSTS = {
     "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
     "www.envibus.fr", "www.biot-tourisme.com", "zou.maregionsud.fr", "www.saint-pauldevence.com",
-    "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr",
+    "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
     "M": {"antibes-month-1", "antibes-month-4", "antibes-month-9"},

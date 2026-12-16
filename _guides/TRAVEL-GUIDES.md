@@ -1,6 +1,6 @@
 # Antibes travel guide release candidate · Missions M, N and O
 
-The candidate branches from live J at `8b2d4bb275c237baab8370ad19db12c5fb4ee28c`. It prepares eighteen canonical routes. A release of this scope would take the 35-entry sitemap to 53. The merged K/L candidate would bring the starting count to 49 and the combined count to 67. The eighteen paths and exact delta are pinned and tested. The noindex review build is available from About, in English and French.
+This candidate is rebased onto K/L merge `587cf30fc744ea063b8ec6655f79bcd467390657`. The exact eighteen pinned canonical routes take the committed sitemap from 49 to 67. About provides English and French discovery in the noindex review build.
 
 | Step | Decision | English | French |
 |---:|---|---|---|
@@ -28,15 +28,6 @@ The Grasse itinerary owns ordinary day-trip logistics. ExpoRose in K owns the ev
 
 Generate a noindex build with `python3 -B _guides/build.py --as-of 2026-12-16 --preview --travel-candidate --output /tmp/apart-travel-preview`. Serve the result over local HTTP and open `/about.html`. The exact branch workflow compares the candidate to its PR base, checks the corresponding archived source and runs the Pages Jekyll image under actual Paris time and fresh/stale fixture clocks. Browser journeys check the localized alternate, linked planning guide and existing enquiry entry point without submissions.
 
-If #21 goes first, rebase this candidate onto the new main. A local integration trial against #21 at `915bfdac2c8ce705e3493508e2e61eb6acd1c43b` combined both generator registration paths without a conflict in `_guides/build.py`. About and the sitemap are generated files. If they conflict, start from the new base versions and regenerate them from the combined generator.
+The 16 December Paris-time review reconfirmed the underlying sources. The Cap path’s western closure order runs through 31 May 2027 and carries a 22 December review cutoff. The municipal register separately lists December works under 3433/26 through 18 December and Fort Carré-area circulation works under 3417/26. The December claim expires at the end of 18 December. The Fort works note expires at the end of its 22 December review window. Visitors should verify their approach against the municipal access map, current orders and posted signs. The monument and park remain separate checks. Exact works boundaries were not verified. [Municipal register](https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager) · [Fort Carré access and visitor information](https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite)
 
-```sh
-git restore --source=HEAD --staged --worktree about.html sitemap.xml
-apart_rebase=$(mktemp -d)
-python3 -B _guides/build.py --as-of 2026-12-16 --release --output "$apart_rebase/site"
-cp "$apart_rebase/site/about.html" "$apart_rebase/site/sitemap.xml" .
-git add about.html sitemap.xml
-git rebase --continue
-```
-
-On the rebased branch, update `test_scoped_release_and_stable_fallback` in `_guides/test_annual_events.py`. Replace its fixed counts of 35 and 49 with the fresh sitemap count equalling the baseline count plus the fourteen annual routes. Its exact URL addition check stays in place. The trial verified 49 → 67 with byte-identical existing public files apart from About and the sitemap. Rerun the candidate workflow against the new main after any rebase. The deployment and separate measurement gates are tracked in Project Brain.
+The completed rebase regenerated About and the sitemap, retained K/L output and updated the annual test to verify the exact fourteen-route difference independently of the total. Winter and the ten private reserve routes remain distinct future candidates.

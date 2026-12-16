@@ -33,8 +33,7 @@ class AnnualEventTests(unittest.TestCase):
             build.build(root / "stale", self.manifest, build.eligible_data(dt("2027-01-13")),
                         release_requested=True, render_pages=True)
             build.build(root / "preview", self.manifest, data, preview=True, annual_candidate=True)
-            self.assertEqual(len(urls(root / "old")), 35)
-            self.assertEqual(len(urls(root / "fresh")), 49)
+            self.assertEqual(len(urls(root / "fresh")), len(urls(root / "old")) + len(routes))
             self.assertEqual(urls(root / "fresh"), urls(root / "stale"))
             self.assertEqual(urls(root / "fresh") - urls(root / "old"), {build.ORIGIN + p for p in routes})
             for p in (root / "old").rglob("*"):
