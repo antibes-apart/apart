@@ -354,6 +354,12 @@
       "publisher": "Ville d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "new-year-2027-juan-access": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/infos-pratiques-feu-dartifice-du-1er-janvier",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-01"
     }
   },
   "climate": {
@@ -424,6 +430,16 @@
               "fallback": {
                 "en": "Check holiday and winter opening with the museum before counting on an indoor visit. Keep the harbour walk as a weather-dependent alternative.",
                 "fr": "Vérifiez les ouvertures hivernales et les jours fériés auprès du musée avant de prévoir une visite au sec. Gardez la balade au port si la météo le permet."
+              }
+            },
+            {
+              "source": "new-year-2027-juan-access",
+              "through": "2027-01-01",
+              "withdraw": true,
+              "orders": true,
+              "text": {
+                "en": "For 1 January 2027, the town announced temporary pedestrianisation of Boulevard Édouard Baudoin and Avenue Gallice, affecting access to the Juan-les-Pins seafront. Check the municipal notice, and verify your own return before leaving central Antibes. If you do not have a workable return, keep the old-town waterfront option above when conditions allow.",
+                "fr": "Pour le 1er janvier 2027, la Ville annonce une piétonnisation temporaire du boulevard Édouard-Baudoin et de l’avenue Gallice, qui modifie l’accès au front de mer de Juan-les-Pins. Consultez l’avis municipal et vérifiez votre retour avant de quitter le centre d’Antibes. Si le retour ne convient pas, gardez la balade près du port mentionnée ci-dessus si les conditions le permettent."
               }
             }
           ]

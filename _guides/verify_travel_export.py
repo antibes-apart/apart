@@ -3,7 +3,6 @@ import argparse
 from pathlib import Path
 from xml.etree import ElementTree
 
-from build import ORIGIN, site_manifest
 
 
 def files(directory):
@@ -19,17 +18,12 @@ def sitemap(contents):
 
 def verify(base, head):
     before, after = files(base), files(head)
-    routes = {route for pair in site_manifest()["travel_release"]["routes"].values() for route in pair.values()}
-    previous, candidate = (sitemap(site["sitemap.xml"]) for site in (before, after))
-    origins = {ORIGIN + route: route for route in routes}
-    delta = {origins[url] for url in candidate - previous}
-    assert len(routes) == 44 and len(delta) == 2
-    assert set(after) - set(before) == {route[1:] for route in delta}
-    assert not set(before) - set(after)
+    before_urls, after_urls = (sitemap(site["sitemap.xml"]) for site in (before, after))
+    assert before_urls == after_urls and len(after_urls) == 103
+    assert set(before) == set(after)
     changed = {name for name in before if before[name] != after[name]}
-    assert changed == {"about.html", "sitemap.xml"}, changed
-    assert previous <= candidate and (len(previous), len(candidate)) == (101, 103)
-    print(f"Verified {len(previous)} → {len(candidate)} unique sitemap URLs and two allowed files.")
+    assert changed == {"guides/antibes-in-january.html", "fr/guides/antibes-en-janvier.html"}, changed
+    print("Verified 103 unchanged sitemap URLs and only two allowed January page edits.")
 
 
 if __name__ == "__main__":

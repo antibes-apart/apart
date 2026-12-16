@@ -104,20 +104,29 @@ def claim_window(claim, source):
 
 def render_claim(claim, sources, lang, today, pages_source):
     source = claim_window(claim, sources[claim["source"]])
-    text, fallback = localized(claim["text"]), localized(claim["fallback"])
-    check(text != fallback, "Travel claim needs a distinct fallback")
+    text = localized(claim["text"])
+    withdraw = claim.get("withdraw", False)
+    check(type(withdraw) is bool and (not withdraw or ("through" in claim and "fallback" not in claim)),
+          "Withdrawing claim must have an explicit end and no fallback")
+    fallback = None if withdraw else localized(claim["fallback"])
+    check(fallback is None or text != fallback, "Travel claim needs a distinct fallback")
     checked = "Source vérifiée jusqu’au" if lang == "fr" else "Source review valid through"
     fresh = f'<p>{escape(text[lang])}</p><p><small>{checked} {date_label(source.expires_on, lang)}.</small></p>'
-    stale = f'<p>{escape(fallback[lang])}</p>'
+    references = [link(source.url, source.publisher)]
+    if claim.get("orders"):
+        references.append(link(ORDERS, "Arrêtés municipaux" if lang == "fr" else "Municipal orders"))
+    reference_text = f'<p>{" · ".join(references)}</p>'
+    if withdraw:
+        fresh += reference_text
+        stale, suffix = "", ""
+    else:
+        stale, suffix = f'<p>{escape(fallback[lang])}</p>', reference_text
     if pages_source:
         markup = (f"{{% if travel_day >= {source.reviewed_on:%Y%m%d} and travel_day <= {source.expires_on:%Y%m%d} %}}"
                   f"{fresh}{{% else %}}{stale}{{% endif %}}")
     else:
         markup = fresh if source.current(today) else stale
-    references = [link(source.url, source.publisher)]
-    if claim.get("orders"):
-        references.append(link(ORDERS, "Arrêtés municipaux" if lang == "fr" else "Municipal orders"))
-    return f'{markup}<p>{" · ".join(references)}</p>'
+    return markup + suffix
 
 
 def render(raw, guide, sources, lang, today, pages_source):
