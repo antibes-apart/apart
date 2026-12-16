@@ -102,6 +102,36 @@
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "rouvier-trail": {
+      "url": "https://www.saintjeancapferrat-tourisme.fr/a-voir-a-faire/balades/",
+      "publisher": "Office de tourisme de Saint-Jean-Cap-Ferrat",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "rouvier-line-15": {
+      "url": "https://autourdemoi.lignesdazur.com/fr/schedules/line/15",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "rouvier-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/beaulieu-mer/accessibilite",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "rouvier-rail-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/beaulieu-sur-mer/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "rouvier-inland": {
+      "url": "https://www.explorenicecotedazur.com/culture/place-marinoni-charles-de-gaulle/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -494,6 +524,123 @@
         "itinerary",
         "rail",
         "beaches"
+      ]
+    },
+    "maurice-rouvier-promenade": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/maurice-rouvier-promenade-from-antibes.html",
+          "title": "Maurice Rouvier promenade from Antibes: walk one way or back?",
+          "description": "Plan the Beaulieu-sur-Mer to Saint-Jean-Cap-Ferrat promenade, a line 15 return or a shorter out-and-back, with a fallback if conditions change.",
+          "intro": "Decide whether you want a short walk with an easy turnaround or a through-walk ending in Saint-Jean-Cap-Ferrat. For the one-way plan, verify your return before you leave Beaulieu-sur-Mer.",
+          "planning": "This is the Maurice Rouvier promenade, not the longer Tour du Cap, Pointe Saint-Hospice or Cap d’Antibes path. Access and terrain on those routes are different."
+        },
+        "fr": {
+          "route": "/fr/guides/promenade-maurice-rouvier-depuis-antibes.html",
+          "title": "Promenade Maurice Rouvier depuis Antibes : aller simple ou aller-retour ?",
+          "description": "Préparer la promenade entre Beaulieu-sur-Mer et Saint-Jean-Cap-Ferrat : option bus 15 au retour, aller-retour court ou alternative si les conditions changent.",
+          "intro": "Choisissez entre une courte balade qui permet de faire demi-tour et une traversée jusqu’à Saint-Jean-Cap-Ferrat. Pour l’aller simple, vérifiez le retour avant de quitter Beaulieu-sur-Mer.",
+          "planning": "Il s’agit de la promenade Maurice Rouvier, pas du tour du Cap, de la pointe Saint-Hospice ni du sentier du cap d’Antibes. Les terrains et les accès de ces parcours sont différents."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Out-and-back or all the way to Saint-Jean?",
+            "fr": "Demi-tour ou promenade jusqu’à Saint-Jean ?"
+          },
+          "claims": [
+            {
+              "source": "rouvier-trail",
+              "text": {
+                "en": "The local tourism office describes the named promenade as 1.3 km one way, from the Baie des Fourmis side at Beaulieu to opposite the Saint-Jean-Cap-Ferrat town hall. That figure is for the promenade, not the full walk from the railway station or on to a bus stop. If time or walking distance is uncertain, make only the outward stretch you can comfortably reverse.",
+                "fr": "L’office de tourisme local décrit la promenade comme un parcours de 1,3 km à l’aller, du côté de la baie des Fourmis à Beaulieu jusqu’en face de la mairie de Saint-Jean-Cap-Ferrat. Cette distance concerne la promenade, pas le trajet complet depuis la gare ou jusqu’à un arrêt de bus. Si le temps ou la distance sont un critère, ne faites que la portion dont vous pouvez assurer le retour à pied."
+              },
+              "fallback": {
+                "en": "Confirm the endpoints and walking distance using the local trail map. If you have not confirmed a bus return, keep the turnaround within comfortable walking distance.",
+                "fr": "Confirmez les extrémités et la distance sur le plan local. Sans retour en bus confirmé, choisissez un point de demi-tour adapté à votre marche."
+              }
+            },
+            {
+              "source": "rouvier-station",
+              "text": {
+                "en": "Check railway station facilities and the approach to the waterfront separately. The guide does not establish a step-free trip between the train, promenade and bus, or guarantee that any lift is working.",
+                "fr": "Vérifiez séparément les équipements de la gare et l’accès au bord de mer. Ce guide ne confirme pas de trajet sans marches entre le train, la promenade et le bus, ni le fonctionnement des ascenseurs."
+              },
+              "fallback": {
+                "en": "Check the current station and street access before using the promenade as part of a mobility-sensitive itinerary.",
+                "fr": "Vérifiez les accès actuels à la gare et dans les rues avant d’intégrer la promenade à un trajet qui exige des aménagements."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "For the one-way walk, line up bus 15 before departure",
+            "fr": "Pour l’aller simple, vérifier le bus 15 avant le départ"
+          },
+          "claims": [
+            {
+              "source": "rouvier-line-15",
+              "text": {
+                "en": "For a return toward Beaulieu, the operator lists line 15 from Port de Saint-Jean, also serving Mairie, in the direction Lycée Masséna. Check that the selected trip serves Gare Beaulieu-sur-Mer and matches your train. If you cannot confirm the return, choose a shorter out-and-back instead.",
+                "fr": "Pour rentrer vers Beaulieu, l’exploitant indique la ligne 15 depuis Port de Saint-Jean, qui dessert aussi Mairie, dans le sens Lycée Masséna. Vérifiez que le trajet choisi dessert Gare Beaulieu-sur-Mer et correspond à votre train. Si le retour n’est pas confirmé, préférez un aller-retour court."
+              },
+              "fallback": {
+                "en": "Use the current operator itinerary for the correct stop and direction to Beaulieu, then check the train before you commit to walking one way.",
+                "fr": "Consultez l’itinéraire actuel de l’exploitant pour trouver le bon arrêt et le bon sens vers Beaulieu, puis vérifiez le train avant de partir en aller simple."
+              }
+            },
+            {
+              "source": "rouvier-rail-return",
+              "text": {
+                "en": "Use the Beaulieu-sur-Mer to Antibes timetable for your actual travel date, and leave time to change from the bus. A named line or stop is not a guaranteed connection.",
+                "fr": "Utilisez les horaires Beaulieu-sur-Mer vers Antibes pour votre date réelle et gardez du temps pour la correspondance depuis le bus. Le nom d’une ligne ou d’un arrêt ne garantit pas la correspondance."
+              },
+              "fallback": {
+                "en": "Check the last usable return from Beaulieu and allow time for the connection on the day.",
+                "fr": "Vérifiez le dernier retour utilisable depuis Beaulieu et prévoyez du temps pour la correspondance le jour même."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "If the water is rough or the route is closed",
+            "fr": "En cas de forte houle ou de fermeture"
+          },
+          "claims": [
+            {
+              "source": "rouvier-trail",
+              "text": {
+                "en": "The local tourist office warns that coastal trail access can be restricted with rough seas or strong wind. Follow current notices and barriers; do not switch to another exposed headland track to get around a closure.",
+                "fr": "L’office de tourisme local prévient que l’accès aux sentiers du littoral peut être restreint en cas de forte houle ou de vent. Suivez les avis et les barrières en place ; ne cherchez pas à contourner une fermeture via un autre sentier exposé."
+              },
+              "fallback": {
+                "en": "Check current local notices and posted instructions. Do not start a walk on a closed or unsuitable route.",
+                "fr": "Consultez les avis locaux et la signalisation du jour. N’empruntez pas un parcours fermé ou inadapté."
+              }
+            },
+            {
+              "source": "rouvier-inland",
+              "text": {
+                "en": "If conditions allow a town visit but not the littoral, keep the outing on the Beaulieu side around Place Marinoni and return from the same station. If public advice is to avoid travel or go indoors, postpone rather than trying another waterfront route.",
+                "fr": "Si les conditions permettent une sortie en ville mais pas sur le littoral, restez du côté de Beaulieu autour de la place Marinoni et repartez de la même gare. Si les consignes recommandent de ne pas se déplacer ou de se mettre à l’abri, reportez plutôt que de chercher un autre chemin au bord de l’eau."
+              },
+              "fallback": {
+                "en": "For a town-only outing, check the local map and choose an inland stop close to your return rather than another shore path.",
+                "fr": "Pour une sortie en ville, consultez le plan local et choisissez une étape côté terres, près de votre retour, plutôt qu’un autre sentier côtier."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "villefranche-sur-mer",
+        "cap-antibes-coastal-path"
       ]
     }
   }
