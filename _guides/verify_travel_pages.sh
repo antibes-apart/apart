@@ -16,10 +16,17 @@ apart_jekyll --destination /tmp/output/actual
 test "$apart_today" = "$(TZ=Europe/Paris date +%F)"
 python3 -B _guides/build.py --as-of "$apart_today" --release --render-pages --output "$apart_output/expected-actual" >/dev/null
 diff -rq --exclude=_checks "$apart_output/expected-actual" "$apart_output/actual"
-for label in fresh stale; do
-  case "$label" in fresh) day=2026-12-16;; stale) day=2027-01-13;; esac
+for label in fresh stale holiday holiday-ended; do
+  case "$label" in fresh) day=2026-12-16;; stale) day=2027-01-13;; holiday) day=2027-01-01;; holiday-ended) day=2027-01-02;; esac
   printf 'time: %s 12:00:00 +0100\n' "$day" > "$apart_output/clock.yml"
   apart_jekyll --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
   python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$apart_output/expected-$label" >/dev/null
   diff -rq --exclude=_checks "$apart_output/expected-$label" "$apart_output/$label"
+done
+
+# Both the claim and the dated municipal source must disappear at Paris midnight.
+for route in guides/antibes-in-january.html fr/guides/antibes-en-janvier.html; do
+  grep -q 'Gallice' "$apart_output/holiday/$route"
+  grep -q 'infos-pratiques-feu-dartifice-du-1er-janvier' "$apart_output/holiday/$route"
+  ! grep -Eq 'Gallice|infos-pratiques-feu-dartifice-du-1er-janvier' "$apart_output/holiday-ended/$route" || exit 1
 done
