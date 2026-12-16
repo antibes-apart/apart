@@ -360,6 +360,24 @@
       "publisher": "Ville d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-01"
+    },
+    "mys-visitor": {
+      "url": "https://www.monacoyachtshow.com/en/faq",
+      "publisher": "Monaco Yacht Show",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "mys-rail": {
+      "url": "https://www.monacoyachtshow.com/en/organise-your-stay",
+      "publisher": "Monaco Yacht Show",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "mys-ticketing": {
+      "url": "https://www.monacoyachtshow.com/en/ticketing/",
+      "publisher": "Monaco Yacht Show",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -2243,6 +2261,111 @@
       "related": [
         "itinerary",
         "antibes-rainy-day"
+      ]
+    },
+    "monaco-yacht-show": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/monaco-yacht-show-from-antibes.html",
+          "title": "Monaco Yacht Show from Antibes: day visit or multi-day stay?",
+          "description": "Choose the right Monaco Yacht Show day, what a Visitor Pass does and does not include, and whether to commute from Antibes.",
+          "intro": "If you want to explore the show without meetings, start with one public day at Port Hercule. If your visit depends on a specific yacht, arrange the appointment first and plan the stay around those confirmed times.",
+          "planning": "Choose the correct ticket category and check your return before planning accommodation around the show. No ticket, yacht boarding or train is included in an apartment enquiry."
+        },
+        "fr": {
+          "route": "/fr/guides/monaco-yacht-show-depuis-antibes.html",
+          "title": "Monaco Yacht Show depuis Antibes : une journée ou plusieurs ?",
+          "description": "Choisir son jour au Monaco Yacht Show, comprendre le Pass Visitor et décider de faire l’aller-retour depuis Antibes ou de dormir à Monaco.",
+          "intro": "Si vous voulez découvrir le salon sans rendez-vous, commencez par une journée ouverte au public à Port Hercule. Si la visite d’un yacht précis est votre priorité, prenez d’abord rendez-vous puis organisez le séjour autour des horaires confirmés.",
+          "planning": "Vérifiez votre catégorie de billet et votre retour avant de choisir un hébergement. Une demande pour l’appartement n’inclut ni billet, ni visite à bord, ni train."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Do not pick Wednesday with an ordinary visitor pass",
+            "fr": "Ne choisissez pas le mercredi avec un Pass Visitor ordinaire"
+          },
+          "claims": [
+            {
+              "source": "mys-visitor",
+              "text": {
+                "en": "The organiser lists the 2027 Monaco Yacht Show at Port Hercule for 22–25 September. Wednesday 22 is by invitation; the ordinary online Visitor Pass is for Thursday 23 through Saturday 25. Select a public day unless you hold the appropriate invitation.",
+                "fr": "L’organisateur annonce le Monaco Yacht Show 2027 à Port Hercule du 22 au 25 septembre. Le mercredi 22 se fait sur invitation ; le Pass Visitor ordinaire acheté en ligne concerne le jeudi 23 au samedi 25. Choisissez un jour public si vous n’avez pas l’invitation correspondante."
+              },
+              "fallback": {
+                "en": "Check the organiser’s current edition dates and ticket categories. Do not book a Wednesday trip based on an ordinary visitor pass without checking whether that pass applies.",
+                "fr": "Vérifiez les dates de l’édition et les catégories de billets auprès de l’organisateur. Avant de prévoir le mercredi avec un Pass Visitor ordinaire, confirmez que ce billet donne bien accès ce jour-là."
+              }
+            },
+            {
+              "source": "mys-ticketing",
+              "text": {
+                "en": "The official ticketing page currently shows sales closed. A published public day does not mean passes are already on sale or available.",
+                "fr": "La billetterie officielle indique pour l’instant que les ventes sont fermées. Une journée ouverte au public au programme ne veut pas dire que les billets sont déjà en vente ou disponibles."
+              },
+              "fallback": {
+                "en": "Check official ticket sales and date availability before making non-refundable plans.",
+                "fr": "Vérifiez l’ouverture de la billetterie officielle et la disponibilité du jour choisi avant de prendre un engagement non remboursable."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "One public day or several confirmed appointments?",
+            "fr": "Une journée publique ou plusieurs rendez-vous confirmés ?"
+          },
+          "claims": [
+            {
+              "source": "mys-visitor",
+              "text": {
+                "en": "Walking exhibition areas is different from boarding yachts. The organiser says boarding requires a confirmed appointment at the exhibitor’s discretion. If your meetings are spread over several days or run into the evening, staying in Monaco may be simpler than repeating a return trip to Antibes.",
+                "fr": "Circuler dans le salon ne donne pas accès à bord des yachts. L’organisateur indique que la visite à bord se fait sur rendez-vous, avec l’accord de l’exposant. Si vos rendez-vous s’étalent sur plusieurs jours ou se prolongent en soirée, loger à Monaco peut être plus simple que multiplier les allers-retours avec Antibes."
+              },
+              "fallback": {
+                "en": "Confirm appointments with the exhibitors first. For one flexible daytime outing, Antibes can be a base; for repeated time-sensitive appointments, compare a stay near the venue.",
+                "fr": "Confirmez d’abord vos rendez-vous avec les exposants. Pour une seule sortie en journée avec des horaires souples, Antibes peut servir de base ; pour plusieurs rendez-vous serrés, comparez avec un hébergement près du salon."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Plan the station exit and luggage separately",
+            "fr": "Repérer la sortie de gare et prévoir les bagages séparément"
+          },
+          "claims": [
+            {
+              "source": "mys-rail",
+              "text": {
+                "en": "The organiser names Port Hercule as a station exit for the show. Match your return train to the day and the end of your final visit or meeting; book an alternative plan before leaving if the last usable return does not work.",
+                "fr": "L’organisateur signale la sortie Port Hercule à la gare pour rejoindre le salon. Vérifiez le train de retour pour votre jour de visite, en tenant compte de la fin de votre dernier rendez-vous ; prévoyez un autre plan avant de partir si le dernier retour utilisable ne convient pas."
+              },
+              "fallback": {
+                "en": "Consult the organiser’s current station approach and verify the last return you can actually use on your chosen date.",
+                "fr": "Consultez l’accès actuel depuis la gare donné par l’organisateur et vérifiez le dernier retour que vous pouvez réellement prendre à la date choisie."
+              }
+            },
+            {
+              "source": "mys-visitor",
+              "text": {
+                "en": "The show FAQ lists no left-luggage service. If you plan to arrive or depart with a suitcase on the same day, arrange baggage storage independently before relying on this itinerary.",
+                "fr": "La FAQ du salon n’indique pas de consigne. Si vous arrivez ou partez avec une valise le même jour, organisez sa garde séparément avant de retenir cet itinéraire."
+              },
+              "fallback": {
+                "en": "Check the current luggage policy; do not make a same-day arrival plan that depends on a show cloakroom.",
+                "fr": "Vérifiez les règles concernant les bagages ; ne construisez pas votre itinéraire d’arrivée le jour même autour d’une consigne au salon."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "antibes-vs-monaco"
       ]
     }
   }
