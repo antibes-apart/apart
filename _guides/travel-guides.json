@@ -378,6 +378,24 @@
       "publisher": "Monaco Yacht Show",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "eprix-programme": {
+      "url": "https://acm.mc/en/epreuves/monaco-e-prix/event/programme/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eprix-ticket-launch": {
+      "url": "https://acm.mc/en/a-new-era-awaits-you/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "eprix-fan-venue": {
+      "url": "https://acm.mc/en/epreuves/monaco-e-prix/event/presentation-of-the-event/",
+      "publisher": "Automobile Club de Monaco",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1677,696 +1695,4 @@
               "text": {
                 "en": "On the Antibes side, compare your address with the Ponteil and Salis beaches; do not assume the centre is right on the sand.",
                 "fr": "CÃ´tÃ© Antibes, comparez lâ€™adresse aux plages du Ponteil et de la Salis : le centre nâ€™est pas nÃ©cessairement au bord du sable."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing an address.",
-                "fr": "VÃ©rifiez les informations Ã  jour dans la source liÃ©e avant de choisir une adresse."
-              }
-            },
-            {
-              "source": "juan-district",
-              "text": {
-                "en": "Juan-les-Pins developed as the resort side, with sandy beaches and the PinÃ¨de. It is the stronger fit if the beach is your frequent arrival and departure point.",
-                "fr": "Juan-les-Pins sâ€™est dÃ©veloppÃ© comme secteur balnÃ©aire, avec des plages de sable et la PinÃ¨de. Câ€™est le choix plus adaptÃ© si la plage est votre point dâ€™aller-retour frÃ©quent."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing an address.",
-                "fr": "VÃ©rifiez les informations Ã  jour dans la source liÃ©e avant de choisir une adresse."
-              }
-            }
-          ]
-        },
-        {
-          "axis": "daily",
-          "title": {
-            "en": "Pick your evening, not the municipality label",
-            "fr": "Choisir sa soirÃ©e, pas le nom de la commune"
-          },
-          "claims": [
-            {
-              "source": "antibes-old",
-              "text": {
-                "en": "The old-town routine is built around lanes and the harbour. Compare exact streets if you want to end there on foot.",
-                "fr": "Le rythme du centre ancien sâ€™organise autour des ruelles et du port. Comparez les rues prÃ©cises si vous voulez y finir vos journÃ©es Ã  pied."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing an address.",
-                "fr": "VÃ©rifiez les informations Ã  jour dans la source liÃ©e avant de choisir une adresse."
-              }
-            },
-            {
-              "source": "juan-evening",
-              "text": {
-                "en": "Juan-les-Pins is a good fit for a seafront dinner or evening around the PinÃ¨de. Opening and local activity vary; check your dates rather than assuming a constant nightlife pattern.",
-                "fr": "Juan-les-Pins convient Ã  un dÃ®ner au bord de lâ€™eau ou Ã  une soirÃ©e prÃ¨s de la PinÃ¨de. Les ouvertures et lâ€™animation varient : vÃ©rifiez vos dates plutÃ´t que de supposer une vie nocturne constante."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing an address.",
-                "fr": "VÃ©rifiez les informations Ã  jour dans la source liÃ©e avant de choisir une adresse."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "beaches",
-        "local"
-      ]
-    },
-    "antibes-vs-menton": {
-      "cohort": "P",
-      "comparison": {
-        "other": "Menton",
-        "decision": {
-          "antibes": {
-            "en": "Choose central Antibes when Old Antibes is your evening base and most excursions are towards Cannes or west of Nice, with Menton as a single planned outing.",
-            "fr": "Choisissez le centre dâ€™Antibes si vous passez vos soirÃ©es dans le Vieil Antibes, avec surtout des sorties vers Cannes ou Ã  lâ€™ouest de Nice et une seule excursion Ã  Menton."
-          },
-          "other": {
-            "en": "Choose Menton when the old town, Garavan gardens and repeat outings toward Ventimiglia are the point of the stay. Compare the exact address with your preferred station.",
-            "fr": "Choisissez Menton si le centre ancien, les jardins de Garavan et plusieurs sorties vers Vintimille motivent le sÃ©jour. Comparez lâ€™adresse exacte avec la gare qui vous convient."
-          }
-        }
-      },
-      "locales": {
-        "en": {
-          "route": "/guides/antibes-vs-menton-where-to-stay.html",
-          "title": "Antibes or Menton: where to stay?",
-          "description": "Compare Menton and Antibes as a Riviera base without assumptions about accommodation rates or train times.",
-          "intro": "Decide which side of the Riviera your plan keeps returning to: Menton and the Italian-border area, or Old Antibes and the coast to its west.",
-          "planning": "Put your repeat visits, outbound leg and return beside each address before booking."
-        },
-        "fr": {
-          "route": "/fr/guides/antibes-ou-menton-ou-loger.html",
-          "title": "Antibes ou Menton : oÃ¹ loger ?",
-          "description": "Comparez Menton et Antibes comme points de chute sur la Riviera, sans supposer de tarifs ni dâ€™horaires de train.",
-          "intro": "RepÃ©rez le cÃ´tÃ© de la Riviera qui revient dans votre programme : Menton et les environs de la frontiÃ¨re italienne, ou le Vieil Antibes et le littoral Ã  lâ€™ouest.",
-          "planning": "Comparez vos visites rÃ©pÃ©tÃ©es et vos trajets aller et retour pour chaque adresse avant de rÃ©server."
-        }
-      },
-      "sections": [
-        {
-          "axis": "arrival",
-          "title": {
-            "en": "Choose the station by your destinations",
-            "fr": "Choisir la gare dâ€™aprÃ¨s les destinations"
-          },
-          "claims": [
-            {
-              "source": "menton-stations",
-              "text": {
-                "en": "Mentonâ€™s tourist office distinguishes the town-centre station from Menton-Garavan on the Italian-border side. Select the stop by your address and actual train, not the town name alone.",
-                "fr": "Lâ€™office de tourisme distingue la gare du centre de Menton de Menton-Garavan, cÃ´tÃ© frontiÃ¨re italienne. Choisissez lâ€™arrÃªt dâ€™aprÃ¨s lâ€™adresse et votre train, pas uniquement le nom de la ville."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "antibes-station",
-              "text": {
-                "en": "For the Old Antibes base, compare the Antibes station approach and the last part to your address before treating a late return as easy.",
-                "fr": "Pour un sÃ©jour dans le Vieil Antibes, comparez lâ€™accÃ¨s Ã  la gare dâ€™Antibes et le dernier trajet vers le logement avant de compter sur un retour tardif."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            }
-          ]
-        },
-        {
-          "axis": "shore",
-          "title": {
-            "en": "Pick your repeat waterfront walk",
-            "fr": "Choisir sa promenade au bord de lâ€™eau"
-          },
-          "claims": [
-            {
-              "source": "menton-shore",
-              "text": {
-                "en": "In Menton, the Esplanade des Sablettes sits by the old town between the Old Port and Garavan. Start with that particular stretch rather than assuming all waterfront addresses give the same outing.",
-                "fr": "Ã€ Menton, lâ€™esplanade des Sablettes longe le centre ancien entre le Vieux Port et Garavan. Comparez ce secteur prÃ©cis plutÃ´t que de supposer que toutes les adresses du littoral offrent la mÃªme promenade."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "antibes-beaches",
-              "text": {
-                "en": "In central Antibes, compare a harbour or old-town walk with the separate sandy-beach outing towards Ponteil or Salis.",
-                "fr": "Dans le centre dâ€™Antibes, distinguez une promenade au port ou dans le centre ancien dâ€™une sortie vers les plages de sable du Ponteil ou de la Salis."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            }
-          ]
-        },
-        {
-          "axis": "daily",
-          "title": {
-            "en": "Gardens and the east versus a western base",
-            "fr": "Jardins Ã  lâ€™est ou point de chute plus Ã  lâ€™ouest"
-          },
-          "claims": [
-            {
-              "source": "menton-gardens",
-              "text": {
-                "en": "If gardens are the reason for the stay, compare the specific sites along Garavan. Check each venueâ€™s opening and approach before building a multi-stop day.",
-                "fr": "Si les jardins motivent le sÃ©jour, comparez les sites prÃ©cis du cÃ´tÃ© de Garavan. VÃ©rifiez lâ€™ouverture et lâ€™accÃ¨s de chacun avant de prÃ©voir plusieurs visites."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "menton-east-rail",
-              "text": {
-                "en": "For a second outing toward Italy, check Mentonâ€“Ventimiglia on your date, then book accommodation after comparing your actual return. A stay elsewhere does not remove any travel formalities.",
-                "fr": "Pour une autre sortie vers lâ€™Italie, vÃ©rifiez Mentonâ€“Vintimille Ã  votre date et comparez le retour avant de rÃ©server le logement. Le lieu du sÃ©jour ne dispense pas des formalitÃ©s de voyage."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "antibes-old",
-              "text": {
-                "en": "If you want to come back repeatedly to old-town lanes and Antibes harbour and spend more of the trip west, treat Menton as a separate day rather than riding back and forth every evening.",
-                "fr": "Si vous souhaitez retrouver rÃ©guliÃ¨rement les ruelles et le port dâ€™Antibes et passer davantage de temps vers lâ€™ouest, gardez Menton comme excursion plutÃ´t que de multiplier les retours du soir."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "rail",
-        "beaches"
-      ]
-    },
-    "antibes-vs-monaco": {
-      "cohort": "P",
-      "comparison": {
-        "other": "Monaco",
-        "decision": {
-          "antibes": {
-            "en": "Choose central Antibes if Monaco is one carefully planned visit and most evenings end around the Antibes harbour and old town.",
-            "fr": "Choisissez le centre dâ€™Antibes si Monaco est une seule sortie bien prÃ©parÃ©e et que la plupart des soirÃ©es se terminent autour du port et du Vieil Antibes."
-          },
-          "other": {
-            "en": "Choose Monaco when two or more parts of your stay are in Monaco-Ville, Monte-Carlo or Larvotto and you do not want each evening to end with a cross-border train return. Check the actual walk from your address.",
-            "fr": "Choisissez Monaco si plusieurs moments du sÃ©jour se dÃ©roulent Ã  Monaco-Ville, Monte-Carlo ou au Larvotto et que vous ne voulez pas terminer chaque soirÃ©e par un retour transfrontalier en train. VÃ©rifiez le trajet depuis lâ€™adresse prÃ©cise."
-          }
-        }
-      },
-      "locales": {
-        "en": {
-          "route": "/guides/antibes-vs-monaco-where-to-stay.html",
-          "title": "Antibes or Monaco: where to stay?",
-          "description": "Compare Monaco and Antibes as a Riviera base without assumptions about accommodation rates or train times.",
-          "intro": "The useful difference is not a hotel ranking. It is whether you want to repeat Monaco neighbourhoods and evenings, or treat the principality as an outing from a French old-town base.",
-          "planning": "Put your repeat visits, outbound leg and return beside each address before booking."
-        },
-        "fr": {
-          "route": "/fr/guides/antibes-ou-monaco-ou-loger.html",
-          "title": "Antibes ou Monaco : oÃ¹ loger ?",
-          "description": "Comparez Monaco et Antibes comme points de chute sur la Riviera, sans supposer de tarifs ni dâ€™horaires de train.",
-          "intro": "La diffÃ©rence utile nâ€™est pas un classement des hÃ©bergements. Demandez-vous si vous voulez multiplier les visites et soirÃ©es Ã  Monaco, ou faire de la principautÃ© une sortie depuis un centre ancien cÃ´tÃ© franÃ§ais.",
-          "planning": "Comparez vos visites rÃ©pÃ©tÃ©es et vos trajets aller et retour pour chaque adresse avant de rÃ©server."
-        }
-      },
-      "sections": [
-        {
-          "axis": "arrival",
-          "title": {
-            "en": "Station exit and border practicalities",
-            "fr": "Sortie de gare et passage de la frontiÃ¨re"
-          },
-          "claims": [
-            {
-              "source": "monaco-station",
-              "text": {
-                "en": "Monacoâ€“Monte-Carlo station has different exits. Match your exit to your neighbourhood and verify lift access for your exact route rather than assuming a short map distance is level.",
-                "fr": "La gare de Monacoâ€“Monte-Carlo a plusieurs sorties. Choisissez celle de votre quartier et vÃ©rifiez les ascenseurs pour votre trajet prÃ©cis plutÃ´t que de supposer quâ€™une courte distance sur le plan est sans dÃ©nivelÃ©."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "monaco-return",
-              "text": {
-                "en": "From an Antibes base, plan a train back independently of your trip out, especially if your Monaco visit ends in the evening.",
-                "fr": "Depuis Antibes, vÃ©rifiez le train retour sÃ©parÃ©ment de lâ€™aller, surtout si votre visite Ã  Monaco se termine en soirÃ©e."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "monaco-entry",
-              "text": {
-                "en": "Crossing into Monaco is still part of your travel plan even if you sleep in France. Check current entry documents with the competent authority for your nationality and itinerary; this guide does not determine eligibility.",
-                "fr": "Le passage vers Monaco fait partie du voyage mÃªme si vous dormez en France. VÃ©rifiez les documents dâ€™entrÃ©e actuels auprÃ¨s de lâ€™autoritÃ© compÃ©tente pour votre nationalitÃ© et votre itinÃ©raire ; ce guide ne dÃ©termine pas vos droits dâ€™entrÃ©e."
-              },
-              "fallback": {
-                "en": "Check current official entry requirements for your situation before travelling.",
-                "fr": "VÃ©rifiez les conditions dâ€™entrÃ©e officielles Ã  jour pour votre situation avant le dÃ©part."
-              }
-            }
-          ]
-        },
-        {
-          "axis": "shore",
-          "title": {
-            "en": "Larvotto or Antibes beach routines",
-            "fr": "Larvotto ou plages dâ€™Antibes au quotidien"
-          },
-          "claims": [
-            {
-              "source": "monaco-map",
-              "text": {
-                "en": "If Larvotto is your main waterfront stop, compare an address near it with the journey from Monaco-Ville or elsewhere in Monaco. They are separate parts of the plan.",
-                "fr": "Si le Larvotto est votre principal arrÃªt au bord de lâ€™eau, comparez un logement proche avec le trajet depuis Monaco-Ville ou un autre quartier. Ce sont des secteurs distincts."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "antibes-beaches",
-              "text": {
-                "en": "On the Antibes side, compare your address with the actual daily walk to Ponteil or Salis rather than assuming the two bases have the same beach routine.",
-                "fr": "CÃ´tÃ© Antibes, comparez lâ€™adresse avec le trajet Ã  pied vers le Ponteil ou la Salis plutÃ´t que de supposer que les deux sÃ©jours offrent la mÃªme routine balnÃ©aire."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            }
-          ]
-        },
-        {
-          "axis": "daily",
-          "title": {
-            "en": "Repeat local sights or make one outing",
-            "fr": "Revenir aux visites sur place ou faire une excursion"
-          },
-          "claims": [
-            {
-              "source": "monaco-map",
-              "text": {
-                "en": "Separate Monaco-Ville from a Monte-Carlo evening when planning repeated visits. The official map shows public lifts and escalators; check availability rather than assuming a step-free trip.",
-                "fr": "Pour plusieurs visites, distinguez Monaco-Ville dâ€™une soirÃ©e Ã  Monte-Carlo. Le plan officiel signale les ascenseurs et escalators publics ; vÃ©rifiez leur disponibilitÃ© sans supposer un parcours sans marches."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            },
-            {
-              "source": "antibes-old",
-              "text": {
-                "en": "If the harbour and the old lanes are where you want to return on most evenings, Antibes can be the base and Monaco one dedicated rail day.",
-                "fr": "Si vous voulez retrouver le port et les ruelles anciennes la plupart des soirs, Antibes peut servir de base et Monaco de sortie en train sur une journÃ©e."
-              },
-              "fallback": {
-                "en": "Check the linked source for current details before choosing your base.",
-                "fr": "VÃ©rifiez les informations actuelles dans la source liÃ©e avant de choisir votre point de chute."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "rail",
-        "beaches"
-      ]
-    },
-    "antibes-with-toddlers": {
-      "cohort": "Q",
-      "locales": {
-        "en": {
-          "route": "/guides/antibes-with-toddlers.html",
-          "title": "Antibes with toddlers: short outings and nap breaks",
-          "description": "Choose a short outing in Antibes with a toddler. Check the playground age, toilets and stroller route before heading out.",
-          "intro": "Pick one morning stop and keep the afternoon optional. Leave time to turn back for a nap rather than planning around the whole family keeping the same pace.",
-          "planning": "If you need space for a travel cot, ask us about the apartment layout before planning your stay. Do not assume baby equipment is provided."
-        },
-        "fr": {
-          "route": "/fr/guides/antibes-avec-enfants-en-bas-age.html",
-          "title": "Antibes avec des enfants en bas Ã¢ge : petites sorties et sieste",
-          "description": "Choisir une courte sortie Ã  Antibes avec un tout-petit : Ã¢ge conseillÃ© pour les jeux, toilettes et itinÃ©raire avec poussette.",
-          "intro": "Choisissez une sortie le matin et gardez lâ€™aprÃ¨s-midi libre. PrÃ©voyez de pouvoir rentrer pour la sieste plutÃ´t que de compter sur le mÃªme rythme pour toute la famille.",
-          "planning": "Si vous avez besoin de place pour un lit parapluie, demandez-nous la configuration de lâ€™appartement avant votre sÃ©jour. Ne prÃ©sumez pas que le matÃ©riel bÃ©bÃ© est fourni."
-        }
-      },
-      "profile": {
-        "constraint": "nap-window",
-        "default": {
-          "en": "For a child who wants to play, make the Ponteil playground the only morning stop. Decide on the spot whether to continue along the seafront or turn back.",
-          "fr": "Pour un enfant qui a envie de jouer, faites de lâ€™aire du Ponteil votre seule Ã©tape du matin. DÃ©cidez sur place de prolonger la promenade en bord de mer ou de rentrer."
-        },
-        "switch": {
-          "en": "For a younger child or a short nap window, choose a short out-and-back near the Jardin de lâ€™Ilette instead of depending on playground equipment. If the route is crowded or the surface is awkward for your stroller, turn back at the first convenient point.",
-          "fr": "Pour un enfant plus jeune ou si la sieste approche, prÃ©fÃ©rez un court aller-retour prÃ¨s du jardin de lâ€™Ilette sans compter sur les jeux. En cas dâ€™affluence ou de revÃªtement peu pratique avec votre poussette, rebroussez chemin dÃ¨s que possible."
-        },
-        "evidence": [
-          {
-            "source": "ponteil-play",
-            "text": {
-              "en": "The town lists the Ponteil playground by the beach car park, with equipment from age two. That does not confirm a step-free route from your starting point.",
-              "fr": "La Ville situe lâ€™aire de jeux prÃ¨s du parking du Ponteil, en bord de plage, et indique des jeux Ã  partir de deux ans. Cela ne garantit pas un chemin sans marches depuis votre point de dÃ©part."
-            },
-            "fallback": {
-              "en": "Check the town listing for the playground, recommended age and access before leaving.",
-              "fr": "VÃ©rifiez sur la fiche municipale lâ€™aire de jeux, lâ€™Ã¢ge indiquÃ© et lâ€™accÃ¨s avant de partir."
-            }
-          },
-          {
-            "source": "ilette-garden",
-            "text": {
-              "en": "The municipal listing places the small Jardin de lâ€™Ilette beside the Pierre Merli promenade. Use the promenade as your short outing rather than assuming the garden gate is open.",
-              "fr": "La fiche municipale situe le petit jardin de lâ€™Ilette au bord de la promenade Pierre-Merli. Faites de la promenade votre courte sortie sans compter sur lâ€™ouverture du jardin."
-            },
-            "fallback": {
-              "en": "Use the town map to select a short waterfront route and check access on the day.",
-              "fr": "RepÃ©rez une courte promenade en bord de mer sur le plan de la Ville et vÃ©rifiez lâ€™accÃ¨s le jour mÃªme."
-            }
-          }
-        ]
-      },
-      "sections": [
-        {
-          "title": {
-            "en": "Check toilets before you settle in",
-            "fr": "VÃ©rifier les toilettes avant de sâ€™installer"
-          },
-          "claims": [
-            {
-              "source": "beach-facilities",
-              "text": {
-                "en": "The tourist office lists toilets at Ponteil beach. Check that they are open when you arrive; we have not verified a changing table or year-round hours.",
-                "fr": "Lâ€™office de tourisme indique des toilettes Ã  la plage du Ponteil. VÃ©rifiez leur ouverture en arrivant : nous nâ€™avons pas confirmÃ© de table Ã  langer ni dâ€™horaires Ã  lâ€™annÃ©e."
-              },
-              "fallback": {
-                "en": "Use the tourist office beach listings to check current toilet provision before committing to the longer outing.",
-                "fr": "Consultez les fiches des plages de lâ€™office de tourisme pour vÃ©rifier les toilettes avant de prolonger la sortie."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "beaches",
-        "antibes-rainy-day"
-      ]
-    },
-    "free-things-to-do-antibes": {
-      "cohort": "Q",
-      "locales": {
-        "en": {
-          "route": "/guides/free-things-to-do-antibes.html",
-          "title": "Free things to do in Antibes: walks and a garden",
-          "description": "Choose between a no-admission old-town walk and an individual garden visit. Know what could still cost money.",
-          "intro": "A free visit is not a free day out. Decide whether you want to avoid attraction tickets only, or also avoid transport and parking by choosing a walk from where you stay.",
-          "planning": "Use the route choice below rather than assuming every gate, tour or indoor venue is free."
-        },
-        "fr": {
-          "route": "/fr/guides/activites-gratuites-antibes.html",
-          "title": "ActivitÃ©s gratuites Ã  Antibes : balades et jardin",
-          "description": "Choisir une balade gratuite dans la vieille ville ou une visite individuelle du jardin. Identifier ce qui peut rester payant.",
-          "intro": "Une visite gratuite ne veut pas dire une journÃ©e sans frais. DÃ©cidez si vous voulez Ã©viter seulement les billets dâ€™entrÃ©e, ou aussi le transport et le stationnement en partant Ã  pied de votre hÃ©bergement.",
-          "planning": "Choisissez un parcours ci-dessous sans prÃ©sumer que toutes les visites, les salles et tous les accÃ¨s sont gratuits."
-        }
-      },
-      "profile": {
-        "constraint": "no-admission",
-        "default": {
-          "en": "Starting in central Antibes? Make a short out-and-back along the old-town waterfront your plan. Set your turnaround on the public side rather than making an enclosed attraction the goal.",
-          "fr": "Vous partez du centre dâ€™Antibes ? PrÃ©voyez un aller-retour en bord de mer dans la vieille ville. Choisissez un point de demi-tour sur lâ€™espace public au lieu de viser un site fermÃ©."
-        },
-        "switch": {
-          "en": "If a weekday garden is more appealing, check the individual visit rules before going out to the Cap. For a strict no-spend day, return to the waterfront option if getting to the garden would require paid transport or parking.",
-          "fr": "Si vous prÃ©fÃ©rez un jardin en semaine, vÃ©rifiez les modalitÃ©s de visite individuelle avant de partir vers le Cap. Si vous ne voulez rien dÃ©penser, gardez la balade en bord de mer lorsque rejoindre le jardin nÃ©cessite un trajet ou un parking payant."
-        },
-        "evidence": [
-          {
-            "source": "port-ramparts",
-            "text": {
-              "en": "The tourist office describes the old-town ramparts walk and the Nomade at the bastion. Enjoy the outside route; access inside the bastion is subject to opening times.",
-              "fr": "Lâ€™office de tourisme dÃ©crit la balade sur les remparts et le Nomade au bastion. Profitez du parcours extÃ©rieur : lâ€™accÃ¨s Ã  lâ€™intÃ©rieur du bastion dÃ©pend des horaires."
-            },
-            "fallback": {
-              "en": "Check the tourist office for the current waterfront route and any restrictions at the bastion.",
-              "fr": "VÃ©rifiez auprÃ¨s de lâ€™office de tourisme le parcours en bord de mer et les restrictions Ã©ventuelles au bastion."
-            }
-          },
-          {
-            "source": "thuret-admission",
-            "text": {
-              "en": "The tourist office lists free admission for individual visits to the Villa Thuret botanical garden. Check current opening before you go; this does not cover guided or group visits.",
-              "fr": "Lâ€™office de tourisme indique lâ€™entrÃ©e libre pour les visites individuelles du jardin botanique de la villa Thuret. VÃ©rifiez lâ€™ouverture avant de partir : les visites guidÃ©es ou de groupe ne sont pas incluses."
-            },
-            "fallback": {
-              "en": "Check current individual admission and opening conditions before treating the garden as a free stop.",
-              "fr": "VÃ©rifiez les conditions dâ€™entrÃ©e individuelle et dâ€™ouverture avant de compter sur la gratuitÃ© du jardin."
-            }
-          }
-        ]
-      },
-      "sections": [
-        {
-          "title": {
-            "en": "Do not count extras as free",
-            "fr": "Les dÃ©penses Ã  prÃ©voir sÃ©parÃ©ment"
-          },
-          "claims": [
-            {
-              "source": "fort-exterior",
-              "text": {
-                "en": "The tourist office distinguishes the public outdoor walk around Fort CarrÃ© from limited access within its walls. Do not include an interior visit, transport, parking or refreshments in the no-admission plan. There is no verified free indoor stop in this itinerary.",
-                "fr": "Lâ€™office de tourisme distingue la balade publique extÃ©rieure du Fort CarrÃ© de lâ€™accÃ¨s limitÃ© Ã  lâ€™intÃ©rieur des remparts. Ne comptez ni la visite intÃ©rieure, ni le transport, ni le parking, ni les consommations dans ce parcours sans billet. Cet itinÃ©raire ne propose pas de lieu intÃ©rieur dont la gratuitÃ© ait Ã©tÃ© vÃ©rifiÃ©e."
-              },
-              "fallback": {
-                "en": "Look up the outside walk separately; check any fees for indoor visits and getting there before you leave.",
-                "fr": "Consultez sÃ©parÃ©ment le parcours extÃ©rieur et vÃ©rifiez les frais dâ€™entrÃ©e et de dÃ©placement avant de partir."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "fort-carre-antibes",
-        "antibes-with-toddlers"
-      ]
-    },
-    "antibes-month-11": {
-      "cohort": "M",
-      "month": 11,
-      "locales": {
-        "en": {
-          "route": "/guides/antibes-in-november.html",
-          "title": "Antibes in November: winter openings and two holiday dates",
-          "description": "Choose November museum days in Antibes and pack with historical climate context. Check separate November 1 and 11 exceptions.",
-          "intro": "Plan your indoor outing around the day of the week, not just the weather. A November Sunday and the two public holidays do not have the same opening patterns.",
-          "planning": "Keep a spare morning. Historic rainfall cannot predict whether it will rain during your stay."
-        },
-        "fr": {
-          "route": "/fr/guides/antibes-en-novembre.html",
-          "title": "Antibes en novembre : horaires dâ€™hiver et deux jours fÃ©riÃ©s",
-          "description": "Choisir les jours de visite Ã  Antibes en novembre et prÃ©parer son sÃ©jour : exceptions des 1er et 11 novembre et repÃ¨res climatiques.",
-          "intro": "Choisissez le jour de votre visite en intÃ©rieur, pas seulement la mÃ©tÃ©o. Un dimanche de novembre et les deux jours fÃ©riÃ©s du mois ne suivent pas les mÃªmes ouvertures.",
-          "planning": "Gardez une matinÃ©e de rechange. Les pluies historiques ne prÃ©voient pas la mÃ©tÃ©o de votre sÃ©jour."
-        }
-      },
-      "sections": [
-        {
-          "title": {
-            "en": "Choose an archaeology museum day",
-            "fr": "Choisir le jour pour le musÃ©e dâ€™ArchÃ©ologie"
-          },
-          "claims": [
-            {
-              "source": "archaeology-winter",
-              "text": {
-                "en": "The town lists Tuesday to Saturday from November to February, with a midday break, and specifies a November 1 closure. Do not rely on Sunday opening. The schedule does not confirm November 11; ask the museum before choosing that date.",
-                "fr": "La Ville indique une ouverture du mardi au samedi de novembre Ã  fÃ©vrier, avec une pause Ã  midi, et une fermeture le 1er novembre. Ne comptez pas sur une ouverture le dimanche. Le calendrier ne confirme pas le 11 novembre : vÃ©rifiez cette date auprÃ¨s du musÃ©e."
-              },
-              "fallback": {
-                "en": "Check winter opening days and public-holiday exceptions before planning around this museum.",
-                "fr": "VÃ©rifiez les jours dâ€™ouverture hivernale et les exceptions de jours fÃ©riÃ©s avant de prÃ©voir cette visite."
-              }
-            }
-          ]
-        },
-        {
-          "title": {
-            "en": "Check Posidonia separately",
-            "fr": "VÃ©rifier Posidonia sÃ©parÃ©ment"
-          },
-          "claims": [
-            {
-              "source": "posidonia",
-              "text": {
-                "en": "The town lists Posidonia closed on both November 1 and November 11. Choose another day for the marine centre and check access before heading to the Cap. Do not assume its holiday rules apply to other museums.",
-                "fr": "La Ville indique que Posidonia ferme les 1er et 11 novembre. Gardez un autre jour pour cet espace consacrÃ© Ã  la mer et vÃ©rifiez lâ€™accÃ¨s avant de rejoindre le Cap. Nâ€™appliquez pas ses rÃ¨gles de jours fÃ©riÃ©s aux autres musÃ©es."
-              },
-              "fallback": {
-                "en": "Check Posidoniaâ€™s own holiday notice and access, then verify the opening of any replacement venue independently.",
-                "fr": "VÃ©rifiez les jours fÃ©riÃ©s et lâ€™accÃ¨s indiquÃ©s par Posidonia, puis confirmez sÃ©parÃ©ment lâ€™ouverture de votre lieu de remplacement."
-              }
-            }
-          ]
-        },
-        {
-          "title": {
-            "en": "Keep one short outdoor fallback",
-            "fr": "Garder une courte sortie en plein air en rÃ©serve"
-          },
-          "claims": [
-            {
-              "source": "exflora-winter",
-              "text": {
-                "en": "The town publishes separate weekday and weekend or public-holiday hours for Parc Exflora in autumn and winter. If weather allows, check the gate before a short daytime visit. If it is wet or the park is closed, move the indoor outing to a verified open day.",
-                "fr": "La Ville publie des horaires dâ€™automne-hiver pour le parc Exflora, diffÃ©rents en semaine, le week-end et les jours fÃ©riÃ©s. Si le temps le permet, vÃ©rifiez lâ€™ouverture du portail avant une courte visite de jour. Sâ€™il pleut ou si le parc est fermÃ©, dÃ©calez la visite en intÃ©rieur Ã  un jour dâ€™ouverture confirmÃ©."
-              },
-              "fallback": {
-                "en": "Check the park gate and the forecast before choosing the outdoor fallback.",
-                "fr": "VÃ©rifiez lâ€™ouverture du parc et la mÃ©tÃ©o avant de garder cette sortie en plein air."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "antibes-rainy-day"
-      ]
-    },
-    "monaco-yacht-show": {
-      "cohort": "R",
-      "locales": {
-        "en": {
-          "route": "/guides/monaco-yacht-show-from-antibes.html",
-          "title": "Monaco Yacht Show from Antibes: day visit or multi-day stay?",
-          "description": "Choose the right Monaco Yacht Show day, what a Visitor Pass does and does not include, and whether to commute from Antibes.",
-          "intro": "If you want to explore the show without meetings, start with one public day at Port Hercule. If your visit depends on a specific yacht, arrange the appointment first and plan the stay around those confirmed times.",
-          "planning": "Choose the correct ticket category and check your return before planning accommodation around the show. No ticket, yacht boarding or train is included in an apartment enquiry."
-        },
-        "fr": {
-          "route": "/fr/guides/monaco-yacht-show-depuis-antibes.html",
-          "title": "Monaco Yacht Show depuis Antibes : une journÃ©e ou plusieurs ?",
-          "description": "Choisir son jour au Monaco Yacht Show, comprendre le Pass Visitor et dÃ©cider de faire lâ€™aller-retour depuis Antibes ou de dormir Ã  Monaco.",
-          "intro": "Si vous voulez dÃ©couvrir le salon sans rendez-vous, commencez par une journÃ©e ouverte au public Ã  Port Hercule. Si la visite dâ€™un yacht prÃ©cis est votre prioritÃ©, prenez dâ€™abord rendez-vous puis organisez le sÃ©jour autour des horaires confirmÃ©s.",
-          "planning": "VÃ©rifiez votre catÃ©gorie de billet et votre retour avant de choisir un hÃ©bergement. Une demande pour lâ€™appartement nâ€™inclut ni billet, ni visite Ã  bord, ni train."
-        }
-      },
-      "sections": [
-        {
-          "title": {
-            "en": "Do not pick Wednesday with an ordinary visitor pass",
-            "fr": "Ne choisissez pas le mercredi avec un Pass Visitor ordinaire"
-          },
-          "claims": [
-            {
-              "source": "mys-visitor",
-              "text": {
-                "en": "The organiser lists the 2027 Monaco Yacht Show at Port Hercule for 22â€“25 September. Wednesday 22 is by invitation; the ordinary online Visitor Pass is for Thursday 23 through Saturday 25. Select a public day unless you hold the appropriate invitation.",
-                "fr": "Lâ€™organisateur annonce le Monaco Yacht Show 2027 Ã  Port Hercule du 22 au 25 septembre. Le mercredi 22 se fait sur invitation ; le Pass Visitor ordinaire achetÃ© en ligne concerne le jeudi 23 au samedi 25. Choisissez un jour public si vous nâ€™avez pas lâ€™invitation correspondante."
-              },
-              "fallback": {
-                "en": "Check the organiserâ€™s current edition dates and ticket categories. Do not book a Wednesday trip based on an ordinary visitor pass without checking whether that pass applies.",
-                "fr": "VÃ©rifiez les dates de lâ€™Ã©dition et les catÃ©gories de billets auprÃ¨s de lâ€™organisateur. Avant de prÃ©voir le mercredi avec un Pass Visitor ordinaire, confirmez que ce billet donne bien accÃ¨s ce jour-lÃ ."
-              }
-            },
-            {
-              "source": "mys-ticketing",
-              "text": {
-                "en": "The official ticketing page currently shows sales closed. A published public day does not mean passes are already on sale or available.",
-                "fr": "La billetterie officielle indique pour lâ€™instant que les ventes sont fermÃ©es. Une journÃ©e ouverte au public au programme ne veut pas dire que les billets sont dÃ©jÃ  en vente ou disponibles."
-              },
-              "fallback": {
-                "en": "Check official ticket sales and date availability before making non-refundable plans.",
-                "fr": "VÃ©rifiez lâ€™ouverture de la billetterie officielle et la disponibilitÃ© du jour choisi avant de prendre un engagement non remboursable."
-              }
-            }
-          ]
-        },
-        {
-          "title": {
-            "en": "One public day or several confirmed appointments?",
-            "fr": "Une journÃ©e publique ou plusieurs rendez-vous confirmÃ©s ?"
-          },
-          "claims": [
-            {
-              "source": "mys-visitor",
-              "text": {
-                "en": "Walking exhibition areas is different from boarding yachts. The organiser says boarding requires a confirmed appointment at the exhibitorâ€™s discretion. If your meetings are spread over several days or run into the evening, staying in Monaco may be simpler than repeating a return trip to Antibes.",
-                "fr": "Circuler dans le salon ne donne pas accÃ¨s Ã  bord des yachts. Lâ€™organisateur indique que la visite Ã  bord se fait sur rendez-vous, avec lâ€™accord de lâ€™exposant. Si vos rendez-vous sâ€™Ã©talent sur plusieurs jours ou se prolongent en soirÃ©e, loger Ã  Monaco peut Ãªtre plus simple que multiplier les allers-retours avec Antibes."
-              },
-              "fallback": {
-                "en": "Confirm appointments with the exhibitors first. For one flexible daytime outing, Antibes can be a base; for repeated time-sensitive appointments, compare a stay near the venue.",
-                "fr": "Confirmez dâ€™abord vos rendez-vous avec les exposants. Pour une seule sortie en journÃ©e avec des horaires souples, Antibes peut servir de base ; pour plusieurs rendez-vous serrÃ©s, comparez avec un hÃ©bergement prÃ¨s du salon."
-              }
-            }
-          ]
-        },
-        {
-          "title": {
-            "en": "Plan the station exit and luggage separately",
-            "fr": "RepÃ©rer la sortie de gare et prÃ©voir les bagages sÃ©parÃ©ment"
-          },
-          "claims": [
-            {
-              "source": "mys-rail",
-              "text": {
-                "en": "The organiser names Port Hercule as a station exit for the show. Match your return train to the day and the end of your final visit or meeting; book an alternative plan before leaving if the last usable return does not work.",
-                "fr": "Lâ€™organisateur signale la sortie Port Hercule Ã  la gare pour rejoindre le salon. VÃ©rifiez le train de retour pour votre jour de visite, en tenant compte de la fin de votre dernier rendez-vous ; prÃ©voyez un autre plan avant de partir si le dernier retour utilisable ne convient pas."
-              },
-              "fallback": {
-                "en": "Consult the organiserâ€™s current station approach and verify the last return you can actually use on your chosen date.",
-                "fr": "Consultez lâ€™accÃ¨s actuel depuis la gare donnÃ© par lâ€™organisateur et vÃ©rifiez le dernier retour que vous pouvez rÃ©ellement prendre Ã  la date choisie."
-              }
-            },
-            {
-              "source": "mys-visitor",
-              "text": {
-                "en": "The show FAQ lists no left-luggage service. If you plan to arrive or depart with a suitcase on the same day, arrange baggage storage independently before relying on this itinerary.",
-                "fr": "La FAQ du salon nâ€™indique pas de consigne. Si vous arrivez ou partez avec une valise le mÃªme jour, organisez sa garde sÃ©parÃ©ment avant de retenir cet itinÃ©raire."
-              },
-              "fallback": {
-                "en": "Check the current luggage policy; do not make a same-day arrival plan that depends on a show cloakroom.",
-                "fr": "VÃ©rifiez les rÃ¨gles concernant les bagages ; ne construisez pas votre itinÃ©raire dâ€™arrivÃ©e le jour mÃªme autour dâ€™une consigne au salon."
-              }
-            }
-          ]
-        }
-      ],
-      "related": [
-        "itinerary",
-        "rail",
-        "antibes-vs-monaco"
-      ]
-    }
-  }
-}
+              }×~5¶‰ËkºwµçI½µÁ…É”5•¹Ñ½¸…¹¹Ñ¥‰•Ì…Ì„I¥Ù¥•É„‰…Í”İ¥Ñ¡½ÕĞ…ÍÍÕµÁÑ¥½¹Ì…‰½ÕĞ…½µµ½‘…Ñ¥½¸É…Ñ•Ì½ÈÑÉ…¥¸Ñ¥µ•Ì¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰•¥‘”İ¡¥ Í¥‘”½˜Ñ¡”I¥Ù¥•É„å½ÕÈÁ±…¸­••ÁÌÉ•ÑÕÉ¹¥¹œÑ¼è5•¹Ñ½¸…¹Ñ¡”%Ñ…±¥…¸µ‰½É‘•È…É•„°½È=±¹Ñ¥‰•Ì…¹Ñ¡”½…ÍĞÑ¼¥ÑÌİ•ÍĞ¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰AÕĞå½ÕÈÉ•Á•…ĞÙ¥Í¥ÑÌ°½ÕÑ‰½Õ¹±•œ…¹É•ÑÕÉ¸‰•Í¥‘”•… …‘‘É•ÍÌ‰•™½É”‰½½­¥¹œ¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½…¹Ñ¥‰•Ìµ½Ôµµ•¹Ñ½¸µ½Ôµ±½•È¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ì½Ô5•¹Ñ½¸€è¿ä±½•È€üˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰½µÁ…É•è5•¹Ñ½¸•Ğ¹Ñ¥‰•Ì½µµ”Á½¥¹ÑÌ‘”¡ÕÑ”ÍÕÈ±„I¥Ù¥•É„°Í…¹ÌÍÕÁÁ½Í•È‘”Ñ…É¥™Ì¹¤“Še¡½É…¥É•Ì‘”ÑÉ…¥¸¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰I•Ã¥É•è±”ÑÓ¤‘”±„I¥Ù¥•É„ÅÕ¤É•Ù¥•¹Ğ‘…¹ÌÙ½ÑÉ”ÁÉ½É…µµ”€è5•¹Ñ½¸•Ğ±•Ì•¹Ù¥É½¹Ì‘”±„™É½¹Ñ§¡É”¥Ñ…±¥•¹¹”°½Ô±”Y¥•¥°¹Ñ¥‰•Ì•Ğ±”±¥ÑÑ½É…°ƒ€³Še½Õ•ÍĞ¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰½µÁ…É•èÙ½ÌÙ¥Í¥Ñ•ÌË¥Ã¥Ó¥•Ì•ĞÙ½ÌÑÉ…©•ÑÌ…±±•È•ĞÉ•Ñ½ÕÈÁ½ÕÈ¡…ÅÕ”…‘É•ÍÍ”…Ù…¹Ğ‘”Ë¥Í•ÉÙ•È¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰…á¥Ìˆè€‰…ÉÉ¥Ù…°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡½½Í”Ñ¡”ÍÑ…Ñ¥½¸‰äå½ÕÈ‘•ÍÑ¥¹…Ñ¥½¹Ìˆ°(€€€€€€€€€€€€‰™Èˆè€‰¡½¥Í¥È±„…É”“Še…ÁË¡Ì±•Ì‘•ÍÑ¥¹…Ñ¥½¹Ìˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ•¹Ñ½¸µÍÑ…Ñ¥½¹Ìˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰5•¹Ñ½»ŠeÌÑ½ÕÉ¥ÍĞ½™™¥”‘¥ÍÑ¥¹Õ¥Í¡•ÌÑ¡”Ñ½İ¸µ•¹ÑÉ”ÍÑ…Ñ¥½¸™É½´5•¹Ñ½¸µ…É…Ù…¸½¸Ñ¡”%Ñ…±¥…¸µ‰½É‘•ÈÍ¥‘”¸M•±•ĞÑ¡”ÍÑ½À‰äå½ÕÈ…‘‘É•ÍÌ…¹…ÑÕ…°ÑÉ…¥¸°¹½ĞÑ¡”Ñ½İ¸¹…µ”…±½¹”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3Še½™™¥”‘”Ñ½ÕÉ¥Íµ”‘¥ÍÑ¥¹Õ”±„…É”‘Ô•¹ÑÉ”‘”5•¹Ñ½¸‘”5•¹Ñ½¸µ…É…Ù…¸°ÑÓ¤™É½¹Ñ§¡É”¥Ñ…±¥•¹¹”¸¡½¥Í¥ÍÍ•è³Še…ÉË©Ğ“Še…ÁË¡Ì³Še…‘É•ÍÍ”•ĞÙ½ÑÉ”ÑÉ…¥¸°Á…ÌÕ¹¥ÅÕ•µ•¹Ğ±”¹½´‘”±„Ù¥±±”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰…¹Ñ¥‰•ÌµÍÑ…Ñ¥½¸ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰½ÈÑ¡”=±¹Ñ¥‰•Ì‰…Í”°½µÁ…É”Ñ¡”¹Ñ¥‰•ÌÍÑ…Ñ¥½¸…ÁÁÉ½… …¹Ñ¡”±…ÍĞÁ…ÉĞÑ¼å½ÕÈ…‘‘É•ÍÌ‰•™½É”ÑÉ•…Ñ¥¹œ„±…Ñ”É•ÑÕÉ¸…Ì•…Íä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰A½ÕÈÕ¸Ï¥©½ÕÈ‘…¹Ì±”Y¥•¥°¹Ñ¥‰•Ì°½µÁ…É•è³Še…¡Ìƒ€±„…É”“Še¹Ñ¥‰•Ì•Ğ±”‘•É¹¥•ÈÑÉ…©•ĞÙ•ÉÌ±”±½•µ•¹Ğ…Ù…¹Ğ‘”½µÁÑ•ÈÍÕÈÕ¸É•Ñ½ÕÈÑ…É‘¥˜¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰…á¥Ìˆè€‰Í¡½É”ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰A¥¬å½ÕÈÉ•Á•…Ğİ…Ñ•É™É½¹Ğİ…±¬ˆ°(€€€€€€€€€€€€‰™Èˆè€‰¡½¥Í¥ÈÍ„ÁÉ½µ•¹…‘”…Ô‰½É‘”³Še•…Ôˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ•¹Ñ½¸µÍ¡½É”ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰%¸5•¹Ñ½¸°Ñ¡”ÍÁ±…¹…‘”‘•ÌM…‰±•ÑÑ•ÌÍ¥ÑÌ‰äÑ¡”½±Ñ½İ¸‰•Ñİ••¸Ñ¡”=±A½ÉĞ…¹…É…Ù…¸¸MÑ…ÉĞİ¥Ñ Ñ¡…ĞÁ…ÉÑ¥Õ±…ÈÍÑÉ•Ñ É…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œ…±°İ…Ñ•É™É½¹Ğ…‘‘É•ÍÍ•Ì¥Ù”Ñ¡”Í…µ”½ÕÑ¥¹œ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‹ 5•¹Ñ½¸°³Še•ÍÁ±…¹…‘”‘•ÌM…‰±•ÑÑ•Ì±½¹”±”•¹ÑÉ”…¹¥•¸•¹ÑÉ”±”Y¥•ÕàA½ÉĞ•Ğ…É…Ù…¸¸½µÁ…É•è”Í•Ñ•ÕÈÁË¥¥ÌÁ±ÕÓÑĞÅÕ”‘”ÍÕÁÁ½Í•ÈÅÕ”Ñ½ÕÑ•Ì±•Ì…‘É•ÍÍ•Ì‘Ô±¥ÑÑ½É…°½™™É•¹Ğ±„·©µ”ÁÉ½µ•¹…‘”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰…¹Ñ¥‰•Ìµ‰•…¡•Ìˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰%¸•¹ÑÉ…°¹Ñ¥‰•Ì°½µÁ…É”„¡…É‰½ÕÈ½È½±µÑ½İ¸İ…±¬İ¥Ñ Ñ¡”Í•Á…É…Ñ”Í…¹‘äµ‰•… ½ÕÑ¥¹œÑ½İ…É‘ÌA½¹Ñ•¥°½ÈM…±¥Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰…¹Ì±”•¹ÑÉ”“Še¹Ñ¥‰•Ì°‘¥ÍÑ¥¹Õ•èÕ¹”ÁÉ½µ•¹…‘”…ÔÁ½ÉĞ½Ô‘…¹Ì±”•¹ÑÉ”…¹¥•¸“ŠeÕ¹”Í½ÉÑ¥”Ù•ÉÌ±•ÌÁ±…•Ì‘”Í…‰±”‘ÔA½¹Ñ•¥°½Ô‘”±„M…±¥Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰…á¥Ìˆè€‰‘…¥±äˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰…É‘•¹Ì…¹Ñ¡”•…ÍĞÙ•ÉÍÕÌ„İ•ÍÑ•É¸‰…Í”ˆ°(€€€€€€€€€€€€‰™Èˆè€‰)…É‘¥¹Ìƒ€³Še•ÍĞ½ÔÁ½¥¹Ğ‘”¡ÕÑ”Á±ÕÌƒ€³Še½Õ•ÍĞˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ•¹Ñ½¸µ…É‘•¹Ìˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰%˜…É‘•¹Ì…É”Ñ¡”É•…Í½¸™½ÈÑ¡”ÍÑ…ä°½µÁ…É”Ñ¡”ÍÁ•¥™¥ŒÍ¥Ñ•Ì…±½¹œ…É…Ù…¸¸¡•¬•… Ù•¹Õ—ŠeÌ½Á•¹¥¹œ…¹…ÁÁÉ½… ‰•™½É”‰Õ¥±‘¥¹œ„µÕ±Ñ¤µÍÑ½À‘…ä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰M¤±•Ì©…É‘¥¹Ìµ½Ñ¥Ù•¹Ğ±”Ï¥©½ÕÈ°½µÁ…É•è±•ÌÍ¥Ñ•ÌÁË¥¥Ì‘ÔÑÓ¤‘”…É…Ù…¸¸[¥É¥™¥•è³Še½ÕÙ•ÉÑÕÉ”•Ğ³Še…¡Ì‘”¡…Õ¸…Ù…¹Ğ‘”ÁË¥Ù½¥ÈÁ±ÕÍ¥•ÕÉÌÙ¥Í¥Ñ•Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ•¹Ñ½¸µ•…ÍĞµÉ…¥°ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰½È„Í•½¹½ÕÑ¥¹œÑ½İ…É%Ñ…±ä°¡•¬5•¹Ñ½»ŠMY•¹Ñ¥µ¥±¥„½¸å½ÕÈ‘…Ñ”°Ñ¡•¸‰½½¬…½µµ½‘…Ñ¥½¸…™Ñ•È½µÁ…É¥¹œå½ÕÈ…ÑÕ…°É•ÑÕÉ¸¸ÍÑ…ä•±Í•İ¡•É”‘½•Ì¹½ĞÉ•µ½Ù”…¹äÑÉ…Ù•°™½Éµ…±¥Ñ¥•Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰A½ÕÈÕ¹”…ÕÑÉ”Í½ÉÑ¥”Ù•ÉÌ³Še%Ñ…±¥”°Û¥É¥™¥•è5•¹Ñ½»ŠMY¥¹Ñ¥µ¥±±”ƒ€Ù½ÑÉ”‘…Ñ”•Ğ½µÁ…É•è±”É•Ñ½ÕÈ…Ù…¹Ğ‘”Ë¥Í•ÉÙ•È±”±½•µ•¹Ğ¸1”±¥•Ô‘ÔÏ¥©½ÕÈ¹”‘¥ÍÁ•¹Í”Á…Ì‘•Ì™½Éµ…±¥Ó¥Ì‘”Ù½å…”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰…¹Ñ¥‰•Ìµ½±ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰%˜å½Ôİ…¹ĞÑ¼½µ”‰…¬É•Á•…Ñ•‘±äÑ¼½±µÑ½İ¸±…¹•Ì…¹¹Ñ¥‰•Ì¡…É‰½ÕÈ…¹ÍÁ•¹µ½É”½˜Ñ¡”ÑÉ¥Àİ•ÍĞ°ÑÉ•…Ğ5•¹Ñ½¸…Ì„Í•Á…É…Ñ”‘…äÉ…Ñ¡•ÈÑ¡…¸É¥‘¥¹œ‰…¬…¹™½ÉÑ •Ù•Éä•Ù•¹¥¹œ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰M¤Ù½ÕÌÍ½Õ¡…¥Ñ•èÉ•ÑÉ½ÕÙ•ÈË¥Õ±§¡É•µ•¹Ğ±•ÌÉÕ•±±•Ì•Ğ±”Á½ÉĞ“Še¹Ñ¥‰•Ì•ĞÁ…ÍÍ•È‘…Ù…¹Ñ…”‘”Ñ•µÁÌÙ•ÉÌ³Še½Õ•ÍĞ°…É‘•è5•¹Ñ½¸½µµ”•áÕÉÍ¥½¸Á±ÕÓÑĞÅÕ”‘”µÕ±Ñ¥Á±¥•È±•ÌÉ•Ñ½ÕÉÌ‘ÔÍ½¥È¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰É…¥°ˆ°(€€€€€€€€‰‰•…¡•Ìˆ(€€€€€t(€€€ô°(€€€€‰…¹Ñ¥‰•ÌµÙÌµµ½¹…¼ˆèì(€€€€€€‰½¡½ÉĞˆè€‰@ˆ°(€€€€€€‰½µÁ…É¥Í½¸ˆèì(€€€€€€€€‰½Ñ¡•Èˆè€‰5½¹…¼ˆ°(€€€€€€€€‰‘•¥Í¥½¸ˆèì(€€€€€€€€€€‰…¹Ñ¥‰•Ìˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡½½Í”•¹ÑÉ…°¹Ñ¥‰•Ì¥˜5½¹…¼¥Ì½¹”…É•™Õ±±äÁ±…¹¹•Ù¥Í¥Ğ…¹µ½ÍĞ•Ù•¹¥¹Ì•¹…É½Õ¹Ñ¡”¹Ñ¥‰•Ì¡…É‰½ÕÈ…¹½±Ñ½İ¸¸ˆ°(€€€€€€€€€€€€‰™Èˆè€‰¡½¥Í¥ÍÍ•è±”•¹ÑÉ”“Še¹Ñ¥‰•ÌÍ¤5½¹…¼•ÍĞÕ¹”Í•Õ±”Í½ÉÑ¥”‰¥•¸ÁË¥Á…Ë¥”•ĞÅÕ”±„Á±ÕÁ…ÉĞ‘•ÌÍ½¥Ë¥•ÌÍ”Ñ•Éµ¥¹•¹Ğ…ÕÑ½ÕÈ‘ÔÁ½ÉĞ•Ğ‘ÔY¥•¥°¹Ñ¥‰•Ì¸ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰½Ñ¡•Èˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡½½Í”5½¹…¼İ¡•¸Ñİ¼½Èµ½É”Á…ÉÑÌ½˜å½ÕÈÍÑ…ä…É”¥¸5½¹…¼µY¥±±”°5½¹Ñ”µ…É±¼½È1…ÉÙ½ÑÑ¼…¹å½Ô‘¼¹½Ğİ…¹Ğ•… •Ù•¹¥¹œÑ¼•¹İ¥Ñ „É½ÍÌµ‰½É‘•ÈÑÉ…¥¸É•ÑÕÉ¸¸¡•¬Ñ¡”…ÑÕ…°İ…±¬™É½´å½ÕÈ…‘‘É•ÍÌ¸ˆ°(€€€€€€€€€€€€‰™Èˆè€‰¡½¥Í¥ÍÍ•è5½¹…¼Í¤Á±ÕÍ¥•ÕÉÌµ½µ•¹ÑÌ‘ÔÏ¥©½ÕÈÍ”“¥É½Õ±•¹Ğƒ€5½¹…¼µY¥±±”°5½¹Ñ”µ…É±¼½Ô…Ô1…ÉÙ½ÑÑ¼•ĞÅÕ”Ù½ÕÌ¹”Ù½Õ±•èÁ…ÌÑ•Éµ¥¹•È¡…ÅÕ”Í½¥Ë¥”Á…ÈÕ¸É•Ñ½ÕÈÑÉ…¹Í™É½¹Ñ…±¥•È•¸ÑÉ…¥¸¸[¥É¥™¥•è±”ÑÉ…©•Ğ‘•ÁÕ¥Ì³Še…‘É•ÍÍ”ÁË¥¥Í”¸ˆ(€€€€€€€€€ô(€€€€€€€ô(€€€€€ô°(€€€€€€‰±½…±•Ìˆèì(€€€€€€€€‰•¸ˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½Õ¥‘•Ì½…¹Ñ¥‰•ÌµÙÌµµ½¹…¼µİ¡•É”µÑ¼µÍÑ…ä¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ì½È5½¹…¼èİ¡•É”Ñ¼ÍÑ…äüˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰½µÁ…É”5½¹…¼…¹¹Ñ¥‰•Ì…Ì„I¥Ù¥•É„‰…Í”İ¥Ñ¡½ÕĞ…ÍÍÕµÁÑ¥½¹Ì…‰½ÕĞ…½µµ½‘…Ñ¥½¸É…Ñ•Ì½ÈÑÉ…¥¸Ñ¥µ•Ì¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰Q¡”ÕÍ•™Õ°‘¥™™•É•¹”¥Ì¹½Ğ„¡½Ñ•°É…¹­¥¹œ¸%Ğ¥Ìİ¡•Ñ¡•Èå½Ôİ…¹ĞÑ¼É•Á•…Ğ5½¹…¼¹•¥¡‰½ÕÉ¡½½‘Ì…¹•Ù•¹¥¹Ì°½ÈÑÉ•…ĞÑ¡”ÁÉ¥¹¥Á…±¥Ñä…Ì…¸½ÕÑ¥¹œ™É½´„É•¹ ½±µÑ½İ¸‰…Í”¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰AÕĞå½ÕÈÉ•Á•…ĞÙ¥Í¥ÑÌ°½ÕÑ‰½Õ¹±•œ…¹É•ÑÕÉ¸‰•Í¥‘”•… …‘‘É•ÍÌ‰•™½É”‰½½­¥¹œ¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½…¹Ñ¥‰•Ìµ½Ôµµ½¹…¼µ½Ôµ±½•È¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ì½Ô5½¹…¼€è¿ä±½•È€üˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰½µÁ…É•è5½¹…¼•Ğ¹Ñ¥‰•Ì½µµ”Á½¥¹ÑÌ‘”¡ÕÑ”ÍÕÈ±„I¥Ù¥•É„°Í…¹ÌÍÕÁÁ½Í•È‘”Ñ…É¥™Ì¹¤“Še¡½É…¥É•Ì‘”ÑÉ…¥¸¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰1„‘¥™›¥É•¹”ÕÑ¥±”»Še•ÍĞÁ…ÌÕ¸±…ÍÍ•µ•¹Ğ‘•Ì£¥‰•É•µ•¹ÑÌ¸•µ…¹‘•èµÙ½ÕÌÍ¤Ù½ÕÌÙ½Õ±•èµÕ±Ñ¥Á±¥•È±•ÌÙ¥Í¥Ñ•Ì•ĞÍ½¥Ë¥•Ìƒ€5½¹…¼°½Ô™…¥É”‘”±„ÁÉ¥¹¥Á…ÕÓ¤Õ¹”Í½ÉÑ¥”‘•ÁÕ¥ÌÕ¸•¹ÑÉ”…¹¥•¸ÑÓ¤™É…»…¥Ì¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰½µÁ…É•èÙ½ÌÙ¥Í¥Ñ•ÌË¥Ã¥Ó¥•Ì•ĞÙ½ÌÑÉ…©•ÑÌ…±±•È•ĞÉ•Ñ½ÕÈÁ½ÕÈ¡…ÅÕ”…‘É•ÍÍ”…Ù…¹Ğ‘”Ë¥Í•ÉÙ•È¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰…á¥Ìˆè€‰…ÉÉ¥Ù…°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰MÑ…Ñ¥½¸•á¥Ğ…¹‰½É‘•ÈÁÉ…Ñ¥…±¥Ñ¥•Ìˆ°(€€€€€€€€€€€€‰™Èˆè€‰M½ÉÑ¥”‘”…É”•ĞÁ…ÍÍ…”‘”±„™É½¹Ñ§¡É”ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ½¹…¼µÍÑ…Ñ¥½¸ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰5½¹…¿ŠM5½¹Ñ”µ…É±¼ÍÑ…Ñ¥½¸¡…Ì‘¥™™•É•¹Ğ•á¥ÑÌ¸5…Ñ å½ÕÈ•á¥ĞÑ¼å½ÕÈ¹•¥¡‰½ÕÉ¡½½…¹Ù•É¥™ä±¥™Ğ…•ÍÌ™½Èå½ÕÈ•á…ĞÉ½ÕÑ”É…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œ„Í¡½ÉĞµ…À‘¥ÍÑ…¹”¥Ì±•Ù•°¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1„…É”‘”5½¹…¿ŠM5½¹Ñ”µ…É±¼„Á±ÕÍ¥•ÕÉÌÍ½ÉÑ¥•Ì¸¡½¥Í¥ÍÍ•è•±±”‘”Ù½ÑÉ”ÅÕ…ÉÑ¥•È•ĞÛ¥É¥™¥•è±•Ì…Í•¹Í•ÕÉÌÁ½ÕÈÙ½ÑÉ”ÑÉ…©•ĞÁË¥¥ÌÁ±ÕÓÑĞÅÕ”‘”ÍÕÁÁ½Í•ÈÅ×ŠeÕ¹”½ÕÉÑ”‘¥ÍÑ…¹”ÍÕÈ±”Á±…¸•ÍĞÍ…¹Ì“¥¹¥Ù•³¤¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ½¹…¼µÉ•ÑÕÉ¸ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰É½´…¸¹Ñ¥‰•Ì‰…Í”°Á±…¸„ÑÉ…¥¸‰…¬¥¹‘•Á•¹‘•¹Ñ±ä½˜å½ÕÈÑÉ¥À½ÕĞ°•ÍÁ•¥…±±ä¥˜å½ÕÈ5½¹…¼Ù¥Í¥Ğ•¹‘Ì¥¸Ñ¡”•Ù•¹¥¹œ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰•ÁÕ¥Ì¹Ñ¥‰•Ì°Û¥É¥™¥•è±”ÑÉ…¥¸É•Ñ½ÕÈÏ¥Á…Ë¥µ•¹Ğ‘”³Še…±±•È°ÍÕÉÑ½ÕĞÍ¤Ù½ÑÉ”Ù¥Í¥Ñ”ƒ€5½¹…¼Í”Ñ•Éµ¥¹”•¸Í½¥Ë¥”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ½¹…¼µ•¹ÑÉäˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰É½ÍÍ¥¹œ¥¹Ñ¼5½¹…¼¥ÌÍÑ¥±°Á…ÉĞ½˜å½ÕÈÑÉ…Ù•°Á±…¸•Ù•¸¥˜å½ÔÍ±••À¥¸É…¹”¸¡•¬ÕÉÉ•¹Ğ•¹ÑÉä‘½Õµ•¹ÑÌİ¥Ñ Ñ¡”½µÁ•Ñ•¹Ğ…ÕÑ¡½É¥Ñä™½Èå½ÕÈ¹…Ñ¥½¹…±¥Ñä…¹¥Ñ¥¹•É…ÉäìÑ¡¥ÌÕ¥‘”‘½•Ì¹½Ğ‘•Ñ•Éµ¥¹”•±¥¥‰¥±¥Ñä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1”Á…ÍÍ…”Ù•ÉÌ5½¹…¼™…¥ĞÁ…ÉÑ¥”‘ÔÙ½å…”·©µ”Í¤Ù½ÕÌ‘½Éµ•è•¸É…¹”¸[¥É¥™¥•è±•Ì‘½Õµ•¹ÑÌ“Še•¹ÑË¥”…ÑÕ•±Ì…ÕÁË¡Ì‘”³Še…ÕÑ½É¥Ó¤½µÃ¥Ñ•¹Ñ”Á½ÕÈÙ½ÑÉ”¹…Ñ¥½¹…±¥Ó¤•ĞÙ½ÑÉ”¥Ñ¥»¥É…¥É”€ì”Õ¥‘”¹”“¥Ñ•Éµ¥¹”Á…ÌÙ½Ì‘É½¥ÑÌ“Še•¹ÑË¥”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬ÕÉÉ•¹Ğ½™™¥¥…°•¹ÑÉäÉ•ÅÕ¥É•µ•¹ÑÌ™½Èå½ÕÈÍ¥ÑÕ…Ñ¥½¸‰•™½É”ÑÉ…Ù•±±¥¹œ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì½¹‘¥Ñ¥½¹Ì“Še•¹ÑË¥”½™™¥¥•±±•Ìƒ€©½ÕÈÁ½ÕÈÙ½ÑÉ”Í¥ÑÕ…Ñ¥½¸…Ù…¹Ğ±”“¥Á…ÉĞ¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰…á¥Ìˆè€‰Í¡½É”ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰1…ÉÙ½ÑÑ¼½È¹Ñ¥‰•Ì‰•… É½ÕÑ¥¹•Ìˆ°(€€€€€€€€€€€€‰™Èˆè€‰1…ÉÙ½ÑÑ¼½ÔÁ±…•Ì“Še¹Ñ¥‰•Ì…ÔÅÕ½Ñ¥‘¥•¸ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ½¹…¼µµ…Àˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰%˜1…ÉÙ½ÑÑ¼¥Ìå½ÕÈµ…¥¸İ…Ñ•É™É½¹ĞÍÑ½À°½µÁ…É”…¸…‘‘É•ÍÌ¹•…È¥Ğİ¥Ñ Ñ¡”©½ÕÉ¹•ä™É½´5½¹…¼µY¥±±”½È•±Í•İ¡•É”¥¸5½¹…¼¸Q¡•ä…É”Í•Á…É…Ñ”Á…ÉÑÌ½˜Ñ¡”Á±…¸¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰M¤±”1…ÉÙ½ÑÑ¼•ÍĞÙ½ÑÉ”ÁÉ¥¹¥Á…°…ÉË©Ğ…Ô‰½É‘”³Še•…Ô°½µÁ…É•èÕ¸±½•µ•¹ĞÁÉ½¡”…Ù•Œ±”ÑÉ…©•Ğ‘•ÁÕ¥Ì5½¹…¼µY¥±±”½ÔÕ¸…ÕÑÉ”ÅÕ…ÉÑ¥•È¸”Í½¹Ğ‘•ÌÍ•Ñ•ÕÉÌ‘¥ÍÑ¥¹ÑÌ¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰…¹Ñ¥‰•Ìµ‰•…¡•Ìˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰=¸Ñ¡”¹Ñ¥‰•ÌÍ¥‘”°½µÁ…É”å½ÕÈ…‘‘É•ÍÌİ¥Ñ Ñ¡”…ÑÕ…°‘…¥±äİ…±¬Ñ¼A½¹Ñ•¥°½ÈM…±¥ÌÉ…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œÑ¡”Ñİ¼‰…Í•Ì¡…Ù”Ñ¡”Í…µ”‰•… É½ÕÑ¥¹”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰ÑÓ¤¹Ñ¥‰•Ì°½µÁ…É•è³Še…‘É•ÍÍ”…Ù•Œ±”ÑÉ…©•Ğƒ€Á¥•Ù•ÉÌ±”A½¹Ñ•¥°½Ô±„M…±¥ÌÁ±ÕÓÑĞÅÕ”‘”ÍÕÁÁ½Í•ÈÅÕ”±•Ì‘•ÕàÏ¥©½ÕÉÌ½™™É•¹Ğ±„·©µ”É½ÕÑ¥¹”‰…±»¥…¥É”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰…á¥Ìˆè€‰‘…¥±äˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰I•Á•…Ğ±½…°Í¥¡ÑÌ½Èµ…­”½¹”½ÕÑ¥¹œˆ°(€€€€€€€€€€€€‰™Èˆè€‰I•Ù•¹¥È…ÕàÙ¥Í¥Ñ•ÌÍÕÈÁ±…”½Ô™…¥É”Õ¹”•áÕÉÍ¥½¸ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µ½¹…¼µµ…Àˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰M•Á…É…Ñ”5½¹…¼µY¥±±”™É½´„5½¹Ñ”µ…É±¼•Ù•¹¥¹œİ¡•¸Á±…¹¹¥¹œÉ•Á•…Ñ•Ù¥Í¥ÑÌ¸Q¡”½™™¥¥…°µ…ÀÍ¡½İÌÁÕ‰±¥Œ±¥™ÑÌ…¹•Í…±…Ñ½ÉÌì¡•¬…Ù…¥±…‰¥±¥ÑäÉ…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œ„ÍÑ•Àµ™É•”ÑÉ¥À¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰A½ÕÈÁ±ÕÍ¥•ÕÉÌÙ¥Í¥Ñ•Ì°‘¥ÍÑ¥¹Õ•è5½¹…¼µY¥±±”“ŠeÕ¹”Í½¥Ë¥”ƒ€5½¹Ñ”µ…É±¼¸1”Á±…¸½™™¥¥•°Í¥¹…±”±•Ì…Í•¹Í•ÕÉÌ•Ğ•Í…±…Ñ½ÉÌÁÕ‰±¥Ì€ìÛ¥É¥™¥•è±•ÕÈ‘¥ÍÁ½¹¥‰¥±¥Ó¤Í…¹ÌÍÕÁÁ½Í•ÈÕ¸Á…É½ÕÉÌÍ…¹Ìµ…É¡•Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰…¹Ñ¥‰•Ìµ½±ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰%˜Ñ¡”¡…É‰½ÕÈ…¹Ñ¡”½±±…¹•Ì…É”İ¡•É”å½Ôİ…¹ĞÑ¼É•ÑÕÉ¸½¸µ½ÍĞ•Ù•¹¥¹Ì°¹Ñ¥‰•Ì…¸‰”Ñ¡”‰…Í”…¹5½¹…¼½¹”‘•‘¥…Ñ•É…¥°‘…ä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰M¤Ù½ÕÌÙ½Õ±•èÉ•ÑÉ½ÕÙ•È±”Á½ÉĞ•Ğ±•ÌÉÕ•±±•Ì…¹¥•¹¹•Ì±„Á±ÕÁ…ÉĞ‘•ÌÍ½¥ÉÌ°¹Ñ¥‰•ÌÁ•ÕĞÍ•ÉÙ¥È‘”‰…Í”•Ğ5½¹…¼‘”Í½ÉÑ¥”•¸ÑÉ…¥¸ÍÕÈÕ¹”©½ÕÉ»¥”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”±¥¹­•Í½ÕÉ”™½ÈÕÉÉ•¹Ğ‘•Ñ…¥±Ì‰•™½É”¡½½Í¥¹œå½ÕÈ‰…Í”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì¥¹™½Éµ…Ñ¥½¹Ì…ÑÕ•±±•Ì‘…¹Ì±„Í½ÕÉ”±§¥”…Ù…¹Ğ‘”¡½¥Í¥ÈÙ½ÑÉ”Á½¥¹Ğ‘”¡ÕÑ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰É…¥°ˆ°(€€€€€€€€‰‰•…¡•Ìˆ(€€€€€t(€€€ô°(€€€€‰…¹Ñ¥‰•Ìµİ¥Ñ µÑ½‘‘±•ÉÌˆèì(€€€€€€‰½¡½ÉĞˆè€‰Dˆ°(€€€€€€‰±½…±•Ìˆèì(€€€€€€€€‰•¸ˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½Õ¥‘•Ì½…¹Ñ¥‰•Ìµİ¥Ñ µÑ½‘‘±•ÉÌ¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ìİ¥Ñ Ñ½‘‘±•ÉÌèÍ¡½ÉĞ½ÕÑ¥¹Ì…¹¹…À‰É•…­Ìˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½½Í”„Í¡½ÉĞ½ÕÑ¥¹œ¥¸¹Ñ¥‰•Ìİ¥Ñ „Ñ½‘‘±•È¸¡•¬Ñ¡”Á±…åÉ½Õ¹…”°Ñ½¥±•ÑÌ…¹ÍÑÉ½±±•ÈÉ½ÕÑ”‰•™½É”¡•…‘¥¹œ½ÕĞ¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰A¥¬½¹”µ½É¹¥¹œÍÑ½À…¹­••ÀÑ¡”…™Ñ•É¹½½¸½ÁÑ¥½¹…°¸1•…Ù”Ñ¥µ”Ñ¼ÑÕÉ¸‰…¬™½È„¹…ÀÉ…Ñ¡•ÈÑ¡…¸Á±…¹¹¥¹œ…É½Õ¹Ñ¡”İ¡½±”™…µ¥±ä­••Á¥¹œÑ¡”Í…µ”Á…”¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰%˜å½Ô¹••ÍÁ…”™½È„ÑÉ…Ù•°½Ğ°…Í¬ÕÌ…‰½ÕĞÑ¡”…Á…ÉÑµ•¹Ğ±…å½ÕĞ‰•™½É”Á±…¹¹¥¹œå½ÕÈÍÑ…ä¸¼¹½Ğ…ÍÍÕµ”‰…‰ä•ÅÕ¥Áµ•¹Ğ¥ÌÁÉ½Ù¥‘•¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½…¹Ñ¥‰•Ìµ…Ù•Œµ•¹™…¹ÑÌµ•¸µ‰…Ìµ…”¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ì…Ù•Œ‘•Ì•¹™…¹ÑÌ•¸‰…Ìƒ‰”€èÁ•Ñ¥Ñ•ÌÍ½ÉÑ¥•Ì•ĞÍ¥•ÍÑ”ˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½¥Í¥ÈÕ¹”½ÕÉÑ”Í½ÉÑ¥”ƒ€¹Ñ¥‰•Ì…Ù•ŒÕ¸Ñ½ÕĞµÁ•Ñ¥Ğ€èƒ‰”½¹Í•¥±³¤Á½ÕÈ±•Ì©•Õà°Ñ½¥±•ÑÑ•Ì•Ğ¥Ñ¥»¥É…¥É”…Ù•ŒÁ½ÕÍÍ•ÑÑ”¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰¡½¥Í¥ÍÍ•èÕ¹”Í½ÉÑ¥”±”µ…Ñ¥¸•Ğ…É‘•è³Še…ÁË¡Ìµµ¥‘¤±¥‰É”¸AË¥Ù½å•è‘”Á½ÕÙ½¥ÈÉ•¹ÑÉ•ÈÁ½ÕÈ±„Í¥•ÍÑ”Á±ÕÓÑĞÅÕ”‘”½µÁÑ•ÈÍÕÈ±”·©µ”ÉåÑ¡µ”Á½ÕÈÑ½ÕÑ”±„™…µ¥±±”¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰M¤Ù½ÕÌ…Ù•è‰•Í½¥¸‘”Á±…”Á½ÕÈÕ¸±¥ĞÁ…É…Á±Õ¥”°‘•µ…¹‘•èµ¹½ÕÌ±„½¹™¥ÕÉ…Ñ¥½¸‘”³Še…ÁÁ…ÉÑ•µ•¹Ğ…Ù…¹ĞÙ½ÑÉ”Ï¥©½ÕÈ¸9”ÁË¥ÍÕµ•èÁ…ÌÅÕ”±”µ…Ó¥É¥•°‹¥‹¤•ÍĞ™½ÕÉ¹¤¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰ÁÉ½™¥±”ˆèì(€€€€€€€€‰½¹ÍÑÉ…¥¹Ğˆè€‰¹…Àµİ¥¹‘½Üˆ°(€€€€€€€€‰‘•™…Õ±Ğˆèì(€€€€€€€€€€‰•¸ˆè€‰½È„¡¥±İ¡¼İ…¹ÑÌÑ¼Á±…ä°µ…­”Ñ¡”A½¹Ñ•¥°Á±…åÉ½Õ¹Ñ¡”½¹±äµ½É¹¥¹œÍÑ½À¸•¥‘”½¸Ñ¡”ÍÁ½Ğİ¡•Ñ¡•ÈÑ¼½¹Ñ¥¹Õ”…±½¹œÑ¡”Í•…™É½¹Ğ½ÈÑÕÉ¸‰…¬¸ˆ°(€€€€€€€€€€‰™Èˆè€‰A½ÕÈÕ¸•¹™…¹ĞÅÕ¤„•¹Ù¥”‘”©½Õ•È°™…¥Ñ•Ì‘”³Še…¥É”‘ÔA½¹Ñ•¥°Ù½ÑÉ”Í•Õ±”ƒ¥Ñ…Á”‘Ôµ…Ñ¥¸¸¥¥‘•èÍÕÈÁ±…”‘”ÁÉ½±½¹•È±„ÁÉ½µ•¹…‘”•¸‰½É‘”µ•È½Ô‘”É•¹ÑÉ•È¸ˆ(€€€€€€€ô°(€€€€€€€€‰Íİ¥Ñ ˆèì(€€€€€€€€€€‰•¸ˆè€‰½È„å½Õ¹•È¡¥±½È„Í¡½ÉĞ¹…Àİ¥¹‘½Ü°¡½½Í”„Í¡½ÉĞ½ÕĞµ…¹µ‰…¬¹•…ÈÑ¡”)…É‘¥¸‘”³Še%±•ÑÑ”¥¹ÍÑ•…½˜‘•Á•¹‘¥¹œ½¸Á±…åÉ½Õ¹•ÅÕ¥Áµ•¹Ğ¸%˜Ñ¡”É½ÕÑ”¥ÌÉ½İ‘•½ÈÑ¡”ÍÕÉ™…”¥Ì…İ­İ…É™½Èå½ÕÈÍÑÉ½±±•È°ÑÕÉ¸‰…¬…ĞÑ¡”™¥ÉÍĞ½¹Ù•¹¥•¹ĞÁ½¥¹Ğ¸ˆ°(€€€€€€€€€€‰™Èˆè€‰A½ÕÈÕ¸•¹™…¹ĞÁ±ÕÌ©•Õ¹”½ÔÍ¤±„Í¥•ÍÑ”…ÁÁÉ½¡”°ÁË¥›¥É•èÕ¸½ÕÉĞ…±±•ÈµÉ•Ñ½ÕÈÁË¡Ì‘Ô©…É‘¥¸‘”³Še%±•ÑÑ”Í…¹Ì½µÁÑ•ÈÍÕÈ±•Ì©•Õà¸¸…Ì“Še…™™±Õ•¹”½Ô‘”É•Û©Ñ•µ•¹ĞÁ•ÔÁÉ…Ñ¥ÅÕ”…Ù•ŒÙ½ÑÉ”Á½ÕÍÍ•ÑÑ”°É•‰É½ÕÍÍ•è¡•µ¥¸“¡ÌÅÕ”Á½ÍÍ¥‰±”¸ˆ(€€€€€€€ô°(€€€€€€€€‰•Ù¥‘•¹”ˆèl(€€€€€€€€€ì(€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰Á½¹Ñ•¥°µÁ±…äˆ°(€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½İ¸±¥ÍÑÌÑ¡”A½¹Ñ•¥°Á±…åÉ½Õ¹‰äÑ¡”‰•… …ÈÁ…É¬°İ¥Ñ •ÅÕ¥Áµ•¹Ğ™É½´…”Ñİ¼¸Q¡…Ğ‘½•Ì¹½Ğ½¹™¥É´„ÍÑ•Àµ™É•”É½ÕÑ”™É½´å½ÕÈÍÑ…ÉÑ¥¹œÁ½¥¹Ğ¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰1„Y¥±±”Í¥ÑÕ”³Še…¥É”‘”©•ÕàÁË¡Ì‘ÔÁ…É­¥¹œ‘ÔA½¹Ñ•¥°°•¸‰½É‘”Á±…”°•Ğ¥¹‘¥ÅÕ”‘•Ì©•Õàƒ€Á…ÉÑ¥È‘”‘•Õà…¹Ì¸•±„¹”…É…¹Ñ¥ĞÁ…ÌÕ¸¡•µ¥¸Í…¹Ìµ…É¡•Ì‘•ÁÕ¥ÌÙ½ÑÉ”Á½¥¹Ğ‘”“¥Á…ÉĞ¸ˆ(€€€€€€€€€€€ô°(€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”Ñ½İ¸±¥ÍÑ¥¹œ™½ÈÑ¡”Á±…åÉ½Õ¹°É•½µµ•¹‘•…”…¹…•ÍÌ‰•™½É”±•…Ù¥¹œ¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•èÍÕÈ±„™¥¡”µÕ¹¥¥Á…±”³Še…¥É”‘”©•Õà°³Šg‰”¥¹‘¥Å×¤•Ğ³Še…¡Ì…Ù…¹Ğ‘”Á…ÉÑ¥È¸ˆ(€€€€€€€€€€€ô(€€€€€€€€€ô°(€€€€€€€€€ì(€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰¥±•ÑÑ”µ…É‘•¸ˆ°(€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”µÕ¹¥¥Á…°±¥ÍÑ¥¹œÁ±…•ÌÑ¡”Íµ…±°)…É‘¥¸‘”³Še%±•ÑÑ”‰•Í¥‘”Ñ¡”A¥•ÉÉ”5•É±¤ÁÉ½µ•¹…‘”¸UÍ”Ñ¡”ÁÉ½µ•¹…‘”…Ìå½ÕÈÍ¡½ÉĞ½ÕÑ¥¹œÉ…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œÑ¡”…É‘•¸…Ñ”¥Ì½Á•¸¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰1„™¥¡”µÕ¹¥¥Á…±”Í¥ÑÕ”±”Á•Ñ¥Ğ©…É‘¥¸‘”³Še%±•ÑÑ”…Ô‰½É‘”±„ÁÉ½µ•¹…‘”A¥•ÉÉ”µ5•É±¤¸…¥Ñ•Ì‘”±„ÁÉ½µ•¹…‘”Ù½ÑÉ”½ÕÉÑ”Í½ÉÑ¥”Í…¹Ì½µÁÑ•ÈÍÕÈ³Še½ÕÙ•ÉÑÕÉ”‘Ô©…É‘¥¸¸ˆ(€€€€€€€€€€€ô°(€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰UÍ”Ñ¡”Ñ½İ¸µ…ÀÑ¼Í•±•Ğ„Í¡½ÉĞİ…Ñ•É™É½¹ĞÉ½ÕÑ”…¹¡•¬…•ÍÌ½¸Ñ¡”‘…ä¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰I•Ã¥É•èÕ¹”½ÕÉÑ”ÁÉ½µ•¹…‘”•¸‰½É‘”µ•ÈÍÕÈ±”Á±…¸‘”±„Y¥±±”•ĞÛ¥É¥™¥•è³Še…¡Ì±”©½ÕÈ·©µ”¸ˆ(€€€€€€€€€€€ô(€€€€€€€€€ô(€€€€€€€t(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ½¥±•ÑÌ‰•™½É”å½ÔÍ•ÑÑ±”¥¸ˆ°(€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•È±•ÌÑ½¥±•ÑÑ•Ì…Ù…¹Ğ‘”ÏŠe¥¹ÍÑ…±±•Èˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰‰•… µ™…¥±¥Ñ¥•Ìˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½ÕÉ¥ÍĞ½™™¥”±¥ÍÑÌÑ½¥±•ÑÌ…ĞA½¹Ñ•¥°‰•… ¸¡•¬Ñ¡…ĞÑ¡•ä…É”½Á•¸İ¡•¸å½Ô…ÉÉ¥Ù”ìİ”¡…Ù”¹½ĞÙ•É¥™¥•„¡…¹¥¹œÑ…‰±”½Èå•…ÈµÉ½Õ¹¡½ÕÉÌ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3Še½™™¥”‘”Ñ½ÕÉ¥Íµ”¥¹‘¥ÅÕ”‘•ÌÑ½¥±•ÑÑ•Ìƒ€±„Á±…”‘ÔA½¹Ñ•¥°¸[¥É¥™¥•è±•ÕÈ½ÕÙ•ÉÑÕÉ”•¸…ÉÉ¥Ù…¹Ğ€è¹½ÕÌ»Še…Ù½¹ÌÁ…Ì½¹™¥É·¤‘”Ñ…‰±”ƒ€±…¹•È¹¤“Še¡½É…¥É•Ìƒ€³Še…¹»¥”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰UÍ”Ñ¡”Ñ½ÕÉ¥ÍĞ½™™¥”‰•… ±¥ÍÑ¥¹ÌÑ¼¡•¬ÕÉÉ•¹ĞÑ½¥±•ĞÁÉ½Ù¥Í¥½¸‰•™½É”½µµ¥ÑÑ¥¹œÑ¼Ñ¡”±½¹•È½ÕÑ¥¹œ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰½¹ÍÕ±Ñ•è±•Ì™¥¡•Ì‘•ÌÁ±…•Ì‘”³Še½™™¥”‘”Ñ½ÕÉ¥Íµ”Á½ÕÈÛ¥É¥™¥•È±•ÌÑ½¥±•ÑÑ•Ì…Ù…¹Ğ‘”ÁÉ½±½¹•È±„Í½ÉÑ¥”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰‰•…¡•Ìˆ°(€€€€€€€€‰…¹Ñ¥‰•ÌµÉ…¥¹äµ‘…äˆ(€€€€€t(€€€ô°(€€€€‰™É•”µÑ¡¥¹ÌµÑ¼µ‘¼µ…¹Ñ¥‰•Ìˆèì(€€€€€€‰½¡½ÉĞˆè€‰Dˆ°(€€€€€€‰±½…±•Ìˆèì(€€€€€€€€‰•¸ˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½Õ¥‘•Ì½™É•”µÑ¡¥¹ÌµÑ¼µ‘¼µ…¹Ñ¥‰•Ì¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰É•”Ñ¡¥¹ÌÑ¼‘¼¥¸¹Ñ¥‰•Ìèİ…±­Ì…¹„…É‘•¸ˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½½Í”‰•Ñİ••¸„¹¼µ…‘µ¥ÍÍ¥½¸½±µÑ½İ¸İ…±¬…¹…¸¥¹‘¥Ù¥‘Õ…°…É‘•¸Ù¥Í¥Ğ¸-¹½Üİ¡…Ğ½Õ±ÍÑ¥±°½ÍĞµ½¹•ä¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰™É•”Ù¥Í¥Ğ¥Ì¹½Ğ„™É•”‘…ä½ÕĞ¸•¥‘”İ¡•Ñ¡•Èå½Ôİ…¹ĞÑ¼…Ù½¥…ÑÑÉ…Ñ¥½¸Ñ¥­•ÑÌ½¹±ä°½È…±Í¼…Ù½¥ÑÉ…¹ÍÁ½ÉĞ…¹Á…É­¥¹œ‰ä¡½½Í¥¹œ„İ…±¬™É½´İ¡•É”å½ÔÍÑ…ä¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰UÍ”Ñ¡”É½ÕÑ”¡½¥”‰•±½ÜÉ…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œ•Ù•Éä…Ñ”°Ñ½ÕÈ½È¥¹‘½½ÈÙ•¹Õ”¥Ì™É•”¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½…Ñ¥Ù¥Ñ•ÌµÉ…ÑÕ¥Ñ•Ìµ…¹Ñ¥‰•Ì¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰Ñ¥Ù¥Ó¥ÌÉ…ÑÕ¥Ñ•Ìƒ€¹Ñ¥‰•Ì€è‰…±…‘•Ì•Ğ©…É‘¥¸ˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½¥Í¥ÈÕ¹”‰…±…‘”É…ÑÕ¥Ñ”‘…¹Ì±„Ù¥•¥±±”Ù¥±±”½ÔÕ¹”Ù¥Í¥Ñ”¥¹‘¥Ù¥‘Õ•±±”‘Ô©…É‘¥¸¸%‘•¹Ñ¥™¥•È”ÅÕ¤Á•ÕĞÉ•ÍÑ•ÈÁ…å…¹Ğ¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰U¹”Ù¥Í¥Ñ”É…ÑÕ¥Ñ”¹”Ù•ÕĞÁ…Ì‘¥É”Õ¹”©½ÕÉ»¥”Í…¹Ì™É…¥Ì¸¥¥‘•èÍ¤Ù½ÕÌÙ½Õ±•èƒ¥Ù¥Ñ•ÈÍ•Õ±•µ•¹Ğ±•Ì‰¥±±•ÑÌ“Še•¹ÑË¥”°½Ô…ÕÍÍ¤±”ÑÉ…¹ÍÁ½ÉĞ•Ğ±”ÍÑ…Ñ¥½¹¹•µ•¹Ğ•¸Á…ÉÑ…¹Ğƒ€Á¥•‘”Ù½ÑÉ”£¥‰•É•µ•¹Ğ¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰¡½¥Í¥ÍÍ•èÕ¸Á…É½ÕÉÌ¤µ‘•ÍÍ½ÕÌÍ…¹ÌÁË¥ÍÕµ•ÈÅÕ”Ñ½ÕÑ•Ì±•ÌÙ¥Í¥Ñ•Ì°±•ÌÍ…±±•Ì•ĞÑ½ÕÌ±•Ì…¡ÌÍ½¹ĞÉ…ÑÕ¥ÑÌ¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰ÁÉ½™¥±”ˆèì(€€€€€€€€‰½¹ÍÑÉ…¥¹Ğˆè€‰¹¼µ…‘µ¥ÍÍ¥½¸ˆ°(€€€€€€€€‰‘•™…Õ±Ğˆèì(€€€€€€€€€€‰•¸ˆè€‰MÑ…ÉÑ¥¹œ¥¸•¹ÑÉ…°¹Ñ¥‰•Ìü5…­”„Í¡½ÉĞ½ÕĞµ…¹µ‰…¬…±½¹œÑ¡”½±µÑ½İ¸İ…Ñ•É™É½¹Ğå½ÕÈÁ±…¸¸M•Ğå½ÕÈÑÕÉ¹…É½Õ¹½¸Ñ¡”ÁÕ‰±¥ŒÍ¥‘”É…Ñ¡•ÈÑ¡…¸µ…­¥¹œ…¸•¹±½Í•…ÑÑÉ…Ñ¥½¸Ñ¡”½…°¸ˆ°(€€€€€€€€€€‰™Èˆè€‰Y½ÕÌÁ…ÉÑ•è‘Ô•¹ÑÉ”“Še¹Ñ¥‰•Ì€üAË¥Ù½å•èÕ¸…±±•ÈµÉ•Ñ½ÕÈ•¸‰½É‘”µ•È‘…¹Ì±„Ù¥•¥±±”Ù¥±±”¸¡½¥Í¥ÍÍ•èÕ¸Á½¥¹Ğ‘”‘•µ¤µÑ½ÕÈÍÕÈ³Še•ÍÁ…”ÁÕ‰±¥Œ…Ô±¥•Ô‘”Ù¥Í•ÈÕ¸Í¥Ñ”™•É·¤¸ˆ(€€€€€€€ô°(€€€€€€€€‰Íİ¥Ñ ˆèì(€€€€€€€€€€‰•¸ˆè€‰%˜„İ••­‘…ä…É‘•¸¥Ìµ½É”…ÁÁ•…±¥¹œ°¡•¬Ñ¡”¥¹‘¥Ù¥‘Õ…°Ù¥Í¥ĞÉÕ±•Ì‰•™½É”½¥¹œ½ÕĞÑ¼Ñ¡”…À¸½È„ÍÑÉ¥Ğ¹¼µÍÁ•¹‘…ä°É•ÑÕÉ¸Ñ¼Ñ¡”İ…Ñ•É™É½¹Ğ½ÁÑ¥½¸¥˜•ÑÑ¥¹œÑ¼Ñ¡”…É‘•¸İ½Õ±É•ÅÕ¥É”Á…¥ÑÉ…¹ÍÁ½ÉĞ½ÈÁ…É­¥¹œ¸ˆ°(€€€€€€€€€€‰™Èˆè€‰M¤Ù½ÕÌÁË¥›¥É•èÕ¸©…É‘¥¸•¸Í•µ…¥¹”°Û¥É¥™¥•è±•Ìµ½‘…±¥Ó¥Ì‘”Ù¥Í¥Ñ”¥¹‘¥Ù¥‘Õ•±±”…Ù…¹Ğ‘”Á…ÉÑ¥ÈÙ•ÉÌ±”…À¸M¤Ù½ÕÌ¹”Ù½Õ±•èÉ¥•¸“¥Á•¹Í•È°…É‘•è±„‰…±…‘”•¸‰½É‘”µ•È±½ÉÍÅÕ”É•©½¥¹‘É”±”©…É‘¥¸»¥•ÍÍ¥Ñ”Õ¸ÑÉ…©•Ğ½ÔÕ¸Á…É­¥¹œÁ…å…¹Ğ¸ˆ(€€€€€€€ô°(€€€€€€€€‰•Ù¥‘•¹”ˆèl(€€€€€€€€€ì(€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰Á½ÉĞµÉ…µÁ…ÉÑÌˆ°(€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½ÕÉ¥ÍĞ½™™¥”‘•ÍÉ¥‰•ÌÑ¡”½±µÑ½İ¸É…µÁ…ÉÑÌİ…±¬…¹Ñ¡”9½µ…‘”…ĞÑ¡”‰…ÍÑ¥½¸¸¹©½äÑ¡”½ÕÑÍ¥‘”É½ÕÑ”ì…•ÍÌ¥¹Í¥‘”Ñ¡”‰…ÍÑ¥½¸¥ÌÍÕ‰©•ĞÑ¼½Á•¹¥¹œÑ¥µ•Ì¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰3Še½™™¥”‘”Ñ½ÕÉ¥Íµ”“¥É¥Ğ±„‰…±…‘”ÍÕÈ±•ÌÉ•µÁ…ÉÑÌ•Ğ±”9½µ…‘”…Ô‰…ÍÑ¥½¸¸AÉ½™¥Ñ•è‘ÔÁ…É½ÕÉÌ•áÓ¥É¥•ÕÈ€è³Še…¡Ìƒ€³Še¥¹Ó¥É¥•ÕÈ‘Ô‰…ÍÑ¥½¸“¥Á•¹‘•Ì¡½É…¥É•Ì¸ˆ(€€€€€€€€€€€ô°(€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”Ñ½ÕÉ¥ÍĞ½™™¥”™½ÈÑ¡”ÕÉÉ•¹Ğİ…Ñ•É™É½¹ĞÉ½ÕÑ”…¹…¹äÉ•ÍÑÉ¥Ñ¥½¹Ì…ĞÑ¡”‰…ÍÑ¥½¸¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è…ÕÁË¡Ì‘”³Še½™™¥”‘”Ñ½ÕÉ¥Íµ”±”Á…É½ÕÉÌ•¸‰½É‘”µ•È•Ğ±•ÌÉ•ÍÑÉ¥Ñ¥½¹Ìƒ¥Ù•¹ÑÕ•±±•Ì…Ô‰…ÍÑ¥½¸¸ˆ(€€€€€€€€€€€ô(€€€€€€€€€ô°(€€€€€€€€€ì(€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰Ñ¡ÕÉ•Ğµ…‘µ¥ÍÍ¥½¸ˆ°(€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½ÕÉ¥ÍĞ½™™¥”±¥ÍÑÌ™É•”…‘µ¥ÍÍ¥½¸™½È¥¹‘¥Ù¥‘Õ…°Ù¥Í¥ÑÌÑ¼Ñ¡”Y¥±±„Q¡ÕÉ•Ğ‰½Ñ…¹¥…°…É‘•¸¸¡•¬ÕÉÉ•¹Ğ½Á•¹¥¹œ‰•™½É”å½Ô¼ìÑ¡¥Ì‘½•Ì¹½Ğ½Ù•ÈÕ¥‘•½ÈÉ½ÕÀÙ¥Í¥ÑÌ¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰3Še½™™¥”‘”Ñ½ÕÉ¥Íµ”¥¹‘¥ÅÕ”³Še•¹ÑË¥”±¥‰É”Á½ÕÈ±•ÌÙ¥Í¥Ñ•Ì¥¹‘¥Ù¥‘Õ•±±•Ì‘Ô©…É‘¥¸‰½Ñ…¹¥ÅÕ”‘”±„Ù¥±±„Q¡ÕÉ•Ğ¸[¥É¥™¥•è³Še½ÕÙ•ÉÑÕÉ”…Ù…¹Ğ‘”Á…ÉÑ¥È€è±•ÌÙ¥Í¥Ñ•ÌÕ¥“¥•Ì½Ô‘”É½ÕÁ”¹”Í½¹ĞÁ…Ì¥¹±ÕÍ•Ì¸ˆ(€€€€€€€€€€€ô°(€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬ÕÉÉ•¹Ğ¥¹‘¥Ù¥‘Õ…°…‘µ¥ÍÍ¥½¸…¹½Á•¹¥¹œ½¹‘¥Ñ¥½¹Ì‰•™½É”ÑÉ•…Ñ¥¹œÑ¡”…É‘•¸…Ì„™É•”ÍÑ½À¸ˆ°(€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì½¹‘¥Ñ¥½¹Ì“Še•¹ÑË¥”¥¹‘¥Ù¥‘Õ•±±”•Ğ“Še½ÕÙ•ÉÑÕÉ”…Ù…¹Ğ‘”½µÁÑ•ÈÍÕÈ±„É…ÑÕ¥Ó¤‘Ô©…É‘¥¸¸ˆ(€€€€€€€€€€€ô(€€€€€€€€€ô(€€€€€€€t(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¼¹½Ğ½Õ¹Ğ•áÑÉ…Ì…Ì™É•”ˆ°(€€€€€€€€€€€€‰™Èˆè€‰1•Ì“¥Á•¹Í•Ìƒ€ÁË¥Ù½¥ÈÏ¥Á…Ë¥µ•¹Ğˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰™½ÉĞµ•áÑ•É¥½Èˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½ÕÉ¥ÍĞ½™™¥”‘¥ÍÑ¥¹Õ¥Í¡•ÌÑ¡”ÁÕ‰±¥Œ½ÕÑ‘½½Èİ…±¬…É½Õ¹½ÉĞ…ÉË¤™É½´±¥µ¥Ñ•…•ÍÌİ¥Ñ¡¥¸¥ÑÌİ…±±Ì¸¼¹½Ğ¥¹±Õ‘”…¸¥¹Ñ•É¥½ÈÙ¥Í¥Ğ°ÑÉ…¹ÍÁ½ÉĞ°Á…É­¥¹œ½ÈÉ•™É•Í¡µ•¹ÑÌ¥¸Ñ¡”¹¼µ…‘µ¥ÍÍ¥½¸Á±…¸¸Q¡•É”¥Ì¹¼Ù•É¥™¥•™É•”¥¹‘½½ÈÍÑ½À¥¸Ñ¡¥Ì¥Ñ¥¹•É…Éä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3Še½™™¥”‘”Ñ½ÕÉ¥Íµ”‘¥ÍÑ¥¹Õ”±„‰…±…‘”ÁÕ‰±¥ÅÕ”•áÓ¥É¥•ÕÉ”‘Ô½ÉĞ…ÉË¤‘”³Še…¡Ì±¥µ¥Ó¤ƒ€³Še¥¹Ó¥É¥•ÕÈ‘•ÌÉ•µÁ…ÉÑÌ¸9”½µÁÑ•è¹¤±„Ù¥Í¥Ñ”¥¹Ó¥É¥•ÕÉ”°¹¤±”ÑÉ…¹ÍÁ½ÉĞ°¹¤±”Á…É­¥¹œ°¹¤±•Ì½¹Í½µµ…Ñ¥½¹Ì‘…¹Ì”Á…É½ÕÉÌÍ…¹Ì‰¥±±•Ğ¸•Ğ¥Ñ¥»¥É…¥É”¹”ÁÉ½Á½Í”Á…Ì‘”±¥•Ô¥¹Ó¥É¥•ÕÈ‘½¹Ğ±„É…ÑÕ¥Ó¤…¥Ğƒ¥Ó¤Û¥É¥™§¥”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰1½½¬ÕÀÑ¡”½ÕÑÍ¥‘”İ…±¬Í•Á…É…Ñ•±äì¡•¬…¹ä™••Ì™½È¥¹‘½½ÈÙ¥Í¥ÑÌ…¹•ÑÑ¥¹œÑ¡•É”‰•™½É”å½Ô±•…Ù”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰½¹ÍÕ±Ñ•èÏ¥Á…Ë¥µ•¹Ğ±”Á…É½ÕÉÌ•áÓ¥É¥•ÕÈ•ĞÛ¥É¥™¥•è±•Ì™É…¥Ì“Še•¹ÑË¥”•Ğ‘”“¥Á±…•µ•¹Ğ…Ù…¹Ğ‘”Á…ÉÑ¥È¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰™½ÉĞµ…ÉÉ”µ…¹Ñ¥‰•Ìˆ°(€€€€€€€€‰…¹Ñ¥‰•Ìµİ¥Ñ µÑ½‘‘±•ÉÌˆ(€€€€€t(€€€ô°(€€€€‰…¹Ñ¥‰•Ìµµ½¹Ñ ´ÄÄˆèì(€€€€€€‰½¡½ÉĞˆè€‰4ˆ°(€€€€€€‰µ½¹Ñ ˆè€ÄÄ°(€€€€€€‰±½…±•Ìˆèì(€€€€€€€€‰•¸ˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½Õ¥‘•Ì½…¹Ñ¥‰•Ìµ¥¸µ¹½Ù•µ‰•È¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ì¥¸9½Ù•µ‰•Èèİ¥¹Ñ•È½Á•¹¥¹Ì…¹Ñİ¼¡½±¥‘…ä‘…Ñ•Ìˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½½Í”9½Ù•µ‰•ÈµÕÍ•Õ´‘…åÌ¥¸¹Ñ¥‰•Ì…¹Á…¬İ¥Ñ ¡¥ÍÑ½É¥…°±¥µ…Ñ”½¹Ñ•áĞ¸¡•¬Í•Á…É…Ñ”9½Ù•µ‰•È€Ä…¹€ÄÄ•á•ÁÑ¥½¹Ì¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰A±…¸å½ÕÈ¥¹‘½½È½ÕÑ¥¹œ…É½Õ¹Ñ¡”‘…ä½˜Ñ¡”İ••¬°¹½Ğ©ÕÍĞÑ¡”İ•…Ñ¡•È¸9½Ù•µ‰•ÈMÕ¹‘…ä…¹Ñ¡”Ñİ¼ÁÕ‰±¥Œ¡½±¥‘…åÌ‘¼¹½Ğ¡…Ù”Ñ¡”Í…µ”½Á•¹¥¹œÁ…ÑÑ•É¹Ì¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰-••À„ÍÁ…É”µ½É¹¥¹œ¸!¥ÍÑ½É¥ŒÉ…¥¹™…±°…¹¹½ĞÁÉ•‘¥Ğİ¡•Ñ¡•È¥Ğİ¥±°É…¥¸‘ÕÉ¥¹œå½ÕÈÍÑ…ä¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½…¹Ñ¥‰•Ìµ•¸µ¹½Ù•µ‰É”¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰¹Ñ¥‰•Ì•¸¹½Ù•µ‰É”€è¡½É…¥É•Ì“Še¡¥Ù•È•Ğ‘•Õà©½ÕÉÌ›¥É§¥Ìˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½¥Í¥È±•Ì©½ÕÉÌ‘”Ù¥Í¥Ñ”ƒ€¹Ñ¥‰•Ì•¸¹½Ù•µ‰É”•ĞÁË¥Á…É•ÈÍ½¸Ï¥©½ÕÈ€è•á•ÁÑ¥½¹Ì‘•Ì€Å•È•Ğ€ÄÄ¹½Ù•µ‰É”•ĞÉ•Ã¡É•Ì±¥µ…Ñ¥ÅÕ•Ì¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰¡½¥Í¥ÍÍ•è±”©½ÕÈ‘”Ù½ÑÉ”Ù¥Í¥Ñ”•¸¥¹Ó¥É¥•ÕÈ°Á…ÌÍ•Õ±•µ•¹Ğ±„·¥Ó¥¼¸U¸‘¥µ…¹¡”‘”¹½Ù•µ‰É”•Ğ±•Ì‘•Õà©½ÕÉÌ›¥É§¥Ì‘Ôµ½¥Ì¹”ÍÕ¥Ù•¹ĞÁ…Ì±•Ì·©µ•Ì½ÕÙ•ÉÑÕÉ•Ì¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰…É‘•èÕ¹”µ…Ñ¥»¥”‘”É•¡…¹”¸1•ÌÁ±Õ¥•Ì¡¥ÍÑ½É¥ÅÕ•Ì¹”ÁË¥Ù½¥•¹ĞÁ…Ì±„·¥Ó¥¼‘”Ù½ÑÉ”Ï¥©½ÕÈ¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡½½Í”…¸…É¡…•½±½äµÕÍ•Õ´‘…äˆ°(€€€€€€€€€€€€‰™Èˆè€‰¡½¥Í¥È±”©½ÕÈÁ½ÕÈ±”µÕÏ¥”“ŠeÉ£¥½±½¥”ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰…É¡…•½±½äµİ¥¹Ñ•Èˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½İ¸±¥ÍÑÌQÕ•Í‘…äÑ¼M…ÑÕÉ‘…ä™É½´9½Ù•µ‰•ÈÑ¼•‰ÉÕ…Éä°İ¥Ñ „µ¥‘‘…ä‰É•…¬°…¹ÍÁ•¥™¥•Ì„9½Ù•µ‰•È€Ä±½ÍÕÉ”¸¼¹½ĞÉ•±ä½¸MÕ¹‘…ä½Á•¹¥¹œ¸Q¡”Í¡•‘Õ±”‘½•Ì¹½Ğ½¹™¥É´9½Ù•µ‰•È€ÄÄì…Í¬Ñ¡”µÕÍ•Õ´‰•™½É”¡½½Í¥¹œÑ¡…Ğ‘…Ñ”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1„Y¥±±”¥¹‘¥ÅÕ”Õ¹”½ÕÙ•ÉÑÕÉ”‘Ôµ…É‘¤…ÔÍ…µ•‘¤‘”¹½Ù•µ‰É”ƒ€›¥ÙÉ¥•È°…Ù•ŒÕ¹”Á…ÕÍ”ƒ€µ¥‘¤°•ĞÕ¹”™•Éµ•ÑÕÉ”±”€Å•È¹½Ù•µ‰É”¸9”½µÁÑ•èÁ…ÌÍÕÈÕ¹”½ÕÙ•ÉÑÕÉ”±”‘¥µ…¹¡”¸1”…±•¹‘É¥•È¹”½¹™¥Éµ”Á…Ì±”€ÄÄ¹½Ù•µ‰É”€èÛ¥É¥™¥•è•ÑÑ”‘…Ñ”…ÕÁË¡Ì‘ÔµÕÏ¥”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬İ¥¹Ñ•È½Á•¹¥¹œ‘…åÌ…¹ÁÕ‰±¥Œµ¡½±¥‘…ä•á•ÁÑ¥½¹Ì‰•™½É”Á±…¹¹¥¹œ…É½Õ¹Ñ¡¥ÌµÕÍ•Õ´¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì©½ÕÉÌ“Še½ÕÙ•ÉÑÕÉ”¡¥Ù•É¹…±”•Ğ±•Ì•á•ÁÑ¥½¹Ì‘”©½ÕÉÌ›¥É§¥Ì…Ù…¹Ğ‘”ÁË¥Ù½¥È•ÑÑ”Ù¥Í¥Ñ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡•¬A½Í¥‘½¹¥„Í•Á…É…Ñ•±äˆ°(€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•ÈA½Í¥‘½¹¥„Ï¥Á…Ë¥µ•¹Ğˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰Á½Í¥‘½¹¥„ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½İ¸±¥ÍÑÌA½Í¥‘½¹¥„±½Í•½¸‰½Ñ 9½Ù•µ‰•È€Ä…¹9½Ù•µ‰•È€ÄÄ¸¡½½Í”…¹½Ñ¡•È‘…ä™½ÈÑ¡”µ…É¥¹”•¹ÑÉ”…¹¡•¬…•ÍÌ‰•™½É”¡•…‘¥¹œÑ¼Ñ¡”…À¸¼¹½Ğ…ÍÍÕµ”¥ÑÌ¡½±¥‘…äÉÕ±•Ì…ÁÁ±äÑ¼½Ñ¡•ÈµÕÍ•ÕµÌ¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1„Y¥±±”¥¹‘¥ÅÕ”ÅÕ”A½Í¥‘½¹¥„™•Éµ”±•Ì€Å•È•Ğ€ÄÄ¹½Ù•µ‰É”¸…É‘•èÕ¸…ÕÑÉ”©½ÕÈÁ½ÕÈ•Ğ•ÍÁ…”½¹Í…Ë¤ƒ€±„µ•È•ĞÛ¥É¥™¥•è³Še…¡Ì…Ù…¹Ğ‘”É•©½¥¹‘É”±”…À¸;Še…ÁÁ±¥ÅÕ•èÁ…ÌÍ•ÌË¡±•Ì‘”©½ÕÉÌ›¥É§¥Ì…Õà…ÕÑÉ•ÌµÕÏ¥•Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬A½Í¥‘½¹¥‡ŠeÌ½İ¸¡½±¥‘…ä¹½Ñ¥”…¹…•ÍÌ°Ñ¡•¸Ù•É¥™äÑ¡”½Á•¹¥¹œ½˜…¹äÉ•Á±…•µ•¹ĞÙ•¹Õ”¥¹‘•Á•¹‘•¹Ñ±ä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì©½ÕÉÌ›¥É§¥Ì•Ğ³Še…¡Ì¥¹‘¥Å×¥ÌÁ…ÈA½Í¥‘½¹¥„°ÁÕ¥Ì½¹™¥Éµ•èÏ¥Á…Ë¥µ•¹Ğ³Še½ÕÙ•ÉÑÕÉ”‘”Ù½ÑÉ”±¥•Ô‘”É•µÁ±…•µ•¹Ğ¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰-••À½¹”Í¡½ÉĞ½ÕÑ‘½½È™…±±‰…¬ˆ°(€€€€€€€€€€€€‰™Èˆè€‰…É‘•ÈÕ¹”½ÕÉÑ”Í½ÉÑ¥”•¸Á±•¥¸…¥È•¸Ë¥Í•ÉÙ”ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰•á™±½É„µİ¥¹Ñ•Èˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Ñ½İ¸ÁÕ‰±¥Í¡•ÌÍ•Á…É…Ñ”İ••­‘…ä…¹İ••­•¹½ÈÁÕ‰±¥Œµ¡½±¥‘…ä¡½ÕÉÌ™½ÈA…ÉŒá™±½É„¥¸…ÕÑÕµ¸…¹İ¥¹Ñ•È¸%˜İ•…Ñ¡•È…±±½İÌ°¡•¬Ñ¡”…Ñ”‰•™½É”„Í¡½ÉĞ‘…åÑ¥µ”Ù¥Í¥Ğ¸%˜¥Ğ¥Ìİ•Ğ½ÈÑ¡”Á…É¬¥Ì±½Í•°µ½Ù”Ñ¡”¥¹‘½½È½ÕÑ¥¹œÑ¼„Ù•É¥™¥•½Á•¸‘…ä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1„Y¥±±”ÁÕ‰±¥”‘•Ì¡½É…¥É•Ì“Še…ÕÑ½µ¹”µ¡¥Ù•ÈÁ½ÕÈ±”Á…ÉŒá™±½É„°‘¥™›¥É•¹ÑÌ•¸Í•µ…¥¹”°±”İ••¬µ•¹•Ğ±•Ì©½ÕÉÌ›¥É§¥Ì¸M¤±”Ñ•µÁÌ±”Á•Éµ•Ğ°Û¥É¥™¥•è³Še½ÕÙ•ÉÑÕÉ”‘ÔÁ½ÉÑ…¥°…Ù…¹ĞÕ¹”½ÕÉÑ”Ù¥Í¥Ñ”‘”©½ÕÈ¸OŠe¥°Á±•ÕĞ½ÔÍ¤±”Á…ÉŒ•ÍĞ™•É·¤°“¥…±•è±„Ù¥Í¥Ñ”•¸¥¹Ó¥É¥•ÕÈƒ€Õ¸©½ÕÈ“Še½ÕÙ•ÉÑÕÉ”½¹™¥É·¤¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”Á…É¬…Ñ”…¹Ñ¡”™½É•…ÍĞ‰•™½É”¡½½Í¥¹œÑ¡”½ÕÑ‘½½È™…±±‰…¬¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è³Še½ÕÙ•ÉÑÕÉ”‘ÔÁ…ÉŒ•Ğ±„·¥Ó¥¼…Ù…¹Ğ‘”…É‘•È•ÑÑ”Í½ÉÑ¥”•¸Á±•¥¸…¥È¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰…¹Ñ¥‰•ÌµÉ…¥¹äµ‘…äˆ(€€€€€t(€€€ô°(€€€€‰µ½¹…¼µå…¡ĞµÍ¡½Üˆèì(€€€€€€‰½¡½ÉĞˆè€‰Hˆ°(€€€€€€‰±½…±•Ìˆèì(€€€€€€€€‰•¸ˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½Õ¥‘•Ì½µ½¹…¼µå…¡ĞµÍ¡½Üµ™É½´µ…¹Ñ¥‰•Ì¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰5½¹…¼e…¡ĞM¡½Ü™É½´¹Ñ¥‰•Ìè‘…äÙ¥Í¥Ğ½ÈµÕ±Ñ¤µ‘…äÍÑ…äüˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½½Í”Ñ¡”É¥¡Ğ5½¹…¼e…¡ĞM¡½Ü‘…ä°İ¡…Ğ„Y¥Í¥Ñ½ÈA…ÍÌ‘½•Ì…¹‘½•Ì¹½Ğ¥¹±Õ‘”°…¹İ¡•Ñ¡•ÈÑ¼½µµÕÑ”™É½´¹Ñ¥‰•Ì¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰%˜å½Ôİ…¹ĞÑ¼•áÁ±½É”Ñ¡”Í¡½Üİ¥Ñ¡½ÕĞµ••Ñ¥¹Ì°ÍÑ…ÉĞİ¥Ñ ½¹”ÁÕ‰±¥Œ‘…ä…ĞA½ÉĞ!•ÉÕ±”¸%˜å½ÕÈÙ¥Í¥Ğ‘•Á•¹‘Ì½¸„ÍÁ•¥™¥Œå…¡Ğ°…ÉÉ…¹”Ñ¡”…ÁÁ½¥¹Ñµ•¹Ğ™¥ÉÍĞ…¹Á±…¸Ñ¡”ÍÑ…ä…É½Õ¹Ñ¡½Í”½¹™¥Éµ•Ñ¥µ•Ì¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰¡½½Í”Ñ¡”½ÉÉ•ĞÑ¥­•Ğ…Ñ•½Éä…¹¡•¬å½ÕÈÉ•ÑÕÉ¸‰•™½É”Á±…¹¹¥¹œ…½µµ½‘…Ñ¥½¸…É½Õ¹Ñ¡”Í¡½Ü¸9¼Ñ¥­•Ğ°å…¡Ğ‰½…É‘¥¹œ½ÈÑÉ…¥¸¥Ì¥¹±Õ‘•¥¸…¸…Á…ÉÑµ•¹Ğ•¹ÅÕ¥Éä¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½µ½¹…¼µå…¡ĞµÍ¡½Üµ‘•ÁÕ¥Ìµ…¹Ñ¥‰•Ì¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰5½¹…¼e…¡ĞM¡½Ü‘•ÁÕ¥Ì¹Ñ¥‰•Ì€èÕ¹”©½ÕÉ»¥”½ÔÁ±ÕÍ¥•ÕÉÌ€üˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰¡½¥Í¥ÈÍ½¸©½ÕÈ…Ô5½¹…¼e…¡ĞM¡½Ü°½µÁÉ•¹‘É”±”A…ÍÌY¥Í¥Ñ½È•Ğ“¥¥‘•È‘”™…¥É”³Še…±±•ÈµÉ•Ñ½ÕÈ‘•ÁÕ¥Ì¹Ñ¥‰•Ì½Ô‘”‘½Éµ¥Èƒ€5½¹…¼¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰M¤Ù½ÕÌÙ½Õ±•è“¥½ÕÙÉ¥È±”Í…±½¸Í…¹ÌÉ•¹‘•èµÙ½ÕÌ°½µµ•¹•èÁ…ÈÕ¹”©½ÕÉ»¥”½ÕÙ•ÉÑ”…ÔÁÕ‰±¥Œƒ€A½ÉĞ!•ÉÕ±”¸M¤±„Ù¥Í¥Ñ”“ŠeÕ¸å…¡ĞÁË¥¥Ì•ÍĞÙ½ÑÉ”ÁÉ¥½É¥Ó¤°ÁÉ•¹•è“Še…‰½ÉÉ•¹‘•èµÙ½ÕÌÁÕ¥Ì½É…¹¥Í•è±”Ï¥©½ÕÈ…ÕÑ½ÕÈ‘•Ì¡½É…¥É•Ì½¹™¥É·¥Ì¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰[¥É¥™¥•èÙ½ÑÉ”…Ó¥½É¥”‘”‰¥±±•Ğ•ĞÙ½ÑÉ”É•Ñ½ÕÈ…Ù…¹Ğ‘”¡½¥Í¥ÈÕ¸£¥‰•É•µ•¹Ğ¸U¹”‘•µ…¹‘”Á½ÕÈ³Še…ÁÁ…ÉÑ•µ•¹Ğ»Še¥¹±ÕĞ¹¤‰¥±±•Ğ°¹¤Ù¥Í¥Ñ”ƒ€‰½É°¹¤ÑÉ…¥¸¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¼¹½ĞÁ¥¬]•‘¹•Í‘…äİ¥Ñ …¸½É‘¥¹…ÉäÙ¥Í¥Ñ½ÈÁ…ÍÌˆ°(€€€€€€€€€€€€‰™Èˆè€‰9”¡½¥Í¥ÍÍ•èÁ…Ì±”µ•ÉÉ•‘¤…Ù•ŒÕ¸A…ÍÌY¥Í¥Ñ½È½É‘¥¹…¥É”ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µåÌµÙ¥Í¥Ñ½Èˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”½É…¹¥Í•È±¥ÍÑÌÑ¡”€ÈÀÈÜ5½¹…¼e…¡ĞM¡½Ü…ĞA½ÉĞ!•ÉÕ±”™½È€ÈËŠLÈÔM•ÁÑ•µ‰•È¸]•‘¹•Í‘…ä€ÈÈ¥Ì‰ä¥¹Ù¥Ñ…Ñ¥½¸ìÑ¡”½É‘¥¹…Éä½¹±¥¹”Y¥Í¥Ñ½ÈA…ÍÌ¥Ì™½ÈQ¡ÕÉÍ‘…ä€ÈÌÑ¡É½Õ M…ÑÕÉ‘…ä€ÈÔ¸M•±•Ğ„ÁÕ‰±¥Œ‘…äÕ¹±•ÍÌå½Ô¡½±Ñ¡”…ÁÁÉ½ÁÉ¥…Ñ”¥¹Ù¥Ñ…Ñ¥½¸¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3Še½É…¹¥Í…Ñ•ÕÈ…¹¹½¹”±”5½¹…¼e…¡ĞM¡½Ü€ÈÀÈÜƒ€A½ÉĞ!•ÉÕ±”‘Ô€ÈÈ…Ô€ÈÔÍ•ÁÑ•µ‰É”¸1”µ•ÉÉ•‘¤€ÈÈÍ”™…¥ĞÍÕÈ¥¹Ù¥Ñ…Ñ¥½¸€ì±”A…ÍÌY¥Í¥Ñ½È½É‘¥¹…¥É”…¡•Ó¤•¸±¥¹”½¹•É¹”±”©•Õ‘¤€ÈÌ…ÔÍ…µ•‘¤€ÈÔ¸¡½¥Í¥ÍÍ•èÕ¸©½ÕÈÁÕ‰±¥ŒÍ¤Ù½ÕÌ»Še…Ù•èÁ…Ì³Še¥¹Ù¥Ñ…Ñ¥½¸½ÉÉ•ÍÁ½¹‘…¹Ñ”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”½É…¹¥Í•ËŠeÌÕÉÉ•¹Ğ•‘¥Ñ¥½¸‘…Ñ•Ì…¹Ñ¥­•Ğ…Ñ•½É¥•Ì¸¼¹½Ğ‰½½¬„]•‘¹•Í‘…äÑÉ¥À‰…Í•½¸…¸½É‘¥¹…ÉäÙ¥Í¥Ñ½ÈÁ…ÍÌİ¥Ñ¡½ÕĞ¡•­¥¹œİ¡•Ñ¡•ÈÑ¡…ĞÁ…ÍÌ…ÁÁ±¥•Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•Ì‘…Ñ•Ì‘”³Šg¥‘¥Ñ¥½¸•Ğ±•Ì…Ó¥½É¥•Ì‘”‰¥±±•ÑÌ…ÕÁË¡Ì‘”³Še½É…¹¥Í…Ñ•ÕÈ¸Ù…¹Ğ‘”ÁË¥Ù½¥È±”µ•ÉÉ•‘¤…Ù•ŒÕ¸A…ÍÌY¥Í¥Ñ½È½É‘¥¹…¥É”°½¹™¥Éµ•èÅÕ””‰¥±±•Ğ‘½¹¹”‰¥•¸…¡Ì”©½ÕÈµ³€¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µåÌµÑ¥­•Ñ¥¹œˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”½™™¥¥…°Ñ¥­•Ñ¥¹œÁ…”ÕÉÉ•¹Ñ±äÍ¡½İÌÍ…±•Ì±½Í•¸ÁÕ‰±¥Í¡•ÁÕ‰±¥Œ‘…ä‘½•Ì¹½Ğµ•…¸Á…ÍÍ•Ì…É”…±É•…‘ä½¸Í…±”½È…Ù…¥±…‰±”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1„‰¥±±•ÑÑ•É¥”½™™¥¥•±±”¥¹‘¥ÅÕ”Á½ÕÈ³Še¥¹ÍÑ…¹ĞÅÕ”±•ÌÙ•¹Ñ•ÌÍ½¹Ğ™•É·¥•Ì¸U¹”©½ÕÉ»¥”½ÕÙ•ÉÑ”…ÔÁÕ‰±¥Œ…ÔÁÉ½É…µµ”¹”Ù•ÕĞÁ…Ì‘¥É”ÅÕ”±•Ì‰¥±±•ÑÌÍ½¹Ğ“¥«€•¸Ù•¹Ñ”½Ô‘¥ÍÁ½¹¥‰±•Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬½™™¥¥…°Ñ¥­•ĞÍ…±•Ì…¹‘…Ñ”…Ù…¥±…‰¥±¥Ñä‰•™½É”µ…­¥¹œ¹½¸µÉ•™Õ¹‘…‰±”Á±…¹Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è³Še½ÕÙ•ÉÑÕÉ”‘”±„‰¥±±•ÑÑ•É¥”½™™¥¥•±±”•Ğ±„‘¥ÍÁ½¹¥‰¥±¥Ó¤‘Ô©½ÕÈ¡½¥Í¤…Ù…¹Ğ‘”ÁÉ•¹‘É”Õ¸•¹…•µ•¹Ğ¹½¸É•µ‰½ÕÉÍ…‰±”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰=¹”ÁÕ‰±¥Œ‘…ä½ÈÍ•Ù•É…°½¹™¥Éµ•…ÁÁ½¥¹Ñµ•¹ÑÌüˆ°(€€€€€€€€€€€€‰™Èˆè€‰U¹”©½ÕÉ»¥”ÁÕ‰±¥ÅÕ”½ÔÁ±ÕÍ¥•ÕÉÌÉ•¹‘•èµÙ½ÕÌ½¹™¥É·¥Ì€üˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µåÌµÙ¥Í¥Ñ½Èˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰]…±­¥¹œ•á¡¥‰¥Ñ¥½¸…É•…Ì¥Ì‘¥™™•É•¹Ğ™É½´‰½…É‘¥¹œå…¡ÑÌ¸Q¡”½É…¹¥Í•ÈÍ…åÌ‰½…É‘¥¹œÉ•ÅÕ¥É•Ì„½¹™¥Éµ•…ÁÁ½¥¹Ñµ•¹Ğ…ĞÑ¡”•á¡¥‰¥Ñ½ËŠeÌ‘¥ÍÉ•Ñ¥½¸¸%˜å½ÕÈµ••Ñ¥¹Ì…É”ÍÁÉ•…½Ù•ÈÍ•Ù•É…°‘…åÌ½ÈÉÕ¸¥¹Ñ¼Ñ¡”•Ù•¹¥¹œ°ÍÑ…å¥¹œ¥¸5½¹…¼µ…ä‰”Í¥µÁ±•ÈÑ¡…¸É•Á•…Ñ¥¹œ„É•ÑÕÉ¸ÑÉ¥ÀÑ¼¹Ñ¥‰•Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰¥ÉÕ±•È‘…¹Ì±”Í…±½¸¹”‘½¹¹”Á…Ì…¡Ìƒ€‰½É‘•Ìå…¡ÑÌ¸3Še½É…¹¥Í…Ñ•ÕÈ¥¹‘¥ÅÕ”ÅÕ”±„Ù¥Í¥Ñ”ƒ€‰½ÉÍ”™…¥ĞÍÕÈÉ•¹‘•èµÙ½ÕÌ°…Ù•Œ³Še…½É‘”³Še•áÁ½Í…¹Ğ¸M¤Ù½ÌÉ•¹‘•èµÙ½ÕÌÏŠg¥Ñ…±•¹ĞÍÕÈÁ±ÕÍ¥•ÕÉÌ©½ÕÉÌ½ÔÍ”ÁÉ½±½¹•¹Ğ•¸Í½¥Ë¥”°±½•Èƒ€5½¹…¼Á•ÕĞƒ©ÑÉ”Á±ÕÌÍ¥µÁ±”ÅÕ”µÕ±Ñ¥Á±¥•È±•Ì…±±•ÉÌµÉ•Ñ½ÕÉÌ…Ù•Œ¹Ñ¥‰•Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰½¹™¥É´…ÁÁ½¥¹Ñµ•¹ÑÌİ¥Ñ Ñ¡”•á¡¥‰¥Ñ½ÉÌ™¥ÉÍĞ¸½È½¹”™±•á¥‰±”‘…åÑ¥µ”½ÕÑ¥¹œ°¹Ñ¥‰•Ì…¸‰”„‰…Í”ì™½ÈÉ•Á•…Ñ•Ñ¥µ”µÍ•¹Í¥Ñ¥Ù”…ÁÁ½¥¹Ñµ•¹ÑÌ°½µÁ…É”„ÍÑ…ä¹•…ÈÑ¡”Ù•¹Õ”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰½¹™¥Éµ•è“Še…‰½ÉÙ½ÌÉ•¹‘•èµÙ½ÕÌ…Ù•Œ±•Ì•áÁ½Í…¹ÑÌ¸A½ÕÈÕ¹”Í•Õ±”Í½ÉÑ¥”•¸©½ÕÉ»¥”…Ù•Œ‘•Ì¡½É…¥É•ÌÍ½ÕÁ±•Ì°¹Ñ¥‰•ÌÁ•ÕĞÍ•ÉÙ¥È‘”‰…Í”€ìÁ½ÕÈÁ±ÕÍ¥•ÕÉÌÉ•¹‘•èµÙ½ÕÌÍ•ÉË¥Ì°½µÁ…É•è…Ù•ŒÕ¸£¥‰•É•µ•¹ĞÁË¡Ì‘ÔÍ…±½¸¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰A±…¸Ñ¡”ÍÑ…Ñ¥½¸•á¥Ğ…¹±Õ…”Í•Á…É…Ñ•±äˆ°(€€€€€€€€€€€€‰™Èˆè€‰I•Ã¥É•È±„Í½ÉÑ¥”‘”…É”•ĞÁË¥Ù½¥È±•Ì‰……•ÌÏ¥Á…Ë¥µ•¹Ğˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µåÌµÉ…¥°ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”½É…¹¥Í•È¹…µ•ÌA½ÉĞ!•ÉÕ±”…Ì„ÍÑ…Ñ¥½¸•á¥Ğ™½ÈÑ¡”Í¡½Ü¸5…Ñ å½ÕÈÉ•ÑÕÉ¸ÑÉ…¥¸Ñ¼Ñ¡”‘…ä…¹Ñ¡”•¹½˜å½ÕÈ™¥¹…°Ù¥Í¥Ğ½Èµ••Ñ¥¹œì‰½½¬…¸…±Ñ•É¹…Ñ¥Ù”Á±…¸‰•™½É”±•…Ù¥¹œ¥˜Ñ¡”±…ÍĞÕÍ…‰±”É•ÑÕÉ¸‘½•Ì¹½Ğİ½É¬¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3Še½É…¹¥Í…Ñ•ÕÈÍ¥¹…±”±„Í½ÉÑ¥”A½ÉĞ!•ÉÕ±”ƒ€±„…É”Á½ÕÈÉ•©½¥¹‘É”±”Í…±½¸¸[¥É¥™¥•è±”ÑÉ…¥¸‘”É•Ñ½ÕÈÁ½ÕÈÙ½ÑÉ”©½ÕÈ‘”Ù¥Í¥Ñ”°•¸Ñ•¹…¹Ğ½µÁÑ”‘”±„™¥¸‘”Ù½ÑÉ”‘•É¹¥•ÈÉ•¹‘•èµÙ½ÕÌ€ìÁË¥Ù½å•èÕ¸…ÕÑÉ”Á±…¸…Ù…¹Ğ‘”Á…ÉÑ¥ÈÍ¤±”‘•É¹¥•ÈÉ•Ñ½ÕÈÕÑ¥±¥Í…‰±”¹”½¹Ù¥•¹ĞÁ…Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰½¹ÍÕ±ĞÑ¡”½É…¹¥Í•ËŠeÌÕÉÉ•¹ĞÍÑ…Ñ¥½¸…ÁÁÉ½… …¹Ù•É¥™äÑ¡”±…ÍĞÉ•ÑÕÉ¸å½Ô…¸…ÑÕ…±±äÕÍ”½¸å½ÕÈ¡½Í•¸‘…Ñ”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰½¹ÍÕ±Ñ•è³Še…¡Ì…ÑÕ•°‘•ÁÕ¥Ì±„…É”‘½¹»¤Á…È³Še½É…¹¥Í…Ñ•ÕÈ•ĞÛ¥É¥™¥•è±”‘•É¹¥•ÈÉ•Ñ½ÕÈÅÕ”Ù½ÕÌÁ½ÕÙ•èË¥•±±•µ•¹ĞÁÉ•¹‘É”ƒ€±„‘…Ñ”¡½¥Í¥”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô°(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰µåÌµÙ¥Í¥Ñ½Èˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”Í¡½ÜD±¥ÍÑÌ¹¼±•™Ğµ±Õ…”Í•ÉÙ¥”¸%˜å½ÔÁ±…¸Ñ¼…ÉÉ¥Ù”½È‘•Á…ÉĞİ¥Ñ „ÍÕ¥Ñ…Í”½¸Ñ¡”Í…µ”‘…ä°…ÉÉ…¹”‰……”ÍÑ½É…”¥¹‘•Á•¹‘•¹Ñ±ä‰•™½É”É•±å¥¹œ½¸Ñ¡¥Ì¥Ñ¥¹•É…Éä¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1„D‘ÔÍ…±½¸»Še¥¹‘¥ÅÕ”Á…Ì‘”½¹Í¥¹”¸M¤Ù½ÕÌ…ÉÉ¥Ù•è½ÔÁ…ÉÑ•è…Ù•ŒÕ¹”Ù…±¥Í”±”·©µ”©½ÕÈ°½É…¹¥Í•èÍ„…É‘”Ï¥Á…Ë¥µ•¹Ğ…Ù…¹Ğ‘”É•Ñ•¹¥È•Ğ¥Ñ¥»¥É…¥É”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”ÕÉÉ•¹Ğ±Õ…”Á½±¥äì‘¼¹½Ğµ…­”„Í…µ”µ‘…ä…ÉÉ¥Ù…°Á±…¸Ñ¡…Ğ‘•Á•¹‘Ì½¸„Í¡½Ü±½…­É½½´¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±•ÌË¡±•Ì½¹•É¹…¹Ğ±•Ì‰……•Ì€ì¹”½¹ÍÑÉÕ¥Í•èÁ…ÌÙ½ÑÉ”¥Ñ¥»¥É…¥É”“Še…ÉÉ¥Û¥”±”©½ÕÈ·©µ”…ÕÑ½ÕÈ“ŠeÕ¹”½¹Í¥¹”…ÔÍ…±½¸¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰É…¥°ˆ°(€€€€€€€€‰…¹Ñ¥‰•ÌµÙÌµµ½¹…¼ˆ(€€€€€t(€€€ô°(€€€€‰µ½¹…¼µ”µÁÉ¥àˆèì(€€€€€€‰½¡½ÉĞˆè€‰Hˆ°(€€€€€€‰±½…±•Ìˆèì(€€€€€€€€‰•¸ˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½Õ¥‘•Ì½µ½¹…¼µ”µÁÉ¥àµ™É½´µ…¹Ñ¥‰•Ì¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰5½¹…¼µAÉ¥à™É½´¹Ñ¥‰•ÌèM…ÑÕÉ‘…ä½ÈMÕ¹‘…äüˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰½µÁ…É”Ñ¡”ÑÉ…‘¥Ñ¥½¹…°½ÉµÕ±„É…”…¹Ñ¡”µAÉ¥àU¹±•…Í¡•ÍÁÉ¥¹Ğ¸A¥¬„‘…ä°Ñ¥­•Ğ…¹É•…±¥ÍÑ¥ŒÉ•ÑÕÉ¸™É½´5½¹…¼¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰¡½½Í”Ñ¡”É…”™½Éµ…Ğ™¥ÉÍĞ°Ñ¡•¸Á±…¸Ñ¡”É•ÍĞ½˜Ñ¡”‘…ä¸½ÉµÕ±„¥Ì„Í•Á…É…Ñ”•Ù•¹Ğ™É½´Ñ¡”5½¹…¼½ÉµÕ±„€ÄÉ…¹AÉ¥àì‘¼¹½ĞÕÍ”Ñ¡”ÄÁÉ½É…µµ”½È…¸ÄÑ¥­•Ğ™½ÈÑ¡¥ÌÙ¥Í¥Ğ¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰¡•¬Ñ¡”ÁÉ½É…µµ”…¹Ñ¥­•Ğ™½ÈÑ¡”‘…Ñ”å½Ô¡½½Í”¸Í¡½ÉĞÉ…”¥Ì¹½Ğ„Í¡½ÉĞ‘…ä½ÕĞè­••ÀÑ¥µ”™½È…ÉÉ¥Ù…°°Ù•¹Õ”•¹ÑÉä…¹Ñ¡”É•ÑÕÉ¸Ñ¼¹Ñ¥‰•Ì¸ˆ(€€€€€€€ô°(€€€€€€€€‰™Èˆèì(€€€€€€€€€€‰É½ÕÑ”ˆè€ˆ½™È½Õ¥‘•Ì½µ½¹…¼µ”µÁÉ¥àµ‘•ÁÕ¥Ìµ…¹Ñ¥‰•Ì¹¡Ñµ°ˆ°(€€€€€€€€€€‰Ñ¥Ñ±”ˆè€‰5½¹…¼µAÉ¥à‘•ÁÕ¥Ì¹Ñ¥‰•Ì€èÍ…µ•‘¤½Ô‘¥µ…¹¡”€üˆ°(€€€€€€€€€€‰‘•ÍÉ¥ÁÑ¥½¸ˆè€‰½µÁ…É•È±„½ÕÉÍ”ÑÉ…‘¥Ñ¥½¹¹•±±”‘”½ÉµÕ±”•Ğ±”ÍÁÉ¥¹ĞµAÉ¥àU¹±•…Í¡•¸¡½¥Í¥ÈÍ½¸©½ÕÈ°Í½¸‰¥±±•Ğ•ĞÍ½¸É•Ñ½ÕÈ‘•ÁÕ¥Ì5½¹…¼¸ˆ°(€€€€€€€€€€‰¥¹ÑÉ¼ˆè€‰¡½¥Í¥ÍÍ•è“Še…‰½É±”™½Éµ…Ğ‘”½ÕÉÍ”°ÁÕ¥Ì½É…¹¥Í•è±”É•ÍÑ”‘”±„©½ÕÉ»¥”¸1„½ÉµÕ±”•ÍĞ‘¥ÍÑ¥¹Ñ”‘ÔÉ…¹AÉ¥à‘”½ÉµÕ±”€Ä‘”5½¹…¼€è¹”Ù½ÕÌ™¥•è¹¤ƒ€Í½¸ÁÉ½É…µµ”¹¤ƒ€Í•Ì‰¥±±•ÑÌÁ½ÕÈ•ÑÑ”Í½ÉÑ¥”¸ˆ°(€€€€€€€€€€‰Á±…¹¹¥¹œˆè€‰[¥É¥™¥•è±”ÁÉ½É…µµ”•Ğ±”‰¥±±•ĞÁ½ÕÈ±”©½ÕÈ¡½¥Í¤¸U¹”½ÕÉÍ”½ÕÉÑ”¹”Ù•ÕĞÁ…Ì‘¥É”Õ¹”Í½ÉÑ¥”½ÕÉÑ”€èÁË¥Ù½å•è‘ÔÑ•µÁÌÁ½ÕÈ³Še…ÉÉ¥Û¥”°³Še…¡Ì…ÔÍ¥Ñ”•Ğ±”É•Ñ½ÕÈƒ€¹Ñ¥‰•Ì¸ˆ(€€€€€€€ô(€€€€€ô°(€€€€€€‰Í•Ñ¥½¹Ìˆèl(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰¡½½Í”M…ÑÕÉ‘…ä™½ÈÑ¡”ÑÉ…‘¥Ñ¥½¹…°É…”°MÕ¹‘…ä™½ÈÑ¡”ÍÁÉ¥¹Ğˆ°(€€€€€€€€€€€€‰™Èˆè€‰M…µ•‘¤Á½ÕÈ±„½ÕÉÍ”ÑÉ…‘¥Ñ¥½¹¹•±±”°‘¥µ…¹¡”Á½ÕÈ±”ÍÁÉ¥¹Ğˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰•ÁÉ¥àµÁÉ½É…µµ”ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”€ÈÀÈÜÁÉ½É…µµ”±¥ÍÑÌÑ¡”ÑÉ…‘¥Ñ¥½¹…°µAÉ¥à½¸M…ÑÕÉ‘…ä€Ä5…ä…¹Ñ¡”€ÈÔµµ¥¹ÕÑ”µAÉ¥àU¹±•…Í¡•ÍÁÉ¥¹Ğ½¸MÕ¹‘…ä€È5…ä¸	½Ñ ‘…åÌ¡…Ù”ÅÕ…±¥™å¥¹œ½¸Ñ¡”ÁÕ‰±¥Í¡•ÁÉ½É…µµ”¸¡½½Í”M…ÑÕÉ‘…ä¥˜å½Ôİ…¹ĞÑ¡”ÑÉ…‘¥Ñ¥½¹…°™½Éµ…Ğ°½ÈMÕ¹‘…ä™½ÈÑ¡”ÍÁÉ¥¹Ğì½¹™¥É´Ñ¡”±…Ñ•ÍĞÁÉ½É…µµ”‰•™½É”µ…­¥¹œ™¥á•Á±…¹Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰1”ÁÉ½É…µµ”€ÈÀÈÜÁË¥Ù½¥Ğ³ŠeµAÉ¥àÑÉ…‘¥Ñ¥½¹¹•°±”Í…µ•‘¤€Å•Èµ…¤•Ğ±”ÍÁÉ¥¹ĞµAÉ¥àU¹±•…Í¡•‘”€ÈÔµ¥¹ÕÑ•Ì±”‘¥µ…¹¡”€Èµ…¤¸1•Ì‘•Õà©½ÕÉÌ½µÁ½ÉÑ•¹Ğ‘•ÌÅÕ…±¥™¥…Ñ¥½¹Ì…ÔÁÉ½É…µµ”ÁÕ‰±§¤¸¡½¥Í¥ÍÍ•è±”Í…µ•‘¤Á½ÕÈ±”™½Éµ…ĞÑÉ…‘¥Ñ¥½¹¹•°½Ô±”‘¥µ…¹¡”Á½ÕÈ±”ÍÁÉ¥¹Ğ€ìÉ•Û¥É¥™¥•è±”ÁÉ½É…µµ”…Ù…¹Ğ‘”™¥á•ÈÙ½Ì¡½É…¥É•Ì¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰½µÁ…É”Ñ¡”Ñİ¼É…”™½Éµ…ÑÌ½¸Ñ¡”½É…¹¥Í•ËŠeÌÕÉÉ•¹ĞÁÉ½É…µµ”¸¡•¬İ¡¥ Í•ÍÍ¥½¹Ì…É”½¸Ñ¡”‘…äå½Ôİ…¹Ğ°É…Ñ¡•ÈÑ¡…¸…ÍÍÕµ¥¹œ•¥Ñ¡•È‘…ä™½±±½İÌ±…ÍĞå•…ËŠeÌÁÉ½É…µµ”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰½µÁ…É•è±•Ì‘•Õà™½Éµ…ÑÌÍÕÈ±”ÁÉ½É…µµ”ƒ€©½ÕÈ‘”³Še½É…¹¥Í…Ñ•ÕÈ¸[¥É¥™¥•è±•ÌÏ¥…¹•Ì‘Ô©½ÕÈÍ½Õ¡…¥Ó¤Á±ÕÓÑĞÅÕ”‘”É•ÁÉ•¹‘É”±”ÁÉ½É…µµ”‘”³Še…¹»¥”ÁË¥¥‘•¹Ñ”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰5…Ñ „½¹”µ‘…ä½Èİ••­•¹Ñ¥­•ĞÑ¼Ñ¡”™½Éµ…Ğå½Ôİ…¹Ğˆ°(€€€€€€€€€€€€‰™Èˆè€‰¡½¥Í¥ÈÕ¸‰¥±±•Ğ©½ÕÉ»¥”½Ôİ••¬µ•¹Í•±½¸±”™½Éµ…Ğˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰•ÁÉ¥àµÑ¥­•Ğµ±…Õ¹ ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”ÕÑ½µ½‰¥±”±Õˆ‘”5½¹…¼¡…Ì½Á•¹•ÁÕ‰±¥ŒÉ…¹‘ÍÑ…¹Í…±•Ì…¹±¥ÍÑÌ½¹”µ‘…äÑ¥­•ÑÌ…¹„Ñİ¼µ‘…äÁ…ÍÌ¸Í¥¹±”‘…ä¥Ì•¹½Õ ¥˜½¹±ä½¹”™½Éµ…Ğ¥¹Ñ•É•ÍÑÌå½Ôì¡½½Í”Ñ¡”İ••­•¹½¹±ä¥˜å½Ôİ…¹Ğ‰½Ñ …¹¡…Ù”¡•­•‰½Ñ É•ÑÕÉ¸©½ÕÉ¹•åÌ¸¡•¬±¥Ù”…Ù…¥±…‰¥±¥Ñä‰•™½É”µ…­¥¹œ¹½¸µÉ•™Õ¹‘…‰±”Á±…¹Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3ŠeÕÑ½µ½‰¥±”±Õˆ‘”5½¹…¼„½ÕÙ•ÉĞ±„Ù•¹Ñ”ÁÕ‰±¥ÅÕ”•¸ÑÉ¥‰Õ¹”•ĞÁÉ½Á½Í”‘•Ì‰¥±±•ÑÌ©½ÕÉ»¥”•ĞÕ¸™½É™…¥Ğ‘•Õà©½ÕÉÌ¸U¸©½ÕÈÍÕ™™¥ĞÍ¤Õ¸Í•Õ°™½Éµ…ĞÙ½ÕÌ¥¹Ó¥É•ÍÍ”€ì¡½¥Í¥ÍÍ•è±”İ••¬µ•¹Í¤Ù½ÕÌÍ½Õ¡…¥Ñ•èÙ½¥È±•Ì‘•Õà•Ğ…Ù•èÛ¥É¥™§¤±•Ì‘•ÕàÑÉ…©•ÑÌ‘”É•Ñ½ÕÈ¸[¥É¥™¥•è±•ÌÁ±…•Ì‘¥ÍÁ½¹¥‰±•Ì…Ù…¹ĞÑ½ÕĞ•¹…•µ•¹Ğ¹½¸É•µ‰½ÕÉÍ…‰±”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬½™™¥¥…°Ñ¥­•Ğ…Ù…¥±…‰¥±¥Ñä™½ÈÑ¡”‘…Ñ”…¹É…¹‘ÍÑ…¹å½Ôİ…¹Ğ¸½¹™¥É´‰½Ñ É•ÑÕÉ¸©½ÕÉ¹•åÌ¥˜å½ÔÁ±…¸Ñ¼½µµÕÑ”™É½´¹Ñ¥‰•ÌÑİ¥”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±„‰¥±±•ÑÑ•É¥”½™™¥¥•±±”Á½ÕÈ±”©½ÕÈ•Ğ±„ÑÉ¥‰Õ¹”Í½Õ¡…¥Ó¥Ì¸½¹™¥Éµ•è±•Ì‘•ÕàÑÉ…©•ÑÌ‘”É•Ñ½ÕÈÍ¤Ù½ÕÌ½µÁÑ•è™…¥É”‘•Õà…±±•ÉÌµÉ•Ñ½ÕÉÌ‘•ÁÕ¥Ì¹Ñ¥‰•Ì¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô°(€€€€€€€ì(€€€€€€€€€€‰Ñ¥Ñ±”ˆèì(€€€€€€€€€€€€‰•¸ˆè€‰UÍ”Ñ¡”…¸Y¥±±…”…Ì…¸½ÁÑ¥½¹…°ÍÑ½À°¹½ĞÑ¡”É…¹‘ÍÑ…¹•¹ÑÉ…¹”ˆ°(€€€€€€€€€€€€‰™Èˆè€‰1”…¸Y¥±±…”•ÍĞÕ¹”ƒ¥Ñ…Á”Á½ÍÍ¥‰±”°Á…Ì³Še•¹ÑË¥”‘”Ù½ÑÉ”ÑÉ¥‰Õ¹”ˆ(€€€€€€€€€ô°(€€€€€€€€€€‰±…¥µÌˆèl(€€€€€€€€€€€ì(€€€€€€€€€€€€€€‰Í½ÕÉ”ˆè€‰•ÁÉ¥àµ™…¸µÙ•¹Õ”ˆ°(€€€€€€€€€€€€€€‰Ñ•áĞˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰Q¡”½É…¹¥Í•ÈÁ±…•ÌÑ¡”½ÉµÕ±„…¸Y¥±±…”½¸EÕ…¤¹Ñ½¥¹”%•È¸%˜¥Ğ¥Ì½¸å½ÕÈÁ±…¸°ÕÍ”Ñ¡”•Ù•¹ÓŠeÌÕÉÉ•¹Ğµ…À…¹å½ÕÈ½İ¸Ñ¥­•ĞÑ¼¥‘•¹Ñ¥™äÑ¡”É…¹‘ÍÑ…¹•¹ÑÉ…¹”Í•Á…É…Ñ•±ä¸¼¹½Ğ…ÍÍÕµ”…¸Y¥±±…”…•ÍÌ¥¹±Õ‘•Ì„É…¹‘ÍÑ…¹Í•…Ğ½ÈÑ¡…ĞÑ¡”Ä•Ù•¹Ğµ…À…ÁÁ±¥•Ì¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰3Še½É…¹¥Í…Ñ•ÕÈÍ¥ÑÕ”±”…¸Y¥±±…”‘”½ÉµÕ±”ÍÕÈ±”ÅÕ…¤¹Ñ½¥¹”µ%•È¸M¤Ù½ÕÌÙ½Õ±•èäÁ…ÍÍ•È°É•Ã¥É•èÏ¥Á…Ë¥µ•¹Ğ³Še•¹ÑË¥”‘”Ù½ÑÉ”ÑÉ¥‰Õ¹”ÍÕÈ±”Á±…¸‘”³Šg¥Û¥¹•µ•¹Ğ•ĞÙ½ÑÉ”‰¥±±•Ğ¸9”ÁË¥ÍÕµ•èÁ…ÌÅÕ”³Še…¡Ìƒ€±”…¸Y¥±±…”¥¹±ÕĞÕ¹”Á±…”•¸ÑÉ¥‰Õ¹”¹¤ÅÕ”±”Á±…¸‘”±„ÄÏŠe…ÁÁ±¥ÅÕ”¸ˆ(€€€€€€€€€€€€€ô°(€€€€€€€€€€€€€€‰™…±±‰…¬ˆèì(€€€€€€€€€€€€€€€€‰•¸ˆè€‰¡•¬Ñ¡”ÕÉÉ•¹Ğ½ÉµÕ±„Ù¥Í¥Ñ½Èµ…À™½ÈÍ¥‘”Ù•¹Õ•Ì…¹å½ÕÈÑ¥­•Ñ••¹ÑÉ…¹”°Ñ¡•¸Ù•É¥™äÑ¡”É•ÑÕÉ¸ÑÉ…¥¸™½ÈÑ¡…Ğ•á…Ğ‘…Ñ”¸ˆ°(€€€€€€€€€€€€€€€€‰™Èˆè€‰[¥É¥™¥•è±”Á±…¸½ÉµÕ±”ƒ€©½ÕÈÁ½ÕÈ±•Ì•ÍÁ…•Ì…¹¹•á•Ì•ĞÙ½ÑÉ”•¹ÑË¥”•¸ÑÉ¥‰Õ¹”°ÁÕ¥ÌÛ¥É¥™¥•è±”ÑÉ…¥¸‘”É•Ñ½ÕÈÁ½ÕÈ•ÑÑ”‘…Ñ”ÁË¥¥Í”¸ˆ(€€€€€€€€€€€€€ô(€€€€€€€€€€€ô(€€€€€€€€€t(€€€€€€€ô(€€€€€t°(€€€€€€‰É•±…Ñ•ˆèl(€€€€€€€€‰¥Ñ¥¹•É…Éäˆ°(€€€€€€€€‰É…¥°ˆ°(€€€€€€€€‰…¹Ñ¥‰•ÌµÙÌµµ½¹…¼ˆ(€€€€€t(€€€ô(€ô)ô
