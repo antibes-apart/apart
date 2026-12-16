@@ -7,7 +7,7 @@ permissions:
 jobs:
   preview:
     if: github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'feature/apart-traveler-profiles'
+        github.head_ref == 'feature/apart-november-season'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
