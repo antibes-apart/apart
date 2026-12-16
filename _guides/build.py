@@ -91,7 +91,7 @@ def validate_manifest(manifest):
         check(KEY.fullmatch(intent) and intent not in intents, f"Duplicate or invalid intent {intent}")
         ids.add(key)
         intents.add(intent)
-        check(family["template"] in ("comparison", "route-guide", "festive") and family["parent"] in LEGACY_INTENTS,
+        check(family["template"] in ("comparison", "route-guide", "festive", "travel") and family["parent"] in LEGACY_INTENTS,
               f"{key}: unsupported template or parent")
         check(set(family["locales"]) == set(LOCALES), f"{key}: incomplete locale set")
         approval = family["approval"]
@@ -285,13 +285,17 @@ def render(family, locale, groups, related, preview, detail=""):
     ])
     if family["template"] == "route-guide":
         jump_nav, content = "", render_routes(groups, locale, family["layout"])
-    elif family["template"] == "festive":
+    elif family["template"] in ("festive", "travel"):
         jump_nav, content = "", groups[locale]
     else:
         jump_nav, content = comparison_content(family, groups, locale)
     extra = "\n".join(f'<li><a href="{entry["route"]}">{fmt(entry["title"])}</a></li>' for entry in related)
     label = f'<p>{t["preview"]}</p>' if preview else ""
-    return f'''<!doctype html>
+    prefix = ""
+    if family.get("travel_pages_source"):
+        prefix = ("---\nlayout: null\n---\n"
+                  "{% assign travel_day = site.time | date: '%Y%m%d' | plus: 0 %}")
+    return prefix + f'''<!doctype html>
 <html lang="{locale}">
 <head>
 <meta charset="utf-8">
@@ -438,6 +442,15 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
     with TemporaryDirectory(prefix=".apart-guides-", dir=output.parent) as temporary:
         staging = Path(temporary) / "site"
         staging.mkdir()
+        if (preview and manifest.get("travel_preview")) or (release_requested and not festive_candidate
+                                                         and manifest.get("travel_release")):
+            from travel_guides import select
+            travel, status = select(manifest["travel_guides"], manifest["travel_release"],
+                                    parse_date(data["as_of"]), pages_source=release_requested and not render_pages)
+            validate_manifest({**manifest, "families": [*(family for family, _ in selected),
+                                                        *(family for family, _ in travel)]})
+            selected.extend(travel)
+            report.update(status)
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
         write_site(staging, selected, preview, details, festive_pages_source=pages_source, cannes_pages_source=cannes_source,
                    annual_pages_source=annual_source)
@@ -486,7 +499,8 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
             page = family["locales"][locale]
             route = page["route"]
             related = [other["locales"][locale] for other, _ in selected
-                       if family["template"] != "festive" and other["template"] != "festive"
+                       if family["template"] in ("comparison", "route-guide")
+                       and other["template"] in ("comparison", "route-guide")
                        and other["id"] != family["id"] and other["parent"] == family["parent"]
                        and (preview or family["template"] == "route-guide" or other["template"] == "comparison")]
             target = output / route.lstrip("/")
@@ -534,6 +548,8 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
 
 def site_manifest():
     manifest = read_json(ROOT / "families.json")
+    manifest["travel_guides"] = read_json(ROOT / "travel-guides.json")
+    manifest["travel_release"] = read_json(ROOT / "travel-release.json")
     routes = read_json(ROOT / "car-free.json")
     check(routes["version"] == 1, "Unknown car-free route schema")
     manifest["families"].extend(routes["families"])
@@ -550,6 +566,7 @@ def site_manifest():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--travel-candidate", action="store_true", help="Include M/N/O routes in noindex preview")
     parser.add_argument("--as-of", required=True, type=parse_date)
     parser.add_argument("--output", required=True, type=Path)
     mode = parser.add_mutually_exclusive_group()
@@ -561,11 +578,16 @@ def main():
     parser.add_argument("--cannes-candidate", action="store_true", help="Include Cannes guides in noindex preview only")
     parser.add_argument("--annual-candidate", action="store_true", help="Include annual event preview")
     args = parser.parse_args()
+    if args.travel_candidate and not args.preview:
+        parser.error("--travel-candidate requires --preview")
     try:
         if args.beach_workbook:
             check(args.beach_workbook.stat().st_size <= LIMIT, "Workbook exceeds the compressed size limit")
             verify_workbook(args.beach_workbook.read_bytes(), read_json(DATA / "beaches-public.json"))
-        print(dump(build(args.output, site_manifest(),
+        manifest = site_manifest()
+        if args.travel_candidate:
+            manifest["travel_preview"] = True
+        print(dump(build(args.output, manifest,
                          eligible_data(args.as_of), preview=args.preview,
                          release_requested=args.release, festive_candidate=args.festive_candidate,
                          render_pages=args.render_pages, cannes_candidate=args.cannes_candidate, annual_candidate=args.annual_candidate)), end="")

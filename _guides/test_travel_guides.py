@@ -1,0 +1,114 @@
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from xml.etree import ElementTree
+
+from build import ORIGIN, build, eligible_data, parse_date, site_manifest
+from test_guides import tree
+
+FRESH = "2026-12-16"
+STALE = "2027-01-13"
+
+
+def sitemap(root):
+    return [entry.text for entry in ElementTree.parse(root / "sitemap.xml").findall(".//{*}loc")]
+
+
+class TravelGuideTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.manifest = site_manifest()
+        self.routes = self.manifest["travel_release"]["routes"]
+        self.paths = {route[1:] for pair in self.routes.values() for route in pair.values()}
+
+    def generate(self, name, day=FRESH, *, preview=False, manifest=None):
+        output = self.root / name
+        report = build(output, self.manifest if manifest is None else manifest, eligible_data(parse_date(day)),
+                       preview=preview, release_requested=not preview, render_pages=True)
+        return output, report
+
+    def test_exact_candidate_and_reciprocal_links_preserve_other_public_files(self):
+        baseline = deepcopy(self.manifest)
+        baseline.pop("travel_release")
+        base, _ = self.generate("base", manifest=baseline)
+        fresh, _ = self.generate("fresh")
+        stale, _ = self.generate("stale", STALE)
+        old, new = tree(base), tree(fresh)
+        self.assertEqual(len(self.paths), 18)
+        self.assertEqual(set(new) - set(old), self.paths)
+        self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
+        self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
+        self.assertCountEqual(sitemap(fresh), sitemap(stale))
+        for pair in self.routes.values():
+            for lang, route in pair.items():
+                html = (stale / route[1:]).read_text()
+                self.assertIn(f'<html lang="{lang}">', html)
+                self.assertNotIn("noindex", html)
+                self.assertIn(f'rel="canonical" href="{ORIGIN}{route}"', html)
+                self.assertIn(f'href="{route}"', (fresh / "about.html").read_text())
+                for code, alternate in pair.items():
+                    self.assertIn(f'hreflang="{code}" href="{ORIGIN}{alternate}"', html)
+
+    def test_preview_has_noindex_and_no_sitemap_additions(self):
+        self.manifest["travel_preview"] = True
+        preview, _ = self.generate("preview", preview=True)
+        replay, _ = self.generate("replay", preview=True)
+        self.assertEqual(tree(preview), tree(replay))
+        for path in self.paths:
+            html = (preview / path).read_text()
+            self.assertIn("noindex,follow", html)
+            self.assertNotIn('rel="canonical"', html)
+            self.assertNotIn(f"{ORIGIN}/{path}", sitemap(preview))
+
+    def test_expiry_is_independent_and_historical_climate_remains(self):
+        fresh, _ = self.generate("fresh")
+        coast_stale, _ = self.generate("coast-stale", "2026-12-23")
+        all_stale, _ = self.generate("all-stale", STALE)
+        april = "guides/antibes-in-april.html"
+        coast = "guides/cap-antibes-coastal-path.html"
+        biot = "guides/day-trip-biot-from-antibes.html"
+        for directory in (fresh, coast_stale, all_stale):
+            self.assertIn("1991–2020", (directory / april).read_text())
+            self.assertIn("14.1 °C", (directory / april).read_text())
+        self.assertIn("31 May 2027", (fresh / coast).read_text())
+        self.assertNotIn("31 May 2027", (coast_stale / coast).read_text())
+        self.assertIn("Line 10", (coast_stale / biot).read_text())
+        self.assertNotIn("Line 10", (all_stale / biot).read_text())
+        self.assertIn("demonstrations", (all_stale / biot).read_text())
+        self.assertNotIn("1991–2020", (all_stale / biot).read_text())
+
+    def test_separate_coastal_works_and_fort_approach_expire_independently(self):
+        fresh, _ = self.generate("orders")
+        after_works, _ = self.generate("after-works", "2026-12-19")
+        after_review, _ = self.generate("after-review", "2026-12-23")
+        coast = "guides/cap-antibes-coastal-path.html"
+        fort = "guides/fort-carre-antibes.html"
+        self.assertIn("through 18 December 2026", (fresh / coast).read_text())
+        self.assertNotIn("through 18 December 2026", (after_works / coast).read_text())
+        self.assertIn("31 May 2027", (after_works / coast).read_text())
+        self.assertNotIn("31 May 2027", (after_review / coast).read_text())
+        self.assertIn("works order for circulation", (after_works / fort).read_text())
+        self.assertNotIn("works order for circulation", (after_review / fort).read_text())
+        self.assertIn("regular Monday closure", (after_review / fort).read_text())
+
+    def test_source_change_affects_only_two_language_owners(self):
+        before, _ = self.generate("before")
+        self.manifest["travel_guides"]["sources"]["biot-bus"]["expires_on"] = FRESH
+        after, _ = self.generate("after", "2026-12-17")
+        unaffected, _ = self.generate("same-day", "2026-12-17", manifest=site_manifest())
+        self.assertEqual(tree(before), tree(unaffected))
+        actual = {name for name, content in tree(after).items() if content != tree(unaffected)[name]}
+        self.assertEqual(actual, {route[1:] for route in self.routes["biot"].values()})
+        self.assertIn("Verrerie du Val de Pome", (after / "guides/day-trip-biot-from-antibes.html").read_text())
+
+    def test_invalid_routes_and_sources_fail_closed(self):
+        self.routes["biot"]["en"] = self.routes["grasse"]["en"]
+        with self.assertRaisesRegex(ValueError, "pin the exact canonical"):
+            self.generate("bad")
+        self.manifest = site_manifest()
+        self.manifest["travel_guides"]["sources"]["biot-bus"]["url"] = "https://unreviewed.example.org/bus"
+        with self.assertRaisesRegex(ValueError, "Unofficial travel source"):
+            self.generate("unofficial")

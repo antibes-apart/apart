@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "routes": {
+    "antibes-month-1": {
+      "en": "/guides/antibes-in-january.html",
+      "fr": "/fr/guides/antibes-en-janvier.html"
+    },
+    "antibes-month-4": {
+      "en": "/guides/antibes-in-april.html",
+      "fr": "/fr/guides/antibes-en-avril.html"
+    },
+    "antibes-month-9": {
+      "en": "/guides/antibes-in-september.html",
+      "fr": "/fr/guides/antibes-en-septembre.html"
+    },
+    "grasse": {
+      "en": "/guides/day-trip-grasse-from-antibes.html",
+      "fr": "/fr/guides/excursion-grasse-depuis-antibes.html"
+    },
+    "biot": {
+      "en": "/guides/day-trip-biot-from-antibes.html",
+      "fr": "/fr/guides/excursion-biot-depuis-antibes.html"
+    },
+    "saint-paul-de-vence": {
+      "en": "/guides/day-trip-saint-paul-de-vence-from-antibes.html",
+      "fr": "/fr/guides/excursion-saint-paul-de-vence-depuis-antibes.html"
+    },
+    "picasso-museum-antibes": {
+      "en": "/guides/picasso-museum-antibes.html",
+      "fr": "/fr/guides/picasso-museum-antibes.html"
+    },
+    "fort-carre-antibes": {
+      "en": "/guides/fort-carre-antibes.html",
+      "fr": "/fr/guides/fort-carre-antibes.html"
+    },
+    "cap-antibes-coastal-path": {
+      "en": "/guides/cap-antibes-coastal-path.html",
+      "fr": "/fr/guides/cap-antibes-coastal-path.html"
+    }
+  }
+}

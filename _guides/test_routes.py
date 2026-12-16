@@ -71,6 +71,8 @@ class CarFreeTests(unittest.TestCase):
             self.assertEqual(body, (SITE / name).read_bytes(), name)
         sitemap = XML.parse(released / "sitemap.xml")
         existing = {node.text for node in XML.fromstring(baseline_content("sitemap.xml")).findall(".//{*}loc")}
+        existing.update(ORIGIN + path for pair in self.manifest["travel_release"]["routes"].values()
+                        for path in pair.values())
         beaches = {ORIGIN + "/guides/antibes-public-beach-facilities.html",
                    ORIGIN + "/fr/guides/plages-publiques-antibes-equipements.html"}
         new_routes = set()

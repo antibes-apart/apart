@@ -68,7 +68,7 @@ class CannesPreviewTests(unittest.TestCase):
                 output = root / name
                 report = build.build(output, approved, build.eligible_data(dt(date)),
                                      release_requested=True, render_pages=not pages_source)
-                self.assertEqual(len(sitemap(output)), 35)
+                self.assertEqual(len(sitemap(output)), len(sitemap(root / "base")) + len(routes))
                 self.assertEqual(sitemap(output) - sitemap(root / "base"),
                                  {build.ORIGIN + p for p in routes})
                 for event in data["events"]:

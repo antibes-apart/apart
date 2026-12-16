@@ -33,6 +33,7 @@ class FestiveTests(unittest.TestCase):
         candidate, preview_release = self.generate("candidate")
         baseline = self.root / "ordinary"
         unapproved = deepcopy(self.manifest)
+        unapproved.pop("travel_release", None)
         unapproved.pop("festive_release")
         unapproved.pop("cannes_release", None)
         unapproved.pop("annual_release", None)
