@@ -18,6 +18,24 @@
       "publisher": "Automobile Club de Monaco",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "vallauris-ceramics": {
+      "url": "https://www.vallauris-golfe-juan.fr/20753-le-musee-magnelli-musee-de-la-ceramique.htm",
+      "publisher": "Mairie de Vallauris Golfe-Juan",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "vallauris-priory": {
+      "url": "https://musees-nationaux-alpesmaritimes.fr/picasso/informations-pratiques",
+      "publisher": "Musée national Pablo Picasso, La Guerre et la Paix",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
+    },
+    "vallauris-bus": {
+      "url": "https://www.envibus.fr/le-reseau/ligne/ligne-08",
+      "publisher": "Envibus",
+      "reviewed_on": "2026-12-16",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -102,6 +120,93 @@
         "itinerary",
         "rail",
         "antibes-vs-monaco"
+      ]
+    },
+    "vallauris": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-vallauris-ceramics-from-antibes.html",
+          "title": "Vallauris ceramics day trip from Antibes: museum or Picasso chapel?",
+          "description": "Plan a ceramics outing from Antibes. Choose Magnelli or the Picasso chapel at Vallauris and avoid confusing the historic centre with the rail stop at Golfe-Juan.",
+          "intro": "Take this trip for Vallauris pottery and art, not as a second visit to the Picasso museum in Antibes. Choose which part of the old priory matters most if you have time for only one stop.",
+          "planning": "Plan the visit and the return before you leave. If a studio or activity is important to you, check its own access separately rather than assuming it comes with museum admission."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-vallauris-ceramique-depuis-antibes.html",
+          "title": "Vallauris depuis Antibes : musée de la céramique ou chapelle Picasso ?",
+          "description": "Préparer une sortie céramique depuis Antibes : choisir le musée Magnelli ou la chapelle Picasso et distinguer le centre ancien de la gare de Golfe-Juan.",
+          "intro": "Cette sortie est consacrée aux poteries et à l’art de Vallauris, pas à une deuxième visite du musée Picasso d’Antibes. Si vous manquez de temps, choisissez la partie de l’ancien prieuré qui vous intéresse le plus.",
+          "planning": "Vérifiez la visite et le retour avant de partir. Si un atelier ou une activité compte pour vous, renseignez-vous séparément sur son accès au lieu de le supposer compris dans le billet du musée."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose the ceramics collections or the chapel mural first",
+            "fr": "Commencer par les collections de céramique ou par la peinture murale"
+          },
+          "claims": [
+            {
+              "source": "vallauris-ceramics",
+              "text": {
+                "en": "Choose the Magnelli museum first if you want to understand the local ceramics tradition: the town describes a collection spanning functional pottery and artistic ceramics, including the Massier family. The town lists the museum closed on Tuesdays.",
+                "fr": "Commencez par le musée Magnelli si vous voulez comprendre la tradition céramique locale : la Ville présente des collections qui vont de la poterie utilitaire à la céramique artistique, dont la famille Massier. Elle indique une fermeture le mardi."
+              },
+              "fallback": {
+                "en": "Consult the municipal museum page for its ceramics collections, days and holiday exceptions before planning around it.",
+                "fr": "Consultez la fiche municipale pour vérifier les collections, les jours d’ouverture et les exceptions avant d’organiser votre sortie autour du musée."
+              }
+            },
+            {
+              "source": "vallauris-priory",
+              "text": {
+                "en": "Choose the chapel for Picasso’s monumental War and Peace composition. The national museum lists one admission ticket covering the chapel and the adjacent Magnelli museum. That does not include independent pottery workshops, and this is not the Picasso museum in Antibes.",
+                "fr": "Choisissez la chapelle pour la composition monumentale La Guerre et la Paix de Picasso. Le musée national indique un billet donnant accès à la chapelle et au musée Magnelli voisin. Le billet ne donne pas accès aux ateliers de poterie indépendants, et ce n’est pas le musée Picasso d’Antibes."
+              },
+              "fallback": {
+                "en": "Check the current joint-entry arrangement and the opening information for both parts of the old priory.",
+                "fr": "Vérifiez les conditions d’entrée communes et les ouvertures des deux parties de l’ancien prieuré."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "From the coast, check which way you reach the old town",
+            "fr": "Depuis le littoral, choisir son accès au centre ancien"
+          },
+          "claims": [
+            {
+              "source": "vallauris-bus",
+              "text": {
+                "en": "If you are starting in central Antibes, compare Envibus line 08 towards Vallauris with the rail-and-bus alternative below. Look up the boarding stop, direction and your return for the exact date; there is no assumption of a guaranteed service at your chosen hour.",
+                "fr": "Si vous partez du centre d’Antibes, comparez la ligne Envibus 08 vers Vallauris avec le trajet train et bus ci-dessous. Vérifiez l’arrêt de départ, le sens et votre retour pour la date exacte : aucun service n’est garanti à l’heure qui vous arrange."
+              },
+              "fallback": {
+                "en": "Look up a current direct bus option from Antibes and compare it with a rail transfer before choosing where to start.",
+                "fr": "Recherchez une liaison directe actuelle en bus depuis Antibes et comparez-la à une correspondance depuis le train avant de choisir votre point de départ."
+              }
+            },
+            {
+              "source": "vallauris-priory",
+              "text": {
+                "en": "If you reach Golfe-Juan by train, the museum points visitors to Square Nabonnand for Envibus line 8, then Place de la Libération for the priory. The station is not the museum stop. Check the connection in both directions rather than planning a visit around a tight transfer.",
+                "fr": "Si vous arrivez en train à Golfe-Juan, le musée indique de rejoindre le square Nabonnand pour prendre la ligne 8 d’Envibus, puis de descendre place de la Libération pour le prieuré. La gare n’est pas l’arrêt du musée. Vérifiez la correspondance dans les deux sens et évitez un trajet trop serré."
+              },
+              "fallback": {
+                "en": "Check the museum’s route from the coast and the operator’s current stops. Do not treat the rail station as the museum entrance.",
+                "fr": "Vérifiez l’accès depuis le littoral indiqué par le musée et les arrêts actuels de l’exploitant. Ne confondez pas la gare avec l’entrée du musée."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "itinerary",
+        "rail",
+        "picasso-museum-antibes",
+        "biot"
       ]
     }
   }
