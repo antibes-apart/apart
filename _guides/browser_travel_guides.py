@@ -5,6 +5,8 @@ import shutil
 
 from playwright.sync_api import expect, sync_playwright
 
+from browser_guide_discovery import guide_link
+
 from browser_checks import serve
 from build import ORIGIN, site_manifest
 from travel_guides import RELATED
@@ -14,7 +16,7 @@ def visit(context, origin, key, guide, locale, state):
     page = context.new_page()
     path = guide["locales"][locale]["route"]
     assert page.goto(origin + "/about.html", wait_until="domcontentloaded").status == 200
-    link = page.get_by_role("navigation", name="Guides").locator(f'a[href="{path}"]')
+    link = guide_link(page, path)
     with page.expect_navigation(wait_until="domcontentloaded") as navigation:
         link.press("Enter")
     assert navigation.value.status == 200

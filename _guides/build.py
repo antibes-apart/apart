@@ -537,7 +537,7 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
                 html = ("---\nlayout: null\n---\n"
                         "{% assign annual_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
             target.write_text(html, encoding="utf-8")
-            link = (locale, route, page["title"])
+            link = (locale, route, page["title"], family["id"])
             parent_links[family["parent"]].append(link)
             if family["template"] == "route-guide" and family["parent"] != "/":
                 parent_links["/"].append(link)
@@ -555,9 +555,13 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
     for parent, entries in parent_links.items():
         target = output / (parent.lstrip("/") or "index.html")
         source = target.read_bytes()
-        links = "\n".join(f'<li lang="{locale}"><a href="{route}">{escape(title)}</a></li>'
-                          for locale, route, title in entries)
-        section = f'<nav class="container" aria-label="Guides"><ul>\n{links}\n</ul></nav>'
+        if parent == "/about.html":
+            import guide_discovery
+            section = guide_discovery.render(entries)
+        else:
+            links = "\n".join(f'<li lang="{locale}"><a href="{route}">{escape(title)}</a></li>'
+                              for locale, route, title, _ in entries)
+            section = f'<nav class="container" aria-label="Guides"><ul>\n{links}\n</ul></nav>'
         target.write_bytes(add_guide_block(source, b"<footer>", section))
     if public_routes:
         target = output / "sitemap.xml"

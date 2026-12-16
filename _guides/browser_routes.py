@@ -6,6 +6,8 @@ import shutil
 
 from playwright.sync_api import expect, sync_playwright
 
+from browser_guide_discovery import guide_link
+
 from browser_checks import serve
 from build import ORIGIN, site_manifest
 
@@ -21,7 +23,7 @@ def journey(browser, origin, family, locale, width, use_js, screenshots, release
         landing = site.goto(origin + entry_page)
         assert landing and landing.status == 200
         entry = family["locales"][locale]
-        link = site.get_by_role("navigation", name="Guides").get_by_role("link", name=entry["title"], exact=True)
+        link = guide_link(site, entry["route"])
         link.focus()
         with site.expect_navigation(wait_until="domcontentloaded") as navigation:
             site.keyboard.press("Enter")

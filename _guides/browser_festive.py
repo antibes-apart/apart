@@ -5,6 +5,8 @@ import shutil
 
 from playwright.sync_api import expect, sync_playwright
 
+from browser_guide_discovery import guide_link
+
 from browser_checks import serve
 from build import ORIGIN, site_manifest
 from festive import families
@@ -28,7 +30,7 @@ def explore(browser, origin, family, all_families, locale, width, use_js, candid
         page = context.new_page()
         assert page.goto(origin + "/about.html").status == 200
         hub = all_families[0]["locales"][locale]["route"]
-        page.get_by_role("navigation", name="Guides").locator(f'a[href="{hub}"]').press("Enter")
+        guide_link(page, hub).press("Enter")
         page.wait_for_url(origin + hub)
         if winter_group:
             fragment = "winter-" + winter_group
