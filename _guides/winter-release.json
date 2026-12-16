@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-16",
+  "expires_on": "2026-12-29",
+  "routes": {
+    "nice-carnival": {
+      "en": "/guides/nice-carnival.html",
+      "fr": "/fr/guides/carnaval-nice-depuis-antibes.html"
+    },
+    "menton-lemon-festival": {
+      "en": "/guides/menton-lemon-festival.html",
+      "fr": "/fr/guides/fete-citron-menton-depuis-antibes.html"
+    },
+    "mandelieu-mimosa-festival": {
+      "en": "/guides/mandelieu-mimosa-festival.html",
+      "fr": "/fr/guides/fete-mimosa-mandelieu.html"
+    },
+    "violet-festival-tourrettes": {
+      "en": "/guides/violet-festival-tourrettes.html",
+      "fr": "/fr/guides/fete-violettes-tourrettes-sur-loup.html"
+    },
+    "monte-carlo-rally": {
+      "en": "/guides/monte-carlo-rally.html",
+      "fr": "/fr/guides/rallye-monte-carlo-depuis-antibes.html"
+    }
+  }
+}
