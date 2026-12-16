@@ -37,7 +37,7 @@ class TravelGuideTests(unittest.TestCase):
         fresh, _ = self.generate("fresh")
         stale, _ = self.generate("stale", STALE)
         old, new = tree(base), tree(fresh)
-        self.assertEqual(len(self.paths), 50)
+        self.assertEqual(len(self.paths), 52)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
