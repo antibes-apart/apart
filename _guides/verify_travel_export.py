@@ -19,13 +19,13 @@ def sitemap(contents):
 def verify(base, head):
     before, after = files(base), files(head)
     before_urls, after_urls = (sitemap(site["sitemap.xml"]) for site in (before, after))
-    routes = {"guides/day-trip-villefranche-sur-mer-from-antibes.html", "fr/guides/excursion-villefranche-sur-mer-depuis-antibes.html"}
-    assert before_urls <= after_urls and (len(before_urls), len(after_urls)) == (111, 113)
+    routes = {"guides/maurice-rouvier-promenade-from-antibes.html", "fr/guides/promenade-maurice-rouvier-depuis-antibes.html"}
+    assert before_urls <= after_urls and (len(before_urls), len(after_urls)) == (113, 115)
     assert after_urls - before_urls == {"https://www.apartantibes.com/" + route for route in routes}
     assert set(after) - set(before) == routes and not set(before) - set(after)
     changed = {name for name in before if before[name] != after[name]}
     assert changed == {"about.html", "sitemap.xml"}, changed
-    print("Verified 111 → 113 sitemap URLs and two new Villefranche-sur-Mer day-trip pages.")
+    print("Verified 113 → 115 sitemap URLs and two new Maurice Rouvier promenade pages.")
 
 
 if __name__ == "__main__":
