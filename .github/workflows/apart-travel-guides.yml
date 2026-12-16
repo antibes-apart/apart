@@ -7,7 +7,7 @@ permissions:
 jobs:
   preview:
     if: github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'feature/apart-maurice-rouvier'
+        github.head_ref == 'feature/apart-guide-discovery'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -43,6 +43,7 @@ jobs:
         run: |
           python3 -B _guides/build.py --as-of 2026-12-16 --preview --travel-candidate --output "$RUNNER_TEMP/preview"
           python3 -B _guides/browser_travel_guides.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh" "$RUNNER_TEMP/jekyll/stale"
+          python3 -B _guides/browser_guide_discovery.py "$RUNNER_TEMP/jekyll/fresh"
       - name: Save the noindex preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -9,6 +9,8 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
+from browser_guide_discovery import guide_link
+
 
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
@@ -40,9 +42,9 @@ def check(browser, origin, width, locale, use_js, screenshots, release):
                       else route.abort())
         page = context.new_page()
         page.goto(origin + "/about.html")
-        discover = page.get_by_role("navigation", name="Guides")
-        link = discover.get_by_role("link", name="Plages publiques en famille à Antibes et Juan-les-Pins"
-                                   if locale == "fr" else "Public beaches in Antibes and Juan-les-Pins for families")
+        path = ("/fr/guides/plages-publiques-antibes-equipements.html" if locale == "fr"
+                else "/guides/antibes-public-beach-facilities.html")
+        link = guide_link(page, path)
         link.focus()
         page.keyboard.press("Enter")
         expect(page.locator("html")).to_have_attribute("lang", locale)

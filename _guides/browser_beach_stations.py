@@ -6,6 +6,8 @@ import shutil
 
 from playwright.sync_api import expect, sync_playwright
 
+from browser_guide_discovery import guide_link
+
 from browser_checks import serve
 from build import ORIGIN
 
@@ -35,7 +37,7 @@ def journey(browser, origin, width, locale, use_js, screens, release):
         route_url, comparison, planner, enquiry, heading = ROUTES[locale]
         assert page.goto(origin + ("/" if width == 390 else "/about.html")).status == 200
         with page.expect_navigation(wait_until="domcontentloaded") as navigation:
-            page.get_by_role("navigation", name="Guides").locator(f'a[href="{route_url}"]').press("Enter")
+            guide_link(page, route_url).press("Enter")
         response = navigation.value
         assert response and response.status == 200
         page.wait_for_url(origin + route_url)
