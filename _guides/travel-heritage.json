@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "sources": {
+    "rocher-oceano": {
+      "url": "https://musee.oceano.org/infos-pratiques/",
+      "publisher": "Musée océanographique de Monaco",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "rocher-palace": {
+      "url": "https://www.palais.mc/",
+      "publisher": "Palais princier de Monaco",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "rocher-map": {
+      "url": "https://www.visitmonaco.com/Documents-Site/Plan%20touristique%20Monaco.pdf",
+      "publisher": "Direction du Tourisme et des Congrès de Monaco",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "rocher-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/monaco",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "rocher-bus": {
+      "url": "https://www.cam.mc/",
+      "publisher": "Compagnie des Autobus de Monaco",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "roquebrune-village": {
+      "url": "https://www.roquebrune-cap-martin.fr/16752-le-chateau.htm",
+      "publisher": "Ville de Roquebrune-Cap-Martin",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "roquebrune-castle": {
+      "url": "https://www.roquebrune-cap-martin.fr/25988-le-chateau-medieval.htm",
+      "publisher": "Ville de Roquebrune-Cap-Martin",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "roquebrune-architecture": {
+      "url": "https://capmoderne.monuments-nationaux.fr/visiter/informations-pratiques",
+      "publisher": "Centre des monuments nationaux",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "roquebrune-station": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/cap-martin-roquebrune-87756460",
+      "publisher": "TER Provence-Alpes-Côte d’Azur",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "monaco-rocher-visits": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-monaco-old-town-from-antibes.html",
+          "title": "Monaco-Ville from Antibes: aquarium or Prince’s Palace?",
+          "description": "Plan the train from Antibes and choose the Oceanographic Museum, palace interiors when open, or a short walk through Monaco-Ville.",
+          "intro": "Pick one anchor on the Rock: the Oceanographic Museum for marine life, or the Prince’s Palace for the State Apartments once visits are confirmed.",
+          "planning": "This is a visit to the Old Town, not a Grand Prix itinerary or a recommendation on where to stay."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-monaco-rocher-depuis-antibes.html",
+          "title": "Le Rocher depuis Antibes : musée océanographique ou Palais princier ?",
+          "description": "Préparez le trajet depuis Antibes et choisissez le Musée océanographique, les Grands Appartements si les visites ont lieu ou une promenade à Monaco-Ville.",
+          "intro": "Choisissez une visite principale sur le Rocher : les aquariums ou les Grands Appartements du Palais une fois une date de visite confirmée.",
+          "planning": "Cette sortie concerne la vieille ville, pas le Grand Prix ni le choix d’un hébergement."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Plan one indoor visit",
+            "fr": "Prévoir une visite à l’intérieur"
+          },
+          "claims": [
+            {
+              "source": "rocher-oceano",
+              "text": {
+                "en": "Choose the Oceanographic Museum for the aquariums and marine exhibits. Check the museum’s own calendar before committing to the trip.",
+                "fr": "Choisissez le Musée océanographique pour les aquariums et les expositions sur la mer. Vérifiez le calendrier du musée avant de prévoir la sortie."
+              },
+              "fallback": {
+                "en": "Check the museum’s current calendar and admission.",
+                "fr": "Vérifiez le calendrier et les modalités d’entrée du musée."
+              }
+            },
+            {
+              "source": "rocher-palace",
+              "text": {
+                "en": "The Palace says the State Apartments are currently closed to visitors and announces a new season for spring 2027, without an exact reopening day in that notice. Wait until the venue confirms a visit on your chosen date.",
+                "fr": "Le Palais indique que les visites des Grands Appartements sont actuellement fermées et annonce une nouvelle saison au printemps 2027, sans date précise dans cet avis. Attendez une visite confirmée pour votre jour."
+              },
+              "fallback": {
+                "en": "Check the actual opening date with the Palace before planning an interior visit.",
+                "fr": "Confirmez la date réelle auprès du Palais avant de prévoir une visite intérieure."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Keep an outdoor-only option",
+            "fr": "Garder une option à l’extérieur"
+          },
+          "claims": [
+            {
+              "source": "rocher-map",
+              "text": {
+                "en": "For a shorter visit outside, use Place du Palais and the streets of Monaco-Ville as anchors. Use the official map to locate the Saint-Martin gardens and check access on the day. Seeing the Palace exterior does not require the apartments to be open.",
+                "fr": "Pour une sortie plus courte à l’extérieur, prenez la place du Palais et les ruelles de Monaco-Ville comme repères. Situez les jardins Saint-Martin sur le plan officiel et vérifiez leur accès le jour même. Voir l’extérieur du Palais ne dépend pas de l’ouverture des appartements."
+              },
+              "fallback": {
+                "en": "Consult the official old-town map and check weather and access before choosing a walk.",
+                "fr": "Consultez le plan officiel et vérifiez l’accès et la météo avant de choisir la promenade."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "From the station to the Rock",
+            "fr": "De la gare au Rocher"
+          },
+          "claims": [
+            {
+              "source": "rocher-rail",
+              "text": {
+                "en": "Look for Antibes to Monaco Monte-Carlo, then plan the separate final leg to Monaco-Ville. Check the return from the station you actually plan to use.",
+                "fr": "Recherchez Antibes–Monaco Monte-Carlo, puis prévoyez séparément le dernier trajet vers Monaco-Ville. Vérifiez le retour depuis la gare que vous utiliserez réellement."
+              },
+              "fallback": {
+                "en": "Confirm the station and return with the rail operator.",
+                "fr": "Confirmez la gare et le retour auprès de l’opérateur ferroviaire."
+              }
+            },
+            {
+              "source": "rocher-bus",
+              "text": {
+                "en": "Look for the CAM bus direction Monaco-Ville / Le Rocher. Consult the operator for the boarding stop from your station exit and check the return in the opposite direction.",
+                "fr": "Cherchez le bus CAM en direction de Monaco-Ville / Le Rocher. Vérifiez l’arrêt depuis la sortie de gare et le sens inverse pour le retour."
+              },
+              "fallback": {
+                "en": "Check the city operator’s current route to the Rock.",
+                "fr": "Vérifiez le trajet actuel vers le Rocher auprès de l’opérateur urbain."
+              }
+            },
+            {
+              "source": "rocher-oceano",
+              "text": {
+                "en": "The museum names lines 1 and 2 and the terminus near Place de la Visitation. It also lists a walking approach from Place d’Armes, including the Rampe Major option. Check slopes and steps separately: internal museum lifts do not prove a step-free route from the station.",
+                "fr": "Le musée indique les lignes 1 et 2 et le terminus près de la place de la Visitation. Il propose aussi un accès piéton depuis la place d’Armes, notamment par la rampe Major. Vérifiez les marches et pentes séparément : les ascenseurs du musée ne rendent pas tout le trajet sans marches."
+              },
+              "fallback": {
+                "en": "Check the entire approach and venue access separately.",
+                "fr": "Vérifiez séparément tout le trajet d’approche et l’accès au musée."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "antibes-vs-monaco",
+        "itinerary"
+      ]
+    },
+    "roquebrune-castle-cap-moderne": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-roquebrune-castle-cap-moderne-from-antibes.html",
+          "title": "Roquebrune from Antibes: medieval castle or Cap Moderne?",
+          "description": "Choose the hilltop village and castle or a booked architecture tour at coastal Cap Moderne. Plan the right arrival point for each visit.",
+          "intro": "Choose the village for its castle and lanes, or plan around a confirmed architecture visit by the sea. These are different stops in the same municipality.",
+          "planning": "One stop is enough. Do not treat Cap Moderne as a walk-up fallback or assume the railway station solves the uphill village leg."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-roquebrune-chateau-cap-moderne-depuis-antibes.html",
+          "title": "Roquebrune depuis Antibes : château médiéval ou Cap Moderne ?",
+          "description": "Choisissez le village perché et son château ou une visite d’architecture réservée à Cap Moderne. Préparez la bonne arrivée pour chaque lieu.",
+          "intro": "Choisissez les ruelles et le château du village perché ou organisez la journée autour d’une visite confirmée au bord de mer. Ce ne sont pas les mêmes arrêts dans la commune.",
+          "planning": "Une visite peut suffire. Ne comptez pas sur Cap Moderne sans réservation, ni sur la gare pour vous éviter la montée au village."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose the village and castle",
+            "fr": "Choisir le village et le château"
+          },
+          "claims": [
+            {
+              "source": "roquebrune-village",
+              "text": {
+                "en": "For the medieval village, start at Place des Deux Frères and choose how far to continue into the steep lanes. A village walk does not depend on going inside the castle.",
+                "fr": "Pour le village médiéval, commencez place des Deux Frères, puis choisissez jusqu’où avancer dans les ruelles en pente. La promenade dans le village ne dépend pas de l’entrée au château."
+              },
+              "fallback": {
+                "en": "Check the town’s village information and approach separately.",
+                "fr": "Vérifiez séparément les informations municipales sur le village et son accès."
+              }
+            },
+            {
+              "source": "roquebrune-castle",
+              "text": {
+                "en": "If the fortress is the main reason for the trip, verify the castle entrance and visitor conditions before leaving. If the interior is unavailable, keep the village walk only if the slopes suit your group.",
+                "fr": "Si la forteresse motive la sortie, vérifiez l’entrée du château et les conditions de visite avant de partir. Si l’intérieur n’est pas accessible, gardez la promenade seulement si les pentes conviennent à votre groupe."
+              },
+              "fallback": {
+                "en": "Confirm current castle admission with the venue.",
+                "fr": "Confirmez les conditions d’entrée auprès du château."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose Cap Moderne only with a confirmed tour",
+            "fr": "Choisir Cap Moderne seulement avec une visite confirmée"
+          },
+          "claims": [
+            {
+              "source": "roquebrune-architecture",
+              "text": {
+                "en": "For Eileen Gray’s Villa E-1027 and Le Corbusier’s site, check a guided visit run by the Centre des monuments nationaux. Its practical page still shows a 2026 season ending in October. Do not reuse those dates for 2027; go only after confirming a dated visit and meeting point.",
+                "fr": "Pour la villa E-1027 d’Eileen Gray et le site de Le Corbusier, vérifiez une visite guidée du Centre des monuments nationaux. Sa page pratique affiche encore une saison 2026 terminée en octobre. Ne reprenez pas ces dates pour 2027 ; confirmez une visite datée et le rendez-vous avant de partir."
+              },
+              "fallback": {
+                "en": "Use the current operator calendar and booking instructions, not an earlier season or a walk-up assumption.",
+                "fr": "Fiez-vous au calendrier et à la réservation actuels, pas à une ancienne saison ni à un billet supposé disponible sur place."
+              }
+            },
+            {
+              "source": "roquebrune-architecture",
+              "text": {
+                "en": "The operator lists limitations for reduced mobility and pushchairs. Ask the venue about the access needed before choosing it: a meeting point near the station does not make the buildings accessible.",
+                "fr": "L’exploitant indique des limites pour la mobilité réduite et les poussettes. Renseignez-vous avant de choisir : un rendez-vous près de la gare ne rend pas les bâtiments accessibles."
+              },
+              "fallback": {
+                "en": "Ask the operator about access and equipment for your actual visit.",
+                "fr": "Demandez à l’exploitant les conditions d’accès et de matériel pour votre visite."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Plan different last legs for the coast and village",
+            "fr": "Prévoir des approches différentes pour la mer et le village"
+          },
+          "claims": [
+            {
+              "source": "roquebrune-station",
+              "text": {
+                "en": "For Cap Moderne, use a train that actually calls at Cap-Martin-Roquebrune, and follow the meeting point confirmed by the venue. Do not treat any stop in the municipality as interchangeable.",
+                "fr": "Pour Cap Moderne, vérifiez que le train dessert bien Cap-Martin-Roquebrune et suivez le rendez-vous confirmé par le lieu. Tous les arrêts de la commune ne se valent pas pour cette visite."
+              },
+              "fallback": {
+                "en": "Confirm the exact station and meeting point.",
+                "fr": "Confirmez la gare exacte et le lieu de rendez-vous."
+              }
+            },
+            {
+              "source": "roquebrune-village",
+              "text": {
+                "en": "For the old village, the town names Le Lavoir as a bus stop and Chemin de Menton as a walking approach. Verify a current itinerary to the stop rather than assuming a connection from the coastal station. Drop the second visit if the return is awkward.",
+                "fr": "Pour le vieux village, la Ville indique l’arrêt de bus Le Lavoir et le chemin de Menton à pied. Vérifiez l’itinéraire du jour vers l’arrêt sans supposer une correspondance depuis la gare littorale. Renoncez à la deuxième visite si le retour est difficile."
+              },
+              "fallback": {
+                "en": "Check the current village approach and return; the coast and village are separate legs.",
+                "fr": "Vérifiez l’approche du village et le retour : la côte et le village exigent des trajets différents."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "eze",
+        "itinerary"
+      ]
+    }
+  }
+}

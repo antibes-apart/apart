@@ -132,6 +132,14 @@
     "beaulieu-cap-ferrat-villas": {
       "en": "/guides/day-trip-riviera-villas-from-antibes.html",
       "fr": "/fr/guides/excursion-villas-kerylos-ephrussi-depuis-antibes.html"
+    },
+    "monaco-rocher-visits": {
+      "en": "/guides/day-trip-monaco-old-town-from-antibes.html",
+      "fr": "/fr/guides/excursion-monaco-rocher-depuis-antibes.html"
+    },
+    "roquebrune-castle-cap-moderne": {
+      "en": "/guides/day-trip-roquebrune-castle-cap-moderne-from-antibes.html",
+      "fr": "/fr/guides/excursion-roquebrune-chateau-cap-moderne-depuis-antibes.html"
     }
   }
 }
