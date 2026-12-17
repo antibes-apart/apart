@@ -33,7 +33,7 @@ def evaluate(browser, directory):
                     page = context.new_page()
                     assert page.goto(origin + "/about.html").status == 200
                     nav = page.get_by_role("navigation", name="Guides", exact=True)
-                    assert nav.locator('a[href^="/guides/"],a[href^="/fr/guides/"]').count() == 112
+                    assert nav.locator('a[href^="/guides/"],a[href^="/fr/guides/"]').count() == 114
                     switch = nav.locator(f':scope > p a[href="#guides-{locale}"]')
                     switch.press("Enter")
                     page.wait_for_url(origin + "/about.html#guides-" + locale)
@@ -41,7 +41,7 @@ def evaluate(browser, directory):
                     expect(heading).to_be_focused()
                     section = nav.locator(f'section[lang="{locale}"]')
                     expect(section.locator("details")).to_have_count(6)
-                    assert section.locator('a[href$=".html"]').count() == 56
+                    assert section.locator('a[href$=".html"]').count() == 57
                     assert nav.locator("details[open]").count() == 0
                     page.keyboard.press("Tab")
                     expect(section.locator(f'a[href="#guides-{"fr" if locale == "en" else "en"}"]')).to_be_focused()

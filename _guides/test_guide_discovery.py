@@ -12,7 +12,7 @@ class GuideDiscovery(unittest.TestCase):
         for lane in ("festive", "cannes", "annual", "winter", "travel"):
             published.update(manifest[lane + "_release"]["routes"])
         self.assertEqual(published, group_register().keys())
-        self.assertEqual(len(published), 56)
+        self.assertEqual(len(published), 57)
 
     def test_future_or_partial_releases_keep_all_native_links_once(self):
         markup = render([("en", "/guides/new.html", "Future & now", "future"),
