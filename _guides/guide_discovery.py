@@ -16,6 +16,7 @@ GROUPS = (
         "grasse", "biot", "saint-paul-de-vence", "lerins", "eze", "vallauris",
         "vence", "villefranche-sur-mer", "maurice-rouvier-promenade", "mougins-museums", "haut-de-cagnes-grimaldi",
         "menton-garavan-gardens", "nice-cimiez-museums", "beaulieu-cap-ferrat-villas",
+        "monaco-rocher-visits", "roquebrune-castle-cap-moderne",
     }),
     ("stay", "Where to stay on the Riviera", "Où séjourner sur la Côte d’Azur ?", {
         "antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins", "antibes-vs-menton", "antibes-vs-monaco",

@@ -574,14 +574,15 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
 def site_manifest():
     manifest = read_json(ROOT / "families.json")
     manifest["travel_guides"] = seasonal = read_json(ROOT / "travel-guides.json")
-    reserve = read_json(ROOT / "travel-reserve.json")
-    check(set(reserve) == {"version", "sources", "guides"} and reserve["version"] == seasonal["version"],
-          "Invalid travel reserve schema")
-    for group in ("sources", "guides"):
-        additions = reserve[group]
-        check(isinstance(additions, dict) and not seasonal[group].keys() & additions.keys(),
-              f"Duplicate seasonal travel {group} in reserve data")
-        seasonal[group].update(additions)
+    for filename in ("travel-reserve.json", "travel-heritage.json"):
+        reserve = read_json(ROOT / filename)
+        check(set(reserve) == {"version", "sources", "guides"} and reserve["version"] == seasonal["version"],
+              f"Invalid travel reserve schema: {filename}")
+        for group in ("sources", "guides"):
+            additions = reserve[group]
+            check(isinstance(additions, dict) and not seasonal[group].keys() & additions.keys(),
+                  f"Duplicate seasonal travel {group} in reserve data")
+            seasonal[group].update(additions)
     manifest["travel_release"] = read_json(ROOT / "travel-release.json")
     routes = read_json(ROOT / "car-free.json")
     check(routes["version"] == 1, "Unknown car-free route schema")
