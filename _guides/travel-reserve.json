@@ -132,6 +132,72 @@
       "publisher": "Office de tourisme Nice Côte d’Azur",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
+    },
+    "mougins-famm": {
+      "url": "https://famm.com/fr-fr/le-musee",
+      "publisher": "FAMM",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "mougins-photo": {
+      "url": "https://centrephotographiemougins.com/informations-pratiques/",
+      "publisher": "Centre de la photographie de Mougins",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "mougins-village": {
+      "url": "https://mougins.fr/decouvrir/tourisme/",
+      "publisher": "Ville de Mougins",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "mougins-transfer": {
+      "url": "https://mouginstourisme.com/mougins-pratique/",
+      "publisher": "Office de tourisme de Mougins",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "mougins-palmbus": {
+      "url": "https://palmdeplacements.fr/fiches-horaires/",
+      "publisher": "Palm Bus",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "mougins-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/cannes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cagnes-grimaldi": {
+      "url": "https://musees.cagnes.fr/chateau-musee-grimaldi/",
+      "publisher": "Musées de Cagnes-sur-Mer",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cagnes-village": {
+      "url": "https://tourisme.cagnes.fr/haut-de-cagnes/",
+      "publisher": "Office de tourisme de Cagnes-sur-Mer",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cagnes-shuttle": {
+      "url": "https://www.lignesdazur.com/sites/default/files/2025-08/250901_ligne-44.pdf",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cagnes-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/cagnes-sur-mer",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cagnes-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/cagnes-sur-mer/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -641,6 +707,239 @@
         "rail",
         "villefranche-sur-mer",
         "cap-antibes-coastal-path"
+      ]
+    },
+    "mougins-museums": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-mougins-art-museums-from-antibes.html",
+          "title": "Mougins from Antibes: FAMM or the photography centre?",
+          "description": "Choose between the FAMM women artists collection and the Centre de la photographie in Mougins, and plan the hilltop transfer from Cannes.",
+          "intro": "For a first visit from Antibes, choose one exhibition as the reason to go. Add a second venue only if its opening and your trip back both work.",
+          "planning": "This guide is for the old village of Mougins. Do not select Mougins-le-Haut or get off in the lower town expecting to be at the museum door."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-mougins-musees-depuis-antibes.html",
+          "title": "Mougins depuis Antibes : FAMM ou Centre de la photographie ?",
+          "description": "Choisir entre les œuvres d’artistes femmes au FAMM et le Centre de la photographie, puis préparer la montée au vieux village depuis Cannes.",
+          "intro": "Pour une première visite depuis Antibes, choisissez d’abord une exposition qui vous donne envie de venir. Ajoutez un deuxième lieu seulement si son ouverture et le retour le permettent.",
+          "planning": "Le parcours vise le vieux village de Mougins. Mougins-le-Haut est un autre secteur et un arrêt dans la partie basse ne vous dépose pas devant le musée."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "One art venue or two?",
+            "fr": "Un lieu d’art ou deux ?"
+          },
+          "claims": [
+            {
+              "source": "mougins-famm",
+              "text": {
+                "en": "Choose FAMM if you want to explore modern and contemporary work by women artists in different media. Use the museum’s current visit information to decide which rooms or exhibitions to prioritise.",
+                "fr": "Choisissez le FAMM pour découvrir des œuvres modernes et contemporaines d’artistes femmes dans plusieurs disciplines. Consultez les informations du musée pour déterminer quelles salles ou expositions privilégier."
+              },
+              "fallback": {
+                "en": "Check the museum’s current collection, exhibitions and visit information before making it the focus of the outing.",
+                "fr": "Vérifiez les collections, expositions et modalités de visite du musée avant d’en faire votre étape principale."
+              }
+            },
+            {
+              "source": "mougins-photo",
+              "text": {
+                "en": "Choose the Centre de la photographie if a photography exhibition is what you want to see. It is at 43 rue de l’Église and has its own opening calendar. Check it independently rather than treating a museum ticket or opening time as shared.",
+                "fr": "Choisissez le Centre de la photographie si vous cherchez une exposition de photographie. Il se trouve au 43 rue de l’Église et a son propre calendrier. Vérifiez-le séparément : le billet ou l’horaire de l’autre musée ne s’y applique pas forcément."
+              },
+              "fallback": {
+                "en": "Check the photography centre’s exhibition dates, access and entry terms separately.",
+                "fr": "Vérifiez séparément les dates d’exposition, l’accès et les modalités d’entrée du Centre de la photographie."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "From Cannes station to the right part of Mougins",
+            "fr": "De la gare de Cannes au bon quartier de Mougins"
+          },
+          "claims": [
+            {
+              "source": "mougins-rail",
+              "text": {
+                "en": "Begin with the Antibes to Cannes train for your chosen date. Check the return first if you plan to stay in the village after the museum.",
+                "fr": "Commencez par vérifier le train Antibes–Cannes pour la date choisie. Repérez d’abord le retour si vous comptez prolonger la sortie au village après le musée."
+              },
+              "fallback": {
+                "en": "Check current rail service and leave time for the connection on both legs.",
+                "fr": "Vérifiez la desserte ferroviaire du jour et gardez une marge pour les correspondances à l’aller et au retour."
+              }
+            },
+            {
+              "source": "mougins-transfer",
+              "text": {
+                "en": "The tourism office describes a route from Cannes via the Palm Express B to Val de Mougins, then a different stop across the street for line 26 or 28 to Mougins Village. Check where each leg boards in your direction; the transfer is not at the same stop.",
+                "fr": "L’office de tourisme décrit un trajet depuis Cannes par le Palm Express B jusqu’au Val de Mougins, puis un arrêt distinct de l’autre côté de la rue pour prendre la ligne 26 ou 28 jusqu’à Mougins Village. Vérifiez les arrêts dans votre sens de circulation : le changement ne se fait pas au même arrêt."
+              },
+              "fallback": {
+                "en": "Consult the local directions to distinguish the lower town from the old village and check the interchange on the day.",
+                "fr": "Consultez les indications locales pour distinguer la partie basse du vieux village et vérifier la correspondance le jour même."
+              }
+            },
+            {
+              "source": "mougins-palmbus",
+              "text": {
+                "en": "Check the Palm Bus timetable for both parts of the chosen route, especially the village leg on a Sunday or public holiday. If the uphill transfer or return is not clear, do not plan the visit around a presumed bus connection.",
+                "fr": "Vérifiez les fiches Palm Bus pour les deux parties du trajet, surtout la montée au village un dimanche ou un jour férié. Si la correspondance ou le retour n’est pas confirmé, n’organisez pas la sortie autour d’un bus supposé."
+              },
+              "fallback": {
+                "en": "Use the operator to check both legs and skip the uphill transfer if there is no suitable day-specific plan.",
+                "fr": "Consultez l’exploitant pour les deux trajets et renoncez à la correspondance en montée si aucun parcours adapté n’est confirmé."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "If just one venue fits",
+            "fr": "Si un seul lieu convient"
+          },
+          "claims": [
+            {
+              "source": "mougins-village",
+              "text": {
+                "en": "Keep the confirmed museum and use the old village lanes as an optional second stop instead of chasing another admission slot. If the uphill connection itself is unsuitable, leave the village for another day rather than improvising a walk from a lower stop.",
+                "fr": "Gardez le musée dont la visite est confirmée et prolongez éventuellement dans les ruelles du vieux village plutôt que de courir après un deuxième créneau. Si la correspondance en montée ne convient pas, reportez le village plutôt que d’improviser une marche depuis un arrêt plus bas."
+              },
+              "fallback": {
+                "en": "Check the village map and access separately. Keep the confirmed visit only or reschedule.",
+                "fr": "Consultez séparément le plan et les accès au village. Gardez uniquement la visite confirmée ou reportez la sortie."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "vallauris",
+        "vence",
+        "itinerary"
+      ]
+    },
+    "haut-de-cagnes-grimaldi": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-haut-de-cagnes-grimaldi-from-antibes.html",
+          "title": "Haut-de-Cagnes from Antibes: château museum or village walk?",
+          "description": "Plan the hilltop outing from Antibes: choose the Château-musée Grimaldi or a shorter Haut-de-Cagnes village visit, with a separate station-to-hill transfer.",
+          "intro": "Decide whether you want the collections inside the Château-musée Grimaldi or a short visit around the medieval village. The castle visit needs its own opening check; both plans need a way back down.",
+          "planning": "Haut-de-Cagnes is the hilltop village, not the seafront. Check the transfer from the rail station separately rather than following signs for the beach."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-haut-de-cagnes-grimaldi-depuis-antibes.html",
+          "title": "Haut-de-Cagnes depuis Antibes : château-musée ou balade au village ?",
+          "description": "Préparer une sortie depuis Antibes : choisir le Château-musée Grimaldi ou une courte visite du Haut-de-Cagnes, avec une correspondance distincte depuis la gare.",
+          "intro": "Choisissez entre les collections du Château-musée Grimaldi et une courte balade dans le village médiéval. Vérifiez l’ouverture du château pour la première option et le retour en bas pour les deux.",
+          "planning": "Le Haut-de-Cagnes est le village perché, pas le front de mer. Préparez séparément le trajet depuis la gare plutôt que de suivre les indications vers la plage."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "When the castle is worth making the main stop",
+            "fr": "Quand faire du château l’étape principale"
+          },
+          "claims": [
+            {
+              "source": "cagnes-grimaldi",
+              "text": {
+                "en": "For an indoor visit, the city museum brings together the history of the château, exhibits on olive cultivation and portraits from the Suzy Solidor donation. Check which rooms are open before travelling for one specific work or collection.",
+                "fr": "Pour une visite intérieure, le musée municipal réunit l’histoire du château, des collections sur la culture de l’olivier et des portraits de la donation Suzy Solidor. Vérifiez les salles ouvertes si vous venez pour une œuvre ou une collection précise."
+              },
+              "fallback": {
+                "en": "Consult the museum’s own visitor information for current collections and any room closures.",
+                "fr": "Consultez les informations du musée pour les collections présentées et les éventuelles fermetures de salles."
+              }
+            },
+            {
+              "source": "cagnes-village",
+              "text": {
+                "en": "For a shorter outing, use the Place du Château as the focus of a village walk rather than making the trip depend on admission. Treat a short route and a step-free route as different questions; check the streets and any access needs separately.",
+                "fr": "Pour une sortie plus courte, prenez la place du Château comme point de repère de la balade sans dépendre d’une entrée au musée. Un trajet court n’est pas forcément sans marches : vérifiez les ruelles et vos besoins d’accès séparément."
+              },
+              "fallback": {
+                "en": "Check the tourism office’s current village information before picking an outdoor alternative.",
+                "fr": "Vérifiez les informations actuelles de l’office de tourisme avant de choisir une option en extérieur."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Set up the rail-to-hill transfer",
+            "fr": "Préparer la correspondance gare–village"
+          },
+          "claims": [
+            {
+              "source": "cagnes-rail",
+              "text": {
+                "en": "Look for Cagnes-sur-Mer station on the train itinerary from Antibes, not Cros-de-Cagnes. The rail leg does not take you to the hilltop; plan the connection to the town centre separately.",
+                "fr": "Cherchez la gare de Cagnes-sur-Mer sur l’itinéraire ferroviaire depuis Antibes, et non le Cros-de-Cagnes. Le train ne monte pas au village : préparez séparément la correspondance vers le centre."
+              },
+              "fallback": {
+                "en": "Verify the correct railway station and onward route on the date of the visit.",
+                "fr": "Vérifiez la bonne gare et la suite du trajet le jour de la visite."
+              }
+            },
+            {
+              "source": "cagnes-shuttle",
+              "text": {
+                "en": "The Lignes d’Azur line 44 route sheet shows Square Bourdet and the village stop Le Château. Check the boarding point and the return direction in the current operator planner: Square Bourdet and Bourdet are not interchangeable names on the route sheet.",
+                "fr": "La fiche Lignes d’Azur de la ligne 44 indique Square Bourdet et l’arrêt Le Château au village. Vérifiez le point de montée et le sens du retour dans le calculateur actuel : la fiche distingue Square Bourdet et Bourdet."
+              },
+              "fallback": {
+                "en": "Use the current operator planner for the boarding point and the return from the hilltop; do not rely on an older printed schedule.",
+                "fr": "Consultez le calculateur actuel de l’exploitant pour l’arrêt de montée et le retour depuis le village ; ne vous fiez pas à une ancienne grille horaire."
+              }
+            },
+            {
+              "source": "cagnes-return",
+              "text": {
+                "en": "Pick a usable Cagnes-sur-Mer to Antibes train before deciding how long to spend uphill. Allow for the separate connection back to the railway station; a shuttle stop is not a rail connection guarantee.",
+                "fr": "Repérez un train utilisable de Cagnes-sur-Mer à Antibes avant de choisir combien de temps rester au village. Gardez une marge pour rejoindre la gare : un arrêt de navette ne garantit pas une correspondance."
+              },
+              "fallback": {
+                "en": "Check the return train for the day and keep time for the transfer back to the station.",
+                "fr": "Vérifiez le train de retour du jour et gardez une marge pour regagner la gare."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "If the museum or transfer does not fit",
+            "fr": "Si le musée ou la correspondance ne convient pas"
+          },
+          "claims": [
+            {
+              "source": "cagnes-village",
+              "text": {
+                "en": "If only the museum is unavailable and the connection still works, keep the village loop short. If the hill transfer or suitable walking access is not confirmed, choose a different outing rather than assuming an easy walk up from the station.",
+                "fr": "Si seul le musée est indisponible et que la correspondance reste possible, gardez une courte boucle au village. Si la montée ou l’accès à pied adapté n’est pas confirmé, choisissez une autre sortie plutôt que de supposer que la montée depuis la gare est facile."
+              },
+              "fallback": {
+                "en": "Confirm village access and your return before committing, or pick a different outing.",
+                "fr": "Confirmez l’accès au village et votre retour avant de partir, ou choisissez une autre sortie."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "saint-paul-de-vence",
+        "itinerary"
       ]
     }
   }
