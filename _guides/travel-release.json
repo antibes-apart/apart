@@ -124,6 +124,14 @@
     "menton-garavan-gardens": {
       "en": "/guides/day-trip-menton-garavan-gardens-from-antibes.html",
       "fr": "/fr/guides/excursion-jardins-menton-garavan-depuis-antibes.html"
+    },
+    "nice-cimiez-museums": {
+      "en": "/guides/day-trip-nice-cimiez-museums-from-antibes.html",
+      "fr": "/fr/guides/excursion-musees-cimiez-nice-depuis-antibes.html"
+    },
+    "beaulieu-cap-ferrat-villas": {
+      "en": "/guides/day-trip-riviera-villas-from-antibes.html",
+      "fr": "/fr/guides/excursion-villas-kerylos-ephrussi-depuis-antibes.html"
     }
   }
 }

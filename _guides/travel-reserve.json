@@ -234,6 +234,78 @@
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-17",
       "expires_on": "2027-01-12"
+    },
+    "cimiez-matisse": {
+      "url": "https://www.musee-matisse-nice.org/fr/informations-pratiques/",
+      "publisher": "Musée Matisse Nice",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cimiez-archaeology": {
+      "url": "https://www.nice.fr/lieux/musee-darcheologie-de-nice-cimiez/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cimiez-garden": {
+      "url": "https://www.nice.fr/lieux/jardin-des-arenes-de-cimiez/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cimiez-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "cimiez-bus": {
+      "url": "https://autourdemoi.lignesdazur.com/en/schedules/line/05",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-kerylos-house": {
+      "url": "https://www.villakerylos.fr/la-villa-kerylos/",
+      "publisher": "Villa Kérylos",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-kerylos-practical": {
+      "url": "https://www.villakerylos.fr/infos-pratiques/",
+      "publisher": "Villa Kérylos",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-ephrussi-gardens": {
+      "url": "https://www.villa-ephrussi.com/fr",
+      "publisher": "Villa et Jardins Ephrussi de Rothschild",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-combined-ticket": {
+      "url": "https://www.villakerylos.fr/billetterie/",
+      "publisher": "Villa Kérylos",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-rail": {
+      "url": "https://www.sncf-connect.com/train/trajet/antibes/beaulieu-sur-mer",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-ephrussi-access": {
+      "url": "https://villa-ephrussi.com/fr/preparer-sa-visite/conditions-dacces",
+      "publisher": "Villa et Jardins Ephrussi de Rothschild",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
+    },
+    "villas-bus": {
+      "url": "https://autourdemoi.lignesdazur.com/fr/schedules/line/15",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-17",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -1102,6 +1174,271 @@
       "related": [
         "rail",
         "antibes-vs-menton",
+        "itinerary"
+      ]
+    },
+    "nice-cimiez-museums": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-nice-cimiez-museums-from-antibes.html",
+          "title": "Nice Cimiez from Antibes: Matisse Museum or Roman ruins?",
+          "description": "Choose the Matisse Museum or the archaeology museum and Roman ruins at Cimiez. Plan the train and bus from Antibes, with an olive-garden fallback.",
+          "intro": "Go to Cimiez for one collection, not a checklist. Choose Matisse for the art, or archaeology for Roman Nice. Add a second visit only after checking both venues.",
+          "planning": "This is a museum day on Cimiez hill, not a seafront or Old Nice itinerary. Choose a main visit before planning transport."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-musees-cimiez-nice-depuis-antibes.html",
+          "title": "Cimiez depuis Antibes : musée Matisse ou vestiges romains ?",
+          "description": "Choisissez entre le musée Matisse et le musée d’Archéologie avec les vestiges de Cimiez. Organisez le trajet en train puis en bus et gardez le jardin des Arènes en option.",
+          "intro": "À Cimiez, choisissez d’abord une collection : Matisse pour la peinture, ou l’archéologie pour découvrir la Nice romaine. N’ajoutez le second musée qu’après avoir vérifié les deux visites.",
+          "planning": "Cette sortie vise les musées sur la colline, pas le Vieux-Nice ni le bord de mer. Fixez la visite principale avant de prévoir le trajet."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Start with art or archaeology",
+            "fr": "Commencer par l’art ou l’archéologie"
+          },
+          "claims": [
+            {
+              "source": "cimiez-matisse",
+              "text": {
+                "en": "Make the Musée Matisse your main stop if you want to see the artist’s work. Check which galleries and exhibitions are on view; the museum in Nice is not the Matisse-designed chapel in Vence.",
+                "fr": "Privilégiez le musée Matisse si vous souhaitez voir les œuvres de l’artiste. Vérifiez les salles et expositions accessibles : ce musée niçois n’est pas la chapelle conçue par Matisse à Vence."
+              },
+              "fallback": {
+                "en": "Consult the Musée Matisse’s current visitor information and exhibitions.",
+                "fr": "Consultez les informations de visite et les expositions du musée Matisse."
+              }
+            },
+            {
+              "source": "cimiez-archaeology",
+              "text": {
+                "en": "Choose the archaeology museum for objects from ancient Cemenelum and the adjacent Roman remains, including the baths. Check what is accessible outdoors before treating the ruins as part of the visit.",
+                "fr": "Optez pour le musée d’Archéologie pour les objets de l’ancienne cité de Cemenelum et les vestiges romains voisins, dont les thermes. Vérifiez les parties accessibles à l’extérieur avant de compter sur les vestiges."
+              },
+              "fallback": {
+                "en": "Check the city’s advice for the museum and the outdoor site separately.",
+                "fr": "Vérifiez séparément les informations de la Ville pour le musée et pour le site extérieur."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Check both museum calendars",
+            "fr": "Vérifier le calendrier des deux musées"
+          },
+          "claims": [
+            {
+              "source": "cimiez-matisse",
+              "text": {
+                "en": "The Musée Matisse currently lists Tuesday as its regular closing day. If an art visit is the point of the trip, pick another date and check for holiday exceptions.",
+                "fr": "Le musée Matisse indique actuellement une fermeture habituelle le mardi. Si c’est le but de votre sortie, choisissez un autre jour et vérifiez les exceptions des jours fériés."
+              },
+              "fallback": {
+                "en": "Check the Musée Matisse calendar to choose your actual date.",
+                "fr": "Consultez le calendrier du musée Matisse pour choisir votre date."
+              }
+            },
+            {
+              "source": "cimiez-archaeology",
+              "text": {
+                "en": "The city also lists the Cimiez archaeology museum as closed on Tuesdays. Do not rely on it as the indoor fallback if Matisse is closed.",
+                "fr": "La Ville indique aussi la fermeture du musée d’Archéologie de Cimiez le mardi. Ne comptez pas sur lui comme solution de repli à l’intérieur si le musée Matisse est fermé."
+              },
+              "fallback": {
+                "en": "Check the archaeology museum’s calendar independently.",
+                "fr": "Vérifiez le calendrier du musée d’Archéologie séparément."
+              }
+            },
+            {
+              "source": "cimiez-garden",
+              "text": {
+                "en": "If you prefer a shorter outdoor stop, check the Jardin des Arènes separately. The municipal garden and its olive grove are distinct from admission to a museum or to the archaeological site.",
+                "fr": "Pour une halte plus courte à l’extérieur, vérifiez l’accès au jardin des Arènes séparément. Ce jardin municipal et son oliveraie ne se confondent pas avec l’entrée d’un musée ou du site archéologique."
+              },
+              "fallback": {
+                "en": "Check the municipal garden separately, and plan another outing if the weather or access is unsuitable.",
+                "fr": "Vérifiez l’accès au jardin municipal séparément et prévoyez une autre sortie si la météo ou l’accès ne conviennent pas."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "From Antibes by train and city bus",
+            "fr": "Depuis Antibes, en train puis en bus"
+          },
+          "claims": [
+            {
+              "source": "cimiez-rail",
+              "text": {
+                "en": "When searching Antibes to Nice, select Nice-Ville rather than Nice Saint-Augustin. Check the train back from the station you will actually use.",
+                "fr": "En recherchant un train Antibes–Nice, choisissez Nice-Ville plutôt que Nice Saint-Augustin. Vérifiez le retour depuis la gare que vous utiliserez réellement."
+              },
+              "fallback": {
+                "en": "Confirm the precise Nice station in the current SNCF journey planner.",
+                "fr": "Confirmez la gare niçoise exacte dans l’itinéraire SNCF du jour."
+              }
+            },
+            {
+              "source": "cimiez-bus",
+              "text": {
+                "en": "Plan the city leg separately: Lignes d’Azur line 05 serves Arènes / Musée Matisse. The line lists Deloye/Dubouchage in the centre; check the walk from Nice-Ville to your actual boarding stop and the direction toward Rimiez.",
+                "fr": "Prévoyez le trajet urbain à part : la ligne 05 de Lignes d’Azur dessert Arènes / Musée Matisse. Deloye/Dubouchage figure sur la ligne en centre-ville ; vérifiez la marche depuis Nice-Ville jusqu’à votre arrêt et le sens vers Rimiez."
+              },
+              "fallback": {
+                "en": "Use the current city operator journey planner for the hill and the return.",
+                "fr": "Consultez l’itinéraire de l’opérateur urbain pour la montée et le retour."
+              }
+            },
+            {
+              "source": "cimiez-matisse",
+              "text": {
+                "en": "The Musée Matisse publishes a separate approach via the south forecourt for visitors with reduced mobility. Confirm the full plan with the rail and bus operators and the museum; do not assume the archaeology route is the same.",
+                "fr": "Le musée Matisse indique un accès par le parvis sud pour les personnes à mobilité réduite. Vérifiez l’ensemble du trajet avec les opérateurs et le musée ; ne supposez pas que le parcours du site archéologique est identique."
+              },
+              "fallback": {
+                "en": "Ask the venues and transport operators separately about the access you need.",
+                "fr": "Interrogez séparément les lieux de visite et les opérateurs sur l’accès qui vous convient."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "vence",
+        "itinerary"
+      ]
+    },
+    "beaulieu-cap-ferrat-villas": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-riviera-villas-from-antibes.html",
+          "title": "Villa Kérylos or Villa Ephrussi from Antibes?",
+          "description": "Choose between Villa Kérylos in Beaulieu and Villa Ephrussi’s gardens on Cap Ferrat. Plan the train, bus transfer or a two-villa day without guessing timings.",
+          "intro": "Choose Villa Kérylos if the house itself is the priority, or Villa Ephrussi if the gardens are the reason to go. A second stop is optional, not part of the transfer.",
+          "planning": "This is a choice between two visits, not a coastal walking route. Check both admissions and the return before planning two villas."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-villas-kerylos-ephrussi-depuis-antibes.html",
+          "title": "Villa Kérylos ou Villa Ephrussi depuis Antibes ?",
+          "description": "Choisissez entre Kérylos à Beaulieu et les jardins de la Villa Ephrussi au Cap Ferrat. Préparez le train, le bus ou une sortie aux deux villas sans supposer les correspondances.",
+          "intro": "Choisissez la Villa Kérylos si la maison est le but de la sortie, ou la Villa Ephrussi si vous venez pour les jardins. La deuxième visite est une option, pas une étape du trajet.",
+          "planning": "Il s’agit de choisir entre deux visites, pas de suivre un sentier côtier. Vérifiez les deux entrées et le retour avant de prévoir les deux villas."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose the house or the gardens",
+            "fr": "Choisir la maison ou les jardins"
+          },
+          "claims": [
+            {
+              "source": "villas-kerylos-house",
+              "text": {
+                "en": "Choose Kérylos if you want an early twentieth-century house inspired by ancient Greece. Go to Beaulieu-sur-Mer for the house on its own rather than assuming a second paid visit.",
+                "fr": "Choisissez Kérylos pour une demeure du début du XXe siècle inspirée de la Grèce antique. Allez à Beaulieu-sur-Mer pour visiter cette maison seule si elle suffit à votre sortie."
+              },
+              "fallback": {
+                "en": "Read the Villa Kérylos visit guide and decide if the house is your priority.",
+                "fr": "Consultez les informations de la Villa Kérylos pour décider si la demeure est votre priorité."
+              }
+            },
+            {
+              "source": "villas-ephrussi-gardens",
+              "text": {
+                "en": "Choose Villa Ephrussi de Rothschild for the house and its themed gardens. Keep time for the gardens if that is why you are going; check the forecast and admission rather than rushing across from Kérylos.",
+                "fr": "Choisissez la Villa Ephrussi de Rothschild pour la demeure et ses jardins thématiques. Si ces jardins motivent la sortie, gardez du temps pour les voir : vérifiez la météo et l’entrée au lieu d’enchaîner depuis Kérylos."
+              },
+              "fallback": {
+                "en": "Check the Villa Ephrussi’s current information for the gardens and house.",
+                "fr": "Vérifiez les informations de la Villa Ephrussi sur les jardins et la demeure."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Planning two visits? Check the ticket and the return",
+            "fr": "Deux visites ? Vérifier le billet et le retour"
+          },
+          "claims": [
+            {
+              "source": "villas-combined-ticket",
+              "text": {
+                "en": "Villa Kérylos lists a combined ticket for the two sites. Check current conditions and the days you want to go before buying; you do not have to plan both visits on the same day if the ticket terms allow separate dates.",
+                "fr": "La Villa Kérylos présente un billet jumelé pour les deux sites. Vérifiez ses conditions et vos jours de visite avant d’acheter ; si le billet le permet, vous pouvez répartir les visites sur deux jours."
+              },
+              "fallback": {
+                "en": "Check each venue’s admission and do not assume there is a joint ticket.",
+                "fr": "Vérifiez l’entrée de chaque lieu sans supposer l’existence d’un billet jumelé."
+              }
+            },
+            {
+              "source": "villas-kerylos-practical",
+              "text": {
+                "en": "The Kérylos operator currently warns that pushchairs are not permitted. Check its visitor rules and any accessibility needs before committing; the two venues have different arrangements.",
+                "fr": "L’exploitant de Kérylos indique actuellement que les poussettes ne sont pas admises. Vérifiez son règlement et vos besoins d’accès avant de choisir ; les deux lieux ont des conditions différentes."
+              },
+              "fallback": {
+                "en": "Ask each venue about access and equipment rules before setting out.",
+                "fr": "Renseignez-vous auprès de chaque lieu sur l’accès et le matériel autorisé avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Take the Beaulieu train; add the bus for Cap Ferrat",
+            "fr": "Prendre le train jusqu’à Beaulieu, puis le bus pour le Cap Ferrat"
+          },
+          "claims": [
+            {
+              "source": "villas-rail",
+              "text": {
+                "en": "Search Antibes to Beaulieu-sur-Mer, the rail station identified by Villa Kérylos. Keep the actual return train in view before choosing the length of the outing.",
+                "fr": "Recherchez Antibes–Beaulieu-sur-Mer, la gare indiquée par la Villa Kérylos. Vérifiez le train de retour avant de décider de la durée de la sortie."
+              },
+              "fallback": {
+                "en": "Confirm the station and both directions with the rail operator.",
+                "fr": "Confirmez la gare et les deux trajets auprès de l’opérateur ferroviaire."
+              }
+            },
+            {
+              "source": "villas-ephrussi-access",
+              "text": {
+                "en": "For Villa Ephrussi, the venue directs rail passengers from Beaulieu station to bus 15 and the Passable / Rothschild stop. The stop is below the villa; verify the final approach separately if slopes or steps matter.",
+                "fr": "Pour la Villa Ephrussi, le lieu conseille aux voyageurs en train le bus 15 depuis la gare de Beaulieu jusqu’à l’arrêt Passable / Rothschild. L’arrêt est en contrebas de la villa : vérifiez séparément le dernier accès si les pentes ou les marches comptent."
+              },
+              "fallback": {
+                "en": "Use the venue’s current directions and check the route all the way to the entrance.",
+                "fr": "Consultez l’itinéraire conseillé par la villa et vérifiez le trajet jusqu’à l’entrée."
+              }
+            },
+            {
+              "source": "villas-bus",
+              "text": {
+                "en": "From Gare Beaulieu-sur-Mer, check line 15 toward Port de Saint-Jean for Ephrussi. Check the opposite direction for Beaulieu on the return. If the connection does not work, keep to one villa rather than assuming the promenade is a suitable shortcut.",
+                "fr": "Depuis Gare Beaulieu-sur-Mer, vérifiez le bus 15 vers Port de Saint-Jean pour Ephrussi, puis le sens inverse pour revenir à Beaulieu. Si la correspondance ne convient pas, limitez-vous à une villa plutôt que de supposer que la promenade offre un raccourci adapté."
+              },
+              "fallback": {
+                "en": "Check the actual bus stops and connections before adding the second villa.",
+                "fr": "Vérifiez les arrêts et correspondances réels avant d’ajouter la deuxième villa."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "maurice-rouvier-promenade",
         "itinerary"
       ]
     }
