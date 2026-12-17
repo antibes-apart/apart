@@ -20,6 +20,8 @@ OFFICIAL_HOSTS = {
     "www.monacoyachtshow.com", "acm.mc",
     "www.vallauris-golfe-juan.fr", "musees-nationaux-alpesmaritimes.fr", "vence.fr",
     "www.villefranche-sur-mer.fr", "www.saintjeancapferrat-tourisme.fr",
+    "famm.com", "centrephotographiemougins.com", "mougins.fr", "mouginstourisme.com",
+    "palmdeplacements.fr", "musees.cagnes.fr", "tourisme.cagnes.fr", "www.lignesdazur.com",
     "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
@@ -31,7 +33,7 @@ COHORTS = {
           "antibes-vs-menton", "antibes-vs-monaco"},
     "Q": {"antibes-with-toddlers", "free-things-to-do-antibes"},
     "R": {"monaco-yacht-show", "monaco-e-prix", "vallauris", "vence", "villefranche-sur-mer",
-          "maurice-rouvier-promenade"},
+          "maurice-rouvier-promenade", "mougins-museums", "haut-de-cagnes-grimaldi"},
 }
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"

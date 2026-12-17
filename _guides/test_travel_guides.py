@@ -37,7 +37,7 @@ class TravelGuideTests(unittest.TestCase):
         fresh, _ = self.generate("fresh")
         stale, _ = self.generate("stale", STALE)
         old, new = tree(base), tree(fresh)
-        self.assertEqual(len(self.paths), 56)
+        self.assertEqual(len(self.paths), 60)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
@@ -95,7 +95,7 @@ class TravelGuideTests(unittest.TestCase):
         self.assertIn("regular Monday closure", (after_review / fort).read_text())
 
     def test_source_change_affects_only_two_language_owners(self):
-        before, _ = self.generate("before")
+        before, _ = self.generate("before", "2026-12-17")
         self.manifest["travel_guides"]["sources"]["biot-bus"]["expires_on"] = FRESH
         after, _ = self.generate("after", "2026-12-17")
         unaffected, _ = self.generate("same-day", "2026-12-17", manifest=site_manifest())
