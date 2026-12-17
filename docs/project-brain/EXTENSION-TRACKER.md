@@ -311,3 +311,23 @@ Six source keys in existing typed reserve store (`garavan-rahmeh`, `garavan-font
 - **Exact CI VERIFIED (not live):** [50036553034](https://github.com/antibes-apart/apart/actions/runs/50036553034) green on `e0b347d2edf374569aa9e88eca04c02e2c07f117`: all 94 unit/model tests, fresh/stale/actual and January 1–2 pinned Pages parity, 496 About-to-guide browser journeys (186 preview, 186 fresh, 124 stale), six About keyboard journeys and 30 unchanged Home/Enquiry journeys; no inquiry sent. Await exact final Pages and verification on the custom domain before calling the pair live.
 
 - **Production VERIFIED (17 December 2026):** #41 squash `987d9291ace717b1a9a25626996c0fa0f3a83b82`; [Pages 50037922709](https://github.com/antibes-apart/apart/actions/runs/50037922709) exact build/deploy/report all success. The custom domain independently returned HTTP 200 on [/guides/day-trip-menton-garavan-gardens-from-antibes.html](https://www.apartantibes.com/guides/day-trip-menton-garavan-gardens-from-antibes.html) and [/fr/guides/excursion-jardins-menton-garavan-depuis-antibes.html](https://www.apartantibes.com/fr/guides/excursion-jardins-menton-garavan-depuis-antibes.html), with self-canonicals, reciprocal hreflang, one About link per guide, existing localized enquiry and no noindex. No enquiry submitted. Exact sitemap retention and increment 119→121. Review the six Garavan official records on January 12 Paris time; static Pages does not change until a new build. No assumption of indexation, clicks or commercial uplift.
+
+
+### Post-extension steps 21–30: Cimiez museums and the two Riviera villa visits · 17 December 2026
+
+| Step | Executed deliverable |
+|---|---|
+| 21 | Pinned #41 main, all 121 sitemap canonicals and 114 localized About guide links. Menton gardens, Vence chapel, Nice lodging comparison and Maurice Rouvier promenade remain distinct owners. |
+| 22 | Created a specific Nice Cimiez choice: Musée Matisse versus Cemenelum and the Roman baths at the archaeology museum, distinct from the Matisse chapel in Vence. |
+| 23 | Verified both museums’ usual Tuesday closure against their separate issuers and added the municipal olive-grove garden as a separate fallback, not an assurance of admission. |
+| 24 | Verified Antibes to Nice and the line 05 Arènes / Musée Matisse connection. Separately disclosed the museum’s named reduced-mobility approach and withheld complete route accessibility. |
+| 25 | Added a distinct Beaulieu/Cap Ferrat choice: Kérylos’s house inspired by ancient Greece versus Ephrussi’s house and themed gardens, not a second owner for the Maurice Rouvier walk. |
+| 26 | Verified the venue-listed combined ticket, Kérylos pushchair caveat, Beaulieu train and line 15 Passable / Rothschild transfer. No prices, frequency, fixed times or complete step-free route promised. |
+| 27 | Added twelve reviewed official venue, city and operator source records, individually gated in the shared typed reserve renderer through 12 January 2027 Paris. Stale fixtures verify fallbacks; live static pages change only on a later build. |
+| 28 | Generated four exact FR/EN self-canonicals with reciprocal languages, correctly grouped About discovery, localized links to existing inquiry and no secondary URL or alias. |
+| 29 | Verified sitemap 121→125 and About guide links 114→118 with all prior URLs retained. Previous public bytes outside generated About links and sitemap unchanged; local 74 guide, 11 tourism, five tool and five model tests passed. Exact PR CI and production proof below. |
+| 30 | Recorded scope and release handoff; preserve read-only Search Console checks, no resubmit, measurement change, actual inquiry, paid service or performance claim. |
+
+Source keys and official URLs are pinned in [the typed reserve data](https://github.com/antibes-apart/apart/blob/db712354bc8496d3b795572283947d2b02eb784d/_guides/travel-reserve.json). Recheck the twelve records by 12 January Paris; if not renewed, the next dated build from Jan 13 shows conservative fallback text, not an automatic midnight change.
+
+**Candidate (not live):** [PR #42](https://github.com/antibes-apart/apart/pull/42) at `db712354bc8496d3b795572283947d2b02eb784d` on `987d9291ace717b1a9a25626996c0fa0f3a83b82`; all 16 authored Git blobs match the locally tested bytes. [Exact PR CI 50129189325](https://github.com/antibes-apart/apart/actions/runs/50129189325) must pass; local Chromium was unavailable. The four localized entries, sitemap and About must be validated on the custom origin before any publication claim.
