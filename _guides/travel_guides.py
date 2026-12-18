@@ -25,7 +25,7 @@ OFFICIAL_HOSTS = {
     "www.mnhn.fr", "www.menton-riviera-merveilles.fr", "boutique.menton-riviera-merveilles.fr", "www.ter.sncf.com",
     "www.musee-matisse-nice.org", "www.villakerylos.fr", "www.villa-ephrussi.com", "villa-ephrussi.com",
     "musee.oceano.org", "www.palais.mc", "www.cam.mc", "www.roquebrune-cap-martin.fr",
-    "capmoderne.monuments-nationaux.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
+    "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
 }
 COHORTS = {
     "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11"},
@@ -38,7 +38,8 @@ COHORTS = {
     "R": {"monaco-yacht-show", "monaco-e-prix", "vallauris", "vence", "villefranche-sur-mer",
           "maurice-rouvier-promenade", "mougins-museums", "haut-de-cagnes-grimaldi", "menton-garavan-gardens",
           "nice-cimiez-museums", "beaulieu-cap-ferrat-villas",
-          "monaco-rocher-visits", "roquebrune-castle-cap-moderne"},
+          "monaco-rocher-visits", "roquebrune-castle-cap-moderne",
+          "cannes-suquet-vieux-port", "frejus-roman-cloister"},
 }
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"

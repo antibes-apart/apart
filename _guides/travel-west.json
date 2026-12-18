@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "sources": {
+    "suquet-museum": {
+      "url": "https://www.cannes.com/fr/culture/musees-et-expositions/musee-des-explorations-du-monde/presentation-et-visite-du-lieu.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "suquet-port": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/plages-mer-nautisme/ports-de-cannes/vieux-port.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "suquet-rail": {
+      "url": "https://www.sncf-connect.com/train/trajet/antibes/cannes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "suquet-shuttle": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/transports/se-deplacer-dans-cannes/prendre-le-bus.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "frejus-arena": {
+      "url": "https://www.frejus.fr/decouvrir/patrimoine-historique/patrimoine-romain/amphitheatre-romain-de-frejus/",
+      "publisher": "Office de tourisme de Fréjus",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "frejus-museum": {
+      "url": "https://www.frejus.fr/decouvrir/patrimoine-historique/musees/musee-archeologique/",
+      "publisher": "Office de tourisme de Fréjus",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "frejus-cloister": {
+      "url": "https://www.cloitre-frejus.fr/visiter/informations-pratiques",
+      "publisher": "Centre des monuments nationaux",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "frejus-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/frejus",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    },
+    "frejus-station": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/frejus-87757500",
+      "publisher": "TER Provence-Alpes-Côte d’Azur",
+      "reviewed_on": "2026-12-18",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "cannes-suquet-vieux-port": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-cannes-suquet-old-port-from-antibes.html",
+          "title": "Cannes from Antibes: Le Suquet museum or the Old Port?",
+          "description": "Choose the hilltop Castre museum and tower or a shorter outing by Cannes’ Old Port. Plan the right arrival from Antibes without relying on a festival schedule.",
+          "intro": "If you have time for one part of Cannes, decide whether you want a museum on the hill or a shorter visit along the port below it.",
+          "planning": "This is a non-event visit to old Cannes. Choose the shorter port option if the slope or museum calendar makes the hill less suitable."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-cannes-suquet-vieux-port-depuis-antibes.html",
+          "title": "Cannes depuis Antibes : musée du Suquet ou Vieux-Port ?",
+          "description": "Choisissez le musée et la tour de la Castre sur les hauteurs, ou une sortie plus courte au Vieux-Port. Préparez le trajet sans dépendre d’un festival.",
+          "intro": "Si vous ne visitez qu’un quartier à Cannes, choisissez le musée sur la colline ou une promenade plus courte en contrebas, au port.",
+          "planning": "Cette sortie concerne le vieux Cannes hors événements. Gardez le port comme option plus courte si la pente ou le calendrier du musée ne vous conviennent pas."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose the hilltop museum",
+            "fr": "Choisir le musée sur les hauteurs"
+          },
+          "claims": [
+            {
+              "source": "suquet-museum",
+              "text": {
+                "en": "The Musée des explorations du monde occupies the former castle above Le Suquet. Make the collections your main reason for going. The watchtower is a separate access decision: check current restrictions rather than assuming it comes with an unrestricted museum visit.",
+                "fr": "Le Musée des explorations du monde occupe l’ancien château sur les hauteurs du Suquet. Faites des collections le but de la visite. La tour de guet est un accès distinct : vérifiez ses restrictions au lieu de supposer qu’elle se visite librement avec le musée."
+              },
+              "fallback": {
+                "en": "Check the museum’s current conditions for its rooms and tower separately.",
+                "fr": "Vérifiez séparément les conditions d’accès aux salles et à la tour."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Use the port as a shorter outing",
+            "fr": "Garder le port comme sortie plus courte"
+          },
+          "claims": [
+            {
+              "source": "suquet-port",
+              "text": {
+                "en": "Quai Saint-Pierre is at the foot of Le Suquet. It gives you a different visit without the museum climb. Check posted access near the quays, especially on event days, and keep the port option rather than treating it as an alternate entrance to the museum.",
+                "fr": "Le quai Saint-Pierre est au pied du Suquet. C’est une autre sortie, sans la montée au musée. Vérifiez les accès affichés près des quais, notamment les jours d’événements : ce n’est pas une autre entrée du musée."
+              },
+              "fallback": {
+                "en": "Check the municipal port information and choose a suitable outdoor route.",
+                "fr": "Consultez les informations municipales du port et choisissez un trajet extérieur adapté."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Plan the rail and hill legs separately",
+            "fr": "Prévoir séparément le train et la montée"
+          },
+          "claims": [
+            {
+              "source": "suquet-rail",
+              "text": {
+                "en": "Search Antibes to Cannes for the town centre, not Cannes La Bocca. Check that you will get off at the intended stop, and confirm the return separately.",
+                "fr": "Recherchez Antibes–Cannes pour le centre, et non Cannes La Bocca. Vérifiez votre gare d’arrivée et confirmez le retour séparément."
+              },
+              "fallback": {
+                "en": "Confirm the correct Cannes station and return with the rail operator.",
+                "fr": "Confirmez la gare de Cannes et le train retour auprès de l’opérateur."
+              }
+            },
+            {
+              "source": "suquet-shuttle",
+              "text": {
+                "en": "The city lists a Navette du Suquet for the historic quarter. Check actual service for your date and the nearest stop before relying on it; a shuttle does not certify the full door-to-door access chain.",
+                "fr": "La Ville indique une Navette du Suquet pour le quartier historique. Vérifiez sa circulation à la date voulue et l’arrêt utile avant de compter dessus ; une navette ne garantit pas l’accès de bout en bout."
+              },
+              "fallback": {
+                "en": "Ask the operator about the city leg and the venue about the final approach.",
+                "fr": "Vérifiez le trajet urbain auprès de l’opérateur et le dernier accès auprès du lieu."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "antibes-vs-cannes",
+        "itinerary"
+      ]
+    },
+    "frejus-roman-cloister": {
+      "cohort": "R",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-frejus-roman-cloister-from-antibes.html",
+          "title": "Fréjus from Antibes: Roman arena or medieval cloister?",
+          "description": "Choose between the Roman amphitheatre and archaeology museum or the cathedral cloister. Plan the right rail stop and check admissions separately.",
+          "intro": "Give the heritage outing one main focus: Roman remains and finds, or the cathedral cloister. They tell different parts of Fréjus’ story.",
+          "planning": "This is a town-centre visit, not a beach day in Saint-Raphaël. Add a second site only after checking its own entrance and your return train."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-frejus-arenes-cloitre-depuis-antibes.html",
+          "title": "Fréjus depuis Antibes : arènes romaines ou cloître médiéval ?",
+          "description": "Choisissez entre l’amphithéâtre et le musée archéologique, ou le cloître de la cathédrale. Vérifiez la gare d’arrivée et chaque entrée séparément.",
+          "intro": "Donnez un fil conducteur à la sortie : les vestiges et objets romains, ou le cloître de la cathédrale. Ces lieux racontent des périodes différentes de Fréjus.",
+          "planning": "Il s’agit du centre historique, pas d’une journée à la plage à Saint-Raphaël. N’ajoutez un deuxième lieu qu’après avoir vérifié son entrée et le train retour."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Choose Roman remains or the museum collections",
+            "fr": "Choisir les vestiges romains ou les collections"
+          },
+          "claims": [
+            {
+              "source": "frejus-arena",
+              "text": {
+                "en": "Choose the Roman amphitheatre if the monument itself is the priority. Check the visitor entrance: this is a restored site, and a performance listing does not establish access to the archaeological visit.",
+                "fr": "Choisissez l’amphithéâtre romain si le monument lui-même motive la sortie. Vérifiez l’entrée des visiteurs : le site a été restauré, et une annonce de spectacle ne confirme pas l’accès à la visite archéologique."
+              },
+              "fallback": {
+                "en": "Check the amphitheatre visitor listing independently of event access.",
+                "fr": "Vérifiez la fiche de visite de l’amphithéâtre séparément des événements."
+              }
+            },
+            {
+              "source": "frejus-museum",
+              "text": {
+                "en": "Choose the Musée archéologique for Roman objects and sculpture, rather than expecting the arena and museum to be a single entry. The tourism office describes a multi-site pass; verify the sites it covers before buying.",
+                "fr": "Choisissez le Musée archéologique pour les objets et sculptures romains, sans supposer que le musée et les arènes ont une entrée commune. L’office présente un pass multisite : vérifiez les lieux qu’il couvre avant d’acheter."
+              },
+              "fallback": {
+                "en": "Check the museum’s current admission and any combined options.",
+                "fr": "Vérifiez l’entrée au musée et les éventuelles formules combinées."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose the cloister for a different visit",
+            "fr": "Choisir le cloître pour une autre visite"
+          },
+          "claims": [
+            {
+              "source": "frejus-cloister",
+              "text": {
+                "en": "For the medieval visit, plan the cathedral cloister through the Centre des monuments nationaux listing. Do not assume that access to the cathedral or a city museum pass includes the cloister. Check the entrance and your date directly.",
+                "fr": "Pour la partie médiévale, préparez la visite du cloître de la cathédrale auprès du Centre des monuments nationaux. Ne supposez pas que l’accès à la cathédrale ou un pass municipal donne accès au cloître. Vérifiez l’entrée et la date directement."
+              },
+              "fallback": {
+                "en": "Confirm admission directly with the cloister before planning the visit.",
+                "fr": "Confirmez l’entrée auprès du cloître avant de prévoir la visite."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Select Fréjus, not merely a westbound train",
+            "fr": "Choisir Fréjus, pas seulement un train vers l’ouest"
+          },
+          "claims": [
+            {
+              "source": "frejus-rail",
+              "text": {
+                "en": "Look up Antibes to Fréjus on your date. Saint-Raphaël Valescure is a separate station: a train that stops there may not take you all the way to Fréjus without a change. Check the chosen train’s stops and plan the return first.",
+                "fr": "Recherchez Antibes–Fréjus à la date voulue. Saint-Raphaël Valescure est une autre gare : un train qui s’y arrête ne vous amène pas forcément à Fréjus sans correspondance. Vérifiez les arrêts du train et prévoyez d’abord le retour."
+              },
+              "fallback": {
+                "en": "Check the exact railway destination, transfer and return on the current rail planner.",
+                "fr": "Vérifiez la gare exacte, les correspondances et le retour dans le calculateur ferroviaire du jour."
+              }
+            },
+            {
+              "source": "frejus-station",
+              "text": {
+                "en": "Use the official Fréjus station entry and the venue directions to check walking and station access separately. If the onward route is unsuitable, keep one confirmed visit rather than trying to fit in all the sites.",
+                "fr": "Utilisez la fiche officielle de la gare de Fréjus et les indications du lieu pour vérifier séparément la marche et l’accès en gare. Si la suite du trajet ne convient pas, gardez une seule visite confirmée."
+              },
+              "fallback": {
+                "en": "Confirm rail, walking and venue access separately.",
+                "fr": "Confirmez séparément l’accès ferroviaire, à pied et au lieu de visite."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "itinerary"
+      ]
+    }
+  }
+}

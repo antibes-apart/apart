@@ -140,6 +140,14 @@
     "roquebrune-castle-cap-moderne": {
       "en": "/guides/day-trip-roquebrune-castle-cap-moderne-from-antibes.html",
       "fr": "/fr/guides/excursion-roquebrune-chateau-cap-moderne-depuis-antibes.html"
+    },
+    "cannes-suquet-vieux-port": {
+      "en": "/guides/day-trip-cannes-suquet-old-port-from-antibes.html",
+      "fr": "/fr/guides/excursion-cannes-suquet-vieux-port-depuis-antibes.html"
+    },
+    "frejus-roman-cloister": {
+      "en": "/guides/day-trip-frejus-roman-cloister-from-antibes.html",
+      "fr": "/fr/guides/excursion-frejus-arenes-cloitre-depuis-antibes.html"
     }
   }
 }
