@@ -17,7 +17,7 @@ test "$apart_today" = "$(TZ=Europe/Paris date +%F)"
 python3 -B _guides/build.py --as-of "$apart_today" --release --render-pages --output "$apart_output/expected-actual" >/dev/null
 diff -rq --exclude=_checks "$apart_output/expected-actual" "$apart_output/actual"
 for label in fresh stale holiday holiday-ended; do
-  case "$label" in fresh) day=2026-12-17;; stale) day=2027-01-13;; holiday) day=2027-01-01;; holiday-ended) day=2027-01-02;; esac
+  case "$label" in fresh) day=2026-12-18;; stale) day=2027-01-13;; holiday) day=2027-01-01;; holiday-ended) day=2027-01-02;; esac
   printf 'time: %s 12:00:00 +0100\n' "$day" > "$apart_output/clock.yml"
   apart_jekyll --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
   python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$apart_output/expected-$label" >/dev/null
