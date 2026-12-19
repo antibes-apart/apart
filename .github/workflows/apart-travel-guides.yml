@@ -7,7 +7,7 @@ permissions:
 jobs:
   preview:
     if: github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'feature/apart-west-suquet-frejus'
+        github.head_ref == 'feature/apart-semantic-nav-art-hub'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -28,8 +28,10 @@ jobs:
           mkdir "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
           git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/main"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
-          python3 -B _guides/verify_west_export.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
-          python3 -B _guides/build.py --as-of 2026-12-18 --release --output "$RUNNER_TEMP/source"
+          python3 -B _guides/verify_semantic_export.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
+          python3 -B _guides/canonical_inventory.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/intent.csv"
+          cmp _guides/canonical-intent-pr44.csv "$RUNNER_TEMP/intent.csv"
+          python3 -B _guides/build.py --as-of 2026-12-19 --release --output "$RUNNER_TEMP/source"
           diff -rq --exclude=_checks "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/source"
           python3 -B -m unittest discover -s _tourism -v
           python3 -B -m unittest discover -s _guides -v
@@ -41,9 +43,10 @@ jobs:
           bash _guides/verify_travel_pages.sh "$RUNNER_TEMP/jekyll"
       - name: Test bilingual previews and rendered Pages from About
         run: |
-          python3 -B _guides/build.py --as-of 2026-12-18 --preview --travel-candidate --output "$RUNNER_TEMP/preview"
+          python3 -B _guides/build.py --as-of 2026-12-19 --preview --travel-candidate --output "$RUNNER_TEMP/preview"
           python3 -B _guides/browser_travel_guides.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh" "$RUNNER_TEMP/jekyll/stale"
           python3 -B _guides/browser_guide_discovery.py "$RUNNER_TEMP/jekyll/fresh"
+          python3 -B _guides/browser_semantic_navigation.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh"
           python3 -B _guides/browser_home_planning.py "$RUNNER_TEMP/jekyll/fresh"
       - name: Save the noindex preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

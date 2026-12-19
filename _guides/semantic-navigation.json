@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "concepts": {
+    "art-design-day-trips": [
+      "vallauris",
+      "biot",
+      "vence",
+      "nice-cimiez-museums",
+      "cannes-suquet-vieux-port",
+      "mougins-museums",
+      "art-design-day-trips"
+    ],
+    "cannes-and-west": [
+      "cannes-suquet-vieux-port",
+      "frejus-roman-cloister",
+      "film",
+      "yacht",
+      "antibes-vs-cannes",
+      "riviera-ter-day-trips"
+    ],
+    "antibes-coast": [
+      "public-beach-comparison",
+      "cap-antibes-coastal-path",
+      "antibes-car-free",
+      "antibes-vs-juan-les-pins",
+      "voiles-antibes",
+      "jazz-a-juan"
+    ],
+    "monaco": [
+      "monaco-rocher-visits",
+      "monaco-yacht-show",
+      "monaco-grand-prix",
+      "monaco-e-prix",
+      "antibes-vs-monaco",
+      "riviera-ter-day-trips"
+    ],
+    "vence-hill-villages": [
+      "vence",
+      "saint-paul-de-vence",
+      "riviera-ter-day-trips"
+    ],
+    "marine-arrival": [
+      "public-beach-comparison",
+      "nice-airport-antibes-train",
+      "antibes-car-free",
+      "antibes-vs-juan-les-pins"
+    ]
+  },
+  "context_pairs": [
+    [
+      "biot",
+      "vallauris"
+    ],
+    [
+      "mougins-museums",
+      "cannes-suquet-vieux-port"
+    ],
+    [
+      "vence",
+      "nice-cimiez-museums"
+    ],
+    [
+      "monaco-rocher-visits",
+      "antibes-vs-monaco"
+    ]
+  ],
+  "hubs": [
+    {
+      "id": "art-design-day-trips",
+      "intent": "choose-art-design-day-trip-by-medium",
+      "locales": {
+        "en": {
+          "route": "/guides/art-design-day-trips-from-antibes.html",
+          "title": "Art and design day trips from Antibes: what to choose",
+          "description": "Choose a Riviera art outing by what interests you: ceramic objects, glassmaking, Matisse, photography or museum collections.",
+          "intro": "Pick what you want to see first, then use the linked guide to check how to get there and which visit actually fits your day. These are alternatives, not stops to squeeze into one trip.",
+          "planning": "Check the selected guide and its official visitor sources for the actual exhibition, visit date, onward transfer and access. A museum, chapel and demonstration have different arrangements."
+        },
+        "fr": {
+          "route": "/fr/guides/excursions-art-design-depuis-antibes.html",
+          "title": "Art et design depuis Antibes : quelle excursion choisir ?",
+          "description": "Choisissez une sortie artistique sur la Côte d’Azur selon votre envie : céramique, verre soufflé, Matisse, photographie ou collections de musée.",
+          "intro": "Choisissez d’abord ce que vous voulez voir, puis utilisez le guide correspondant pour préparer le trajet et la visite. Il s’agit d’alternatives, pas d’étapes à enchaîner en une journée.",
+          "planning": "Consultez le guide choisi et ses sources officielles pour vérifier l’exposition, la date, la correspondance et l’accès. Un musée, une chapelle et une démonstration n’ont pas les mêmes modalités."
+        }
+      },
+      "decisions": [
+        {
+          "owner": "vallauris",
+          "heading": {
+            "en": "For ceramics and decorative arts",
+            "fr": "Pour la céramique et les arts décoratifs"
+          },
+          "why": {
+            "en": "Choose the collections in Vallauris if clay and ceramics are the subject, then decide separately whether to add the Picasso chapel.",
+            "fr": "Choisissez les collections de Vallauris si vous venez pour la céramique, puis décidez séparément si vous souhaitez ajouter la chapelle Picasso."
+          }
+        },
+        {
+          "owner": "biot",
+          "heading": {
+            "en": "For glassmaking",
+            "fr": "Pour le travail du verre"
+          },
+          "why": {
+            "en": "Choose Biot if you want to understand glassmaking. The village guide separates a possible demonstration from the rest of the visit.",
+            "fr": "Choisissez Biot si le travail du verre vous intéresse. Le guide distingue une éventuelle démonstration du reste de la visite."
+          }
+        },
+        {
+          "owner": "nice-cimiez-museums",
+          "heading": {
+            "en": "For a museum visit centred on Matisse",
+            "fr": "Pour voir Matisse dans un musée"
+          },
+          "why": {
+            "en": "Choose Cimiez if you want a visit centred on the artist’s work. If the chapel itself is what interests you, choose the different outing in Vence instead.",
+            "fr": "Choisissez Cimiez si vous souhaitez une visite centrée sur les œuvres de Matisse. Si c’est la chapelle elle-même qui vous intéresse, choisissez plutôt la sortie à Vence."
+          }
+        },
+        {
+          "owner": "vence",
+          "heading": {
+            "en": "For Matisse and the chapel as a place",
+            "fr": "Pour Matisse et l’architecture de la chapelle"
+          },
+          "why": {
+            "en": "Choose Vence for the chapel-led outing and use its old-town fallback if the chapel visit does not fit.",
+            "fr": "Choisissez Vence si la chapelle motive la sortie, avec la vieille ville en option si la visite ne vous convient pas."
+          }
+        },
+        {
+          "owner": "mougins-museums",
+          "heading": {
+            "en": "For a photography-led visit",
+            "fr": "Pour une sortie tournée vers la photographie"
+          },
+          "why": {
+            "en": "Start with Mougins if a photography exhibition is what you want to see. Confirm the programme rather than assuming a specific display.",
+            "fr": "Commencez par Mougins si vous souhaitez voir une exposition photographique. Confirmez le programme avant de compter sur une exposition précise."
+          }
+        },
+        {
+          "owner": "cannes-suquet-vieux-port",
+          "heading": {
+            "en": "For collections in a historic setting",
+            "fr": "Pour des collections dans un cadre historique"
+          },
+          "why": {
+            "en": "Choose the Castre museum if the collections inside a historic site are the draw. Keep the port alternative if you prefer a shorter visit.",
+            "fr": "Choisissez le musée de la Castre si vous venez pour les collections dans un lieu historique. Gardez le port en option si vous préférez une sortie plus courte."
+          }
+        }
+      ]
+    }
+  ]
+}
