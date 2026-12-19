@@ -44,7 +44,7 @@ class WinterTests(unittest.TestCase):
         old_urls = [node.text for node in XML.fromstring(old["sitemap.xml"]).findall(".//{*}loc")]
         new_urls = [node.text for node in XML.fromstring(new["sitemap.xml"]).findall(".//{*}loc")]
         self.assertCountEqual(new_urls, old_urls + [f"{ORIGIN}/{path}" for path in self.routes])
-        self.assertEqual((len(old_urls), len(new_urls)), (151, 161))
+        self.assertEqual((len(old_urls), len(new_urls)), (153, 163))
         for family in self.families:
             state = report[family["id"]]
             self.assertTrue(state["emitted"] and state["evidence_eligible"])

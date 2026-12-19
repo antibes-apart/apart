@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "sources": {
+    "climate": {
+      "issuer": "Météo-France / data.gouv.fr",
+      "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/",
+      "label": {
+        "en": "Open historical climate dataset",
+        "fr": "Données climatologiques historiques ouvertes"
+      },
+      "claim": "Existing French open licensed 1991–2020 station aggregates, Nice Airport regional proxy, with separately identified Antibes rain station for November rain only.",
+      "fallback": "No extrapolation to unsampled months or a particular stay.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "spring-expo": {
+      "issuer": "Ville de Grasse",
+      "url": "https://www.ville-grasse.fr/exporose-2/",
+      "label": {
+        "en": "Grasse: official ExpoRose information",
+        "fr": "Grasse : informations officielles ExpoRose"
+      },
+      "claim": "Municipality's event source; no new edition window inferred.",
+      "fallback": "Use the verified organizer edition and the separate Grasse fallback.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "beach-info": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-du-ponteil",
+      "label": {
+        "en": "Ponteil: city facilities and supervision lookup",
+        "fr": "Ponteil : équipements et surveillance selon la Ville"
+      },
+      "claim": "City lists sand and seasonal aid post; no schedule repeated.",
+      "fallback": "Check municipal notices and actual flags; no assurance that supervision is in force.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "summer-jazz": {
+      "issuer": "Jazz à Juan",
+      "url": "https://jazzajuan.com/informations-pratiques/comment-venir/",
+      "label": {
+        "en": "Jazz à Juan: venue and travel information",
+        "fr": "Jazz à Juan : accès et déplacements"
+      },
+      "claim": "Organizer is source for actual concert/travel details. No 2027 dates claimed.",
+      "fallback": "Check your event/specific venue and return.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "autumn-marathon": {
+      "issuer": "Marathon des Alpes-Maritimes Nice-Cannes",
+      "url": "https://www.marathon06.com/",
+      "label": {
+        "en": "Nice–Cannes Marathon: organizer",
+        "fr": "Marathon Nice–Cannes : organisateur"
+      },
+      "claim": "Organizer publishes the named edition; no exact date, road closure or ticket extrapolated.",
+      "fallback": "Look up actual event and on-date transit separately.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "museum": {
+      "issuer": "Ville d’Antibes",
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "label": {
+        "en": "Picasso Museum: official visitor information",
+        "fr": "Musée Picasso : informations officielles"
+      },
+      "claim": "Municipal museum visitor source, not a general availability guarantee.",
+      "fallback": "Check actual date, openings and booking.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "winter-traffic": {
+      "issuer": "SNCF TER Sud",
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic",
+      "label": {
+        "en": "TER Sud: works and live service lookup",
+        "fr": "TER Sud : travaux et trafic"
+      },
+      "claim": "Official traffic lookup; no scheduled train copied.",
+      "fallback": "Check outward and return before placing the event in a stay.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    }
+  },
+  "seasons": {
+    "spring": {
+      "guides": [
+        "antibes-month-4",
+        "grasse-expo-rose",
+        "valbonne-village-day-choice"
+      ],
+      "sources": [
+        "spring-expo"
+      ],
+      "decision": {
+        "en": "Choose the inland day because its visit fits, not just for flowers. Compare Grasse if the festival programme works with your dates, or Valbonne if you prefer the exterior layout and a verified return.",
+        "fr": "Choisissez l’arrière-pays pour la visite qui convient, pas seulement pour les fleurs. Comparez Grasse si le programme correspond à vos dates, ou Valbonne pour le patrimoine extérieur après vérification du retour."
+      },
+      "fallback": {
+        "en": "If the event is not confirmed or the weather does not suit, keep one short local cultural option instead of planning several stops.",
+        "fr": "Si l’événement n’est pas confirmé ou si la météo ne convient pas, gardez une seule option culturelle locale plutôt que de multiplier les étapes."
+      }
+    },
+    "summer": {
+      "guides": [
+        "antibes-sand-or-pebbles",
+        "jazz-a-juan",
+        "antibes-car-or-public-transport"
+      ],
+      "sources": [
+        "beach-info",
+        "summer-jazz"
+      ],
+      "decision": {
+        "en": "Give each day one fixed priority: either a beach whose actual facilities suit you, or a specific evening concert with a confirmed return. A beach description does not tell you if supervision is active that day.",
+        "fr": "Donnez une priorité fixe à la journée : soit une plage avec les équipements voulus, soit un concert précis avec retour vérifié. Une fiche de plage ne confirme pas une surveillance le jour même."
+      },
+      "fallback": {
+        "en": "If you need to change, use another verified local activity; do not assume parking, water conditions or that an evening train runs after your event.",
+        "fr": "En cas de changement, choisissez une autre visite locale vérifiée ; ne présumez ni du stationnement, ni des conditions de baignade, ni d’un train après le concert."
+      }
+    },
+    "autumn": {
+      "guides": [
+        "antibes-month-9",
+        "antibes-month-11",
+        "nice-cannes-marathon",
+        "picasso-museum-antibes"
+      ],
+      "sources": [
+        "autumn-marathon",
+        "museum"
+      ],
+      "decision": {
+        "en": "Decide whether a specific coastal event or a museum is the trip's anchor. An event programme and a museum's opening are separate checks; pick one before committing to travel.",
+        "fr": "Choisissez si votre séjour tourne autour d’un événement sur le littoral ou d’un musée. Le programme et l’ouverture du musée se vérifient séparément ; fixez une priorité avant le trajet."
+      },
+      "fallback": {
+        "en": "If the event or return does not fit, prefer one confirmed exhibition or an old-town visit. Do not expect a quiet day or an unchanged transport route just because it is autumn.",
+        "fr": "Si l’événement ou le retour ne convient pas, privilégiez une exposition vérifiée ou la vieille ville. L’automne ne garantit ni le calme ni l’absence de modifications des transports."
+      }
+    },
+    "winter": {
+      "guides": [
+        "riviera-christmas-markets",
+        "antibes-month-1",
+        "antibes-month-2",
+        "antibes-rainy-day"
+      ],
+      "sources": [
+        "museum",
+        "winter-traffic"
+      ],
+      "decision": {
+        "en": "For a winter base, choose cultural visits you can independently confirm rather than relying on a single seasonal programme. Christmas markets and winter festivals have their own edition schedules.",
+        "fr": "Pour un séjour d’hiver, choisissez des visites culturelles confirmables séparément plutôt que de compter sur un seul programme saisonnier. Marchés de Noël et fêtes d’hiver ont chacun leur calendrier."
+      },
+      "fallback": {
+        "en": "If an indoor venue or return connection does not work, keep a local day and verify an alternative venue before setting out.",
+        "fr": "Si une visite en intérieur ou le retour ne convient pas, gardez une journée locale et vérifiez un autre lieu avant de partir."
+      }
+    }
+  },
+  "page": {
+    "id": "antibes-season-by-interest",
+    "heading": {
+      "en": "Choose the season by what anchors the trip",
+      "fr": "Choisir la saison selon le but du séjour"
+    },
+    "climate": {
+      "en": "January, February, April and September guides use 1991–2020 Nice Airport historical data as a regional proxy, not local weather forecasts. November rainfall is sourced separately in its monthly guide. No historical average guarantees conditions during your stay.",
+      "fr": "Pour janvier, février, avril et septembre, les guides utilisent les données historiques 1991–2020 de Nice-Aéroport comme repère régional, pas comme prévision locale. La pluie de novembre a une source distincte dans le guide du mois. Aucune moyenne ne garantit les conditions du séjour."
+    },
+    "locales": {
+      "en": {
+        "route": "/guides/when-to-stay-in-antibes-by-interest.html",
+        "title": "When to stay in Antibes: choose by what you want to do",
+        "description": "Compare spring, summer, autumn and winter by the kind of visit you want and the checks each one needs.",
+        "intro": "Choose an activity you would still travel for, then choose the season around it. A beach stay, a festival evening and an inland cultural outing each need a different fallback.",
+        "planning": "Use the framework for planning, then confirm the current organiser, venue and transport dates separately."
+      },
+      "fr": {
+        "route": "/fr/guides/quand-sejourner-antibes-selon-vos-envies.html",
+        "title": "Quand séjourner à Antibes selon vos envies ?",
+        "description": "Comparez printemps, été, automne et hiver selon votre sortie principale et les vérifications à faire.",
+        "intro": "Choisissez ce qui vous ferait venir, puis la saison qui convient. Un séjour plage, un concert et une visite culturelle dans l’arrière-pays se préparent avec des solutions de repli différentes.",
+        "planning": "Servez-vous de ce cadre pour choisir, puis confirmez séparément les dates auprès des organisateurs, des lieux et des transporteurs."
+      }
+    }
+  },
+  "modules": [
+    {
+      "owner": "antibes-month-4",
+      "season": "spring",
+      "body": {
+        "en": "Compare this month's plan with other spring choices before choosing dates.",
+        "fr": "Comparez ce programme du mois à d’autres choix printaniers avant de fixer vos dates."
+      }
+    },
+    {
+      "owner": "antibes-sand-or-pebbles",
+      "season": "summer",
+      "body": {
+        "en": "Compare the beach trip with other summer plans and date-specific checks.",
+        "fr": "Comparez la sortie plage avec les autres choix d’été et les vérifications à faire à votre date."
+      }
+    },
+    {
+      "owner": "antibes-month-9",
+      "season": "autumn",
+      "body": {
+        "en": "Compare this September plan with autumn museum or event decisions.",
+        "fr": "Comparez ce séjour de septembre avec d’autres projets de musée ou d’événement d’automne."
+      }
+    },
+    {
+      "owner": "antibes-month-11",
+      "season": "autumn",
+      "body": {
+        "en": "Check the other autumn options when a specific November date is not essential.",
+        "fr": "Regardez les autres options d’automne si une date précise en novembre n’est pas indispensable."
+      }
+    },
+    {
+      "owner": "antibes-month-1",
+      "season": "winter",
+      "body": {
+        "en": "Compare this January plan with other winter choices, not just the holiday programme.",
+        "fr": "Comparez ce séjour de janvier avec d’autres choix d’hiver au-delà des fêtes."
+      }
+    },
+    {
+      "owner": "antibes-month-2",
+      "season": "winter",
+      "body": {
+        "en": "If the festival dates do not fit, use the winter base alternatives.",
+        "fr": "Si les dates des fêtes ne conviennent pas, consultez les alternatives pour un séjour d’hiver."
+      }
+    }
+  ]
+}

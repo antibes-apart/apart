@@ -26,7 +26,7 @@ GROUPS = (
         "antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins", "antibes-vs-menton", "antibes-vs-monaco",
     }),
     ("season", "When to visit Antibes", "Quand visiter Antibes ?", {
-        "antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11",
+        "antibes-season-by-interest", "antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11",
     }),
     ("events", "Festivals, sport & events", "Festivals, sport et événements", {
         "riviera-christmas-markets", "antibes-christmas-market", "nice-christmas-market",
