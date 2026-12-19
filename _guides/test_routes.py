@@ -101,7 +101,9 @@ class CarFreeTests(unittest.TestCase):
                  for page in plan["locales"].values()}
         comparisons = {ORIGIN + page["route"] for item in self.manifest["annual_comparisons"]["comparisons"]
                        for page in item["locales"].values()}
-        self.assertCountEqual(urls, existing | beaches | festive | cannes | annual | winter | semantic | stays | comparisons |
+        decisions = {ORIGIN + p["route"] for item in self.manifest["stay_decisions"]["pages"]
+                     for p in item["locales"].values()}
+        self.assertCountEqual(urls, existing | beaches | festive | cannes | annual | winter | semantic | stays | comparisons | decisions |
                               {ORIGIN + route for route in new_routes})
         self.assertEqual(len(new_routes), 6)
 

@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "sources": {
+    "property-amenities": {
+      "issuer": "Apart Antibes — property details and facilities",
+      "url": "https://www.apartantibes.com/",
+      "claim": "Published two-bedroom property has dining table, stovetop, oven and refrigerator. These are owner-published amenities, not claims about other properties.",
+      "fallback": "Check the latest listing and ask the host if a facility matters.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12",
+      "home_markers": [
+        ">Dining table<",
+        ">Stovetop<",
+        ">Oven<",
+        ">Refrigerator<",
+        "air-conditioned 2-bedroom apartment"
+      ],
+      "labels": {
+        "en": "Apart Antibes — property details and facilities",
+        "fr": "Apart Antibes — fiche et équipements de l’appartement"
+      }
+    },
+    "market-cours-massena": {
+      "issuer": "Antibes Juan-les-Pins Tourism — markets",
+      "url": "https://www.antibesjuanlespins.com/a-voir-a-faire/les-marches",
+      "claim": "The Provençal market is held at the Cours Masséna hall. No operating hours are repeated here.",
+      "fallback": "Check the official market listing for your own date.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12",
+      "labels": {
+        "en": "Antibes Juan-les-Pins Tourism — markets",
+        "fr": "Office de tourisme d’Antibes Juan-les-Pins — les marchés"
+      }
+    },
+    "old-antibes": {
+      "issuer": "Antibes Juan-les-Pins Tourism — Old Antibes",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/antibes-la-cite-des-remparts",
+      "claim": "Official walking introduction describes the Old Antibes streets/ramparts.",
+      "fallback": "Use the guide and verify your chosen route rather than guessing accessibility.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12",
+      "labels": {
+        "en": "Antibes Juan-les-Pins Tourism — Old Antibes",
+        "fr": "Office de tourisme d’Antibes Juan-les-Pins — la vieille ville"
+      }
+    },
+    "official-beaches": {
+      "issuer": "Antibes Juan-les-Pins Tourism — beach access",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "claim": "Gravette is approached from the port; Ponteil and Salis are outside the old town towards Cap d’Antibes.",
+      "fallback": "Check the official list and date-specific notices. No facility guarantees.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12",
+      "labels": {
+        "en": "Antibes Juan-les-Pins Tourism — beach access",
+        "fr": "Office de tourisme d’Antibes Juan-les-Pins — les plages"
+      }
+    },
+    "rail-operator": {
+      "issuer": "SNCF Connect",
+      "url": "https://www.sncf-connect.com/train/trajet/nice/antibes",
+      "claim": "Operator planner is the source for exact-day journeys; no timetable is reproduced.",
+      "fallback": "Check both outward and return legs; no last train, distance or connection promise.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    }
+  },
+  "pages": [
+    {
+      "id": "self-catering-holiday-antibes",
+      "guides": [
+        "antibes-provencal-market",
+        "antibes-car-free"
+      ],
+      "sources": [
+        "property-amenities",
+        "market-cours-massena"
+      ],
+      "locales": {
+        "en": {
+          "route": "/guides/self-catering-holiday-antibes.html",
+          "title": "Self-catering in Antibes: plan meals around your holiday",
+          "description": "Use a kitchen as a base for easy meals, the Antibes Provençal market and flexible days out. See actual apartment facilities.",
+          "intro": "Self-catering makes the most sense when it makes your day easier. Decide which meals you want to prepare and which you want to leave flexible.",
+          "planning": "Choose a simple first meal before you plan a market shop around your arrival."
+        },
+        "fr": {
+          "route": "/fr/guides/sejour-autonome-cuisine-antibes.html",
+          "title": "Séjour à Antibes avec cuisine : organiser ses repas",
+          "description": "Préparez vos repas à votre rythme, repérez le marché provençal et consultez les équipements réels de l’appartement.",
+          "intro": "Une location avec cuisine est surtout utile si elle simplifie la journée. Choisissez les repas à préparer sur place et ceux que vous préférez garder libres.",
+          "planning": "Prévoyez un premier repas simple avant de caler les courses au marché sur votre arrivée."
+        }
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Short stay: shop for one meal first",
+            "fr": "Court séjour : achetez d’abord de quoi préparer un repas"
+          },
+          "advice": {
+            "en": "The Provençal market is on Cours Masséna. Check it for the day you want to go; do not make dinner on arrival depend on catching the stalls. Pick one market meal or a picnic rather than buying for a week.",
+            "fr": "Le marché provençal se tient au cours Masséna. Vérifiez le jour qui vous intéresse et ne faites pas dépendre le dîner d’arrivée de l’ouverture des étals. Privilégiez un repas du marché ou un pique-nique plutôt que des courses pour la semaine."
+          }
+        },
+        {
+          "label": {
+            "en": "Several days out: keep breakfast and one evening flexible",
+            "fr": "Plusieurs excursions : gardez le petit-déjeuner et une soirée flexibles"
+          },
+          "advice": {
+            "en": "This apartment’s facilities list a stovetop, oven, refrigerator and dining table. Check the listing photos against how you intend to cook and ask the host about any special equipment you need.",
+            "fr": "La fiche de cet appartement indique des plaques de cuisson, un four, un réfrigérateur et une table à manger. Comparez les photos à vos habitudes et demandez à l’hôte si vous avez besoin d’un équipement particulier."
+          }
+        }
+      ]
+    },
+    {
+      "id": "beach-old-town-stay-antibes",
+      "guides": [
+        "public-beach-comparison",
+        "antibes-car-free",
+        "antibes-rainy-day"
+      ],
+      "sources": [
+        "old-antibes",
+        "official-beaches"
+      ],
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-base-beach-and-old-town.html",
+          "title": "Where to base a beach-and-old-town stay in Antibes",
+          "description": "Choose how to split your time between Old Antibes and the beach, with practical alternatives for different holiday routines.",
+          "intro": "Do you want a brief beach visit in the middle of town plans, or a full beach outing with town time kept separate? The answer changes what you should check before choosing a base.",
+          "planning": "Compare the route you would actually repeat, with beach gear or shopping, rather than relying on an advertised walking time."
+        },
+        "fr": {
+          "route": "/fr/guides/sejour-antibes-plage-et-vieille-ville.html",
+          "title": "Où séjourner à Antibes pour la plage et la vieille ville ?",
+          "description": "Alternez vieille ville et plage selon votre rythme de vacances, avec des alternatives pratiques.",
+          "intro": "Vous souhaitez faire un passage à la plage au milieu d’une visite en ville, ou consacrer un vrai moment à la plage ? Ce choix change les vérifications à faire avant de choisir votre hébergement.",
+          "planning": "Vérifiez le trajet que vous feriez vraiment avec des affaires de plage ou des courses, plutôt qu’un temps de marche annoncé."
+        }
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Town first: keep the beach as an optional stop",
+            "fr": "La ville d’abord : gardez la plage comme option"
+          },
+          "advice": {
+            "en": "The tourism office describes access to Gravette from the harbour. If your day revolves around Old Antibes, choose town activities first and keep a beach visit optional rather than building the whole day around it.",
+            "fr": "L’office de tourisme décrit l’accès à la Gravette depuis le port. Si votre journée tourne autour de la vieille ville, choisissez d’abord vos visites et gardez la plage en option."
+          }
+        },
+        {
+          "label": {
+            "en": "Beach first: carry your gear once and plan town separately",
+            "fr": "La plage d’abord : emportez vos affaires une fois et séparez la visite en ville"
+          },
+          "advice": {
+            "en": "The tourism office describes Ponteil and Salis on the way out of the old town towards Cap d’Antibes. Choose using the facilities guide, check actual access on your date, then plan town time separately or use the indoor fallback if conditions change.",
+            "fr": "L’office de tourisme situe le Ponteil et la Salis en sortant de la vieille ville vers le cap d’Antibes. Choisissez à l’aide du guide des équipements, vérifiez l’accès à votre date, puis prévoyez la vieille ville séparément ou gardez l’option en intérieur si les conditions changent."
+          }
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "owner": "antibes-provencal-market",
+      "decision": "self-catering-holiday-antibes",
+      "advice": {
+        "en": "If you are choosing a place with a kitchen, start with the meal you want to make and a backup for arrival day.",
+        "fr": "Si vous cherchez une location avec cuisine, partez du repas que vous souhaitez préparer et gardez une solution de repli pour l’arrivée."
+      }
+    },
+    {
+      "owner": "public-beach-comparison",
+      "decision": "beach-old-town-stay-antibes",
+      "advice": {
+        "en": "Choose whether the beach is a short stop or the main outing before planning trips from the apartment.",
+        "fr": "Décidez si la plage sera une halte ou la sortie principale avant d’organiser vos trajets depuis le logement."
+      }
+    },
+    {
+      "owner": "nice-airport-antibes-train",
+      "decision": "self-catering-holiday-antibes",
+      "advice": {
+        "en": "With luggage or an early departure, check the full door-to-station and station-to-terminal chain for your dates in both directions. Plan your first meal independently of the connection and ask the host about handover rather than assuming early access or bag storage.",
+        "fr": "Avec des bagages ou un départ tôt, vérifiez pour vos dates le trajet complet entre logement, gare et terminal, dans les deux sens. Prévoyez le premier repas indépendamment du train et demandez à l’hôte comment récupérer les clés, sans présumer d’un accès anticipé ou d’une consigne."
+      },
+      "source": "rail-operator"
+    },
+    {
+      "owner": "antibes-car-free",
+      "decision": "beach-old-town-stay-antibes",
+      "advice": {
+        "en": "For a stay without a car, compare the outings you would repeat and leave one alternative nearby, rather than deciding by a single map pin.",
+        "fr": "Pour un séjour sans voiture, comparez les sorties que vous feriez plusieurs fois et gardez une alternative proche, plutôt que de choisir à partir d’un seul point sur la carte."
+      }
+    }
+  ]
+}
