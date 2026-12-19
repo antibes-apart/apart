@@ -470,6 +470,16 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             selected.extend(travel)
             report.update(status)
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
+        if manifest.get("semantic_navigation") and (release_requested or manifest.get("travel_preview")):
+            from semantic_navigation import inject
+            hubs, context_links = inject(manifest["semantic_navigation"], selected)
+            if hubs:
+                validate_manifest({**manifest, "families": [*(family for family, _ in selected),
+                                                            *(family for family, _ in hubs)]})
+                selected.extend(hubs)
+                for route, block in context_links.items():
+                    details[route] = details.get(route, "") + block
+                report["semantic_navigation"] = {"hubs": len(hubs), "context_pages": len(context_links)}
         write_site(staging, selected, preview, details, festive_pages_source=pages_source, cannes_pages_source=cannes_source,
                    annual_pages_source=annual_source, winter_pages_source=winter_source)
         staging.rename(output)
@@ -584,6 +594,7 @@ def site_manifest():
                   f"Duplicate seasonal travel {group} in reserve data")
             seasonal[group].update(additions)
     manifest["travel_release"] = read_json(ROOT / "travel-release.json")
+    manifest["semantic_navigation"] = read_json(ROOT / "semantic-navigation.json")
     routes = read_json(ROOT / "car-free.json")
     check(routes["version"] == 1, "Unknown car-free route schema")
     manifest["families"].extend(routes["families"])

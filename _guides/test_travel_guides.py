@@ -23,6 +23,7 @@ class TravelGuideTests(unittest.TestCase):
         self.manifest = site_manifest()
         self.routes = self.manifest["travel_release"]["routes"]
         self.paths = {route[1:] for pair in self.routes.values() for route in pair.values()}
+        self.paths.update(page["route"][1:] for page in self.manifest["semantic_navigation"]["hubs"][0]["locales"].values())
 
     def generate(self, name, day=FRESH, *, preview=False, manifest=None):
         output = self.root / name
@@ -37,7 +38,7 @@ class TravelGuideTests(unittest.TestCase):
         fresh, _ = self.generate("fresh")
         stale, _ = self.generate("stale", STALE)
         old, new = tree(base), tree(fresh)
-        self.assertEqual(len(self.paths), 74)
+        self.assertEqual(len(self.paths), 76)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
