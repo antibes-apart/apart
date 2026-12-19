@@ -41,13 +41,18 @@ class TravelGuideTests(unittest.TestCase):
         old, new = tree(base), tree(fresh)
         self.paths.update(p["route"][1:] for item in self.manifest["stay_decisions"]["pages"] for p in item["locales"].values())
         self.paths.update(p["route"][1:] for p in self.manifest["transport_decisions"]["decision"]["locales"].values())
-        self.assertEqual(len(self.paths), 90)
+        self.paths.update(p["route"][1:] for item in self.manifest["event_stay"]["pages"] for p in item["locales"].values())
+        self.assertEqual(len(self.paths), 94)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml",
             "guides/nice-airport-to-antibes-by-train.html", "fr/guides/aeroport-nice-antibes-en-train.html",
             "guides/antibes-public-beach-facilities.html", "fr/guides/plages-publiques-antibes-equipements.html",
             "guides/antibes-without-car.html", "fr/guides/antibes-sans-voiture.html",
-            "guides/french-riviera-without-car-ter.html", "fr/guides/cote-azur-sans-voiture-ter.html"})
+            "guides/french-riviera-without-car-ter.html", "fr/guides/cote-azur-sans-voiture-ter.html",
+            "guides/jazz-a-juan-visit.html", "fr/guides/jazz-a-juan-depuis-antibes.html",
+            "guides/voiles-antibes-visit.html", "fr/guides/voiles-antibes-depuis-antibes.html",
+            "guides/mipim-cannes-from-antibes.html", "fr/guides/mipim-cannes-depuis-antibes.html",
+            "guides/cannes-lions-from-antibes.html", "fr/guides/cannes-lions-depuis-antibes.html"})
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
         self.assertCountEqual(sitemap(fresh), sitemap(stale))
         for pair in self.routes.values():

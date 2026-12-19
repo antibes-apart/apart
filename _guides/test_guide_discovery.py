@@ -16,8 +16,9 @@ class GuideDiscovery(unittest.TestCase):
         published.update(item["id"] for item in manifest["annual_comparisons"]["comparisons"])
         published.update(p["id"] for p in manifest["stay_decisions"]["pages"])
         published.add(manifest["transport_decisions"]["decision"]["id"])
+        published.update(p["id"] for p in manifest["event_stay"]["pages"])
         self.assertEqual(published, group_register().keys())
-        self.assertEqual(len(published), 72)
+        self.assertEqual(len(published), 74)
 
     def test_future_or_partial_releases_keep_all_native_links_once(self):
         markup = render([("en", "/guides/new.html", "Future & now", "future"),

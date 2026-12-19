@@ -33,7 +33,7 @@ GROUPS = (
         "jazz-a-juan", "voiles-antibes", "antibes-art-fair", "grasse-expo-rose", "monte-carlo-masters",
         "monaco-grand-prix", "nice-cannes-marathon", "nice-carnival", "menton-lemon-festival",
         "mandelieu-mimosa-festival", "violet-festival-tourrettes", "monte-carlo-rally",
-        "monaco-yacht-show", "monaco-e-prix", "voiles-antibes-compare-monaco-grand-prix",
+        "monaco-yacht-show", "monaco-e-prix", "cannes-games-festival-day-from-antibes", "canneseries-screening-trip-from-antibes", "voiles-antibes-compare-monaco-grand-prix",
     }),
 )
 FALLBACK = ("other", "Other travel guides", "Autres guides de voyage", set())
