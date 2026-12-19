@@ -744,3 +744,17 @@ Source IDs in `_guides/seasonal-stays.json`: `climate`, `spring-expo`, `beach-in
 | 138 | Visible trail has matching static [Google-supported BreadcrumbList structure](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb), exact positions and URLs. No offer, stars, access claims or assertion of search-result enhancements. |
 | 139 | No approved current click/inquiry integration detected or added; no tracker. Distinguish link reachability, actual click, actual submission and owner-confirmed booking; latter 3 unavailable and no visits sent a form. Existing Dec 21 Search Console checkpoint retained. |
 | 140 | [Draft #55](https://github.com/antibes-apart/apart/pull/55) exact head `a5f925f4c31f1b25900726f1b4fdd2a7d8399dc1`, [hosted CI 50512846517](https://github.com/antibes-apart/apart/actions/runs/50512846517) in progress. 124 local tests; 18 SHA-matched files across code + exact 12 existing public HTML only. No new URL; sitemap 163, About 156 and protected core byte-identical. 112 targeted before/preview/after GET-only journeys, historic regressions, Pages and origin are gates. AA-N09 queued, not started. |
+
+### AA-N09 localization review · AA-POST-141–150 · 2026-12-19
+
+| Steps | Evidence and disposition |
+|---|---|
+| 141–142 | Exact #54 base `4a062b19f642fa972bfd021f93d228be18689768` has 163 sitemap entries and established English and French navigation. Last authorized Search Console snapshot is 1 click and 45 impressions site-wide. Current query × country evidence and an owner-supported additional inquiry language were unavailable. No additional locale qualified. |
+| 143 | Preview-only tool reuses the typed route translation, official source label and review-date validators. It rejects unsupported locales, missing translations, missing official evidence and expired route claims. It audits reciprocal canonical/alternate metadata and the visible switch before producing a noindex copy. |
+| 144–147 | Five existing pairs cover a stay base, airport arrival, car-free stay, multi-day itinerary and seasonal choice. They provide review fixtures. Third-language copy, indexable URLs and alternates remain gated. |
+| 148 | Distribution review notes are in the draft. No outreach occurred. |
+| 149–150 | The isolated preview is reachable from About. Production archive parity and browser checks are on [draft #56](https://github.com/antibes-apart/apart/pull/56). Next evidence gate is a current authorized query × country extract and confirmation of an additional language the host can handle through inquiry. #55 remains separate. |
+
+[Implementation and review notes](https://github.com/antibes-apart/apart/blob/8274a3256c759d515a0520d362e921c2c37c7d8a/_guides/LOCALIZATION-REVIEW.md).
+
+[Hosted CI 50515177454](https://github.com/antibes-apart/apart/actions/runs/50515177454) verified byte-for-byte production archive parity, five gate tests and 30 EN/FR GET-only browser journeys at 320, 390 and 1280 px, including no JavaScript. No inquiry was submitted.
