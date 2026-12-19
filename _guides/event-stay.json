@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "editions": {
+    "mipim": {
+      "year": 2027,
+      "venue": "Palais des Festivals, Cannes and organizer-designated locations",
+      "access": "Check registration and individual venue access",
+      "observations": [
+        {
+          "issuer": "MIPIM",
+          "url": "https://www.mipim.com/",
+          "window": [
+            "2027-03-16",
+            "2027-03-19"
+          ],
+          "scope": "Organizer event listing",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        },
+        {
+          "issuer": "Palais des Festivals",
+          "url": "https://en.palaisdesfestivals.com/palais-events/trade-shows-and-events/mipim/",
+          "window": [
+            "2027-03-15",
+            "2027-03-19"
+          ],
+          "scope": "Venue trade show date block",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    },
+    "lions": {
+      "year": 2027,
+      "venue": "Palais des Festivals, Cannes",
+      "access": "Delegate/activation access independently",
+      "observations": [
+        {
+          "issuer": "Cannes Lions",
+          "url": "https://www.canneslions.com/festival/plan-your-trip",
+          "window": [
+            "2027-06-21",
+            "2027-06-25"
+          ],
+          "scope": "Organizer festival",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        },
+        {
+          "issuer": "Palais des Festivals",
+          "url": "https://www.palaisdesfestivals.com/offres/cannes-lions-international-festival-of-creativity-cannes-fr-3657190/",
+          "window": [
+            "2027-06-21",
+            "2027-06-25"
+          ],
+          "scope": "Venue calendar",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    },
+    "games": {
+      "year": 2027,
+      "venue": "Palais des Festivals, Cannes",
+      "access": "Public visitor programme, pass/access conditions and sessions separate",
+      "observations": [
+        {
+          "issuer": "Festival International des Jeux",
+          "url": "https://www.festivaldesjeux-cannes.com/festival/",
+          "window": [
+            "2027-02-26",
+            "2027-02-28"
+          ],
+          "scope": "Organizer public edition",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        },
+        {
+          "issuer": "Ville de Cannes",
+          "url": "https://cannes.com/fr/agenda/evenements/saison-des-spectacles-du-palais-des-festivals-2026-2027/festival-international-des-jeux-2027.html",
+          "window": [
+            "2027-02-26",
+            "2027-02-28"
+          ],
+          "scope": "Municipal public event listing",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    },
+    "series": {
+      "year": 2027,
+      "venue": "Official competition at Grand Auditorium Louis Lumière; verify actual session venue",
+      "access": "Public screening reservation vs professional Industry participation",
+      "observations": [
+        {
+          "issuer": "Canneseries",
+          "url": "https://canneseries.com/en/news/the-poster-has-been-unveiled",
+          "window": [
+            "2027-02-12",
+            "2027-02-17"
+          ],
+          "scope": "Organizer public edition",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        },
+        {
+          "issuer": "Palais des Festivals FR",
+          "url": "https://www.palaisdesfestivals.com/evenements/professionnel/cannes-series/",
+          "window": [
+            "2027-02-12",
+            "2027-02-17"
+          ],
+          "scope": "Venue overview",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        },
+        {
+          "issuer": "Palais des Festivals EN",
+          "url": "https://en.palaisdesfestivals.com/offers/canneseries-cannes-en-3754602/",
+          "window": [
+            "2027-02-11",
+            "2027-02-16"
+          ],
+          "scope": "Venue translated offer listing",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    },
+    "jazz": {
+      "year": 2027,
+      "venue": "Pinède Gould for selected main festival concerts; venue varies for Off",
+      "access": "Verify the individual concert and organizer access",
+      "observations": [
+        {
+          "issuer": "Jazz à Juan",
+          "url": "https://jazzajuan.com/programmation-2027/",
+          "window": null,
+          "scope": "2027 path still includes 2026 material; exact new event window unverified",
+          "state": "unknown",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    },
+    "voiles": {
+      "year": 2027,
+      "venue": "Port Vauban / Esplanade du Bastion Saint-Jaume",
+      "access": "Shore programming is not boat entrance or race visibility",
+      "observations": [
+        {
+          "issuer": "Les Voiles d’Antibes",
+          "url": "https://www.voilesdantibes.com/",
+          "window": [
+            "2027-06-02",
+            "2027-06-06"
+          ],
+          "scope": "Organizer edition only in this register; retain upstream annual engine",
+          "state": "announced",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    },
+    "art-fair": {
+      "year": 2027,
+      "venue": "Event venue subject to confirmation of edition",
+      "access": "Organizer/venue eligibility before quoting a date",
+      "observations": [
+        {
+          "issuer": "Antibes Art Fair",
+          "url": "https://www.antibesartfair.com/",
+          "window": null,
+          "scope": "Last public edition is not evidence for the next",
+          "state": "unknown",
+          "reviewed_on": "2026-12-19",
+          "review_until": "2027-01-12"
+        }
+      ]
+    }
+  },
+  "links": {
+    "mipim": {
+      "url": "https://www.mipim.com/",
+      "label": "MIPIM"
+    },
+    "lions": {
+      "url": "https://www.canneslions.com/festival/plan-your-trip",
+      "label": "Cannes Lions"
+    },
+    "palais-mipim": {
+      "url": "https://en.palaisdesfestivals.com/palais-events/trade-shows-and-events/mipim/",
+      "label": "Palais des Festivals — MIPIM"
+    },
+    "palais-lions": {
+      "url": "https://www.palaisdesfestivals.com/offres/cannes-lions-international-festival-of-creativity-cannes-fr-3657190/",
+      "label": "Palais des Festivals — Cannes Lions"
+    },
+    "games": {
+      "url": "https://www.festivaldesjeux-cannes.com/festival/",
+      "label": "Festival International des Jeux"
+    },
+    "games-access": {
+      "url": "https://www.festivaldesjeux-cannes.com/participer/billetterie/",
+      "label": "Festival International des Jeux — billetterie"
+    },
+    "games-travel": {
+      "url": "https://www.festivaldesjeux-cannes.com/acces-infos-pratiques/venir-stationner/",
+      "label": "Festival International des Jeux — accès"
+    },
+    "series": {
+      "url": "https://canneseries.com/en/news/the-poster-has-been-unveiled",
+      "label": "Canneseries"
+    },
+    "series-access": {
+      "url": "https://canneseries.com/en/faq",
+      "label": "Canneseries — FAQ"
+    },
+    "jazz": {
+      "url": "https://jazzajuan.com/programmation-2027/",
+      "label": "Jazz à Juan — programme officiel"
+    },
+    "jazz-access": {
+      "url": "https://jazzajuan.com/informations-pratiques/comment-venir/",
+      "label": "Jazz à Juan — accès"
+    },
+    "voiles": {
+      "url": "https://www.voilesdantibes.com/",
+      "label": "Les Voiles d’Antibes"
+    },
+    "ter": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic",
+      "label": "SNCF TER Sud"
+    }
+  },
+  "pages": [
+    {
+      "id": "cannes-games-festival-day-from-antibes",
+      "events": [
+        "games"
+      ],
+      "sources": [
+        "games",
+        "games-access",
+        "games-travel",
+        "ter"
+      ],
+      "guides": [
+        "riviera-ter-day-trips",
+        "cannes-suquet-vieux-port",
+        "weekend-antibes-local-stay"
+      ],
+      "heading": {
+        "en": "Choose how you want to spend a games day",
+        "fr": "Choisir votre journée au Festival des Jeux"
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/cannes-games-festival-from-antibes.html",
+          "title": "Cannes Games Festival: a day visit from Antibes",
+          "description": "Plan a public games-festival visit from Antibes around play sessions, venue entry and the return.",
+          "intro": "Make the Festival International des Jeux the main reason for your Cannes day. Leave room to sit down and try a game rather than treating the Palais as a quick stop.",
+          "planning": "Check the edition, your chosen activity and the return before you commit."
+        },
+        "fr": {
+          "route": "/fr/guides/festival-des-jeux-cannes-depuis-antibes.html",
+          "title": "Festival des Jeux à Cannes : une journée depuis Antibes",
+          "description": "Préparez une visite au Festival des Jeux depuis Antibes : jeux à essayer, accès au Palais et trajet retour.",
+          "intro": "Faites du Festival International des Jeux le point central de votre journée à Cannes. Gardez du temps pour vous asseoir et essayer un jeu plutôt que de traiter le Palais comme une halte rapide.",
+          "planning": "Vérifiez l’édition, votre activité et le retour avant de vous engager."
+        }
+      },
+      "choices": [
+        {
+          "heading": {
+            "en": "Casual visit: choose one type of game to try",
+            "fr": "Visite libre : choisissez un type de jeu à essayer"
+          },
+          "body": {
+            "en": "Read the visitor programme and sort the game areas from scheduled sessions. Then check the official access and ticket page for the part of the festival you want. Do not assume a single ticket covers every activity.",
+            "fr": "Consultez le programme public et distinguez les espaces de jeu des créneaux programmés. Regardez ensuite les conditions d’accès pour ce que vous voulez faire, sans supposer qu’un billet couvre toutes les activités."
+          }
+        },
+        {
+          "heading": {
+            "en": "A scheduled activity: plan backwards from the session",
+            "fr": "Activité à horaire fixe : partez du créneau choisi"
+          },
+          "body": {
+            "en": "Check whether it has its own entry or registration and where you need to go in the Palais. If timing is uncertain, keep a flexible visit as an alternative and verify the Cannes to Antibes return independently.",
+            "fr": "Vérifiez s’il faut une inscription ou un accès distinct et à quel endroit du Palais vous rendre. Si les horaires restent incertains, gardez une visite souple en réserve et vérifiez séparément le retour Cannes–Antibes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "canneseries-screening-trip-from-antibes",
+      "events": [
+        "series"
+      ],
+      "sources": [
+        "series",
+        "series-access",
+        "ter"
+      ],
+      "guides": [
+        "riviera-ter-day-trips",
+        "cannes-suquet-vieux-port",
+        "weekend-antibes-local-stay"
+      ],
+      "heading": {
+        "en": "Choose the screening before fixing your trip",
+        "fr": "Choisir la projection avant de fixer le trajet"
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/canneseries-screening-from-antibes.html",
+          "title": "Canneseries from Antibes: plan a screening trip",
+          "description": "Choose the actual public screening and venue, plan the return and distinguish the Industry programme.",
+          "intro": "Going to Canneseries is different from planning Cannes Film Festival accreditation. Start with a specific series screening instead of assuming every programme item has the same access.",
+          "planning": "Use the current organiser's programme as the reference for your session and verify its return separately."
+        },
+        "fr": {
+          "route": "/fr/guides/canneseries-projection-depuis-antibes.html",
+          "title": "Canneseries depuis Antibes : préparer une projection",
+          "description": "Choisissez une projection publique et son lieu, vérifiez le retour et distinguez le programme Industry.",
+          "intro": "Aller à Canneseries n’est pas la même démarche qu’une accréditation au Festival de Cannes. Partez d’une projection de série précise sans supposer que tout le programme s’ouvre de la même façon.",
+          "planning": "Prenez le programme actuel de l’organisateur comme référence et vérifiez séparément votre retour."
+        }
+      },
+      "choices": [
+        {
+          "heading": {
+            "en": "Public screening: verify the exact room and booking rule",
+            "fr": "Projection publique : vérifiez la salle et le mode de réservation"
+          },
+          "body": {
+            "en": "The organiser lists the Grand Auditorium Louis Lumière for the official competition. Confirm your own event's venue and admission before travelling; do not infer entry from the event name alone.",
+            "fr": "L’organisateur indique le Grand Auditorium Louis Lumière pour la compétition officielle. Confirmez le lieu et l’admission de votre séance précise avant le trajet : le nom du festival ne suffit pas."
+          }
+        },
+        {
+          "heading": {
+            "en": "Industry session or late screening: protect the return",
+            "fr": "Séance Industry ou projection tardive : préparez le retour"
+          },
+          "body": {
+            "en": "Canneseries Industry is a separate professional programme. Check your eligibility with the organiser, then use the actual finish and venue to decide whether returning to Antibes that evening is practical.",
+            "fr": "Canneseries Industry est un programme professionnel distinct. Vérifiez votre accès auprès de l’organisateur, puis partez de l’heure de fin et du lieu réels pour juger si un retour à Antibes le soir convient."
+          }
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "owner": "mipim",
+      "heading": {
+        "en": "Test the commute before picking your base",
+        "fr": "Vérifier le trajet avant de choisir où séjourner"
+      },
+      "events": [
+        "mipim"
+      ],
+      "sources": [
+        "mipim",
+        "palais-mipim",
+        "ter"
+      ],
+      "guides": [
+        "antibes-car-or-public-transport"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Use the hardest return",
+            "fr": "Testez le retour le plus contraignant"
+          },
+          "body": {
+            "en": "Write down the earliest and latest fixed meetings, including each venue. Try those outward and return routes separately before relying on Antibes; use the organiser for the relevant edition and delegate access.",
+            "fr": "Notez la première et la dernière réunion à horaire fixe, avec leurs lieux. Testez ces trajets aller et retour avant de compter sur Antibes ; prenez l’organisateur comme référence pour l’édition et l’accès professionnel."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "lions",
+      "heading": {
+        "en": "Venue and return checks for a festival stay",
+        "fr": "Vérifier le lieu et le retour pendant le festival"
+      },
+      "events": [
+        "lions"
+      ],
+      "sources": [
+        "lions",
+        "palais-lions",
+        "ter"
+      ],
+      "guides": [
+        "antibes-car-or-public-transport"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Map sessions on your own schedule first",
+            "fr": "Repérez d’abord les lieux de votre propre programme"
+          },
+          "body": {
+            "en": "If your last fixed appointment is away from the first venue, plan the final leg from that last location, not the morning venue. Compare a base closer to the venue if you repeatedly cannot confirm the return.",
+            "fr": "Si votre dernier rendez-vous fixe se tient ailleurs que le premier, partez de ce dernier lieu pour étudier le retour. Comparez avec un logement plus proche si vous ne pouvez pas confirmer ce trajet plusieurs soirs."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "jazz-a-juan",
+      "heading": {
+        "en": "Make the concert the anchor of the day",
+        "fr": "Organiser la journée autour du concert"
+      },
+      "events": [
+        "jazz"
+      ],
+      "sources": [
+        "jazz",
+        "jazz-access",
+        "ter"
+      ],
+      "guides": [
+        "beach-old-town-stay-antibes",
+        "weekend-antibes-local-stay"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Keep the daytime outing flexible",
+            "fr": "Gardez la sortie de journée flexible"
+          },
+          "body": {
+            "en": "Choose the concert and check its actual venue before combining it with a daytime excursion. An Off performance can have a different venue or access rule. Verify your return separately, especially when you plan to stay for the full concert.",
+            "fr": "Choisissez le concert et vérifiez son lieu avant de le combiner avec une sortie en journée. Un concert Off peut se tenir ailleurs ou avoir ses propres conditions d’accès. Vérifiez le retour séparément si vous comptez rester jusqu’à la fin."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "voiles-antibes",
+      "heading": {
+        "en": "Plan a port visit without assuming a race view",
+        "fr": "Préparer une visite au port sans présumer de la vue sur une régate"
+      },
+      "events": [
+        "voiles"
+      ],
+      "sources": [
+        "voiles"
+      ],
+      "guides": [
+        "beach-old-town-stay-antibes",
+        "voiles-antibes-compare-monaco-grand-prix"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Shore programme first",
+            "fr": "Le programme à terre d’abord"
+          },
+          "body": {
+            "en": "Choose something from the official shore programme before committing to a port visit. If you primarily want to see boats, verify which activity and access apply; a racing window does not guarantee visibility from a public spot.",
+            "fr": "Choisissez une activité du programme à terre avant de prévoir une visite au port. Si vous voulez surtout voir les bateaux, vérifiez l’activité et l’accès correspondants : une fenêtre de course ne garantit pas la vue depuis un espace public."
+          }
+        }
+      ]
+    }
+  ]
+}
