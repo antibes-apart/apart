@@ -7,7 +7,7 @@ permissions:
 jobs:
   preview:
     if: github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'feature/apart-event-stay-evidence'
+        github.head_ref == 'feature/apart-beach-surface-choices'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -28,7 +28,7 @@ jobs:
           mkdir "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
           git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/main"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/candidate"
-          python3 -B _guides/verify_event_stay_export.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
+          python3 -B _guides/verify_beach_choices_export.py "$RUNNER_TEMP/main" "$RUNNER_TEMP/candidate"
           mkdir "$RUNNER_TEMP/inventory-base"
           git archive 6d3cc9428850245038b3fb8ffd98fe39e8feb2da | tar -x -C "$RUNNER_TEMP/inventory-base"
           python3 -B _guides/canonical_inventory.py "$RUNNER_TEMP/inventory-base" "$RUNNER_TEMP/intent.csv"
@@ -55,6 +55,7 @@ jobs:
           python3 -B _guides/browser_transport_decisions.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh"
           python3 -B _guides/browser_flexible_stays.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh"
           python3 -B _guides/browser_event_stay.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh"
+          python3 -B _guides/browser_beach_choices.py "$RUNNER_TEMP/preview" "$RUNNER_TEMP/jekyll/fresh"
           python3 -B _guides/browser_home_planning.py "$RUNNER_TEMP/jekyll/fresh"
       - name: Save the noindex preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

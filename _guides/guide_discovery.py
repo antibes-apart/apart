@@ -9,7 +9,7 @@ GROUPS = (
         "antibes-car-free", "riviera-ter-day-trips", "nice-airport-antibes-train", "antibes-car-or-public-transport",
     }),
     ("local", "Things to do in Antibes", "Que faire à Antibes ?", {
-        "public-beach-comparison", "picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
+        "public-beach-comparison", "antibes-sand-or-pebbles", "picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
         "antibes-provencal-market", "antibes-rainy-day", "antibes-with-toddlers", "free-things-to-do-antibes",
     }),
     ("trips", "Day trips from Antibes", "Excursions depuis Antibes", {
