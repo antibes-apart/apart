@@ -1,8 +1,9 @@
 """Compile distinct day sequences from active localized guide owners, not live tickets."""
 from html import escape
+from urllib.parse import urlsplit
 
-from pipeline import check
-from routes import LOCALES
+from pipeline import check, parse_date
+from routes import ID, LOCALES
 from semantic_navigation import localized
 
 SUPPORT = {
@@ -16,7 +17,14 @@ LABELS = {
     "fr": ("Jour","Si l’option principale ne convient pas","Préparer le trajet et le budget"),
 }
 DURATIONS = {2, 3, 5, 7}
-THEMES = {"car-free", "culture"}
+THEMES = {"car-free", "culture", "short-weekend", "coast-markets"}
+LOCAL = {"antibes-car-free", "antibes-provencal-market", "picasso-museum-antibes", "antibes-rainy-day",
+         "beach-old-town-stay-antibes", "public-beach-comparison", "nice-airport-antibes-train",
+         "self-catering-holiday-antibes"}
+PHASES = {"arrival", "local", "rest", "outing", "departure"}
+HOSTS = {"meteofrance.com", "www.antibes-juanlespins.com", "www.antibesjuanlespins.com",
+         "www.paysdegrassetourisme.fr", "www.ter.sncf.com", "www.nice.aeroport.fr"}
+
 
 
 def select(config, selected):
@@ -27,6 +35,18 @@ def select(config, selected):
         key, days, theme = plan["id"], plan["duration"], plan["theme"]
         check(type(days) is int and days in DURATIONS and theme in THEMES and len(plan["sequence"]) == days,
               f"{key}: unsupported theme or day count")
+        flexible = theme in {"short-weekend", "coast-markets"}
+        if flexible:
+            check(days == {"short-weekend":2,"coast-markets":7}[theme], f"{key}: duration does not fit the intent")
+            phases = [d["phase"] for d in plan["sequence"]]
+            check(phases[0] == "arrival" and phases[-1] == "departure" and set(phases) <= PHASES and
+                  not ({"arrival", "departure"} & set(phases[1:-1])),
+                  f"{key}: distinct boundary days required")
+            check(all(d["guide"] in LOCAL and d["alternate"] in LOCAL
+                      for d in plan["sequence"] if d["phase"] != "outing"), f"{key}: boundary/rest must stay local")
+            check(days != 7 or ("rest" in phases and phases.count("outing") >= 2
+                               and all(a != "outing" or b != "outing" for a,b in zip(phases, phases[1:]))),
+                  f"{key}: a week needs local breaks between separate excursions")
         signature = tuple(day["guide"] for day in plan["sequence"])
         check(len(set(signature)) == len(signature), f"{key}: duplicate daily anchors")
         check(signature not in distinct and not any(len(prior)<len(signature) and signature[:len(prior)]==prior or
@@ -60,3 +80,54 @@ def select(config, selected):
                   "approval": {"content_reviewed": True, "index_release": False}}
         emitted.append((family, {lang: markup(lang) for lang in LOCALES}))
     return emitted
+
+
+def options(config, selected, as_of):
+    """Offer approved same-locale plans; exact weather and visiting hours stay with issuers."""
+    check(set(config) == {"version","sources","options","surfaces","fallback_owner"} and config["version"] == 1,
+          "Unknown itinerary options schema")
+    current = {}
+    for key,s in config["sources"].items():
+        start,end = map(parse_date,(s["reviewed_on"],s["review_until"]))
+        u = urlsplit(s["url"])
+        check(ID.fullmatch(key) and 0 <= (end-start).days <= 30 and u.scheme == "https"
+              and u.netloc in HOSTS and s["claim"] and s["fallback"] and s["issuer"],
+              "Invalid flexible itinerary source")
+        current[key] = {"current":start <= as_of <= end, "review_until":s["review_until"],
+                        "dated_public_claim":False}
+    owners = {family["id"]:family for family,_ in selected}
+    by_plan = {o["plan"]:o for o in config["options"]}
+    protected = {"/tools/itinerary.html","/tools/holiday-budget.html",
+                 "/fr/outils/itineraire.html","/fr/outils/budget-vacances.html"}
+    check(len(by_plan) == len(config["options"]) and all(ID.fullmatch(x) for x in by_plan),
+          "Duplicate canonical itinerary options")
+    check(all(set(x["sources"]) <= current.keys() for x in config["options"]), "Missing itinerary option evidence")
+    result={}
+    if not set(by_plan) <= owners.keys() or config["fallback_owner"] not in owners:
+        return result,current
+    def a(url,label):
+        return f'<a href="{escape(url,quote=True)}">{escape(label)}</a>'
+    for surface in config["surfaces"]:
+        if surface not in owners:
+            continue
+        for lang in LOCALES:
+            route = owners[surface]["locales"][lang]["route"]
+            check(route not in result and route not in protected, "Options cannot change existing planners or repeat")
+            heading = "Choisir un rythme de séjour" if lang=="fr" else "Choose a stay rhythm"
+            note = "Si le temps change, gardez une sortie en ville en réserve. Consultez la météo et vérifiez l’ouverture du lieu à votre date." if lang=="fr" else "If weather changes, keep a local alternative. Check the forecast and verify the venue for your date."
+            links = []
+            for plan,o in by_plan.items():
+                target = owners[plan]["locales"][lang]
+                label = escape(localized(o["fit"])[lang])
+                links.append(f'<li>{a(target["route"],target["title"])}: {label}</li>' if plan!=surface
+                             else f'<li><strong>{escape(target["title"])}</strong>: {label}</li>')
+            fallback = owners[config["fallback_owner"]]["locales"][lang]
+            weather = config["sources"]["weather-antibes"]
+            facts = by_plan.get(surface,{}).get("sources", [])
+            issuer_links = "".join(f'<li>{a(config["sources"][k]["url"],config["sources"][k]["issuer"])}</li>'
+                                   for k in facts if k!="weather-antibes")
+            fallback_link = " · " + a(fallback["route"],fallback["title"]) if fallback["route"] != route else ""
+            result[route] = (f'<section class="stay-options"><h2>{heading}</h2><ul>'+"".join(links)+
+                             f'</ul><p>{note} {a(weather["url"],weather["issuer"])}{fallback_link}</p>'
+                             + (f"<ul>{issuer_links}</ul>" if issuer_links else "") + "</section>")
+    return result,current

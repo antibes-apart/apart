@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "fallback_owner": "antibes-rainy-day",
+  "sources": {
+    "weather-antibes": {
+      "issuer": "Météo-France — Antibes",
+      "url": "https://meteofrance.com/previsions-meteo-france/antibes/06600",
+      "claim": "Live official forecast link; no static weather prediction.",
+      "fallback": "Recheck local forecast nearer travel.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "antibes-picasso": {
+      "issuer": "Musée Picasso — Ville d’Antibes",
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "claim": "City publishes current museum visit/ticket information; not reproduced.",
+      "fallback": "Check venue directly before choosing the museum.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "antibes-market": {
+      "issuer": "Halles et marchés — Ville d’Antibes",
+      "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
+      "claim": "City lists market and actual timetable; no hours repeated.",
+      "fallback": "Switch to a different meal plan if timing does not fit.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "antibes-beaches": {
+      "issuer": "Office de tourisme — les plages",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "claim": "Official beach destination choices; no claim about open access or sea conditions on trip date.",
+      "fallback": "Consult current local notices and choose the town alternative.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "grasse-perfume": {
+      "issuer": "Pays de Grasse Tourisme — Musée International de la Parfumerie",
+      "url": "https://www.paysdegrassetourisme.fr/musee-international-de-la-parfumerie-615292/",
+      "claim": "Official museum identity and visit information; exact admission omitted.",
+      "fallback": "Recheck timing and any booking before choosing the inland day.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "airport-train": {
+      "issuer": "Aéroport Nice Côte d’Azur — trajet en train",
+      "url": "https://www.nice.aeroport.fr/acces/trains",
+      "claim": "Operator terminal/rail transfer reference; no current connection promise.",
+      "fallback": "Look up your terminal and operator schedules on the actual date.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "ter-actual": {
+      "issuer": "SNCF TER Sud — info trafic",
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic",
+      "claim": "Operator route disruption and actual-date information, no published timetable from this itinerary.",
+      "fallback": "Check outward and return legs separately.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    }
+  },
+  "options": [
+    {
+      "plan": "weekend-antibes-local-stay",
+      "sources": [
+        "antibes-picasso",
+        "antibes-market"
+      ],
+      "fit": {
+        "en": "Late check-in, one worthwhile local block, no out-of-town day trip.",
+        "fr": "Arrivée tardive, un vrai créneau sur place, sans excursion hors de la ville."
+      }
+    },
+    {
+      "plan": "three-day-car-free-stay",
+      "sources": [],
+      "fit": {
+        "en": "A short trip without a car and one coastal rail outing.",
+        "fr": "Un court séjour sans voiture avec une excursion sur le littoral."
+      }
+    },
+    {
+      "plan": "five-day-cultural-stay",
+      "sources": [],
+      "fit": {
+        "en": "A museum-and-craft focused stay with separate outings.",
+        "fr": "Un séjour axé sur les musées et les métiers d’art, avec des sorties distinctes."
+      }
+    },
+    {
+      "plan": "seven-day-antibes-coast-markets-stay",
+      "sources": [
+        "antibes-market",
+        "antibes-beaches",
+        "grasse-perfume",
+        "airport-train",
+        "ter-actual"
+      ],
+      "fit": {
+        "en": "Beach and food time, two separated outings and deliberate rest.",
+        "fr": "Du temps pour la plage et les repas, deux excursions espacées et une pause prévue."
+      }
+    }
+  ],
+  "surfaces": [
+    "weekend-antibes-local-stay",
+    "seven-day-antibes-coast-markets-stay",
+    "three-day-car-free-stay",
+    "five-day-cultural-stay",
+    "antibes-rainy-day"
+  ]
+}
