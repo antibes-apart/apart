@@ -97,7 +97,9 @@ class CarFreeTests(unittest.TestCase):
         winter = {ORIGIN + path for pair in self.manifest["winter_release"]["routes"].values() for path in pair.values()}
         semantic = {ORIGIN + page["route"] for hub in self.manifest["semantic_navigation"]["hubs"]
                     for page in hub["locales"].values()}
-        self.assertCountEqual(urls, existing | beaches | festive | cannes | annual | winter | semantic |
+        stays = {ORIGIN + page["route"] for plan in self.manifest["stay_itineraries"]["plans"]
+                 for page in plan["locales"].values()}
+        self.assertCountEqual(urls, existing | beaches | festive | cannes | annual | winter | semantic | stays |
                               {ORIGIN + route for route in new_routes})
         self.assertEqual(len(new_routes), 6)
 
