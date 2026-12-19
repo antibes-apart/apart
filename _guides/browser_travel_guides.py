@@ -58,11 +58,15 @@ def visit(context, origin, key, guide, locale, state):
     cta = page.locator("main .enquiry-cta a")
     expect(cta).to_have_attribute("href", enquiry)
     cta.focus()
+    # Normalize back-navigation scroll restoration before measuring the hit area.
+    # Keep both the keyboard focus-visible and topmost centre-hit requirements.
+    cta.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})")
+    expect(cta).to_be_focused()
     assert cta.evaluate("""el => {
         const r = el.getBoundingClientRect()
         const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2)
         return el.matches(':focus-visible') && el.contains(hit)
-    }"""), key
+    }"""), (key, locale, state, page.viewport_size)
     cta.press("Enter")
     page.wait_for_url(origin + enquiry)
     return page
