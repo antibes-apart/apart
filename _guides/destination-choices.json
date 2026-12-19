@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "sources": {
+    "dramont-tourism": {
+      "issuer": "Estérel Côte d’Azur",
+      "url": "https://www.esterel-cotedazur.com/fiches/randonnee-cap-dramont/",
+      "label": {
+        "en": "Cap Dramont route: tourism office",
+        "fr": "Itinéraire du Cap Dramont : office de tourisme"
+      },
+      "claim": "Cap Dramont official route describes the coastal landscape and a Poussaï option; not proof of present access.",
+      "fallback": "Check updated local restrictions and do not assume announced variant is open.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "dramont-access": {
+      "issuer": "Saint-Raphaël Tourisme",
+      "url": "https://www.saint-raphael.com/fr/loisirs/loisirs-sportifs/saint-raphael/randonnee-le-sentier-du-littoral-saint-raphael-788795/",
+      "label": {
+        "en": "Saint-Raphaël: current coastal route information",
+        "fr": "Saint-Raphaël : état du sentier littoral"
+      },
+      "claim": "Office notice distinguishes coastal trail sectors and Port du Poussaï works; no dated route reproduced.",
+      "fallback": "Follow indicated current closures or choose town fallback.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "dramont-rail": {
+      "issuer": "SNCF TER Sud",
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/le-dramont-87757542",
+      "label": {
+        "en": "SNCF: Le Dramont station",
+        "fr": "SNCF : gare du Dramont"
+      },
+      "claim": "Operator labels Le Dramont station; no train frequency, direct service or distance claim.",
+      "fallback": "Confirm the actual outbound, return and onward leg.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "var-massifs": {
+      "issuer": "Préfecture du Var",
+      "url": "https://www.var.gouv.fr/Actions-de-l-Etat/Foret/Fermeture-des-massifs-en-ete/Rendez-vous-l-ete-prochain",
+      "label": {
+        "en": "Var prefecture: access to forest massifs",
+        "fr": "Préfecture du Var : accès aux massifs forestiers"
+      },
+      "claim": "Prefecture owns seasonal massif access information; current closure/opening not asserted.",
+      "fallback": "Look up current season and area before entering relevant protected terrain.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "valbonne-heritage": {
+      "issuer": "Ville de Valbonne Sophia Antipolis",
+      "url": "https://www.ville-valbonne.fr/mes-loisirs/decouvrir-la-ville/histoire-richesse-patrimoine-valbonnais/",
+      "label": {
+        "en": "Valbonne: municipal heritage guide",
+        "fr": "Valbonne : patrimoine municipal"
+      },
+      "claim": "Municipality documents the village layout and abbey; no assertion of interior access.",
+      "fallback": "Keep the outdoor route an option; verify any signed or ticketed interior.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "valbonne-market": {
+      "issuer": "Ville de Valbonne Sophia Antipolis",
+      "url": "https://www.ville-valbonne.fr/mes-loisirs/decouvrir-la-ville/les-marches/",
+      "label": {
+        "en": "Valbonne: official markets",
+        "fr": "Valbonne : marchés officiels"
+      },
+      "claim": "Municipal page distinguishes village market and antiques markets; no posted days or prices repeated.",
+      "fallback": "Check market type and date on the municipal page before planning around it.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "valbonne-bus": {
+      "issuer": "Envibus",
+      "url": "https://www.envibus.fr/le-reseau/ligne/ligne-10",
+      "label": {
+        "en": "Envibus: line serving Valbonne Village",
+        "fr": "Envibus : ligne desservant Valbonne Village"
+      },
+      "claim": "Official route lists Place Guynemer and Valbonne Village; Sophia Antipolis bus terminal is a separate destination.",
+      "fallback": "Check your named stop, actual timetable and return; do not assume a particular run.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "antibes-market": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
+      "label": {
+        "en": "Antibes: official markets",
+        "fr": "Antibes : halles et marchés"
+      },
+      "claim": "Official listing identifies Cours Masséna food market; opening times not reproduced.",
+      "fallback": "If the actual day does not fit, choose separate shopping.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "fontana-guided": {
+      "issuer": "Menton Riviera & Merveilles",
+      "url": "https://www.menton-riviera-merveilles.fr/offres/jardin-fontana-rosa-jardin-des-romanciers-menton-fr-3051844/",
+      "label": {
+        "en": "Menton: Fontana Rosa visits",
+        "fr": "Menton : visites de Fontana Rosa"
+      },
+      "claim": "Tourism office says guided-only; no availability, dates or price published.",
+      "fallback": "Confirm a dated session and meeting place before travelling.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "ephrussi": {
+      "issuer": "Villa Ephrussi de Rothschild",
+      "url": "https://www.villa-ephrussi.com/fr",
+      "label": {
+        "en": "Villa Ephrussi: official visitor information",
+        "fr": "Villa Ephrussi : informations officielles"
+      },
+      "claim": "Official venue presents the villa and gardens; no assumed hours or ticket access.",
+      "fallback": "Check the villa's actual visit conditions and exact garden access separately.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "val-rahmeh": {
+      "issuer": "Muséum national d’Histoire naturelle",
+      "url": "https://www.mnhn.fr/fr/jardin-botanique-val-rahmeh-menton",
+      "label": {
+        "en": "Muséum: Val Rahmeh botanical garden",
+        "fr": "Muséum : jardin botanique du Val Rahmeh"
+      },
+      "claim": "MNHN owns botanical garden visitor information; separate from Fontana Rosa tour.",
+      "fallback": "Choose a single venue first and verify its own terms.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    }
+  },
+  "destinations": [
+    {
+      "id": "cap-dramont-coastal-choice",
+      "sources": [
+        "dramont-tourism",
+        "dramont-access",
+        "dramont-rail",
+        "var-massifs"
+      ],
+      "transport_source": "dramont-rail",
+      "place_source": "dramont-tourism",
+      "guides": [
+        "frejus-roman-cloister",
+        "riviera-ter-day-trips",
+        "antibes-car-or-public-transport"
+      ],
+      "heading": {
+        "en": "Choose a coastal outing without assuming an open loop",
+        "fr": "Choisir une sortie littorale sans présumer que la boucle est ouverte"
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/cap-dramont-from-antibes.html",
+          "title": "Cap Dramont from Antibes: a coastal day or a fallback",
+          "description": "Choose a Cap Dramont coastal visit only after confirming the route segment, Le Dramont railway stop and your return.",
+          "intro": "Cap Dramont is an outdoor choice east of central Saint-Raphaël. Decide which part of the coast you actually want to see before committing to a loop.",
+          "planning": "Treat the stop, the signed walking access and the return as separate decisions."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-cap-dramont-depuis-antibes.html",
+          "title": "Cap Dramont depuis Antibes : sortie littorale et alternative",
+          "description": "Préparez une visite au Cap Dramont après vérification du sentier, de l’arrêt ferroviaire et du retour.",
+          "intro": "Le Cap Dramont est une sortie en extérieur à l’est du centre de Saint-Raphaël. Choisissez d’abord la partie du littoral que vous souhaitez voir, sans présumer que la boucle vous convient.",
+          "planning": "Vérifiez séparément l’arrêt, l’accès piéton balisé et le retour."
+        }
+      },
+      "decision": {
+        "place": {
+          "en": "Use the tourism office's Cap Dramont itinerary to identify the landscape and the trail segment you want. Its descriptions and photographs do not guarantee that the approach to Port du Poussaï or the full route is open.",
+          "fr": "Repérez le paysage et le tronçon qui vous intéressent dans l’itinéraire du Cap Dramont publié par l’office de tourisme. Le texte et les photos ne garantissent pas l’ouverture de l’accès au port du Poussaï ni de la boucle entière."
+        },
+        "last_mile": {
+          "en": "SNCF publishes a station called Le Dramont. Check that your actual outward and return trains serve it and, separately, how you reach the signed route from the stop. Read the Saint-Raphaël access update and any prefectural restrictions for your date.",
+          "fr": "La SNCF indique une gare appelée Le Dramont. Vérifiez que vos trains aller et retour la desservent, puis choisissez séparément l’accès au sentier balisé. Consultez les informations de Saint-Raphaël et les restrictions préfectorales applicables à votre date."
+        },
+        "fallback": {
+          "en": "If the route, its return or access is uncertain, do not improvise around a closure. Consider the separate Fréjus heritage outing only after checking its own venues and rail stops, or keep a local day in Antibes.",
+          "fr": "Si le parcours, le retour ou l’accès reste incertain, n’improvisez pas de détour autour d’une fermeture. Envisagez la sortie patrimoniale distincte à Fréjus après vérification de ses lieux et arrêts, ou gardez une journée locale à Antibes."
+        }
+      }
+    },
+    {
+      "id": "valbonne-village-day-choice",
+      "sources": [
+        "valbonne-heritage",
+        "valbonne-market",
+        "valbonne-bus"
+      ],
+      "transport_source": "valbonne-bus",
+      "place_source": "valbonne-heritage",
+      "guides": [
+        "biot",
+        "antibes-provencal-market",
+        "antibes-car-or-public-transport"
+      ],
+      "heading": {
+        "en": "Village layout, market choice and the actual bus stop",
+        "fr": "Le village, le marché et le bon arrêt de bus"
+      },
+      "locales": {
+        "en": {
+          "route": "/guides/valbonne-village-from-antibes.html",
+          "title": "Valbonne village from Antibes: market or heritage outing",
+          "description": "Plan a Valbonne Village day trip around Place des Arcades and the correct Envibus stop, whether or not a market fits.",
+          "intro": "Go to the historic village rather than assuming Sophia Antipolis is the same stop. Choose a market day only if the actual market is part of your plan.",
+          "planning": "Look up your day and return, then choose the village visit or a shorter local alternative."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-village-valbonne-depuis-antibes.html",
+          "title": "Valbonne village depuis Antibes : marché ou patrimoine",
+          "description": "Préparez une excursion à Valbonne Village autour de la place des Arcades et du bon arrêt Envibus, avec ou sans marché.",
+          "intro": "Visez le village historique plutôt que de présumer que Sophia Antipolis est le même arrêt. Choisissez un jour de marché seulement si le marché prévu vous intéresse.",
+          "planning": "Vérifiez votre date et le retour, puis choisissez le village ou une alternative plus locale."
+        }
+      },
+      "decision": {
+        "place": {
+          "en": "The municipality describes the historic village around its central square and abbey. For a heritage-first outing, start with the outdoor layout and verify separately whether anything you want to enter is open.",
+          "fr": "La commune décrit le village historique autour de sa place centrale et de son abbaye. Pour une sortie axée patrimoine, partez du tracé extérieur puis vérifiez l’ouverture des lieux que vous souhaitez visiter."
+        },
+        "last_mile": {
+          "en": "Envibus lists Place Guynemer in Antibes and Valbonne Village on line 10. Select Valbonne Village, not a similarly named Sophia Antipolis stop. Check that your specific trip stops there and check the return time before leaving.",
+          "fr": "Envibus indique la place Guynemer à Antibes et Valbonne Village sur la ligne 10. Sélectionnez Valbonne Village, pas un arrêt au nom proche à Sophia Antipolis. Vérifiez la desserte de votre trajet et le retour avant de partir."
+        },
+        "fallback": {
+          "en": "If the food market or antiques market is the reason for the trip, use the town's separate listings to check the edition or market day. If it does not fit, choose the exterior heritage route or keep food shopping in Antibes; do not assume the markets share a schedule.",
+          "fr": "Si le marché alimentaire ou la brocante motive la sortie, vérifiez l’édition ou le jour dans les rubriques municipales distinctes. Si cela ne convient pas, choisissez le patrimoine extérieur ou faites vos courses à Antibes, sans supposer que les marchés ont le même calendrier."
+        }
+      }
+    }
+  ],
+  "modules": [
+    {
+      "owner": "frejus-roman-cloister",
+      "heading": {
+        "en": "Choose Fréjus heritage or a separate Estérel coast day",
+        "fr": "Choisir le patrimoine de Fréjus ou une autre journée sur le littoral de l’Estérel"
+      },
+      "sources": [
+        "dramont-access",
+        "dramont-rail"
+      ],
+      "guides": [
+        "cap-dramont-coastal-choice"
+      ],
+      "requires": [
+        "cap-dramont-coastal-choice"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Do not treat the coastal trail as a Fréjus station add-on",
+            "fr": "Ne traitez pas le sentier comme une annexe à la gare de Fréjus"
+          },
+          "body": {
+            "en": "For Cap Dramont, start a separate route check for Le Dramont and signed access. If the goal is a historic building or town walk, stay with this Fréjus guide instead of squeezing both into one day.",
+            "fr": "Pour le Cap Dramont, vérifiez séparément la gare du Dramont et l’accès balisé. Si vous privilégiez un monument ou la vieille ville, gardez la sortie à Fréjus au lieu de cumuler les deux."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "antibes-provencal-market",
+      "heading": {
+        "en": "Shopping in Antibes or a village market outing?",
+        "fr": "Courses à Antibes ou sortie au marché d’un village ?"
+      },
+      "sources": [
+        "antibes-market",
+        "valbonne-market",
+        "valbonne-bus"
+      ],
+      "guides": [
+        "valbonne-village-day-choice"
+      ],
+      "requires": [
+        "valbonne-village-day-choice"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Decide whether you are buying food or spending a day out",
+            "fr": "Choisissez entre faire des courses et partir en excursion"
+          },
+          "body": {
+            "en": "Keep Cours Masséna as the local food choice. If you want a separate village outing, check the exact Valbonne market type and the named village stop before travelling.",
+            "fr": "Gardez le cours Masséna pour les courses à Antibes. Pour une sortie dans un autre village, vérifiez le type de marché à Valbonne et l’arrêt précis avant le trajet."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "menton-garavan-gardens",
+      "heading": {
+        "en": "Choose a guided garden or a villa-and-garden visit",
+        "fr": "Choisir un jardin guidé ou une visite villa et jardins"
+      },
+      "sources": [
+        "fontana-guided",
+        "val-rahmeh",
+        "ephrussi"
+      ],
+      "guides": [
+        "beaulieu-cap-ferrat-villas"
+      ],
+      "requires": [
+        "beaulieu-cap-ferrat-villas"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Decide whether the visit needs a scheduled tour",
+            "fr": "Déterminez si la visite impose un créneau guidé"
+          },
+          "body": {
+            "en": "Menton tourism lists Fontana Rosa as guided. If the available tour does not fit, check Val Rahmeh independently; if you mainly want a villa and gardens together, compare the separate Cap-Ferrat visit and its own access rules.",
+            "fr": "L’office de tourisme indique que Fontana Rosa se visite avec un guide. Si le créneau ne convient pas, vérifiez Val Rahmeh séparément ; si vous souhaitez surtout associer villa et jardins, comparez la sortie distincte au Cap-Ferrat et ses conditions."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "beaulieu-cap-ferrat-villas",
+      "heading": {
+        "en": "Compare villa-and-garden timing with Menton",
+        "fr": "Comparer le rythme d’une visite villa et jardins avec Menton"
+      },
+      "sources": [
+        "ephrussi",
+        "fontana-guided"
+      ],
+      "guides": [
+        "menton-garavan-gardens"
+      ],
+      "requires": [
+        "menton-garavan-gardens"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Choose by what you want to see and how you can book",
+            "fr": "Choisissez selon l’intérêt de la visite et la réservation"
+          },
+          "body": {
+            "en": "Check Villa Ephrussi’s own visitor information for the building and gardens. If you prefer a specific garden tour, compare Fontana Rosa’s guided access separately. Neither booking convention proves that the other destination fits your day.",
+            "fr": "Vérifiez les informations de la villa Ephrussi pour le bâtiment et les jardins. Si vous préférez une visite guidée ciblée, comparez séparément l’accès à Fontana Rosa. Les modalités de réservation de l’un ne disent pas si l’autre convient à votre journée."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "art-design-day-trips",
+      "heading": {
+        "en": "Choose a village's built layout or a ticketed collection",
+        "fr": "Choisir un village pour son plan ou une collection sur billet"
+      },
+      "sources": [
+        "valbonne-heritage",
+        "valbonne-bus"
+      ],
+      "guides": [
+        "valbonne-village-day-choice",
+        "biot"
+      ],
+      "requires": [
+        "valbonne-village-day-choice",
+        "biot"
+      ],
+      "choices": [
+        {
+          "heading": {
+            "en": "Pick the built layout when a timed venue is not your priority",
+            "fr": "Choisissez le plan du village si vous ne cherchez pas un créneau de visite"
+          },
+          "body": {
+            "en": "Valbonne's municipality documents the village built around its central square and abbey. Compare that outdoor heritage choice with a specific existing glass or museum outing rather than assuming every craft venue and abbey interior is accessible.",
+            "fr": "La commune décrit le village de Valbonne construit autour de la place centrale et de son abbaye. Comparez ce patrimoine extérieur avec une sortie consacrée au verre ou à un musée, sans présumer de l’accès aux ateliers ni à l’intérieur de l’abbaye."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ GROUPS = (
         "menton-garavan-gardens", "nice-cimiez-museums", "beaulieu-cap-ferrat-villas",
         "monaco-rocher-visits", "roquebrune-castle-cap-moderne",
         "cannes-suquet-vieux-port", "frejus-roman-cloister", "art-design-day-trips",
+        "cap-dramont-coastal-choice", "valbonne-village-day-choice",
         "three-day-car-free-stay", "five-day-cultural-stay", "weekend-antibes-local-stay", "seven-day-antibes-coast-markets-stay",
     }),
     ("stay", "Where to stay on the Riviera", "Où séjourner sur la Côte d’Azur ?", {
