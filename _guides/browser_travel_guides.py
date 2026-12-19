@@ -47,7 +47,7 @@ def visit(context, origin, key, guide, locale, state):
     page.go_back(wait_until="domcontentloaded")
     target = RELATED["rail" if guide["cohort"] == "N" else "itinerary"][locale][0]
     # This historic matrix checks the original related link; AA-N01 exercises the stay module separately.
-    legacy_link = page.locator(f'main a[href="{target}"]:not(.stay-planning a)')
+    legacy_link = page.locator(f'main a[href="{target}"]:not(.stay-planning a, .transport-resolution a)')
     expect(legacy_link).to_have_count(1)
     legacy_link.press("Enter")
     page.wait_for_url(origin + target)
@@ -58,11 +58,15 @@ def visit(context, origin, key, guide, locale, state):
     cta = page.locator("main .enquiry-cta a")
     expect(cta).to_have_attribute("href", enquiry)
     cta.focus()
+    # Normalize back-navigation scroll restoration before measuring the hit area.
+    # Keep both the keyboard focus-visible and topmost centre-hit requirements.
+    cta.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})")
+    expect(cta).to_be_focused()
     assert cta.evaluate("""el => {
         const r = el.getBoundingClientRect()
         const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2)
         return el.matches(':focus-visible') && el.contains(hit)
-    }"""), key
+    }"""), (key, locale, state, page.viewport_size)
     cta.press("Enter")
     page.wait_for_url(origin + enquiry)
     return page

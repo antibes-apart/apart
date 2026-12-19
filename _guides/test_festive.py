@@ -66,7 +66,7 @@ class FestiveTests(unittest.TestCase):
         for file, data in old.items():
             if file not in {"about.html", "sitemap.xml"}:
                 from re import sub
-                current = sub(rb'<section class="stay-planning">.*?</section>', b"", (SITE / file).read_bytes())
+                current = sub(rb'<section class="(?:stay-planning|transport-resolution)">.*?</section>', b"", (SITE / file).read_bytes())
                 self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):
