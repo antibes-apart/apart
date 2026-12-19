@@ -423,3 +423,143 @@ Historic map/geography informs the trip choice, not real-time access. Recheck th
 - Protected Home/rates, Contact, bilingual budget/planner, shared inquiry assets, and four earlier single-event pages are Git-blob identical. Both live localized inquiry anchors reached by read-only HTTP, no submission; no availability calendar, commercial mechanism, GSC sitemap resubmission or spending. Public optimizer’s pre-existing transformations are not repo changes.
 - Steps **51–60** delivered on production through #45/#46/#47: **133→141** sitemap URLs, eight unique new FR/EN URLs (four useful topics), ten older guide pages gained contextual links in AA-A. Weekend/7-day/festival-only itinerary variants were withheld for lack of independently distinct verified utility, not counted. Measure 2 AA-A + 4 AA-B + 2 AA-C new canonical URLs as separate cohorts at the existing checkpoints.
 - Suggested next scoped opportunity: qualify one truly distinct rainy-day cultural itinerary using confirmed indoor venues and a same-town alternative, rather than a seventh day padded from existing plans. First check against Antibes rainy-day and the five-day cultural canonical owners, official seasonal access, and any query×page data available; enrich a current destination instead of adding another URL if intent overlaps. This is a proposal only, not a publication.
+
+## Adopted AA-POST-061–150 continuation (19 December 2026)
+
+Independent extension under the owner-approved nine-mission scope; earlier extension and completed 51–60 proofs above are unchanged. Actual #47 main `93b5d796d70c2407caac3be45c3f6d45dd899e97`, verified 141 public URLs. AA-N01 active, AA-N02–09 queued behind mission checkpoints, AA-N10 excluded. Numbers here are `AA-POST`, not the original extension's 51–150 steps.
+
+## Operating contract
+
+- Latest reported baseline: 141 public sitemap URLs after post-extension steps 51–60 (from 133). PR #45 added a semantic graph and art/design hub, #46 added three-day car-free and five-day cultural stays, #47 added the Voiles/Monaco Grand Prix overlap and stale-source safeguards. Confirm actual main, origin and active work before counting. Do not rebuild these systems or duplicate existing intents. Weekend and seven-day variants were not yet earned; qualify them only with truly distinct decision value.
+- Primary business outcome: qualified direct accommodation inquiries and confirmed bookings, not a maximum number of tourist URLs. Keep useful informational search clusters but favor the journey from search to choosing Antibes as a base, to the existing planner and Send Inquiry.
+- Preserve the existing booking mechanism, inquiry fields, calculator, rates, availability assumptions, and current owner-approved experience. No availability calendar, payment system, auction, price estimator, offer, invented rate, guarantee of availability or unauthorized form submission. Only GET/navigation or controlled tests without a live inquiry send.
+- No new spending by default. Use official municipal, tourism, event-organizer, transport operator, venue and licensed public datasets. Store source issuer, URL, exact supported claim, review date, expiry and fallback. Distinguish event editions, admission, hours, closures, accessibility, routes and historical climate. Rebuild stale static pages as needed with existing safeguards; don't print unverified dates or timetables. Query examples are hypotheses, not confirmed volumes. Use GSC actual data when available, public search intent, and existing canonical inventory; no doorway pages, repetitive city permutations or indexable filter explosion. Do not make up location, distance, route, transport or walking/accessibility claims. Avoid copying official prose/images without rights.
+- Prefer existing typed tourism, semantic navigation, event, itinerary and guide renderers. Extend them only when a real batch needs a capability. Each mission must deliver working artifacts and useful production outputs if qualified; not another whole mission of audits. Delegate substantive implementation, testing and evidence work to Codex Cloud where useful; keep repos, environments and ledgers independent. Exact-head tests, Pages parity, canonical/hreflang, no-JS mobile/desktop journeys, evidence-expiry tests, origin checks, unchanged protected files and sitemap deltas are mandatory.
+- After every step update the project-brain with status, deliverable/PR, evidence, tests, actual URL delta, and next action. Candidate/merged/deployed/origin-verified/indexed are separate. If blocked, record why and move to the next independent eligible candidate. The adopted queue is 061–150; only AA-N01 is active at this checkpoint, retaining existing monitoring schedules. AA-N10 151–160 is not adopted here. Do not duplicate the original extension's numbering.
+
+## Mission AA-N01 — Search-to-stay: high-intent landing cohort (061–070)
+**Goal:** make the first new mission directly relevant to accommodation selection. Execute now.
+
+061. Reconcile the 141-URL reported baseline, latest #45–47 deployment proof and canonical intent inventory against current main. Read actual GSC page/query/country evidence when authorized; use labeled previous snapshot if unavailable. Preserve completed graph and itinerary engines.
+062. Rank uncovered commercial-intent searches using actual query evidence where present and public search intent: self-catering stay, short holiday base, easy rail access, family holiday, beach-and-town balance. Map each to existing owners before qualifying a new route.
+063. Identify actual owner-verified accommodation attributes and location facts already on the site; create a reusable typed stay-decision layer linking facts to guide/transport owners. Do not invent amenities, walking minutes, distance or capacity.
+064. Qualify a bilingual self-catering holiday decision page if distinct from existing accommodation comparison and apartment Home. Explain the visitor's planning questions, groceries/market guide and existing accommodation details; no generic hotel claims.
+065. Qualify a bilingual beach-and-old-town base decision using existing official beach, transport and town guide evidence; focus on the trade-off in daily routines, not another beach list or unsupported location promise.
+066. Qualify a bilingual arrival-and-departure planning owner for short stays, with luggage and date-dependent connections; enrich the existing airport/rail owner instead if it already answers the intent. Use only actual published transport facts.
+067. Qualify one additional high-intent stay decision from ranked gaps (family, event visitor or self-catering without a car). Keep it distinct from existing lodging comparisons, toddler profile and three-day car-free itinerary; hold or replace if not earned.
+068. Generate a reusable same-locale stay-planning module for eligible tourist guides, linking to real accommodation facts, the existing planner and Send Inquiry without changing the form, rates or calculator. Test no-JS navigation and mobile layout.
+069. Run scoped exact release and origin tests; publish only qualified pages and contextual links, verify canonical owners and sitemap set delta, confirm protected files unchanged and no live inquiry sent.
+070. Record actual commercial-intent routes, enriched owners, source dates, internal paths to inquiry, baseline impressions/clicks and next candidate priorities. Stop at this checkpoint.
+
+## Mission AA-N02 — Riviera transportation decision engine (071–080)
+**Goal:** answer practical questions from travelers deciding whether Antibes is a viable holiday base.
+
+071. Inventory existing airport, rail, car-free and individual day-trip transport owners; identify missing multi-destination or arrival choices using official sources and real search intent.
+072. Extend the existing graph with verified transport hubs and route-leg evidence, distinguishing station, stop, walk/transfer, schedule lookup and destination. Treat time/fare as unknown unless exact official evidence supports it.
+073. Qualify a multi-destination rail-based day-trip comparison from Antibes, focused on choosing among coastal versus inland transfer journeys. Reuse existing route facts instead of duplicating a railway guide.
+074. Qualify a short-stay luggage/transfer choice for Nice airport, Antibes station and the accommodation area; avoid generic airport pages and unsupported direct-service, distance or taxi claims.
+075. Qualify a visitor car-versus-public-transport decision with official municipal parking and operator evidence; distinguish dated road/parking restrictions and no guaranteed spaces or costs.
+076. Build a transport fallback module for planned closures, service changes and separate last-mile links; always direct the traveler to official date-specific lookup. Do not invent alternative routes.
+077. Qualify a first/last-day itinerary decision for visitors with an afternoon arrival or early departure, where existing owners do not already cover it; no claimed train times or left-luggage service unless verified.
+078. Qualify a visitor's choice between multiple station or transfer points for a genuinely distinct route family, using existing place records. Keep individual operator information with its canonical owner.
+079. Connect transport decision pages to corresponding stays, event guides and inquiry; run source-expiry, route-owner, no-JS and scope tests, and publish accepted bilingual pages.
+080. Record unique travel questions covered, real source expiry windows, new URLs and protected-file invariants. Prepare the next transport evidence gaps without building empty combinations.
+
+## Mission AA-N03 — Multi-day holiday and flexible itinerary engine (081–090)
+**Goal:** extend the proven stay engine without superficial duration variants.
+
+081. Reuse #46 stay renderer, active guide owners and exact-day/unique-anchor checks. Compare already published three-day car-free and five-day cultural stays and map genuinely distinct unserved decisions.
+082. Extend itinerary constraints for arrival/departure days, distinct outing rhythm, indoor fallback and independently dated transport/venue facts; avoid exact duration, opening or feasibility claims without evidence.
+083. Qualify a weekend Antibes base plan for a short visitor with limited excursion time, with different choices from the existing three-day car-free stay rather than truncating it.
+084. Qualify a seven-day Riviera base plan balancing local/rest days and distinct coastal/inland outings. Each day needs verified guide owners and realistic source-linked decision logic, not padding the five-day cultural plan.
+085. Qualify a family week with rest/nap flexibility only where distinct from the existing toddler profile; use official family facility information with age/access limitations and no guarantees.
+086. Qualify a mixed-interest stay for travelers choosing beach, culture and local food; require a different decision from the cultural five-day itinerary and connect existing market/shore guides.
+087. Qualify a wet-weather flexible itinerary based on existing museum and indoor owners, avoiding a clone of the rainy-day guide; use dynamic forecast links only, not weather predictions.
+088. Design a date/interest selection component using existing stay data; links to approved canonical itineraries and no indexed query permutations. Do not alter the existing budget or itinerary planner interface without explicit approval.
+089. Verify itinerary owners, distinct daily decisions, fallbacks and inquiry/planner navigation in both languages; publish qualified routes, preserve existing tools and test stale-source withdrawal.
+090. Record newly qualified stay types, actual route delta, source coverage, conversion paths and any withheld duration variants; monitor per-cohort impressions rather than page count alone.
+
+## Mission AA-N04 — 2027 event intelligence and trip timing (091–100)
+**Goal:** create unique event-driven travel decisions with strong seasonal commercial relevance.
+
+091. Reconcile existing annual event engine, Cannes/Monaco/Antibes guides and #47 overlap comparison; build a dated queue of official 2027 event records and unknown-edition holds. Do not republish event calendars as thin pages.
+092. Extend event graph with organizer, venue, ticket/session distinction, edition status, event window and source expiry; use existing stale-static safeguards and preserve fallback when dates are unknown.
+093. Qualify a Cannes business-event stay decision covering commuting from Antibes versus repeated evening/early appointments, only if not already owned by an existing guide. Use official MIPIM/Cannes Lions/Palais evidence; do not invent dates.
+094. Qualify an Antibes sailing/yachting event family with a genuinely distinct visitor choice from the already published Voiles/Grand Prix comparison, e.g. harbor experience versus ticketed event access, using organizer and venue evidence.
+095. Qualify a music/culture event trip-planning decision combining Jazz à Juan or other documented festival windows with local stays, using confirmed dates only when official evidence agrees.
+096. Qualify a winter/spring festival comparison only where upcoming official event windows and visitor choices differ from existing Carnival/Lemon/Mimosa and February guides; otherwise enrich the canonical owner.
+097. Screen the official local and regional 2027 event reserve: markets, floral festivals, cultural weekends, sporting and heritage events. Select two independent, high-value bilingual candidates if their visitor logistics and evidence are sufficient.
+098. Add a reusable event-window-to-stay module linking existing planner/inquiry and official organizer sources. No fabricated overlap, schedule, ticket inventory, accommodation availability or price.
+099. Test inclusive date boundaries, independently stale sources, conflicting official dates, cancellation and rebuild behavior; publish distinct qualified bilingual event owners and update existing links.
+100. Record exact event editions, review deadlines, overlap proof, actual URL additions and upcoming seasonal measurement dates. Keep one stable canonical per recurring intent unless a separate edition has durable distinct value.
+
+## Mission AA-N05 — Beaches, coastal access and family decisions (101–110)
+**Goal:** capture holiday-planning searches through genuinely useful public-facility and access decisions.
+
+101. Reconcile beach, Cap d’Antibes, Juan-les-Pins, family and existing public-facilities owners; review official municipal/tourism evidence and list real unanswered visitor decisions.
+102. Extend typed beach records with supported surface, supervision season, facilities, access/closure and source dates; missing fields remain unknown. No real-time sea condition or safety guarantee.
+103. Qualify a sand-versus-pebble beach choice guide for visitors staying in Antibes, using documented beach characteristics and existing owners; do not create individual clones for every beach.
+104. Qualify a family beach-facility comparison based on official toilets/play areas/supervision details, distinct from existing toddler and general facility guides. Avoid unverified stroller or safety claims.
+105. Qualify a coastal walk choice comparing documented segments and access alternatives. Use the existing Cap coastal owner for overlapping intent and respect official closure orders.
+106. Qualify a shade/rest or summer-day planning decision using verified facilities and public spaces; do not give health guarantees, assumed shade at a specific hour or crowd forecasts.
+107. Qualify a beach-and-town half-day pairing that helps visitors select a local stay rhythm, with actual source-backed access and indoor fallback rather than a generic itinerary duplicate.
+108. Build a same-locale beach decision module and structured filters using the existing graph; no indexable amenity permutations. Every claim must carry its own source and expiry.
+109. Publish accepted page pairs and enrich current owners; verify stale access/supervision fallback, responsive comparisons, reciprocal links, no rates or inquiry changes.
+110. Record qualified beach decisions, unresolved facility data and source-review schedule; compare impressions for coastal/family intent after actual exposure.
+
+## Mission AA-N06 — Riviera beyond the obvious: differentiated day-trip clusters (111–120)
+**Goal:** expand geographic coverage with high-value independent travel decisions, not city-name templates.
+
+111. Inventory existing Grasse, Biot, Vence, Saint-Paul, Menton, Nice, Cannes, Monaco, Fréjus, Roquebrune, Lérins and related day-trip owners. Rank missing destinations or combinations by real intent and verified transport/access.
+112. Screen official candidate evidence for an Estérel or Saint-Raphaël landscape outing; distinguish protected-area access, rail/road last mile and restrictions. Hold if access evidence is insufficient or Fréjus owner already covers it.
+113. Screen an inland Riviera village or craft/heritage outing not already represented, e.g. Valbonne or another qualified destination; publish only when official destination and transport sources support a practical visitor choice.
+114. Qualify a gardens comparison beyond already published individual Menton and villa guides, based on differing booking/access and interest, not a list of existing destinations with thin text.
+115. Qualify an architecture/heritage day-trip choice beyond existing art/design and individual museum owners, connecting actual heritage sites and arrival constraints.
+116. Qualify a market/food culture day-trip comparison distinct from the Cours Masséna self-catering guide; official market days and closures only, no unverified venue recommendations.
+117. Qualify a coastal-versus-inland day-trip choice for limited-time visitors, using existing verified transport and activity owners. Avoid unsupported travel-duration comparisons.
+118. Add an extensible decision matrix for verified destination combinations, with source-level fallback and meaningful differences; no automatic city × interest combinations as indexable URLs.
+119. Release accepted bilingual day-trip clusters, checking source claims, original canonical ownership, navigation to stay choices and unchanged core tools.
+120. Record new destination coverage, distinct decisions, held reserves and actual route delta. Keep the next candidates prioritized by usefulness and verified sources.
+
+## Mission AA-N07 — Seasonal stays and annual demand calendar (121–130)
+**Goal:** cover when to visit Antibes and the Riviera without recycling generic monthly content.
+
+121. Inventory existing January, February, April, September, November, Christmas and other seasonal/monthly owners; check GSC demand and available licensed climate data. Avoid duplicate month pages.
+122. Extend the existing historical climate/event/closure join for spring, summer, autumn and winter visitor decisions. Explicitly label the regional Nice Airport climate proxy if reused; no weather forecast or guaranteed conditions.
+123. Qualify a spring stay choice distinct from April/February owners, comparing documented flower/cultural event windows and outdoor alternatives only when supported.
+124. Qualify a summer stay choice around public beach facilities, event timing and local transport, distinct from beach lists; no guaranteed crowds, parking, temperature or supervision dates.
+125. Qualify an autumn stay decision around off-season event and museum options, avoiding a duplicate of September or November content; distinguish recurring facts from specific editions.
+126. Qualify a winter holiday base comparison beyond existing Christmas and January guides, emphasizing official cultural/opening/transport constraints and flexible alternatives.
+127. Qualify a 'best month for a particular interest' comparison only where independently sourced seasonal differences support a real choice, with uncertainty and no absolute best-month claim.
+128. Generate a reusable annual planning index from verified event and season owners, only if it answers a distinct planning intent; otherwise add navigation to the existing owner. No indexable calendar-day permutations.
+129. Test expiry, change-of-year behavior, seasonal boundaries, missing event dates, localized links and protected core files; release qualifying bilingual pages.
+130. Save actual seasonal coverage, source review calendar, search-demand evidence and 7/14/28-day cohort tracking. No projections presented as confirmed demand.
+
+## Mission AA-N08 — Booking funnel, mobile conversion and classic SEO (131–140)
+**Goal:** increase the chance that the visitors already acquired by organic search submit a genuine inquiry.
+
+131. Read GSC/approved analytics for actual high-impression or high-click pages, device and query intent, noting lag and small sample size. Define a conversion test cohort and existing baseline.
+132. Trace navigation on mobile from selected guides to property facts, planner and Send Inquiry; identify real friction without changing the form or rates. Use no real send in tests.
+133. Improve the existing contextual stay module on eligible guides with concise factual benefits and a single clear inquiry path. Avoid intrusive popups, redundant CTA bars or invented accommodation claims.
+134. Improve titles/meta descriptions of high-impression owners where query intent and snippet mismatch justify it; retain existing canonicals and accurate claims.
+135. Improve internal anchor labels and breadcrumbs or other existing navigation so trip planners can reach complementary guides and lodging, with accessible no-JS behavior.
+136. Verify mobile layout and Core Web Vitals diagnostics on representative pages where measurable; fix meaningful image/layout/script regressions without altering protected tools.
+137. Use actual current accommodation facts to improve existing FAQ or Home explanatory content where relevant to common buyer questions; do not create fake reviews, urgency or availability statements.
+138. Validate eligible structured data (e.g. actual lodging/business facts and breadcrumbs where applicable) against visible content; do not add unsupported star ratings, offers, availability or rich-result promises.
+139. Improve privacy-respecting measurement of inquiry-path clicks via already approved analytics if available; separate CTA click, actual submitted inquiry and owner-confirmed booking. No new trackers without approval.
+140. Deploy scoped changes with before/after mobile journeys and unchanged protected files; record conversion metrics and what is not yet measurable. No claim of uplift until sufficient comparable data exists.
+
+## Mission AA-N09 — European localization and distribution (141–150)
+**Goal:** reach qualified foreign visitors while maintaining operational accuracy and a sustainable update burden.
+
+141. Inventory existing FR/EN coverage and actual GSC country/query evidence. Evaluate demand for Italian, German, Dutch and other languages only where users and operational support justify it. No arbitrary language rollout.
+142. Choose one priority additional locale based on real evidence, owner-supported inquiry language and the site architecture; document why, or defer expansion if insufficient support.
+143. Build a reusable localization layer for the existing typed guide model: translated labels, date format, official-source links, canonical and reciprocal alternates; preserve locale-specific paths and no fabricated fallbacks.
+144. Qualify a localized 'where to stay on the Riviera / Antibes as a base' owner from existing accurate lodging facts and existing semantic graph, not a doorway page.
+145. Qualify a localized airport/rail arrival decision and quote-free transport guidance using current official links; ensure localized inquiry navigation leads to the existing supported mechanism.
+146. Qualify a localized car-free or multi-day stay guide with exact equivalents and source evidence; translate useful decision content, not literal words alone.
+147. Qualify a localized seasonal or event guide supported by official records, with independently expiring dates and a stable canonical; no mass translation of event permutations.
+148. Review legitimate distribution opportunities: local tourism resources, relevant traveler communities, event guides and partner content. Draft personalized owner-review messages and shareable guide links; never post/send without approval or buy backlinks.
+149. Validate locale-specific mobile navigation, exact evidence, reciprocal alternates, truthful language support, unchanged form/rates/planner and source expiry; deploy only qualified content.
+150. Record new routes by language, actual source-review maintenance cost and GSC baseline; expand another locale only after evidence supports it and existing monitoring can maintain accuracy.
+
