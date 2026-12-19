@@ -21,6 +21,7 @@ GROUPS = (
         "three-day-car-free-stay", "five-day-cultural-stay",
     }),
     ("stay", "Where to stay on the Riviera", "Où séjourner sur la Côte d’Azur ?", {
+        "self-catering-holiday-antibes", "beach-old-town-stay-antibes",
         "antibes-vs-nice", "antibes-vs-cannes", "antibes-vs-juan-les-pins", "antibes-vs-menton", "antibes-vs-monaco",
     }),
     ("season", "When to visit Antibes", "Quand visiter Antibes ?", {
