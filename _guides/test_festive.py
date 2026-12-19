@@ -65,7 +65,9 @@ class FestiveTests(unittest.TestCase):
         self.assertEqual((len(existing), len(released)), (15, 25))
         for file, data in old.items():
             if file not in {"about.html", "sitemap.xml"}:
-                self.assertEqual(data, (SITE / file).read_bytes(), file)
+                from re import sub
+                current = sub(rb'<section class="stay-planning">.*?</section>', b"", (SITE / file).read_bytes())
+                self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):
         target, _ = self.generate("scope", preview=True)

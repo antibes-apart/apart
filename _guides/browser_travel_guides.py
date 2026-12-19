@@ -46,7 +46,10 @@ def visit(context, origin, key, guide, locale, state):
     expect(page.locator("html")).to_have_attribute("lang", other)
     page.go_back(wait_until="domcontentloaded")
     target = RELATED["rail" if guide["cohort"] == "N" else "itinerary"][locale][0]
-    page.locator(f'main a[href="{target}"]').press("Enter")
+    # This historic matrix checks the original related link; AA-N01 exercises the stay module separately.
+    legacy_link = page.locator(f'main a[href="{target}"]:not(.stay-planning a)')
+    expect(legacy_link).to_have_count(1)
+    legacy_link.press("Enter")
     page.wait_for_url(origin + target)
     expect(page.locator("html")).to_have_attribute("lang", locale)
     page.go_back(wait_until="domcontentloaded")

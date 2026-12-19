@@ -14,8 +14,9 @@ class GuideDiscovery(unittest.TestCase):
         published.add("art-design-day-trips")
         published.update(plan["id"] for plan in manifest["stay_itineraries"]["plans"])
         published.update(item["id"] for item in manifest["annual_comparisons"]["comparisons"])
+        published.update(p["id"] for p in manifest["stay_decisions"]["pages"])
         self.assertEqual(published, group_register().keys())
-        self.assertEqual(len(published), 67)
+        self.assertEqual(len(published), 69)
 
     def test_future_or_partial_releases_keep_all_native_links_once(self):
         markup = render([("en", "/guides/new.html", "Future & now", "future"),
