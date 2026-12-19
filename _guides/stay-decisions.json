@@ -4,7 +4,7 @@
     "property-amenities": {
       "issuer": "Apart Antibes — property details and facilities",
       "url": "https://www.apartantibes.com/",
-      "claim": "Published two-bedroom property has dining table, stovetop, oven and refrigerator. These are owner-published amenities, not claims about other properties.",
+      "claim": "Published two-bedroom property has dining table, stovetop, oven and refrigerator. These are owner-published amenities, not claims about other properties. The public listing does not offer parking.",
       "fallback": "Check the latest listing and ask the host if a facility matters.",
       "reviewed_on": "2026-12-19",
       "review_until": "2027-01-12",
@@ -13,7 +13,8 @@
         ">Stovetop<",
         ">Oven<",
         ">Refrigerator<",
-        "air-conditioned 2-bedroom apartment"
+        "air-conditioned 2-bedroom apartment",
+        "> No parking available.</p>"
       ],
       "labels": {
         "en": "Apart Antibes — property details and facilities",
@@ -113,6 +114,28 @@
             "fr": "La fiche de cet appartement indique des plaques de cuisson, un four, un réfrigérateur et une table à manger. Comparez les photos à vos habitudes et demandez à l’hôte si vous avez besoin d’un équipement particulier."
           }
         }
+      ],
+      "questions": [
+        {
+          "q": {
+            "en": "What can I use to prepare a meal in the apartment?",
+            "fr": "Quels équipements puis-je utiliser pour préparer un repas ?"
+          },
+          "a": {
+            "en": "The listing shows a stovetop, an oven, a refrigerator and a dining table. Ask the host separately if you need a specific item.",
+            "fr": "L’annonce indique des plaques de cuisson, un four, un réfrigérateur et une table à manger. Si un équipement précis vous est indispensable, demandez-le à l’hôte."
+          }
+        },
+        {
+          "q": {
+            "en": "Does sending my dates make a booking?",
+            "fr": "Une demande avec mes dates vaut-elle réservation ?"
+          },
+          "a": {
+            "en": "No. Send the host your preferred arrival, departure and group size. The enquiry does not check or reserve dates or take payment.",
+            "fr": "Non. Indiquez à l’hôte vos dates d’arrivée et de départ ainsi que le nombre de personnes. La demande ne vérifie ni ne réserve les dates et ne prend aucun paiement."
+          }
+        }
       ]
     },
     {
@@ -161,6 +184,28 @@
           "advice": {
             "en": "The tourism office describes Ponteil and Salis on the way out of the old town towards Cap d’Antibes. Choose using the facilities guide, check actual access on your date, then plan town time separately or use the indoor fallback if conditions change.",
             "fr": "L’office de tourisme situe le Ponteil et la Salis en sortant de la vieille ville vers le cap d’Antibes. Choisissez à l’aide du guide des équipements, vérifiez l’accès à votre date, puis prévoyez la vieille ville séparément ou gardez l’option en intérieur si les conditions changent."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "q": {
+            "en": "Does the apartment have on-site parking?",
+            "fr": "L’appartement dispose-t-il d’un parking ?"
+          },
+          "a": {
+            "en": "The apartment listing does not offer parking. If you plan to drive, use current municipal parking information and do not assume there will be a space.",
+            "fr": "L’annonce ne propose pas de parking. Si vous venez en voiture, vérifiez les informations municipales à jour sans présumer qu’une place sera libre."
+          }
+        },
+        {
+          "q": {
+            "en": "What should I ask before committing to travel?",
+            "fr": "Que vérifier avant de prévoir le trajet ?"
+          },
+          "a": {
+            "en": "Send your preferred dates and the number of people. Ask about any detail that affects the trip, such as key handover. The inquiry is not a reservation.",
+            "fr": "Indiquez les dates souhaitées et le nombre de personnes. Posez vos questions utiles au trajet, par exemple sur la remise des clés. La demande ne vaut pas réservation."
           }
         }
       ]
