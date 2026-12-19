@@ -97,6 +97,9 @@ def generate(output, locale, as_of):
             else:
                 content = content.replace("<!doctype html>", "<!doctype html>" + marker, 1)
             page.write_text(content)
+        about = staging / "about.html"
+        about.write_text(about.read_text().replace("</body>",
+            f'<p><a lang="{locale}" href="/_localization-review.html">{LABELS[locale]}</a></p></body>', 1))
         links = "".join(f'<li><a href="{paths[locale]}">{escape(paths[locale].split("/")[-1].removesuffix(".html").replace("-", " "))}</a></li>'
                         for paths in pairs)
         (staging / "_localization-review.html").write_text(
