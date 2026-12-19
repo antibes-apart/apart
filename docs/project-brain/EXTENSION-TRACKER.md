@@ -758,3 +758,10 @@ Source IDs in `_guides/seasonal-stays.json`: `climate`, `spring-expo`, `beach-in
 [Implementation and review notes](https://github.com/antibes-apart/apart/blob/8274a3256c759d515a0520d362e921c2c37c7d8a/_guides/LOCALIZATION-REVIEW.md).
 
 [Hosted CI 50515177454](https://github.com/antibes-apart/apart/actions/runs/50515177454) verified byte-for-byte production archive parity, five gate tests and 30 EN/FR GET-only browser journeys at 320, 390 and 1280 px, including no JavaScript. No inquiry was submitted.
+
+
+### AA-N08 production closure (131–140)
+
+[PR #55](https://github.com/antibes-apart/apart/pull/55) exact tested head `a5f925f4c31f1b25900726f1b4fdd2a7d8399dc1`, [PR CI 50512846517](https://github.com/antibes-apart/apart/actions/runs/50512846517) and 112 dedicated GET-only journeys. Merged as `eeff4dd36dc89622c13471baa4094e3a37f2793f`. [Exact legacy Pages 50515395812](https://github.com/antibes-apart/apart/actions/runs/50515395812) passed build, deploy and report. On `www.apartantibes.com`, the 12 scoped existing pages returned HTTP 200: 10 matched tracked static bytes and the remaining two Market modules matched their exact expected block bytes; the only document-wide differences on those two are existing Pages Liquid date-window/HTML rendering. Four FR/EN decision pages have the property FAQs/breadcrumbs, and eight stay modules link to the apartment photos/facilities, planner and existing inquiry.
+
+Sitemap still has 163 canonicals, identical bytes to #54; About still has 156 actual guide links (plus four section navigation links), also identical bytes. Home/rates, Contact, both FR/EN planners and calculators and their shared scripts/styles/models were not edited; the facilities section and both localized Contact anchors were reached via GET only. No inquiry sent, no real intent/conversion uplift inferred, and no GSC action; the authorized Dec 21 measurement checkpoint remains separate. No new mutable tourism source was introduced. AA-N09 remains independent; third-language publishing still requires its own gates.
