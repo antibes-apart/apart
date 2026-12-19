@@ -549,6 +549,16 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             for route, module in modules.items():
                 details[route] = details.get(route, "") + module
             report["destination_choices"] = {"pages": len(visits), "modules": len(modules), "sources": facts}
+        if manifest.get("seasonal_stays") and (release_requested or (manifest.get("travel_preview") and festive_candidate)):
+            from seasonal_stays import generate as seasonal_stays
+            visits, modules, facts = seasonal_stays(manifest["seasonal_stays"], manifest["travel_guides"]["climate"],
+                                                     selected, parse_date(data["as_of"]))
+            validate_manifest({**manifest, "families": [*(family for family, _ in selected),
+                                                        *(family for family, _ in visits)]})
+            selected.extend(visits)
+            for route, module in modules.items():
+                details[route] = details.get(route, "") + module
+            report["seasonal_stays"] = {"pages": len(visits), "modules": len(modules), "sources": facts}
         write_site(staging, selected, preview, details, festive_pages_source=pages_source, cannes_pages_source=cannes_source,
                    annual_pages_source=annual_source, winter_pages_source=winter_source)
         staging.rename(output)
@@ -675,6 +685,7 @@ def site_manifest():
     manifest["beach_stations"] = read_json(ROOT / "beach-stations.json")
     manifest["beach_choices"] = read_json(ROOT / "beach-choices.json")
     manifest["destination_choices"] = read_json(ROOT / "destination-choices.json")
+    manifest["seasonal_stays"] = read_json(ROOT / "seasonal-stays.json")
     manifest["festive"] = read_json(ROOT / "festive.json")
     manifest["festive_release"] = read_json(ROOT / "festive-release.json")
     manifest["cannes"] = read_json(ROOT / "cannes-events.json")
