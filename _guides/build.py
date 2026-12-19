@@ -469,6 +469,14 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
                                                         *(family for family, _ in travel)]})
             selected.extend(travel)
             report.update(status)
+        if manifest.get("annual_comparisons") and (annual_approval or (annual_candidate and manifest.get("travel_preview"))):
+            from annual_comparisons import choose
+            comparison, comparisons_report = choose(manifest["annual_comparisons"], manifest["annual_events"],
+                                                     selected, parse_date(data["as_of"]))
+            validate_manifest({**manifest, "families": [*(family for family, _ in selected),
+                                                        *(family for family, _ in comparison)]})
+            selected.extend(comparison)
+            report["annual_comparisons"] = comparisons_report
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
         if manifest.get("semantic_navigation") and (release_requested or manifest.get("travel_preview")):
             from semantic_navigation import inject
@@ -615,6 +623,7 @@ def site_manifest():
     manifest["cannes_release"] = read_json(ROOT / "cannes-release.json")
     manifest["annual_events"] = read_json(ROOT / "annual-events.json")
     manifest["annual_release"] = read_json(ROOT / "annual-release.json")
+    manifest["annual_comparisons"] = read_json(ROOT / "annual-comparisons.json")
     manifest["winter"] = read_json(ROOT / "winter.json")
     if (ROOT / "winter-release.json").is_file():
         manifest["winter_release"] = read_json(ROOT / "winter-release.json")

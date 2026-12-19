@@ -19,6 +19,7 @@ def urls(root):
 class AnnualEventTests(unittest.TestCase):
     def setUp(self):
         self.manifest = build.site_manifest()
+        self.manifest.pop("annual_comparisons")  # isolate the original K/L scope
 
     def test_scoped_release_and_stable_fallback(self):
         approved = self.manifest["annual_release"]

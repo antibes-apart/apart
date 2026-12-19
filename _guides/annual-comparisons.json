@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "comparisons": [{
+    "id": "voiles-antibes-compare-monaco-grand-prix",
+    "relation": "overlap",
+    "edition": 2027,
+    "reviewed_on": "2026-12-19",
+    "review_until": "2027-01-12",
+    "events": [
+      {"id": "voiles-antibes", "window": ["2027-06-02", "2027-06-06"], "official": "https://www.voilesdantibes.com/"},
+      {"id": "monaco-grand-prix", "window": ["2027-06-03", "2027-06-06"], "official": "https://acm.mc/en/epreuves/formula-1-grand-prix-de-monaco/event/presentation-of-the-event/"}
+    ],
+    "locales": {
+      "en": {
+        "route": "/guides/voiles-antibes-or-monaco-grand-prix.html",
+        "title": "Les Voiles d’Antibes or the Monaco Grand Prix?",
+        "description": "Compare the two event programmes, decide whether to stay local or split your trip, and check ticket and return travel separately.",
+        "intro": "Choosing between the regatta and Formula 1, or trying to fit both into one Riviera stay? Start with the programme you actually want to see, then decide which town to visit on each day.",
+        "planning": "Stay flexible about travel until you have checked your session, entrance and return."
+      },
+      "fr": {
+        "route": "/fr/guides/voiles-antibes-ou-grand-prix-monaco.html",
+        "title": "Les Voiles d’Antibes ou le Grand Prix de Monaco ?",
+        "description": "Comparez les deux programmes, choisissez entre un séjour local et deux excursions, et vérifiez séparément le billet et le retour.",
+        "intro": "Vous hésitez entre la régate et la Formule 1, ou souhaitez voir les deux pendant un même séjour sur la Côte d’Azur ? Repérez d’abord ce qui vous intéresse dans chaque programme, puis choisissez la ville à visiter chaque jour.",
+        "planning": "Gardez votre trajet flexible jusqu’à la vérification de la séance, de l’entrée et du retour."
+      }
+    },
+    "opening": {
+      "en": "Put both official calendars side by side for the edition you plan to attend. Overlapping event dates are only the first test: a port-side programme, a race session and access for your ticket may each follow a different timetable.",
+      "fr": "Comparez les deux calendriers officiels pour l’édition qui vous intéresse. Le chevauchement des dates n’est que le premier repère : les animations à quai, les séances sur le circuit et les horaires d’accès liés à votre billet peuvent différer."
+    },
+    "choices": [
+      {
+        "title": {"en": "One day: choose the event you care about most", "fr": "Une seule journée : choisissez votre événement prioritaire"},
+        "detail": {"en": "For a day centred on Antibes, choose a port-side activity in the Voiles programme rather than assuming a race will be visible from shore. If Formula 1 is the reason for your trip, choose the relevant session and entrance before planning the journey to Monaco.",
+                   "fr": "Pour une journée à Antibes, repérez une animation à quai dans le programme des Voiles plutôt que de présumer qu’une course sera visible depuis la terre. Si la Formule 1 motive votre séjour, choisissez la séance et l’accès correspondant avant de prévoir le trajet à Monaco."}
+      },
+      {
+        "title": {"en": "Two days: protect one day for each town", "fr": "Deux jours : gardez une journée pour chaque ville"},
+        "detail": {"en": "Anchor the Monaco day to your chosen session and verify its event-day return before committing. Put the Antibes activity on a different day. If only one date works for both, choose your priority instead of relying on a tight same-day transfer.",
+                   "fr": "Fixez la journée à Monaco selon la séance choisie et vérifiez le retour ce jour-là avant de vous engager. Placez les Voiles un autre jour. Si une seule date convient aux deux, privilégiez l’événement qui compte le plus plutôt que de miser sur une correspondance serrée."}
+      }
+    ],
+    "verification": {
+      "en": "Use each organiser for its own access rules; a place to stay and an event ticket are separate. Check the return for your actual day with the transport operator. Use the existing accommodation enquiry if you have a question about staying in Antibes.",
+      "fr": "Consultez chaque organisateur pour les conditions d’accès qui lui sont propres : l’hébergement et le billet d’entrée sont deux démarches distinctes. Vérifiez le retour auprès du transporteur pour la date retenue. Pour une question sur le séjour à Antibes, utilisez le formulaire de demande d’hébergement existant."
+    }
+  }]
+}
