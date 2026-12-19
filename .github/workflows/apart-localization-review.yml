@@ -1,0 +1,39 @@
+name: Apart localization review
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-localization-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare production archives byte for byte
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          diff -rq "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+      - name: Run localization gates and browser journeys
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+          python3 -B -m unittest discover -s _guides -p test_localization_review.py
+          python3 -B _guides/localization_review.py --locale fr --as-of 2026-12-19 --output "$RUNNER_TEMP/review"
+          python3 -B _guides/browser_localization.py "$RUNNER_TEMP/review"
+      - name: Save noindex preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apart-localization-noindex
+          path: ${{ runner.temp }}/review
+          retention-days: 7
