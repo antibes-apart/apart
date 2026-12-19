@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "sources": {
+    "city-parking": {
+      "issuer": "Antibes Juan-les-Pins",
+      "urls": {
+        "en": "https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/parkings-et-stationnement",
+        "fr": "https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/parkings-et-stationnement"
+      },
+      "claim": "Municipal resource for regulated on-street and off-street parking. No availability, price or exact restriction reproduced.",
+      "fallback": "Check municipal notices and posted signs for your trip.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "property-parking": {
+      "issuer": "Apart Antibes",
+      "urls": {
+        "en": "https://www.apartantibes.com/",
+        "fr": "https://www.apartantibes.com/"
+      },
+      "claim": "Property publishes no on-site parking.",
+      "fallback": "Check the current property listing and ask about handover.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "ter-alerts": {
+      "issuer": "SNCF TER Sud",
+      "urls": {
+        "en": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic",
+        "fr": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic"
+      },
+      "claim": "TER has current travel notices and changed service information.",
+      "fallback": "Use fresh outbound/return journey lookup. Do not rely on a guessed alternative.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "rail-cannes": {
+      "issuer": "SNCF Connect",
+      "urls": {
+        "en": "https://www.sncf-connect.com/train/trajet/antibes/cannes",
+        "fr": "https://www.sncf-connect.com/train/trajet/antibes/cannes"
+      },
+      "claim": "Operator route lookup for Antibes and Cannes.",
+      "fallback": "Confirm service in the operator search for actual day.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "grasse-last-leg": {
+      "issuer": "Pays de Grasse Tourisme",
+      "urls": {
+        "en": "https://www.paysdegrassetourisme.fr/infos-pratiques/faq/",
+        "fr": "https://www.paysdegrassetourisme.fr/infos-pratiques/faq/"
+      },
+      "claim": "Grasse rail station is separate from the historic centre; tourism office lists walking and urban transport access.",
+      "fallback": "Check which final leg works for the date, return and personal needs.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "grasse-rail": {
+      "issuer": "SNCF Connect",
+      "urls": {
+        "en": "https://www.sncf-connect.com/train/trajet/antibes/grasse",
+        "fr": "https://www.sncf-connect.com/train/trajet/antibes/grasse"
+      },
+      "claim": "Operator route lookup for Antibes and Grasse; no direct-service promise.",
+      "fallback": "Look up exact outbound and return.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "biot-station": {
+      "issuer": "Biot Tourisme",
+      "urls": {
+        "en": "https://www.biot-tourisme.com/en/plan-your-holiday/getting-here/",
+        "fr": "https://www.biot-tourisme.com/preparer-votre-voyage/comment-venir/"
+      },
+      "claim": "The SNCF station and village are distinct; tourism office describes rail and bus access.",
+      "fallback": "Name the entrance/stop and use current operator information.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "biot-bus": {
+      "issuer": "Envibus",
+      "urls": {
+        "en": "https://www.envibus.fr/le-reseau/ligne/ligne-10",
+        "fr": "https://www.envibus.fr/le-reseau/ligne/ligne-10"
+      },
+      "claim": "Operator shows Antibes Place Guynemer and Biot Village as route stops.",
+      "fallback": "Confirm your actual stop, date, service direction and return with the operator.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "airport-transfer": {
+      "issuer": "Aéroport Nice Côte d’Azur",
+      "urls": {
+        "en": "https://www.nice.aeroport.fr/en/directions/train",
+        "fr": "https://www.nice.aeroport.fr/acces/trains"
+      },
+      "claim": "Airport station/terminal connection guidance distinguishes Nice Saint-Augustin from terminal.",
+      "fallback": "Confirm terminal and transport transfer on the travel date.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "nice-rail": {
+      "issuer": "SNCF Connect",
+      "urls": {
+        "en": "https://www.sncf-connect.com/train/trajet/nice/antibes",
+        "fr": "https://www.sncf-connect.com/train/trajet/nice/antibes"
+      },
+      "claim": "Operator route lookup serving Nice and Antibes, check actual station in search.",
+      "fallback": "Confirm the station label and both dates.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    }
+  },
+  "nodes": {
+    "antibes-rail": {
+      "kind": "rail-station",
+      "label": {
+        "en": "Antibes station",
+        "fr": "Gare d’Antibes"
+      },
+      "source": "rail-cannes"
+    },
+    "cannes-rail": {
+      "kind": "rail-station",
+      "label": {
+        "en": "Cannes station",
+        "fr": "Gare de Cannes"
+      },
+      "source": "rail-cannes"
+    },
+    "grasse-rail": {
+      "kind": "rail-station",
+      "label": {
+        "en": "Grasse station",
+        "fr": "Gare de Grasse"
+      },
+      "source": "grasse-last-leg"
+    },
+    "grasse-town": {
+      "kind": "place",
+      "label": {
+        "en": "Grasse historic centre",
+        "fr": "Centre historique de Grasse"
+      },
+      "source": "grasse-last-leg"
+    },
+    "biot-rail": {
+      "kind": "rail-station",
+      "label": {
+        "en": "Biot railway station",
+        "fr": "Gare SNCF de Biot"
+      },
+      "source": "biot-station"
+    },
+    "biot-bus": {
+      "kind": "bus-stop",
+      "label": {
+        "en": "Biot Village stop",
+        "fr": "Arrêt Biot Village"
+      },
+      "source": "biot-bus"
+    },
+    "guynemer": {
+      "kind": "bus-stop",
+      "label": {
+        "en": "Place Guynemer, Antibes",
+        "fr": "Place Guynemer, Antibes"
+      },
+      "source": "biot-bus"
+    },
+    "airport-terminal": {
+      "kind": "terminal",
+      "label": {
+        "en": "Your airport terminal",
+        "fr": "Votre terminal à l’aéroport"
+      },
+      "source": "airport-transfer"
+    },
+    "saint-augustin": {
+      "kind": "rail-station",
+      "label": {
+        "en": "Nice Saint-Augustin station",
+        "fr": "Gare de Nice Saint-Augustin"
+      },
+      "source": "airport-transfer"
+    },
+    "city-parking": {
+      "kind": "parking",
+      "label": {
+        "en": "Antibes public parking",
+        "fr": "Stationnement public à Antibes"
+      },
+      "source": "city-parking"
+    }
+  },
+  "legs": {
+    "cannes": {
+      "from": "antibes-rail",
+      "to": "cannes-rail",
+      "mode": "rail",
+      "source": "rail-cannes"
+    },
+    "grasse": {
+      "from": "antibes-rail",
+      "to": "grasse-rail",
+      "mode": "rail",
+      "source": "grasse-rail"
+    },
+    "grasse-final": {
+      "from": "grasse-rail",
+      "to": "grasse-town",
+      "mode": "local-connection",
+      "source": "grasse-last-leg"
+    },
+    "biot-village": {
+      "from": "guynemer",
+      "to": "biot-bus",
+      "mode": "local-connection",
+      "source": "biot-bus"
+    },
+    "biot-station-check": {
+      "from": "biot-rail",
+      "to": "biot-bus",
+      "mode": "operator-lookup",
+      "source": "biot-station"
+    },
+    "airport": {
+      "from": "airport-terminal",
+      "to": "saint-augustin",
+      "mode": "terminal-transfer",
+      "source": "airport-transfer"
+    },
+    "airport-rail": {
+      "from": "saint-augustin",
+      "to": "antibes-rail",
+      "mode": "rail",
+      "source": "nice-rail"
+    }
+  },
+  "decision": {
+    "id": "antibes-car-or-public-transport",
+    "heading": {
+      "en": "Decide how you will travel",
+      "fr": "Choisir votre moyen de transport"
+    },
+    "guides": [
+      "antibes-car-free",
+      "riviera-ter-day-trips",
+      "nice-airport-antibes-train",
+      "biot",
+      "grasse"
+    ],
+    "sources": [
+      "city-parking",
+      "property-parking",
+      "ter-alerts"
+    ],
+    "locales": {
+      "en": {
+        "route": "/guides/antibes-car-or-public-transport.html",
+        "title": "Do you need a car for a stay in Antibes?",
+        "description": "Compare driving and public transport for a stay in central Antibes: check parking, your luggage transfer, and the return from inland outings.",
+        "intro": "Choose a car only if it solves a real part of your stay. Compare where it would spend the night with the trips you cannot comfortably make by transit.",
+        "planning": "Decide separately how you will arrive, how you will make most outings, and how you will leave."
+      },
+      "fr": {
+        "route": "/fr/guides/antibes-voiture-ou-transports.html",
+        "title": "Faut-il une voiture pour un séjour à Antibes ?",
+        "description": "Comparez voiture et transports en commun pour séjourner à Antibes : stationnement, bagages et trajets retour depuis l’arrière-pays.",
+        "intro": "Ne prenez une voiture que si elle répond à un besoin réel. Comparez l’endroit où vous la stationneriez la nuit et les trajets qui seraient difficiles en transports.",
+        "planning": "Choisissez séparément votre moyen de transport pour l’arrivée, les sorties et le départ."
+      }
+    },
+    "choices": [
+      {
+        "title": {
+          "en": "Town and coastal outings: start with public transport",
+          "fr": "Ville et littoral : commencez par examiner les transports"
+        },
+        "body": {
+          "en": "If most plans are in town or along the railway, check how you will reach each destination after the station. Pick one outing whose outbound and return work on your dates before deciding whether a car is needed.",
+          "fr": "Si vos sorties se concentrent en ville ou le long du train, vérifiez le trajet après chaque gare. Choisissez d’abord une excursion dont l’aller et le retour conviennent à vos dates avant de décider si la voiture est utile."
+        }
+      },
+      {
+        "title": {
+          "en": "Car: solve overnight parking before planning a road trip",
+          "fr": "Voiture : réglez le stationnement de nuit avant de prévoir les sorties"
+        },
+        "body": {
+          "en": "The apartment lists no on-site parking. Check the municipality’s current street and public-car-park information, including the rules at your intended time; nothing here reserves or guarantees a space. For an inland visit, compare how you would reach the actual entrance, not just the town.",
+          "fr": "L’appartement n’annonce pas de place de stationnement sur place. Vérifiez les règles municipales du stationnement sur voirie et en parking public à l’heure prévue : aucune place n’est réservée ni garantie. Pour une sortie dans l’arrière-pays, comparez le trajet jusqu’à l’entrée réelle, pas seulement jusqu’à la commune."
+        }
+      },
+      {
+        "title": {
+          "en": "Late arrival or early departure: decide that leg first",
+          "fr": "Arrivée tardive ou départ tôt : vérifiez ce trajet en premier"
+        },
+        "body": {
+          "en": "Build the departure from the terminal time backwards, including the accommodation transfer. With a late arrival, keep the first evening local unless every link works for your actual date. Ask the host separately about key handover; do not assume storage or an earlier entrance.",
+          "fr": "Partez de l’heure de présence à l’aéroport et remontez jusqu’au départ du logement, en incluant chaque correspondance. Pour une arrivée tardive, prévoyez de rester sur place le premier soir si les trajets ne sont pas confirmés. Demandez séparément à l’hôte comment récupérer les clés, sans présumer d’une consigne ni d’un accès anticipé."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "owner": "riviera-ter-day-trips",
+      "heading": {
+        "en": "A coastal rail outing or an inland final leg?",
+        "fr": "Sortie en train sur le littoral ou trajet final dans l’arrière-pays ?"
+      },
+      "sources": [
+        "ter-alerts"
+      ],
+      "legs": [
+        "cannes",
+        "grasse",
+        "grasse-final"
+      ],
+      "choices": [
+        {
+          "title": {
+            "en": "Choose by the final leg, not the station name",
+            "fr": "Choisissez selon le trajet final, pas le nom de la gare"
+          },
+          "body": {
+            "en": "Cannes is a coastal station option in this guide. For Grasse, the tourism office treats the rail station and historic centre as separate points. Choose the inland outing only after you know how you will finish the outward journey and get back to the station.",
+            "fr": "Cannes est une des gares littorales proposées dans ce guide. À Grasse, l’office de tourisme distingue la gare et le centre historique. Retenez cette sortie seulement après avoir choisi comment finir le trajet aller et revenir à la gare."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "nice-airport-antibes-train",
+      "heading": {
+        "en": "Before travel: recheck the separate operators",
+        "fr": "Avant de partir : revérifiez auprès de chaque opérateur"
+      },
+      "sources": [
+        "ter-alerts"
+      ],
+      "legs": [
+        "airport",
+        "airport-rail"
+      ],
+      "choices": [
+        {
+          "title": {
+            "en": "If one part changes, revisit the whole chain",
+            "fr": "Si une étape change, revérifiez tout le trajet"
+          },
+          "body": {
+            "en": "Use the airport source for your terminal and transfer, then SNCF for the exact train and return date. If a necessary connection is not confirmed, do not plan another town visit between arrival and handover.",
+            "fr": "Vérifiez votre terminal et la correspondance auprès de l’aéroport, puis le train et la date du retour auprès de la SNCF. Si une correspondance reste incertaine, ne prévoyez pas de visite dans une autre ville entre l’arrivée et la remise des clés."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "biot",
+      "heading": {
+        "en": "Biot SNCF station is not the village stop",
+        "fr": "La gare SNCF de Biot n’est pas l’arrêt du village"
+      },
+      "sources": [
+        "biot-station"
+      ],
+      "legs": [
+        "biot-village",
+        "biot-station-check"
+      ],
+      "choices": [
+        {
+          "title": {
+            "en": "Choose the stop for your actual destination",
+            "fr": "Choisissez l’arrêt selon votre destination réelle"
+          },
+          "body": {
+            "en": "If the medieval village is the goal, search for Biot Village. Envibus lists it on the route from Place Guynemer. If you choose a train, verify the onward leg from Biot SNCF separately rather than assuming the two stops are interchangeable.",
+            "fr": "Si vous visez le village médiéval, recherchez Biot Village. Envibus indique cet arrêt sur la ligne qui part de la place Guynemer. Si vous choisissez le train, vérifiez à part la suite du trajet depuis la gare SNCF de Biot : les deux arrêts ne se remplacent pas."
+          }
+        }
+      ]
+    }
+  ]
+}
