@@ -90,7 +90,7 @@ def generate(output, locale, as_of):
                 verification.unlink()
         for page in staging.rglob("*.html"):
             content = SEO.sub("", ROBOTS.sub("", page.read_text()))
-            content = re.sub(r'<script src=["']/?scripts/cookies\.js[^"']*["'][^>]*></script>', "", content)
+            content = re.sub(r'<script src="/?scripts/cookies[.]js[^"]*"[^>]*></script>', "", content)
             marker = '<meta name="robots" content="noindex,follow">'
             if "</head>" in content:
                 content = content.replace("</head>", marker + "\n</head>", 1)
