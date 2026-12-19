@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     checks=0
     for i, root in enumerate(sys.argv[1:]):
         with serve(Path(root)) as origin:
-            for width, js in ((320, False), (390, True), (1280, True)):
+            for width, js in ((320, False), (390, True), (1280, False), (1280, True)):
                 with browser.new_context(viewport={"width":width,"height":780}, java_script_enabled=js,
                                          service_workers="block") as ctxt:
                     def get_only(route):
