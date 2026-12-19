@@ -488,14 +488,6 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
                 for route, block in context_links.items():
                     details[route] = details.get(route, "") + block
                 report["semantic_navigation"] = {"hubs": len(hubs), "context_pages": len(context_links)}
-        if manifest.get("stay_itineraries") and (release_requested or manifest.get("travel_preview")):
-            from stay_itineraries import select as itineraries
-            stays = itineraries(manifest["stay_itineraries"], selected)
-            if stays:
-                validate_manifest({**manifest, "families": [*(family for family, _ in selected),
-                                                            *(family for family, _ in stays)]})
-                selected.extend(stays)
-                report["stay_itineraries"] = {"plans": len(stays)}
         if manifest.get("stay_decisions") and (release_requested or manifest.get("travel_preview")):
             from stay_decisions import select as stay_decisions
             decisions, modules, facts = stay_decisions(manifest["stay_decisions"], selected,
@@ -516,6 +508,20 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             for route, module in modules.items():
                 details[route] = details.get(route, "") + module
             report["transport_decisions"] = {"pages": len(decisions), "modules": len(modules), "sources": facts}
+        if manifest.get("stay_itineraries") and (release_requested or manifest.get("travel_preview")):
+            from stay_itineraries import select as itineraries
+            stays = itineraries(manifest["stay_itineraries"], selected)
+            if stays:
+                validate_manifest({**manifest, "families": [*(family for family, _ in selected),
+                                                            *(family for family, _ in stays)]})
+                selected.extend(stays)
+                report["stay_itineraries"] = {"plans": len(stays)}
+        if manifest.get("stay_options") and (release_requested or manifest.get("travel_preview")):
+            from stay_itineraries import options
+            choices, facts = options(manifest["stay_options"], selected, parse_date(data["as_of"]))
+            for route, module in choices.items():
+                details[route] = details.get(route, "") + module
+            report["stay_options"] = {"surfaces": len(choices), "sources": facts}
         write_site(staging, selected, preview, details, festive_pages_source=pages_source, cannes_pages_source=cannes_source,
                    annual_pages_source=annual_source, winter_pages_source=winter_source)
         staging.rename(output)
@@ -632,6 +638,7 @@ def site_manifest():
     manifest["travel_release"] = read_json(ROOT / "travel-release.json")
     manifest["semantic_navigation"] = read_json(ROOT / "semantic-navigation.json")
     manifest["stay_itineraries"] = read_json(ROOT / "stay-itineraries.json")
+    manifest["stay_options"] = read_json(ROOT / "stay-options.json")
     manifest["stay_decisions"] = read_json(ROOT / "stay-decisions.json")
     manifest["transport_decisions"] = read_json(ROOT / "transport-decisions.json")
     routes = read_json(ROOT / "car-free.json")

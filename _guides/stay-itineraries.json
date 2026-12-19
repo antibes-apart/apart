@@ -25,23 +25,50 @@
         {
           "guide": "antibes-car-free",
           "alternate": "nice-airport-antibes-train",
-          "label": {"en":"Arrive and stay in Antibes","fr":"Arriver et rester à Antibes"},
-          "decision": {"en":"Settle in first and choose one short local outing if you have time. Avoid planning an excursion on the same day as a luggage transfer.","fr":"Installez-vous d’abord, puis choisissez une courte sortie locale si vous avez du temps. Évitez de mettre une excursion le même jour qu’un transfert avec bagages."},
-          "fallback": {"en":"If your flight leaves little time, use the airport-to-Antibes advice and move the first outing to the next day.","fr":"Si l’horaire du vol laisse peu de temps, concentrez-vous sur l’arrivée depuis l’aéroport et reportez la sortie au lendemain."}
+          "label": {
+            "en": "Arrive and stay in Antibes",
+            "fr": "Arriver et rester à Antibes"
+          },
+          "decision": {
+            "en": "Settle in first and choose one short local outing if you have time. Avoid planning an excursion on the same day as a luggage transfer.",
+            "fr": "Installez-vous d’abord, puis choisissez une courte sortie locale si vous avez du temps. Évitez de mettre une excursion le même jour qu’un transfert avec bagages."
+          },
+          "fallback": {
+            "en": "If your flight leaves little time, use the airport-to-Antibes advice and move the first outing to the next day.",
+            "fr": "Si l’horaire du vol laisse peu de temps, concentrez-vous sur l’arrivée depuis l’aéroport et reportez la sortie au lendemain."
+          }
         },
         {
           "guide": "public-beach-comparison",
           "alternate": "antibes-rainy-day",
-          "label": {"en":"Pick one stretch of the coast","fr":"Choisir une partie du littoral"},
-          "decision": {"en":"Choose a beach according to the facilities you actually need, not a series of beaches in one day. Check current conditions and choose a turnaround before setting off.","fr":"Choisissez une plage selon les équipements dont vous avez besoin, plutôt qu’une série de plages en une journée. Vérifiez les conditions et décidez à l’avance où faire demi-tour."},
-          "fallback": {"en":"If the coast is not a good fit that day, use the local rain alternatives rather than forcing a beach visit.","fr":"Si le littoral ne convient pas ce jour-là, utilisez les options locales par temps de pluie plutôt que de maintenir la plage."}
+          "label": {
+            "en": "Pick one stretch of the coast",
+            "fr": "Choisir une partie du littoral"
+          },
+          "decision": {
+            "en": "Choose a beach according to the facilities you actually need, not a series of beaches in one day. Check current conditions and choose a turnaround before setting off.",
+            "fr": "Choisissez une plage selon les équipements dont vous avez besoin, plutôt qu’une série de plages en une journée. Vérifiez les conditions et décidez à l’avance où faire demi-tour."
+          },
+          "fallback": {
+            "en": "If the coast is not a good fit that day, use the local rain alternatives rather than forcing a beach visit.",
+            "fr": "Si le littoral ne convient pas ce jour-là, utilisez les options locales par temps de pluie plutôt que de maintenir la plage."
+          }
         },
         {
           "guide": "villefranche-sur-mer",
           "alternate": "free-things-to-do-antibes",
-          "label": {"en":"Take one train excursion","fr":"Faire une seule excursion en train"},
-          "decision": {"en":"Use Villefranche as the one out-of-town outing. Choose the port or beach focus; check both the approach from your station and the return before leaving.","fr":"Gardez Villefranche comme seule excursion hors d’Antibes. Choisissez le port ou la plage ; vérifiez l’approche depuis la gare et le retour avant de partir."},
-          "fallback": {"en":"If the return or the route does not work, stay in Antibes and choose a single confirmed local outing.","fr":"Si le retour ou le trajet ne convient pas, restez à Antibes et choisissez une sortie locale confirmée."}
+          "label": {
+            "en": "Take one train excursion",
+            "fr": "Faire une seule excursion en train"
+          },
+          "decision": {
+            "en": "Use Villefranche as the one out-of-town outing. Choose the port or beach focus; check both the approach from your station and the return before leaving.",
+            "fr": "Gardez Villefranche comme seule excursion hors d’Antibes. Choisissez le port ou la plage ; vérifiez l’approche depuis la gare et le retour avant de partir."
+          },
+          "fallback": {
+            "en": "If the return or the route does not work, stay in Antibes and choose a single confirmed local outing.",
+            "fr": "Si le retour ou le trajet ne convient pas, restez à Antibes et choisissez une sortie locale confirmée."
+          }
         }
       ]
     },
@@ -69,37 +96,281 @@
         {
           "guide": "picasso-museum-antibes",
           "alternate": "antibes-rainy-day",
-          "label": {"en":"Start locally with Picasso","fr":"Commencer sur place avec Picasso"},
-          "decision": {"en":"Make the Musée Picasso your first focus in Antibes and confirm access for the day you choose. Do not lose the short first day to a transfer.","fr":"Commencez par le musée Picasso à Antibes et confirmez l’accès le jour choisi. Ne consacrez pas cette première journée plus courte à une correspondance."},
-          "fallback": {"en":"If the museum cannot fit, use a confirmed local alternative and move Picasso to a different day.","fr":"Si le musée ne convient pas, choisissez une option locale confirmée et décalez Picasso."}
+          "label": {
+            "en": "Start locally with Picasso",
+            "fr": "Commencer sur place avec Picasso"
+          },
+          "decision": {
+            "en": "Make the Musée Picasso your first focus in Antibes and confirm access for the day you choose. Do not lose the short first day to a transfer.",
+            "fr": "Commencez par le musée Picasso à Antibes et confirmez l’accès le jour choisi. Ne consacrez pas cette première journée plus courte à une correspondance."
+          },
+          "fallback": {
+            "en": "If the museum cannot fit, use a confirmed local alternative and move Picasso to a different day.",
+            "fr": "Si le musée ne convient pas, choisissez une option locale confirmée et décalez Picasso."
+          }
         },
         {
           "guide": "vallauris",
           "alternate": "biot",
-          "label": {"en":"Choose ceramics or glass","fr":"Choisir la céramique ou le verre"},
-          "decision": {"en":"Choose Vallauris if the ceramics collections are the reason for the trip. Check the museum and any Picasso chapel visit separately rather than planning both automatically.","fr":"Choisissez Vallauris si vous venez pour les collections de céramique. Vérifiez séparément le musée et une éventuelle visite de la chapelle Picasso."},
-          "fallback": {"en":"Choose Biot instead if you are more interested in glass, and confirm any demonstration before travelling.","fr":"Choisissez plutôt Biot si le verre vous intéresse davantage et confirmez toute démonstration avant le trajet."}
+          "label": {
+            "en": "Choose ceramics or glass",
+            "fr": "Choisir la céramique ou le verre"
+          },
+          "decision": {
+            "en": "Choose Vallauris if the ceramics collections are the reason for the trip. Check the museum and any Picasso chapel visit separately rather than planning both automatically.",
+            "fr": "Choisissez Vallauris si vous venez pour les collections de céramique. Vérifiez séparément le musée et une éventuelle visite de la chapelle Picasso."
+          },
+          "fallback": {
+            "en": "Choose Biot instead if you are more interested in glass, and confirm any demonstration before travelling.",
+            "fr": "Choisissez plutôt Biot si le verre vous intéresse davantage et confirmez toute démonstration avant le trajet."
+          }
         },
         {
           "guide": "nice-cimiez-museums",
           "alternate": "vence",
-          "label": {"en":"Give Matisse a separate day","fr":"Garder une journée à part pour Matisse"},
-          "decision": {"en":"Choose Cimiez for a museum visit centred on Matisse. Use the venue guide to check the exhibition, alternatives and the second leg from the train.","fr":"Choisissez Cimiez pour une visite de musée centrée sur Matisse. Consultez le guide pour l’exposition, les alternatives et la correspondance après le train."},
-          "fallback": {"en":"Choose Vence instead if the chapel is the reason to go, and check its visit conditions before committing.","fr":"Choisissez plutôt Vence si la chapelle motive la sortie, puis vérifiez les modalités de visite."}
+          "label": {
+            "en": "Give Matisse a separate day",
+            "fr": "Garder une journée à part pour Matisse"
+          },
+          "decision": {
+            "en": "Choose Cimiez for a museum visit centred on Matisse. Use the venue guide to check the exhibition, alternatives and the second leg from the train.",
+            "fr": "Choisissez Cimiez pour une visite de musée centrée sur Matisse. Consultez le guide pour l’exposition, les alternatives et la correspondance après le train."
+          },
+          "fallback": {
+            "en": "Choose Vence instead if the chapel is the reason to go, and check its visit conditions before committing.",
+            "fr": "Choisissez plutôt Vence si la chapelle motive la sortie, puis vérifiez les modalités de visite."
+          }
         },
         {
           "guide": "mougins-museums",
           "alternate": "art-design-day-trips",
-          "label": {"en":"Check a photography programme","fr":"Vérifier une programmation photo"},
-          "decision": {"en":"Choose Mougins when the photography programme is the reason to leave Antibes. Confirm the current exhibition before committing to the hilltop transfer.","fr":"Choisissez Mougins si la programmation photo justifie la sortie. Confirmez l’exposition du moment avant de prévoir le trajet vers le village."},
-          "fallback": {"en":"If photography does not fit your dates, select one unused art or design outing instead of duplicating a previous day.","fr":"Si la photographie ne correspond pas à vos dates, choisissez une sortie d’art ou de design encore inutilisée plutôt que de répéter une journée."}
+          "label": {
+            "en": "Check a photography programme",
+            "fr": "Vérifier une programmation photo"
+          },
+          "decision": {
+            "en": "Choose Mougins when the photography programme is the reason to leave Antibes. Confirm the current exhibition before committing to the hilltop transfer.",
+            "fr": "Choisissez Mougins si la programmation photo justifie la sortie. Confirmez l’exposition du moment avant de prévoir le trajet vers le village."
+          },
+          "fallback": {
+            "en": "If photography does not fit your dates, select one unused art or design outing instead of duplicating a previous day.",
+            "fr": "Si la photographie ne correspond pas à vos dates, choisissez une sortie d’art ou de design encore inutilisée plutôt que de répéter une journée."
+          }
         },
         {
           "guide": "cannes-suquet-vieux-port",
           "alternate": "fort-carre-antibes",
-          "label": {"en":"Finish with a historic setting","fr":"Terminer dans un lieu historique"},
-          "decision": {"en":"Choose the Suquet collection in Cannes if you still have time for a separate outing. Treat the port as a possible shorter visit, not a way to enter the museum.","fr":"Choisissez les collections du Suquet à Cannes si vous avez encore le temps d’une excursion. Le port est une sortie plus courte, pas un accès au musée."},
-          "fallback": {"en":"For a shorter last day, stay in Antibes and check Fort Carré conditions rather than assuming monument access.","fr":"Pour une dernière journée plus courte, restez à Antibes et vérifiez les conditions au Fort Carré, sans supposer que le monument est accessible."}
+          "label": {
+            "en": "Finish with a historic setting",
+            "fr": "Terminer dans un lieu historique"
+          },
+          "decision": {
+            "en": "Choose the Suquet collection in Cannes if you still have time for a separate outing. Treat the port as a possible shorter visit, not a way to enter the museum.",
+            "fr": "Choisissez les collections du Suquet à Cannes si vous avez encore le temps d’une excursion. Le port est une sortie plus courte, pas un accès au musée."
+          },
+          "fallback": {
+            "en": "For a shorter last day, stay in Antibes and check Fort Carré conditions rather than assuming monument access.",
+            "fr": "Pour une dernière journée plus courte, restez à Antibes et vérifiez les conditions au Fort Carré, sans supposer que le monument est accessible."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weekend-antibes-local-stay",
+      "duration": 2,
+      "theme": "short-weekend",
+      "locales": {
+        "en": {
+          "route": "/guides/weekend-in-antibes-late-arrival.html",
+          "title": "A short Antibes weekend with a late arrival",
+          "description": "Plan a late arrival and one worthwhile local outing before departure, with an indoor or coastal alternative.",
+          "intro": "When a weekend leaves you only one substantial block in Antibes, spend it on one thing you care about instead of trying to fit in a Riviera day trip.",
+          "planning": "This is a two-day rhythm, not an opening schedule. Confirm your handover, venue and onward journey separately."
+        },
+        "fr": {
+          "route": "/fr/guides/week-end-antibes-arrivee-tardive.html",
+          "title": "Un court week-end à Antibes avec une arrivée tardive",
+          "description": "Organisez une arrivée tardive et une vraie sortie locale avant le départ, avec une option en intérieur ou au bord de l’eau.",
+          "intro": "Si votre week-end ne laisse qu’un vrai créneau à Antibes, consacrez-le à ce qui vous tient à cœur plutôt que de caser une excursion sur la Côte d’Azur.",
+          "planning": "Ces deux jours donnent un rythme, pas des horaires. Vérifiez séparément la remise des clés, la visite et le trajet de départ."
+        }
+      },
+      "sequence": [
+        {
+          "phase": "arrival",
+          "guide": "antibes-car-free",
+          "alternate": "self-catering-holiday-antibes",
+          "label": {
+            "en": "Arrive and stay close to your base",
+            "fr": "Arriver et rester près du logement"
+          },
+          "decision": {
+            "en": "Keep the first evening around check-in. If it is late, skip the sightseeing task and make the local walk optional.",
+            "fr": "Gardez la première soirée pour l’installation. Si vous arrivez tard, laissez tomber les visites et gardez seulement l’option d’une promenade."
+          },
+          "fallback": {
+            "en": "If you need to eat after your arrival, plan one simple meal instead of relying on the market.",
+            "fr": "Si vous devez manger après l’arrivée, prévoyez un repas simple sans compter sur le marché."
+          }
+        },
+        {
+          "phase": "departure",
+          "guide": "picasso-museum-antibes",
+          "alternate": "beach-old-town-stay-antibes",
+          "label": {
+            "en": "Choose one local highlight before leaving",
+            "fr": "Choisir une seule visite avant le départ"
+          },
+          "decision": {
+            "en": "Work backwards from your departure. If the museum has a suitable slot, make it the one destination rather than adding an excursion.",
+            "fr": "Partez de l’heure de votre départ. Si un créneau au musée convient, choisissez-en une visite unique plutôt que d’ajouter une excursion."
+          },
+          "fallback": {
+            "en": "If the visit does not fit, pick a brief old-town or waterfront stop and leave the beach as optional.",
+            "fr": "Si la visite ne tient pas dans votre créneau, choisissez une courte halte en vieille ville ou au bord de l’eau et laissez la plage en option."
+          }
+        }
+      ]
+    },
+    {
+      "id": "seven-day-antibes-coast-markets-stay",
+      "duration": 7,
+      "theme": "coast-markets",
+      "locales": {
+        "en": {
+          "route": "/guides/seven-day-antibes-coast-markets-itinerary.html",
+          "title": "One week in Antibes: coast, markets and slower days",
+          "description": "A flexible seven-day Antibes base plan with two separate outings, local days and no requirement to move accommodation.",
+          "intro": "A week in Antibes does not need seven day trips. Alternate the seaside with a market, one inland outing and time left unplanned.",
+          "planning": "Keep the longer outings separated. Swap a local day if your date, weather or the last leg makes a trip unsuitable."
+        },
+        "fr": {
+          "route": "/fr/guides/semaine-antibes-littoral-marches-itineraire.html",
+          "title": "Une semaine à Antibes : littoral, marchés et journées calmes",
+          "description": "Un séjour souple de sept jours avec deux sorties distinctes et des journées locales, sans changer de logement.",
+          "intro": "Une semaine à Antibes n’impose pas sept excursions. Alternez le littoral, le marché, une sortie dans l’arrière-pays et du temps libre.",
+          "planning": "Espacez les sorties. Échangez avec une journée locale si la météo, la date ou le trajet final rendent une excursion inadaptée."
+        }
+      },
+      "sequence": [
+        {
+          "phase": "arrival",
+          "guide": "antibes-provencal-market",
+          "alternate": "self-catering-holiday-antibes",
+          "label": {
+            "en": "Arrive and make the first meal flexible",
+            "fr": "Arriver et garder le premier repas flexible"
+          },
+          "decision": {
+            "en": "Use the market only if it fits your actual arrival; choose your practical food plan first and keep the evening free.",
+            "fr": "Prévoyez le marché seulement s’il correspond à votre arrivée ; trouvez d’abord une solution pour le repas et gardez la soirée libre."
+          },
+          "fallback": {
+            "en": "If you arrive after the stalls have closed, make a simple meal or postpone the market.",
+            "fr": "Après la fermeture des étals, prévoyez un repas simple ou reportez le marché."
+          }
+        },
+        {
+          "phase": "local",
+          "guide": "beach-old-town-stay-antibes",
+          "alternate": "public-beach-comparison",
+          "label": {
+            "en": "Choose beach-first or old-town-first",
+            "fr": "Choisir de commencer par la plage ou la vieille ville"
+          },
+          "decision": {
+            "en": "Choose one local priority before deciding what to carry. A longer beach visit and a town walk need not be done back-to-back.",
+            "fr": "Choisissez une priorité locale avant de décider quoi emporter. Une longue halte à la plage et une promenade en ville ne doivent pas forcément s’enchaîner."
+          },
+          "fallback": {
+            "en": "If you want specific facilities, compare them before heading out and check access that day.",
+            "fr": "Si certains équipements comptent pour vous, comparez-les avant de sortir et vérifiez l’accès le jour même."
+          }
+        },
+        {
+          "phase": "outing",
+          "guide": "villefranche-sur-mer",
+          "alternate": "antibes-rainy-day",
+          "label": {
+            "en": "One coastal outing in Villefranche",
+            "fr": "Une sortie sur le littoral à Villefranche"
+          },
+          "decision": {
+            "en": "Make the waterfront the focus of the outing. Check the return and final leg before fixing the day.",
+            "fr": "Privilégiez le bord de l’eau pour cette sortie. Vérifiez le retour et le dernier trajet avant de fixer le jour."
+          },
+          "fallback": {
+            "en": "With rain or a poor return option, swap this outing for an indoor Antibes visit after checking the venue.",
+            "fr": "En cas de pluie ou de retour inadapté, remplacez cette sortie par une visite en intérieur à Antibes après vérification du lieu."
+          }
+        },
+        {
+          "phase": "rest",
+          "guide": "antibes-rainy-day",
+          "alternate": "picasso-museum-antibes",
+          "label": {
+            "en": "Keep a local recovery day",
+            "fr": "Garder une journée locale pour souffler"
+          },
+          "decision": {
+            "en": "Leave half a day unplanned. If the weather turns, choose only one indoor stop rather than replacing the outing with several timed activities.",
+            "fr": "Laissez une demi-journée libre. Si le temps change, retenez une seule visite en intérieur plutôt que de multiplier les activités à horaires fixes."
+          },
+          "fallback": {
+            "en": "If the alternatives do not fit, check one museum visit and keep the remainder free.",
+            "fr": "Si les options ne conviennent pas, vérifiez une visite au musée et gardez le reste libre."
+          }
+        },
+        {
+          "phase": "outing",
+          "guide": "grasse",
+          "alternate": "self-catering-holiday-antibes",
+          "label": {
+            "en": "One inland outing in Grasse",
+            "fr": "Une sortie dans l’arrière-pays à Grasse"
+          },
+          "decision": {
+            "en": "Pick a single perfume-related visit, then check how you will reach the centre and return. Do not book a second stop simply because both are in Grasse.",
+            "fr": "Choisissez une seule visite autour du parfum, puis vérifiez l’accès au centre et le retour. Ne réservez pas deux visites uniquement parce qu’elles sont à Grasse."
+          },
+          "fallback": {
+            "en": "If the final leg does not fit, use the day for the stay and move the inland outing only if transport and venue work.",
+            "fr": "Si le trajet final ne convient pas, restez sur place et ne déplacez la sortie que si le transport et la visite sont possibles."
+          }
+        },
+        {
+          "phase": "local",
+          "guide": "public-beach-comparison",
+          "alternate": "beach-old-town-stay-antibes",
+          "label": {
+            "en": "Return to the coast without another excursion",
+            "fr": "Retrouver le littoral sans nouvelle excursion"
+          },
+          "decision": {
+            "en": "Revisit the coast locally rather than packing another journey into the week. Choose the beach conditions and facilities that matter that day.",
+            "fr": "Revenez au bord de l’eau sans ajouter un nouveau long trajet. Choisissez selon les conditions et les équipements qui comptent ce jour-là."
+          },
+          "fallback": {
+            "en": "If the beach is not suitable, use town as the main plan and make the waterfront a short option.",
+            "fr": "Si la plage ne convient pas, privilégiez la ville et gardez le bord de l’eau comme courte option."
+          }
+        },
+        {
+          "phase": "departure",
+          "guide": "nice-airport-antibes-train",
+          "alternate": "antibes-car-free",
+          "label": {
+            "en": "Protect the departure connection",
+            "fr": "Préserver la correspondance de départ"
+          },
+          "decision": {
+            "en": "Check your final transport before planning a last local stop. Do not put an out-of-town outing on the departure day.",
+            "fr": "Vérifiez votre dernier trajet avant d’ajouter une halte locale. Ne prévoyez pas d’excursion hors d’Antibes le jour du départ."
+          },
+          "fallback": {
+            "en": "If you are not heading to the airport, confirm the applicable homeward route and keep any local walk optional.",
+            "fr": "Si vous ne partez pas vers l’aéroport, confirmez votre trajet de retour et gardez la promenade locale facultative."
+          }
         }
       ]
     }

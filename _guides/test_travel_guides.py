@@ -41,7 +41,7 @@ class TravelGuideTests(unittest.TestCase):
         old, new = tree(base), tree(fresh)
         self.paths.update(p["route"][1:] for item in self.manifest["stay_decisions"]["pages"] for p in item["locales"].values())
         self.paths.update(p["route"][1:] for p in self.manifest["transport_decisions"]["decision"]["locales"].values())
-        self.assertEqual(len(self.paths), 86)
+        self.assertEqual(len(self.paths), 90)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml",
             "guides/nice-airport-to-antibes-by-train.html", "fr/guides/aeroport-nice-antibes-en-train.html",

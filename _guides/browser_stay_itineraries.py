@@ -21,6 +21,8 @@ def verify(browser, root, preview):
                     route.continue_() if req.url.startswith(origin+"/") else route.abort()
                 ctxt.route("**/*", get_only)
                 for plan in site_manifest()["stay_itineraries"]["plans"]:
+                    if plan["theme"] not in {"car-free", "culture"}:
+                        continue  # The new flexibility cases have their own exact browser harness.
                     for lang, locale in plan["locales"].items():
                         page = ctxt.new_page()
                         page.goto(origin+"/about.html")
