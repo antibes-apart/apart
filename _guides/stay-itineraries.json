@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "plans": [
+    {
+      "id": "three-day-car-free-stay",
+      "duration": 3,
+      "theme": "car-free",
+      "locales": {
+        "en": {
+          "route": "/guides/three-day-car-free-antibes-itinerary.html",
+          "title": "3 days in Antibes without a car: an itinerary",
+          "description": "Use Antibes as your base: keep arrival day local, choose a coast day, then make one confirmed Riviera train excursion.",
+          "intro": "Three days without a car work better with one rail excursion than with daily transfers. Keep arrival day local, reserve a day for the shore, and put the excursion on the day with a workable return.",
+          "planning": "Move days to fit your arrival and weather. Confirm the selected route, actual train stop and return, and any access needs before deciding which outing to keep."
+        },
+        "fr": {
+          "route": "/fr/guides/itineraire-3-jours-antibes-sans-voiture.html",
+          "title": "3 jours à Antibes sans voiture : un itinéraire",
+          "description": "Séjournez à Antibes : une arrivée sans détour, une journée au bord de mer et une seule excursion en train sur la Côte d’Azur.",
+          "intro": "Sur trois jours sans voiture, une excursion en train suffit. Restez à Antibes à l’arrivée, gardez une journée pour le littoral et placez l’excursion le jour où le retour vous convient.",
+          "planning": "Adaptez l’ordre à l’arrivée et à la météo. Vérifiez le trajet, l’arrêt réel du train, le retour et les besoins d’accès avant de choisir la sortie à garder."
+        }
+      },
+      "sequence": [
+        {
+          "guide": "antibes-car-free",
+          "alternate": "nice-airport-antibes-train",
+          "label": {"en":"Arrive and stay in Antibes","fr":"Arriver et rester à Antibes"},
+          "decision": {"en":"Settle in first and choose one short local outing if you have time. Avoid planning an excursion on the same day as a luggage transfer.","fr":"Installez-vous d’abord, puis choisissez une courte sortie locale si vous avez du temps. Évitez de mettre une excursion le même jour qu’un transfert avec bagages."},
+          "fallback": {"en":"If your flight leaves little time, use the airport-to-Antibes advice and move the first outing to the next day.","fr":"Si l’horaire du vol laisse peu de temps, concentrez-vous sur l’arrivée depuis l’aéroport et reportez la sortie au lendemain."}
+        },
+        {
+          "guide": "public-beach-comparison",
+          "alternate": "antibes-rainy-day",
+          "label": {"en":"Pick one stretch of the coast","fr":"Choisir une partie du littoral"},
+          "decision": {"en":"Choose a beach according to the facilities you actually need, not a series of beaches in one day. Check current conditions and choose a turnaround before setting off.","fr":"Choisissez une plage selon les équipements dont vous avez besoin, plutôt qu’une série de plages en une journée. Vérifiez les conditions et décidez à l’avance où faire demi-tour."},
+          "fallback": {"en":"If the coast is not a good fit that day, use the local rain alternatives rather than forcing a beach visit.","fr":"Si le littoral ne convient pas ce jour-là, utilisez les options locales par temps de pluie plutôt que de maintenir la plage."}
+        },
+        {
+          "guide": "villefranche-sur-mer",
+          "alternate": "free-things-to-do-antibes",
+          "label": {"en":"Take one train excursion","fr":"Faire une seule excursion en train"},
+          "decision": {"en":"Use Villefranche as the one out-of-town outing. Choose the port or beach focus; check both the approach from your station and the return before leaving.","fr":"Gardez Villefranche comme seule excursion hors d’Antibes. Choisissez le port ou la plage ; vérifiez l’approche depuis la gare et le retour avant de partir."},
+          "fallback": {"en":"If the return or the route does not work, stay in Antibes and choose a single confirmed local outing.","fr":"Si le retour ou le trajet ne convient pas, restez à Antibes et choisissez une sortie locale confirmée."}
+        }
+      ]
+    },
+    {
+      "id": "five-day-cultural-stay",
+      "duration": 5,
+      "theme": "culture",
+      "locales": {
+        "en": {
+          "route": "/guides/five-day-cultural-antibes-itinerary.html",
+          "title": "5 days based in Antibes: a cultural itinerary",
+          "description": "Plan five different cultural days from Antibes: Picasso, ceramics or glass, Matisse, photography and a historic collection.",
+          "intro": "Give each day a different reason to travel. Start with Antibes, then choose ceramics or glass, a Matisse day, a photography day and a historic collection. The alternatives help keep the sequence useful when a visit does not fit.",
+          "planning": "Treat the days as movable blocks, not a fixed sequence of tickets. Confirm current access, exhibitions and return travel first. Prefer one main visit on each day rather than pairing sites by default."
+        },
+        "fr": {
+          "route": "/fr/guides/itineraire-culturel-5-jours-antibes.html",
+          "title": "5 jours depuis Antibes : un itinéraire culturel",
+          "description": "Préparez cinq journées culturelles différentes depuis Antibes : Picasso, céramique ou verre, Matisse, photographie et collections historiques.",
+          "intro": "Donnez à chaque jour une raison différente de se déplacer. Commencez à Antibes, puis choisissez les arts du feu, Matisse, la photographie et des collections en site historique. Les alternatives permettent de garder un plan utile si une visite ne convient pas.",
+          "planning": "Déplacez les journées comme des blocs : ce n’est pas un circuit de billets à acheter à l’avance. Confirmez d’abord les accès, les expositions et les retours. Privilégiez une visite principale par jour."
+        }
+      },
+      "sequence": [
+        {
+          "guide": "picasso-museum-antibes",
+          "alternate": "antibes-rainy-day",
+          "label": {"en":"Start locally with Picasso","fr":"Commencer sur place avec Picasso"},
+          "decision": {"en":"Make the Musée Picasso your first focus in Antibes and confirm access for the day you choose. Do not lose the short first day to a transfer.","fr":"Commencez par le musée Picasso à Antibes et confirmez l’accès le jour choisi. Ne consacrez pas cette première journée plus courte à une correspondance."},
+          "fallback": {"en":"If the museum cannot fit, use a confirmed local alternative and move Picasso to a different day.","fr":"Si le musée ne convient pas, choisissez une option locale confirmée et décalez Picasso."}
+        },
+        {
+          "guide": "vallauris",
+          "alternate": "biot",
+          "label": {"en":"Choose ceramics or glass","fr":"Choisir la céramique ou le verre"},
+          "decision": {"en":"Choose Vallauris if the ceramics collections are the reason for the trip. Check the museum and any Picasso chapel visit separately rather than planning both automatically.","fr":"Choisissez Vallauris si vous venez pour les collections de céramique. Vérifiez séparément le musée et une éventuelle visite de la chapelle Picasso."},
+          "fallback": {"en":"Choose Biot instead if you are more interested in glass, and confirm any demonstration before travelling.","fr":"Choisissez plutôt Biot si le verre vous intéresse davantage et confirmez toute démonstration avant le trajet."}
+        },
+        {
+          "guide": "nice-cimiez-museums",
+          "alternate": "vence",
+          "label": {"en":"Give Matisse a separate day","fr":"Garder une journée à part pour Matisse"},
+          "decision": {"en":"Choose Cimiez for a museum visit centred on Matisse. Use the venue guide to check the exhibition, alternatives and the second leg from the train.","fr":"Choisissez Cimiez pour une visite de musée centrée sur Matisse. Consultez le guide pour l’exposition, les alternatives et la correspondance après le train."},
+          "fallback": {"en":"Choose Vence instead if the chapel is the reason to go, and check its visit conditions before committing.","fr":"Choisissez plutôt Vence si la chapelle motive la sortie, puis vérifiez les modalités de visite."}
+        },
+        {
+          "guide": "mougins-museums",
+          "alternate": "art-design-day-trips",
+          "label": {"en":"Check a photography programme","fr":"Vérifier une programmation photo"},
+          "decision": {"en":"Choose Mougins when the photography programme is the reason to leave Antibes. Confirm the current exhibition before committing to the hilltop transfer.","fr":"Choisissez Mougins si la programmation photo justifie la sortie. Confirmez l’exposition du moment avant de prévoir le trajet vers le village."},
+          "fallback": {"en":"If photography does not fit your dates, select one unused art or design outing instead of duplicating a previous day.","fr":"Si la photographie ne correspond pas à vos dates, choisissez une sortie d’art ou de design encore inutilisée plutôt que de répéter une journée."}
+        },
+        {
+          "guide": "cannes-suquet-vieux-port",
+          "alternate": "fort-carre-antibes",
+          "label": {"en":"Finish with a historic setting","fr":"Terminer dans un lieu historique"},
+          "decision": {"en":"Choose the Suquet collection in Cannes if you still have time for a separate outing. Treat the port as a possible shorter visit, not a way to enter the museum.","fr":"Choisissez les collections du Suquet à Cannes si vous avez encore le temps d’une excursion. Le port est une sortie plus courte, pas un accès au musée."},
+          "fallback": {"en":"For a shorter last day, stay in Antibes and check Fort Carré conditions rather than assuming monument access.","fr":"Pour une dernière journée plus courte, restez à Antibes et vérifiez les conditions au Fort Carré, sans supposer que le monument est accessible."}
+        }
+      ]
+    }
+  ]
+}
