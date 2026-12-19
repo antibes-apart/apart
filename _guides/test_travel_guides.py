@@ -42,7 +42,8 @@ class TravelGuideTests(unittest.TestCase):
         self.paths.update(p["route"][1:] for item in self.manifest["stay_decisions"]["pages"] for p in item["locales"].values())
         self.paths.update(p["route"][1:] for p in self.manifest["transport_decisions"]["decision"]["locales"].values())
         self.paths.update(p["route"][1:] for item in self.manifest["event_stay"]["pages"] for p in item["locales"].values())
-        self.assertEqual(len(self.paths), 94)
+        self.paths.update(p["route"][1:] for p in self.manifest["beach_choices"]["page"]["locales"].values())
+        self.assertEqual(len(self.paths), 96)
         self.assertEqual(set(new) - set(old), self.paths)
         self.assertEqual({key for key in old if old[key] != new[key]}, {"about.html", "sitemap.xml",
             "guides/nice-airport-to-antibes-by-train.html", "fr/guides/aeroport-nice-antibes-en-train.html",

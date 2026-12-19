@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "sources": {
+    "ponteil": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-du-ponteil",
+      "label": {
+        "en": "Municipality: Ponteil",
+        "fr": "Ville : plage du Ponteil"
+      },
+      "claim": "Ponteil is categorized as sandy. City lists aid-post season and access information; no current hours replayed.",
+      "fallback": "Verify date-specific notices, onsite flags and current access.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "gravette": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-de-la-gravette",
+      "label": {
+        "en": "Municipality: Gravette",
+        "fr": "Ville : plage de la Gravette"
+      },
+      "claim": "Gravette is categorized as sandy; official address is in Port Vauban; municipal aid-post information is seasonal.",
+      "fallback": "Verify actual access and flags; no assurance that supervision is in force.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "fontonne": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-de-la-fontonne",
+      "label": {
+        "en": "Municipality: Fontonne",
+        "fr": "Ville : plage de la Fontonne"
+      },
+      "claim": "Fontonne is categorized as pebble; listed address is Route du Bord de mer.",
+      "fallback": "Check amenities and current local access without assuming equivalence to sandy sites.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "ponteil-play": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/annuaire-des-equipements/aire-de-jeux-ponteil",
+      "label": {
+        "en": "Municipality: Ponteil playground",
+        "fr": "Ville : aire de jeux du Ponteil"
+      },
+      "claim": "Municipality locates a play area by the beach on the Ponteil car-park side.",
+      "fallback": "Check on-site access and whether it fits your group's plans.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "grand-pin": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/annuaire-des-equipements/jardin-du-grand-pin",
+      "label": {
+        "en": "Municipality: Grand Pin garden",
+        "fr": "Ville : Jardin du Grand Pin"
+      },
+      "claim": "City lists a pine garden with a lawn and a mineral path; not a timed or guaranteed shade claim.",
+      "fallback": "Check the public space before counting on a rest stop.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "city-map": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/annuaire-des-equipements/cartographie-des-plages",
+      "label": {
+        "en": "Official map of beaches",
+        "fr": "Carte officielle des plages"
+      },
+      "claim": "City maps individual named beach sites; old listings are not a record of today's conditions.",
+      "fallback": "Use the named beach and current notices.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "ramparts": {
+      "issuer": "Office de tourisme d’Antibes",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/antibes-la-cite-des-remparts",
+      "label": {
+        "en": "Tourism office: Old Antibes and ramparts",
+        "fr": "Office de tourisme : vieille ville et remparts"
+      },
+      "claim": "Tourism office describes the old-town/ramparts option alone.",
+      "fallback": "Verify current access; no accessibility or walk-time guarantee.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "cap-notice": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/actualites/securisation-dune-partie-du-sentier-du-littoral-1",
+      "label": {
+        "en": "City notice: coastal trail works",
+        "fr": "Ville : travaux du sentier du littoral"
+      },
+      "claim": "Municipality publishes trail works notices; active restrictions belong to the existing coastal route owner.",
+      "fallback": "Check municipal orders at the time of travel; don't infer reopening from a prior expiry.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    },
+    "city-orders": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager",
+      "label": {
+        "en": "Current municipal orders",
+        "fr": "Arrêtés municipaux en vigueur"
+      },
+      "claim": "Official register for municipal orders; timing not repeated.",
+      "fallback": "Read the actual sector and validity before choosing the section.",
+      "reviewed_on": "2026-12-19",
+      "review_until": "2027-01-12"
+    }
+  },
+  "beaches": [
+    {
+      "name": "Ponteil",
+      "choice": {
+        "en": "Choose it if sand and a separately listed play stop fit your outing.",
+        "fr": "Choisissez-la si le sable et une aire de jeux distincte conviennent à votre sortie."
+      },
+      "facts": {
+        "surface": {
+          "value": "sand",
+          "source": "ponteil"
+        },
+        "facilities": {
+          "source": "ponteil-play",
+          "value": {
+            "en": "The City lists a playground by the beach, on the Ponteil car-park side.",
+            "fr": "La Ville recense une aire de jeux au bord de la plage, du côté du parking du Ponteil."
+          }
+        },
+        "supervision": {
+          "source": "ponteil",
+          "value": {
+            "en": "The City lists a seasonal aid post; verify the current arrangement separately.",
+            "fr": "La Ville indique un poste de secours saisonnier ; vérifiez séparément le dispositif du jour."
+          }
+        },
+        "access": {
+          "source": "ponteil",
+          "value": {
+            "en": "Use the municipal listing to check the actual approach.",
+            "fr": "Consultez la fiche municipale pour vérifier l’accès."
+          }
+        }
+      }
+    },
+    {
+      "name": "Gravette",
+      "choice": {
+        "en": "Choose it when a sandy stop fits into a harbour or old-town outing.",
+        "fr": "Choisissez-la lorsqu’une halte sur le sable convient à une visite du port ou de la vieille ville."
+      },
+      "facts": {
+        "surface": {
+          "value": "sand",
+          "source": "gravette"
+        },
+        "facilities": null,
+        "supervision": {
+          "source": "gravette",
+          "value": {
+            "en": "The City lists a seasonal aid post; this does not establish supervision today.",
+            "fr": "La Ville indique un poste de secours saisonnier ; cela ne confirme pas une surveillance aujourd’hui."
+          }
+        },
+        "access": {
+          "source": "gravette",
+          "value": {
+            "en": "The municipal listing places it at Port Vauban.",
+            "fr": "La fiche municipale la situe à Port Vauban."
+          }
+        }
+      }
+    },
+    {
+      "name": "Fontonne",
+      "choice": {
+        "en": "Choose it only if pebbles work for your group's footing and what you plan to carry.",
+        "fr": "Choisissez-la seulement si les galets conviennent aux déplacements du groupe et aux affaires emportées."
+      },
+      "facts": {
+        "surface": {
+          "value": "pebbles",
+          "source": "fontonne"
+        },
+        "facilities": null,
+        "supervision": null,
+        "access": {
+          "source": "fontonne",
+          "value": {
+            "en": "The city lists the beach on Route du Bord de mer.",
+            "fr": "La Ville situe la plage route du Bord de mer."
+          }
+        }
+      }
+    }
+  ],
+  "page": {
+    "id": "antibes-sand-or-pebbles",
+    "guides": [
+      "public-beach-comparison",
+      "beach-old-town-stay-antibes",
+      "antibes-with-toddlers"
+    ],
+    "sources": [
+      "city-map"
+    ],
+    "decision": {
+      "en": "Use the surface to choose what to carry; use municipal information separately for access, facilities and supervision. Sand does not tell you how easy entry into the water will be.",
+      "fr": "Choisissez vos affaires selon le sol ; vérifiez séparément l’accès, les équipements et la surveillance auprès de la commune. Le sable ne suffit pas pour juger l’entrée dans l’eau."
+    },
+    "locales": {
+      "en": {
+        "route": "/guides/antibes-sand-or-pebble-beaches.html",
+        "title": "Sand or pebble beaches in Antibes: what to choose",
+        "description": "Compare three officially documented Antibes beaches by surface and where a beach stop fits in your day.",
+        "intro": "Choose the surface before you pack for a beach outing, then verify the exact site. Here are a few documented choices, not a list promising that every beach has the same facilities.",
+        "planning": "Check conditions and any local restrictions for your visit. Site listings are not current safety advice."
+      },
+      "fr": {
+        "route": "/fr/guides/plages-antibes-sable-ou-galets.html",
+        "title": "Plages d’Antibes : sable ou galets ?",
+        "description": "Comparez trois plages d’Antibes selon leur sol et choisissez la halte qui convient à votre journée.",
+        "intro": "Avant de préparer vos affaires, choisissez le type de sol puis vérifiez le lieu précis. Voici quelques options documentées, sans supposer que toutes les plages ont les mêmes équipements.",
+        "planning": "Vérifiez les conditions et les éventuelles restrictions pour votre visite. Les fiches ne remplacent pas les consignes sur place."
+      }
+    }
+  },
+  "modules": [
+    {
+      "owner": "public-beach-comparison",
+      "heading": {
+        "en": "Choose the surface before comparing facilities",
+        "fr": "Choisir le sol avant de comparer les équipements"
+      },
+      "body": {
+        "en": "The municipal directory distinguishes sandy Ponteil and Gravette from pebble Fontonne. Use the surface for packing and the facilities table for a separate, date-specific check. It cannot tell you today's sea or supervision conditions.",
+        "fr": "L’annuaire municipal distingue le sable du Ponteil et de la Gravette des galets de la Fontonne. Choisissez vos affaires selon le sol et vérifiez les équipements séparément. Le tableau n’indique ni l’état de la mer ni la surveillance du jour."
+      },
+      "sources": [
+        "city-map"
+      ],
+      "guides": [
+        "beach-old-town-stay-antibes"
+      ]
+    },
+    {
+      "owner": "antibes-with-toddlers",
+      "heading": {
+        "en": "Plan one play break or one rest stop",
+        "fr": "Prévoir une pause jeu ou un lieu de repos"
+      },
+      "body": {
+        "en": "The City lists a playground beside Ponteil and describes Jardin du Grand Pin as a public pine garden. Use them as separate alternatives, not as promises of shade, opening or suitability. If the beach outing no longer fits, choose the shorter confirmed option.",
+        "fr": "La Ville recense une aire de jeux au bord du Ponteil et décrit le Jardin du Grand Pin comme une pinède publique. Ce sont deux options distinctes, sans garantie d’ombre, d’ouverture ni d’adaptation. Si la plage ne convient plus, choisissez l’option la plus courte que vous avez confirmée."
+      },
+      "sources": [
+        "ponteil-play",
+        "grand-pin"
+      ],
+      "guides": [
+        "antibes-rainy-day"
+      ]
+    },
+    {
+      "owner": "cap-antibes-coastal-path",
+      "heading": {
+        "en": "Choose the ramparts if the Cap route does not fit",
+        "fr": "Choisir les remparts si le sentier du Cap ne convient pas"
+      },
+      "body": {
+        "en": "The old-town ramparts are a separate waterfront option, not a detour around a closed Cap trail section. Check the current municipal order for your exact sector and use only signed access. Do not infer reopening from a previously posted end date.",
+        "fr": "Les remparts de la vieille ville sont une promenade distincte au bord de l’eau, pas un contournement d’une fermeture sur le sentier du Cap. Vérifiez l’arrêté en vigueur pour le secteur précis et suivez les accès indiqués. Ne déduisez pas une réouverture d’une ancienne date de fin."
+      },
+      "sources": [
+        "ramparts",
+        "cap-notice",
+        "city-orders"
+      ],
+      "guides": [
+        "beach-old-town-stay-antibes"
+      ]
+    },
+    {
+      "owner": "beach-old-town-stay-antibes",
+      "heading": {
+        "en": "A half-day: pair one outing with one flexible stop",
+        "fr": "Une demi-journée : associer une sortie à une halte souple"
+      },
+      "body": {
+        "en": "If town is the priority, make Gravette an optional port-side stop; if beach is the priority, take what you need for Ponteil and leave a shorter old-town walk for later. If your plans no longer fit, check one indoor option rather than squeezing both into the half-day.",
+        "fr": "Si la ville est prioritaire, gardez la Gravette comme halte facultative près du port. Si vous privilégiez la plage, préparez vos affaires pour le Ponteil et gardez une courte visite de la vieille ville pour plus tard. Si l’organisation ne convient plus, vérifiez une option en intérieur plutôt que de caser les deux sorties."
+      },
+      "sources": [
+        "gravette",
+        "ponteil"
+      ],
+      "guides": [
+        "antibes-rainy-day"
+      ]
+    }
+  ]
+}
