@@ -33,7 +33,8 @@ def check(root):
                         assert page.goto(origin + "/about.html").status == 200
                         page.locator('a[href="/_localization-review.html"]').press("Enter")
                         page.wait_for_url(origin + "/_localization-review.html")
-                        page.goto(origin + path)
+                        page.locator(f'a[href="{path}"]').press("Enter")
+                        page.wait_for_url(origin + path)
                         page.wait_for_url(origin + path)
                         expect(page.locator("html")).to_have_attribute("lang", lang)
                         expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex,follow")

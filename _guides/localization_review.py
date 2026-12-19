@@ -100,8 +100,9 @@ def generate(output, locale, as_of):
         about = staging / "about.html"
         about.write_text(about.read_text().replace("</body>",
             f'<p><a lang="{locale}" href="/_localization-review.html">{LABELS[locale]}</a></p></body>', 1))
-        links = "".join(f'<li><a href="{paths[locale]}">{escape(paths[locale].split("/")[-1].removesuffix(".html").replace("-", " "))}</a></li>'
-                        for paths in pairs)
+        links = "".join(
+            f'<li><a lang="{lang}" href="{path}">{escape(path.split("/")[-1].removesuffix(".html").replace("-", " "))}</a></li>'
+            for paths in pairs for lang, path in paths.items())
         (staging / "_localization-review.html").write_text(
             f'<!doctype html><html lang="{locale}"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
