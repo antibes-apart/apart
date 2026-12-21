@@ -3,6 +3,7 @@
 import os
 import sys
 from datetime import datetime, timezone
+from urllib.error import HTTPError
 
 from deployment import deployment
 from dispatch import ID, OWNER, REPO, REPO_ID, command
@@ -44,7 +45,8 @@ def verify_run(env, identity, stage, status):
     )
 
 
-def run(stage, env, now):
+def run(stage, env, now, mark=lambda _: None):
+    mark("command")
     cmd = command(env, stage, now=now)
     cycle = cmd["cycle"]
     identity = dict(
@@ -54,11 +56,14 @@ def run(stage, env, now):
         attempt=1,
         commit=env["GITHUB_SHA"],
     )
+    mark("run-identity")
     verify_run(env, identity, stage, "in_progress")
+    mark("storage-access")
     store = Storage(env["SEO_OPS_STORAGE_TOKEN"])
     reports = f"reports/apart/{cycle}/"
     paid = f"paid-research/apart/{cycle}/"
     if stage == "gsc":
+        mark("configuration")
         valid(
             all(
                 env[name].strip()
@@ -71,8 +76,10 @@ def run(stage, env, now):
             "config",
         )
         # The verified evidence write itself is the create-only GSC claim.
-        data = collect(env, datetime.fromisoformat(cycle).date())
+        data = collect(env, datetime.fromisoformat(cycle).date(), mark)
+        mark("evidence-write-verify")
         pin = store.put(reports + "evidence.json", dict(identity=identity, data=data))
+        mark("receipt-write-verify")
         store.put(reports + "receipt.json", dict(identity=identity, evidence=pin))
         return
     raw = store.read(paid + "plan.json", cmd["plan_commit"])
@@ -112,10 +119,45 @@ def run(stage, env, now):
     execute(store, paid, identity, tasks, report["data"], env)
 
 
-if __name__ == "__main__":
+# Only these constants may cross the GSC process boundary on failure.
+GSC_PHASES = frozenset(
+    {
+        "command",
+        "run-identity",
+        "storage-access",
+        "configuration",
+        "oauth",
+        "inventory",
+        "search-analytics",
+        "proposals",
+        "evidence-write-verify",
+        "receipt-write-verify",
+    }
+)
+
+
+def main(argv, env, now):
+    phase = None
+
+    def mark(label):
+        nonlocal phase
+        phase = label
+
     try:
-        run(sys.argv[1], os.environ, datetime.now(timezone.utc))
-    except Exception:
-        sys.exit(
-            "Apart research halted. Check private claims and receipts before any further action."
-        )
+        run(argv[1], env, now, mark)
+    except Exception as error:
+        if argv[1:2] == ["gsc"] and type(phase) is str and phase in GSC_PHASES:
+            status = ""
+            if (
+                isinstance(error, HTTPError)
+                and type(error.code) is int
+                and 300 <= error.code < 600
+            ):
+                status = f" HTTP {error.code // 100}xx"
+            return f"Apart GSC halted [{phase}]{status}. Check private receipts before further action."
+        return "Apart research halted. Check private claims and receipts before any further action."
+    return None
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv, os.environ, datetime.now(timezone.utc)))
