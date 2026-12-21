@@ -432,9 +432,11 @@ class Cycle(unittest.TestCase):
         root = deployment.ROOT
         self.assertFalse((root / ".nojekyll").exists())
         self.assertNotIn("_seo", (root / "_config.yml").read_text())
-        archived = subprocess.check_output(["git", "archive", "HEAD", "_seo"], cwd=root)
+        archived = subprocess.check_output(
+            ["git", "archive", "--format=zip", "HEAD", "_seo"], cwd=root
+        )
         import io
-        import tarfile
+        import zipfile
 
-        with tarfile.open(fileobj=io.BytesIO(archived)) as site:
-            self.assertEqual(site.getnames(), [])
+        with zipfile.ZipFile(io.BytesIO(archived)) as site:
+            self.assertEqual(site.namelist(), [])
