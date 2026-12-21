@@ -1,0 +1,266 @@
+"""Synthetic event -> production entry point -> fake HTTP boundary."""
+
+import base64
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+from unittest.mock import patch
+
+import dispatch as d
+import paid
+import private
+import run
+
+NOW = datetime(2026, 12, 21, 9, tzinfo=timezone.utc)
+DAY = NOW.date().isoformat()
+G = f"reports/apart/{DAY}/"
+P = f"paid-research/apart/{DAY}/"
+SHA = "a" * 40
+
+
+class Cycle(unittest.TestCase):
+    def setUp(self):
+        self.files = {}
+        self.posts = 0
+        self.mode = ""
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        for target, stub in [
+            ("private.Storage.api", self.api),
+            ("run.request", self.github),
+            ("evidence.request", self.google),
+            ("paid.request", self.vendor),
+            ("socket.socket.connect", AssertionError("network forbidden")),
+        ]:
+            ctx = patch(target, side_effect=stub)
+            ctx.start()
+            self.addCleanup(ctx.stop)
+
+    def api(self, path, body=None, expected=200):
+        if not path:
+            return dict(
+                full_name=private.STORAGE,
+                private=True,
+                visibility="private",
+                default_branch="main",
+                archived=False,
+            )
+        path = path.removeprefix("/contents/")
+        if body:
+            if path in self.files or "sha" in body:
+                raise FileExistsError
+            self.assertEqual(expected, 201)
+            commit = f"{len(self.files) + 1:040x}"
+            self.files[path] = (commit, body["content"])
+            return dict(commit=dict(sha=commit))
+        name, ref = path.split("?ref=")
+        commit, data = self.files[name]
+        self.assertEqual(ref, commit)
+        return dict(
+            path=name,
+            type="file",
+            encoding="base64",
+            size=len(base64.b64decode(data)),
+            content=data,
+        )
+
+    def read(self, name):
+        return json.loads(base64.b64decode(self.files[name][1]))
+
+    def github(self, url, headers):
+        n = int(url.split("/")[-1])
+        stage = "gsc" if n == 1 else "research"
+        return dict(
+            id=n,
+            run_attempt=1,
+            repository=dict(id=d.REPO_ID),
+            event="issue_comment",
+            actor=dict(login=d.OWNER),
+            head_sha=SHA,
+            head_branch="main",
+            conclusion="success",
+            path=f".github/workflows/apart-seo-{stage}.yml",
+            status="completed" if self.paid and n == 1 else "in_progress",
+        )
+
+    def google(self, url, headers, body):
+        if url.endswith("/token"):
+            return dict(access_token="fake")
+        self.assertIn("www.apartantibes.com%2F", url)
+        self.assertEqual(json.loads(body)["dataState"], "final")
+        return {}
+
+    def vendor(self, url, headers, body=None):
+        if url.endswith("/user_data"):
+            return dict(
+                status_code=20000,
+                cost=0,
+                tasks=[
+                    dict(
+                        status_code=20000, cost=0, result=[dict(money=dict(balance=1))]
+                    )
+                ],
+            )
+        self.assertEqual(url, paid.ENDPOINT)
+        self.posts += 1
+        if self.mode == "timeout":
+            raise TimeoutError
+        (task,) = json.loads(body)
+        cost = Decimal("0.02" if self.mode == "over" else "0.01212")
+        result = dict(
+            se_type="google",
+            seed_keywords=task["keywords"],
+            location_code=2826,
+            language_code="en",
+            offset=0,
+            items_count=1,
+            items=[dict(keyword="synthetic discovery")],
+        )
+        return dict(
+            status_code=20000,
+            tasks_count=1,
+            tasks_error=0,
+            cost=cost,
+            tasks=[dict(status_code=20000, cost=cost, result_count=1, result=[result])],
+        )
+
+    def launch(self, stage="gsc", suffix="", changes=None, locked=True):
+        self.paid = stage == "research"
+        owner = dict(login=d.OWNER, id=d.OWNER_ID)
+        event = dict(
+            action="created",
+            sender=owner,
+            repository=dict(id=d.REPO_ID, full_name=d.REPO),
+            issue=dict(number=57, id=7150620741, locked=locked),
+            comment=dict(
+                id=42,
+                user=owner,
+                author_association="OWNER",
+                created_at=NOW.isoformat(),
+                updated_at=NOW.isoformat(),
+                body=f"/apart-seo {stage} {DAY}" + suffix,
+            ),
+        )
+        file = Path(self.temp.name) / "event"
+        file.write_text(json.dumps(event))
+        env = dict(
+            GITHUB_REPOSITORY=d.REPO,
+            GITHUB_SHA=SHA,
+            GITHUB_WORKFLOW_SHA=SHA,
+            GITHUB_EVENT_NAME="issue_comment",
+            GITHUB_RUN_ATTEMPT="1",
+            GITHUB_ACTOR=d.OWNER,
+            GITHUB_REF="refs/heads/main",
+            GITHUB_EVENT_PATH=str(file),
+            GITHUB_WORKFLOW_REF=d.PAID_REF if self.paid else d.GSC_REF,
+            GITHUB_RUN_ID="2" if self.paid else "1",
+            GITHUB_TOKEN="fake",
+            SEO_OPS_STORAGE_TOKEN="fake",
+            GSC_OAUTH_CLIENT_ID="fake",
+            GSC_OAUTH_CLIENT_SECRET="fake",
+            GSC_OAUTH_REFRESH_TOKEN="fake",
+            DATAFORSEO_LOGIN="fake",
+            DATAFORSEO_PASSWORD="fake",
+        )
+        run.run(stage, env | (changes or {}), NOW)
+
+    def prepare(self, mode=""):
+        self.launch()
+        data = self.read(G + "evidence.json")["data"]
+        self.assertTrue(data["sparse"])
+        url = next(
+            p["url"]
+            for p in data["proposals"]
+            if data["pages"][p["url"]]["language"] == "en"
+        )
+        row = dict(
+            seed="synthetic selection",
+            url=url,
+            language="en",
+            market="GB",
+            reason="Synthetic review justification",
+            context_source=next(iter(data["pages"][url]["sources"])),
+        )
+        gsc = self.files[G + "receipt.json"]
+        pin = private.receipt("receipt.json", gsc[0], base64.b64decode(gsc[1]))
+        if mode == "tamper":
+            pin["sha256"] = "0" * 64
+        if mode == "locale":
+            row["market"] = "FR"
+        plan = dict(
+            schema="apart-plan/1",
+            cycle=DAY,
+            gsc_receipt=pin,
+            cap_micro_usd=500000,
+            reviewed_utc=NOW.isoformat(),
+            selections=[row, row] if mode == "duplicate" else [row],
+            quote=dict(
+                endpoint=paid.ENDPOINT,
+                base_micro_usd=12000,
+                per_result_micro_usd=120,
+                limit=20,
+            ),
+        )
+        planpin = private.Storage("fake").put(P + "plan.json", plan)
+        return " " + planpin["storage_commit"] + " " + planpin["sha256"]
+
+    def test_roundtrip(self):
+        suffix = self.prepare()
+        with self.assertRaises(FileExistsError):
+            self.launch()
+        self.launch("research", suffix)
+        result = self.read(P + "result.json")
+        self.assertEqual(result["actual_micro_usd"], 12120)
+        self.assertTrue(result["results"][0]["rows"][0]["new_to_sample"])
+        self.assertEqual(self.read(P + "receipt.json")["status"], "SETTLED")
+        with self.assertRaises(FileExistsError):
+            self.launch("research", suffix)
+        self.assertEqual(self.posts, 1)
+
+    def test_guards(self):
+        for changes in (
+            dict(GITHUB_ACTOR="other"),
+            dict(GITHUB_RUN_ATTEMPT="2"),
+            dict(GITHUB_WORKFLOW_SHA="b" * 40),
+            dict(GITHUB_EVENT_NAME="pull_request"),
+            dict(GITHUB_REPOSITORY="other"),
+        ):
+            with self.assertRaises(ValueError):
+                self.launch(changes=changes)
+        with self.assertRaises(ValueError):
+            self.launch(locked=False)
+        with self.assertRaises(ValueError):
+            self.launch(suffix="\nextra")
+        self.assertFalse(self.files)
+
+    def test_invalid_plan(self):
+        for mode in ("tamper", "duplicate", "locale"):
+            self.files.clear()
+            suffix = self.prepare(mode)
+            with self.assertRaises(ValueError):
+                self.launch("research", suffix)
+            self.assertNotIn(P + "claim.json", self.files)
+        self.assertEqual(self.posts, 0)
+
+    def test_unknown_and_over(self):
+        for mode, status in (("timeout", "UNCERTAIN"), ("over", "OVER_QUOTE")):
+            self.files.clear()
+            self.mode = mode
+            suffix = self.prepare()
+            with self.assertRaises((TimeoutError, ValueError)):
+                self.launch("research", suffix)
+            self.assertEqual(self.read(P + "receipt.json")["status"], status)
+            with self.assertRaises(FileExistsError):
+                self.launch("research", suffix)
+        self.assertEqual(self.posts, 2)
+
+    def test_corrupt_readback(self):
+        with (
+            patch.object(private.Storage, "read", return_value=b"changed"),
+            self.assertRaises(ValueError),
+        ):
+            self.launch()
+        self.assertNotIn(G + "receipt.json", self.files)
