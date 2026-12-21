@@ -28,14 +28,20 @@ def key(text):
     )
 
 
-def compile_batch(plan, evidence, now):
+ROUND_LIMIT = 50
+ROUND_QUOTE = 12000 + ROUND_LIMIT * 120
+
+
+def compile_batch(plan, evidence, now, *, expanded=False):
+    limit = ROUND_LIMIT if expanded else RESULT_LIMIT
+    reserve = ROUND_QUOTE if expanded else QUOTE
     valid(
         plan["quote"]
         == dict(
             endpoint=ENDPOINT,
             base_micro_usd=12000,
             per_result_micro_usd=120,
-            limit=RESULT_LIMIT,
+            limit=limit,
         ),
         "price",
     )
@@ -49,9 +55,9 @@ def compile_batch(plan, evidence, now):
     rows = plan["selections"]
     valid(
         type(rows) is list
-        and 1 <= len(rows) <= 4
+        and 1 <= len(rows) <= (8 if expanded else 4)
         and type(plan["cap_micro_usd"]) is int
-        and len(rows) * QUOTE <= plan["cap_micro_usd"] <= 500000,
+        and len(rows) * reserve <= plan["cap_micro_usd"] <= 500000,
         "budget",
     )
     seen, tasks = set(), []
@@ -63,7 +69,7 @@ def compile_batch(plan, evidence, now):
         valid(
             page["language"] == lang == locale
             and page["current"]
-            and any(p["url"] == url for p in evidence["proposals"]),
+            and (expanded or any(p["url"] == url for p in evidence["proposals"])),
             "intent",
         )
         observed = any(
@@ -73,7 +79,10 @@ def compile_batch(plan, evidence, now):
         valid(
             isinstance(row["reason"], str)
             and 15 <= len(row["reason"].strip()) <= 500
-            and (observed or row.get("context_source") in page["sources"]),
+            and (
+                (observed and (not expanded or row.get("anchor") != "gap"))
+                or row.get("context_source") in page["sources"]
+            ),
             "market rationale",
         )
         valid(
@@ -90,7 +99,7 @@ def compile_batch(plan, evidence, now):
                 keywords=[seed],
                 language_code=lang,
                 location_code=code,
-                limit=RESULT_LIMIT,
+                limit=limit,
                 closely_variants=True,
                 include_serp_info=False,
                 include_clickstream_data=False,
@@ -173,7 +182,7 @@ def parse_result(raw, expected):
     valid(
         isinstance(items, list)
         and type(result["items_count"]) is int
-        and len(items) == result["items_count"] <= RESULT_LIMIT,
+        and len(items) == result["items_count"] <= target["limit"],
         "invalid number of provider rows",
     )
     observed = []

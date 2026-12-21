@@ -79,12 +79,15 @@ def command(env, stage, *, now=None, event=None):
     )
     words = comment["body"].split(" ")
     require(
-        len(words) == (3 if stage == "gsc" else 5)
+        len(words) in ((3,) if stage == "gsc" else (5, 6))
         and words[:2] == ["/apart-seo", stage]
         and words[2] == day.isoformat()
     )
     result = {"cycle": words[2], "date": day.isoformat(), "comment": comment["id"]}
     if stage == "research":
         require(SHA.fullmatch(words[3]) and DIGEST.fullmatch(words[4]))
-        result["plan_commit"], result["plan_sha256"] = words[3:]
+        result["plan_commit"], result["plan_sha256"] = words[3:5]
+        if len(words) == 6:
+            require(words[5] in ("1", "2", "3"))
+            result["round"] = int(words[5])
     return result
