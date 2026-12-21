@@ -10,9 +10,11 @@ from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.parse import parse_qs
 
 import deployment
 import dispatch as d
+import evidence
 import paid
 import private
 import run
@@ -128,12 +130,29 @@ class Cycle(unittest.TestCase):
             status="completed" if self.paid and n == 1 else "in_progress",
         )
 
-    def google(self, url, headers, body):
+    def google(self, url, headers, body=None):
         if self.mode == "denied":
             raise PermissionError
         if url.endswith("/token"):
-            return dict(access_token="fake")
-        self.assertIn("www.apartantibes.com%2F", url)
+            self.assertEqual(
+                headers["Content-Type"], "application/x-www-form-urlencoded"
+            )
+            self.assertEqual(
+                parse_qs(body.decode())["scope"],
+                ["https://www.googleapis.com/auth/webmasters.readonly"],
+            )
+            return dict(
+                access_token="fake", token_type="Bearer", scope=evidence.READONLY
+            )
+        self.assertEqual(
+            url,
+            "https://www.googleapis.com/webmasters/v3/sites/https%3A%2F%2Fwww.apartantibes.com%2F/searchAnalytics/query",
+        )
+        self.assertEqual(
+            headers,
+            {"Authorization": "Bearer fake", "Content-Type": "application/json"},
+        )
+        self.assertEqual(json.loads(body)["type"], "web")
         self.assertEqual(json.loads(body)["dataState"], "final")
         if self.mode == "observed" and json.loads(body)["dimensions"] == [
             "query",
@@ -466,10 +485,20 @@ class Cycle(unittest.TestCase):
         with patch("evidence.inventory", side_effect=ValueError(sensitive)):
             self.assertEqual(self.launch(cli=True), halt("inventory"))
         with patch(
-            "evidence.request", side_effect=[{"access_token": sensitive}, failure(403)]
+            "evidence.request",
+            side_effect=[
+                {
+                    "access_token": "fake",
+                    "token_type": "Bearer",
+                    "scope": evidence.READONLY,
+                },
+                failure(403),
+                failure(404),
+            ],
         ):
             self.assertEqual(
-                self.launch(cli=True), halt("search-analytics", " HTTP 4xx")
+                self.launch(cli=True),
+                halt("analytics-query-page-country", " HTTP 403 property-check 404"),
             )
         self.assertFalse(self.files)
         with patch("private.Storage.put", side_effect=[{}, failure(422)]):
@@ -507,3 +536,66 @@ class Cycle(unittest.TestCase):
             rejected.stderr,
             "Apart GSC halted [command]. Check private receipts before further action.\n",
         )
+
+    def test_analytics_diagnosis(self):
+        grant = dict(access_token="fake", scope=evidence.READONLY, token_type="Bearer")
+        sensitive = "private\n::warning::injected"
+        for index, (dims, phase) in enumerate(evidence.QUERIES.items()):
+            for code, expected in [
+                (400, "400"),
+                (401, "401"),
+                (403, "403"),
+                (404, "404"),
+                (429, "429"),
+                (418, "4xx"),
+                (503, "5xx"),
+            ]:
+                with self.subTest(phase=phase, code=code):
+                    sequence = (
+                        [grant]
+                        + [{}] * index
+                        + [HTTPError(sensitive, code, sensitive, {}, None)]
+                    )
+                    probe = code in (400, 401, 403, 404)
+                    if probe:
+                        sequence.append(
+                            dict(siteUrl=evidence.SITE, permissionLevel="siteFullUser")
+                        )
+                    with patch("evidence.request", side_effect=sequence) as transport:
+                        result = self.launch(cli=True)
+                    suffix = " property-check verified" if probe else ""
+                    self.assertEqual(
+                        result,
+                        f"Apart GSC halted [{phase}] HTTP {expected}{suffix}. Check private receipts before further action.",
+                    )
+                    self.assertEqual(transport.call_count, len(sequence))
+                    args = transport.call_args_list[index + 1].args
+                    self.assertEqual(json.loads(args[2])["dimensions"], dims.split(","))
+                    if probe:
+                        self.assertEqual(
+                            transport.call_args.args, (evidence.SITE_ENDPOINT, args[1])
+                        )
+        self.assertFalse(self.files)
+
+    def test_scope_and_property_boundaries(self):
+        for scope in ("", "other", evidence.READONLY + " other"):
+            with patch(
+                "evidence.request",
+                return_value=dict(
+                    access_token="fake", token_type="Bearer", scope=scope
+                ),
+            ) as calls:
+                self.assertIn("[oauth-scope]", self.launch(cli=True))
+                self.assertEqual(calls.call_count, 1)
+        for url, permission, expected in [
+            (evidence.SITE, "siteRestrictedUser", "restricted"),
+            (evidence.SITE, "siteUnverifiedUser", "unverified"),
+            (evidence.SITE, "secret", "unconfirmed"),
+            ("wrong", "siteOwner", "unconfirmed"),
+        ]:
+            with patch(
+                "evidence.request",
+                return_value=dict(siteUrl=url, permissionLevel=permission),
+            ):
+                self.assertEqual(evidence.property_check({}), expected)
+        self.assertFalse(self.files)

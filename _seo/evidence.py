@@ -7,6 +7,7 @@ from datetime import timedelta
 from hashlib import sha256
 from html import unescape
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from xml.etree import ElementTree
 
@@ -14,6 +15,35 @@ from private import request, valid
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.apartantibes.com/"
+READONLY = "https://www.googleapis.com/auth/webmasters.readonly"
+SITE_ENDPOINT = "https://www.googleapis.com/webmasters/v3/sites/" + quote(SITE, safe="")
+QUERIES = {
+    "query,page,country": "analytics-query-page-country",
+    "page,country": "analytics-page-country",
+    "country,device": "analytics-country-device",
+    "date": "analytics-date",
+}
+GOOGLE_HTTP = {400: "400", 401: "401", 403: "403", 404: "404", 429: "429"}
+
+
+def property_check(headers):
+    """Diagnostic only. Never query other properties or retry Search Analytics."""
+    try:
+        site = request(SITE_ENDPOINT, headers)
+        if site.get("siteUrl") != SITE:
+            return "unconfirmed"
+        return {
+            "siteOwner": "verified",
+            "siteFullUser": "verified",
+            "siteRestrictedUser": "restricted",
+            "siteUnverifiedUser": "unverified",
+        }.get(site.get("permissionLevel"), "unconfirmed")
+    except HTTPError as error:
+        return GOOGLE_HTTP.get(error.code, "unconfirmed")
+    except Exception:
+        return "unconfirmed"
+
+
 MARKETS = {
     "GB": ("gbr", "en", 2826),
     "IE": ("irl", "en", 2372),
@@ -100,15 +130,26 @@ def collect(env, day, mark):
             client_secret=env["GSC_OAUTH_CLIENT_SECRET"],
             refresh_token=env["GSC_OAUTH_REFRESH_TOKEN"],
             grant_type="refresh_token",
+            scope=READONLY,
         )
     ).encode()
-    token = request("https://oauth2.googleapis.com/token", {}, data)["access_token"]
-    headers = {"Authorization": "Bearer " + token, "Content-Type": "application/json"}
-    endpoint = (
-        "https://www.googleapis.com/webmasters/v3/sites/"
-        + quote(SITE, safe="")
-        + "/searchAnalytics/query"
+    grant = request(
+        "https://oauth2.googleapis.com/token",
+        {"Content-Type": "application/x-www-form-urlencoded"},
+        data,
     )
+    mark("oauth-scope")
+    valid(grant.get("scope", "").split() == [READONLY], "read-only grant required")
+    mark("oauth-token")
+    token = grant["access_token"]
+    valid(
+        grant.get("token_type", "").lower() == "bearer"
+        and isinstance(token, str)
+        and re.fullmatch(r"[!-~]+", token),
+        "bearer required",
+    )
+    headers = {"Authorization": "Bearer " + token, "Content-Type": "application/json"}
+    endpoint = SITE_ENDPOINT + "/searchAnalytics/query"
     period = dict(
         startDate=str(day - timedelta(days=31)),
         endDate=str(day - timedelta(days=4)),
@@ -118,14 +159,26 @@ def collect(env, day, mark):
     )
     mark("inventory")
     pages = inventory(day)
-    mark("search-analytics")
     tables = {}
-    for dims in ("query,page,country", "page,country", "country,device", "date"):
-        rows = request(
-            endpoint,
-            headers,
-            json.dumps(dict(period, dimensions=dims.split(","))).encode(),
-        ).get("rows", [])
+    for dims, phase in QUERIES.items():
+        mark(phase)
+        try:
+            response = request(
+                endpoint,
+                headers,
+                json.dumps(dict(period, dimensions=dims.split(","))).encode(),
+            )
+        except HTTPError as error:
+            if error.code in (400, 401, 403, 404):
+                mark(phase, property_check(headers))
+            raise
+        valid(
+            isinstance(response, dict) and "error" not in response, "analytics response"
+        )
+        rows = response.get("rows", [])
+        valid(
+            isinstance(rows, list) and len(rows) <= period["rowLimit"], "analytics rows"
+        )
         tables[dims] = [
             dict(
                 keys=r["keys"],

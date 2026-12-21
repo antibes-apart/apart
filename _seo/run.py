@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 
 from deployment import deployment
 from dispatch import ID, OWNER, REPO, REPO_ID, command
-from evidence import collect
+from evidence import GOOGLE_HTTP, QUERIES, collect
 from paid import compile_batch, execute
 from private import Storage, decode, receipt, request, valid
 
@@ -45,7 +45,7 @@ def verify_run(env, identity, stage, status):
     )
 
 
-def run(stage, env, now, mark=lambda _: None):
+def run(stage, env, now, mark=lambda *_: None):
     mark("command")
     cmd = command(env, stage, now=now)
     cycle = cmd["cycle"]
@@ -128,7 +128,9 @@ GSC_PHASES = frozenset(
         "configuration",
         "oauth",
         "inventory",
-        "search-analytics",
+        "oauth-scope",
+        "oauth-token",
+        *QUERIES.values(),
         "proposals",
         "evidence-write-verify",
         "receipt-write-verify",
@@ -139,9 +141,11 @@ GSC_PHASES = frozenset(
 def main(argv, env, now):
     phase = None
 
-    def mark(label):
-        nonlocal phase
-        phase = label
+    access = None
+
+    def mark(label, check=None):
+        nonlocal phase, access
+        phase, access = label, check
 
     try:
         run(argv[1], env, now, mark)
@@ -154,6 +158,16 @@ def main(argv, env, now):
                 and 300 <= error.code < 600
             ):
                 status = f" HTTP {error.code // 100}xx"
+                if phase in QUERIES.values() and error.code in GOOGLE_HTTP:
+                    status = " HTTP " + GOOGLE_HTTP[error.code]
+                    if type(access) is str and access in {
+                        "verified",
+                        "restricted",
+                        "unverified",
+                        "unconfirmed",
+                        *GOOGLE_HTTP.values(),
+                    }:
+                        status += " property-check " + access
             return f"Apart GSC halted [{phase}]{status}. Check private receipts before further action."
         return "Apart research halted. Check private claims and receipts before any further action."
     return None
