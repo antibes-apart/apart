@@ -87,13 +87,13 @@ class Storage:
         valid(
             not path
             or re.fullmatch(
-                r"/contents/(reports|paid-research)/apart/[0-9-]{10}/[a-z-]+[.]json([?]ref=[0-9a-f]{40})?",
+                r"/contents/(reports|paid-research)/apart/[0-9-]{10}/(?:r[123]-(?:task-[1-8]|plan|receipt|claim|result)|[a-z-]+)[.]json([?]ref=[0-9a-f]{40})?",
                 path,
             )
             or (
                 body is None
                 and re.fullmatch(
-                    r"/contents/budget/apart/[0-9-]{10}/price[.]json[?]ref=[0-9a-f]{40}",
+                    r"/contents/budget/apart/[0-9-]{10}/(?:r[123]-)?price[.]json[?]ref=[0-9a-f]{40}",
                     path,
                 )
             ),
@@ -129,9 +129,15 @@ class Storage:
         valid(self.read(path, commit) == body, "GitHub stored bytes mismatch")
         return result_receipt
 
+    def current(self, path):
+        return self._contents(path, self.api("/contents/" + path))
+
     def read(self, path, commit):
         valid(re.fullmatch(r"[a-f0-9]{40}", commit), "invalid private ref")
-        saved = self.api("/contents/" + path + "?ref=" + commit)
+        return self._contents(path, self.api("/contents/" + path + "?ref=" + commit))
+
+    @staticmethod
+    def _contents(path, saved):
         valid(
             saved.get("path") == path
             and saved.get("type") == "file"

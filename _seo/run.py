@@ -9,13 +9,8 @@ from deployment import deployment
 from dispatch import ID, OWNER, REPO, REPO_ID, command
 from evidence import GOOGLE_HTTP, QUERIES, collect
 from paid import compile_batch, execute
-from private import Storage, decode, receipt, request, valid
-
-
-def pinned(store, path, pin):
-    raw = store.read(path, pin["storage_commit"])
-    valid(receipt(path.split("/")[-1], pin["storage_commit"], raw) == pin, "receipt")
-    return decode(raw)
+from private import Storage, request, valid
+from rounds import check_price, execute_round, pinned, read_plan
 
 
 def verify_run(env, identity, stage, status):
@@ -43,6 +38,7 @@ def verify_run(env, identity, stage, status):
         and (status != "completed" or info["conclusion"] == "success"),
         "run",
     )
+    return info
 
 
 def run(stage, env, now, mark=lambda *_: None):
@@ -82,41 +78,26 @@ def run(stage, env, now, mark=lambda *_: None):
         mark("receipt-write-verify")
         store.put(reports + "receipt.json", dict(identity=identity, evidence=pin))
         return
-    raw = store.read(paid + "plan.json", cmd["plan_commit"])
-    valid(
-        receipt("plan.json", cmd["plan_commit"], raw)["sha256"] == cmd["plan_sha256"],
-        "plan",
-    )
-    plan = decode(raw)
-    valid(plan["schema"] == "apart-plan/1" and plan["cycle"] == cycle, "plan cycle")
+    plan = read_plan(store, paid, identity)
     rec = pinned(store, reports + "receipt.json", plan["gsc_receipt"])
     source = rec["identity"]
     valid(source["cycle"] == cycle and source["schema"] == "apart/1", "source cycle")
     verify_run(env, source, "gsc", "completed")
     report = pinned(store, reports + "evidence.json", rec["evidence"])
     valid(report["identity"] == source, "source identity")
-    price_pin = plan["price_pin"]
-    valid(price_pin["storage_commit"] != cmd["plan_commit"], "separate price commit")
-    price = pinned(store, f"budget/apart/{cycle}/price.json", price_pin)
-    observed = datetime.fromisoformat(price["observed_utc"])
-    reviewed = datetime.fromisoformat(plan["reviewed_utc"])
-    valid(
-        price["schema"] == "apart-price/1"
-        and price["currency"] == "USD"
-        and price["source"]
-        == "https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api"
-        and price["quote"] == plan["quote"]
-        and price["observed_utc"].endswith(("+00:00", "Z"))
-        and observed <= reviewed <= now
-        and (now - observed).total_seconds() <= 21600,
-        "price pin",
-    )
-    tasks = compile_batch(plan, report["data"], now)
-    identity["price_pin"] = price_pin
+    check_price(store, identity, plan, now)
+    expanded = "round" in identity
+    tasks = compile_batch(plan, report["data"], now, expanded=expanded)
+    identity["price_pin"] = plan["price_pin"]
     identity["deployment"] = deployment(
         env, plan, report["data"], datetime.fromisoformat(cycle).date()
     )
-    execute(store, paid, identity, tasks, report["data"], env)
+    if expanded:
+        execute_round(
+            store, paid, identity, plan, tasks, report["data"], env, verify_run
+        )
+    else:
+        execute(store, paid, identity, tasks, report["data"], env)
 
 
 # Only these constants may cross the GSC process boundary on failure.

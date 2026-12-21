@@ -26,7 +26,7 @@ P = f"paid-research/apart/{DAY}/"
 SHA = "a" * 40
 
 
-class Cycle(unittest.TestCase):
+class Harness(unittest.TestCase):
     def setUp(self):
         self.files = {}
         self.posts = 0
@@ -63,9 +63,10 @@ class Cycle(unittest.TestCase):
             commit = f"{len(self.files) + 1:040x}"
             self.files[path] = (commit, body["content"])
             return dict(commit=dict(sha=commit))
-        name, ref = path.split("?ref=")
+        name, sep, ref = path.partition("?ref=")
         commit, data = self.files[name]
-        self.assertEqual(ref, commit)
+        if sep:
+            self.assertEqual(ref, commit)
         return dict(
             path=name,
             type="file",
@@ -127,7 +128,11 @@ class Cycle(unittest.TestCase):
             head_branch="main",
             conclusion="success",
             path=f".github/workflows/apart-seo-{stage}.yml",
-            status="completed" if self.paid and n == 1 else "in_progress",
+            status="completed"
+            if self.paid and n < getattr(self, "active", 2)
+            else "in_progress",
+            updated_at=NOW.isoformat(),
+            run_started_at=NOW.isoformat(),
         )
 
     def google(self, url, headers, body=None):
@@ -227,7 +232,9 @@ class Cycle(unittest.TestCase):
                 body=f"/apart-seo {stage} {DAY}" + suffix,
             ),
         )
-        file = Path(self.temp.name) / "event"
+        file = Path(
+            (changes or {}).get("GITHUB_EVENT_PATH", Path(self.temp.name) / "event")
+        )
         file.write_text(json.dumps(event))
         env = dict(
             GITHUB_REPOSITORY=d.REPO,
@@ -309,6 +316,8 @@ class Cycle(unittest.TestCase):
         planpin = private.Storage("fake").put(P + "plan.json", plan)
         return " " + planpin["storage_commit"] + " " + planpin["sha256"]
 
+
+class Cycle(Harness):
     def test_roundtrip(self):
         suffix = self.prepare()
         with self.assertRaises(FileExistsError):
