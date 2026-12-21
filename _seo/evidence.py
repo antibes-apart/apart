@@ -92,7 +92,8 @@ def inventory(day):
     return pages
 
 
-def collect(env, day):
+def collect(env, day, mark):
+    mark("oauth")
     data = urlencode(
         dict(
             client_id=env["GSC_OAUTH_CLIENT_ID"],
@@ -115,7 +116,9 @@ def collect(env, day):
         dataState="final",
         rowLimit=600,
     )
+    mark("inventory")
     pages = inventory(day)
+    mark("search-analytics")
     tables = {}
     for dims in ("query,page,country", "page,country", "country,device", "date"):
         rows = request(
@@ -133,6 +136,7 @@ def collect(env, day):
             )
             for r in rows
         ]
+    mark("proposals")
     queries = tables["query,page,country"]
     signals = {}
     for row in tables["page,country"]:

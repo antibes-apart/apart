@@ -191,7 +191,7 @@ class Cycle(unittest.TestCase):
             tasks=[dict(status_code=20000, cost=cost, result_count=1, result=[result])],
         )
 
-    def launch(self, stage="gsc", suffix="", changes=None, locked=True):
+    def launch(self, stage="gsc", suffix="", changes=None, locked=True, cli=False):
         self.paid = stage == "research"
         owner = dict(login=d.OWNER, id=d.OWNER_ID)
         event = dict(
@@ -229,6 +229,8 @@ class Cycle(unittest.TestCase):
             DATAFORSEO_LOGIN="fake",
             DATAFORSEO_PASSWORD="fake",
         )
+        if cli:
+            return run.main(["_seo/run.py", stage], env | (changes or {}), NOW)
         run.run(stage, env | (changes or {}), NOW)
 
     def prepare(self, mode=""):
@@ -440,3 +442,68 @@ class Cycle(unittest.TestCase):
 
         with zipfile.ZipFile(io.BytesIO(archived)) as site:
             self.assertEqual(site.namelist(), [])
+
+    def test_sanitized_cli(self):
+        def halt(phase, status=""):
+            return f"Apart GSC halted [{phase}]{status}. Check private receipts before further action."
+
+        sensitive = "https://example.invalid/private?token=secret\n::warning::payload"
+
+        def failure(code):
+            return HTTPError(sensitive, code, sensitive, {}, None)
+
+        self.assertEqual(self.launch(cli=True, locked=False), halt("command"))
+        with patch("run.request", side_effect=failure(403)):
+            self.assertEqual(self.launch(cli=True), halt("run-identity", " HTTP 4xx"))
+        with patch("private.Storage.api", side_effect=failure(503)):
+            self.assertEqual(self.launch(cli=True), halt("storage-access", " HTTP 5xx"))
+        self.assertEqual(
+            self.launch(cli=True, changes={"GSC_OAUTH_CLIENT_ID": ""}),
+            halt("configuration"),
+        )
+        with patch("evidence.request", side_effect=failure(400)):
+            self.assertEqual(self.launch(cli=True), halt("oauth", " HTTP 4xx"))
+        with patch("evidence.inventory", side_effect=ValueError(sensitive)):
+            self.assertEqual(self.launch(cli=True), halt("inventory"))
+        with patch(
+            "evidence.request", side_effect=[{"access_token": sensitive}, failure(403)]
+        ):
+            self.assertEqual(
+                self.launch(cli=True), halt("search-analytics", " HTTP 4xx")
+            )
+        self.assertFalse(self.files)
+        with patch("private.Storage.put", side_effect=[{}, failure(422)]):
+            self.assertEqual(
+                self.launch(cli=True), halt("receipt-write-verify", " HTTP 4xx")
+            )
+        self.assertIsNone(self.launch(cli=True))
+        self.assertEqual(self.launch(cli=True), halt("evidence-write-verify"))
+
+    def test_cli_unknown_and_paid_stay_generic(self):
+        generic = "Apart research halted. Check private claims and receipts before any further action."
+
+        def unexpected(stage, env, now, mark):
+            mark("untrusted input")
+            raise ValueError("private data")
+
+        with patch("run.run", side_effect=unexpected):
+            self.assertEqual(self.launch(cli=True), generic)
+        self.assertEqual(self.launch("research", cli=True), generic)
+
+    def test_script_rejects_without_traceback(self):
+        import sys
+
+        rejected = subprocess.run(
+            [sys.executable, "-B", "_seo/run.py", "gsc"],
+            cwd=deployment.ROOT,
+            env={"GITHUB_ACTOR": "untrusted"},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(rejected.returncode, 1)
+        self.assertEqual(rejected.stdout, "")
+        self.assertEqual(
+            rejected.stderr,
+            "Apart GSC halted [command]. Check private receipts before further action.\n",
+        )
