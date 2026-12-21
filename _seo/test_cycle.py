@@ -2,13 +2,16 @@
 
 import base64
 import json
+import subprocess
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
+import deployment
 import dispatch as d
 import paid
 import private
@@ -31,6 +34,8 @@ class Cycle(unittest.TestCase):
         for target, stub in [
             ("private.Storage.api", self.api),
             ("run.request", self.github),
+            ("deployment.request", self.pages),
+            ("deployment.public_bytes", self.origin),
             ("evidence.request", self.google),
             ("paid.request", self.vendor),
             ("socket.socket.connect", AssertionError("network forbidden")),
@@ -70,6 +75,43 @@ class Cycle(unittest.TestCase):
     def read(self, name):
         return json.loads(base64.b64decode(self.files[name][1]))
 
+    def pages(self, url, headers):
+        if url.endswith("/jobs"):
+            return dict(
+                jobs=[
+                    dict(
+                        name="deploy",
+                        run_id=3,
+                        run_attempt=1,
+                        head_sha=SHA,
+                        conclusion="failure" if self.mode == "deploy" else "success",
+                    )
+                ]
+            )
+        return dict(
+            workflow_runs=[
+                dict(
+                    id=3,
+                    run_attempt=1,
+                    repository=dict(id=d.REPO_ID),
+                    event="dynamic",
+                    workflow_id=deployment.PAGES,
+                    path="dynamic/pages/pages-build-deployment",
+                    head_sha=SHA,
+                    head_branch="main",
+                    status="completed",
+                    conclusion="success",
+                )
+            ]
+        )
+
+    def origin(self, url):
+        if self.mode in ("403", "404"):
+            raise HTTPError(url, int(self.mode), "blocked", {}, None)
+        if self.mode == "wrong":
+            return b'<link rel="canonical" href="https://invalid.example/">'
+        return (deployment.ROOT / url.removeprefix(deployment.SITE)).read_bytes()
+
     def github(self, url, headers):
         n = int(url.split("/")[-1])
         stage = "gsc" if n == 1 else "research"
@@ -87,6 +129,8 @@ class Cycle(unittest.TestCase):
         )
 
     def google(self, url, headers, body):
+        if self.mode == "denied":
+            raise PermissionError
         if url.endswith("/token"):
             return dict(access_token="fake")
         self.assertIn("www.apartantibes.com%2F", url)
@@ -224,6 +268,23 @@ class Cycle(unittest.TestCase):
                 limit=20,
             ),
         )
+        price = dict(
+            schema="apart-price/1",
+            currency="USD",
+            source="https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api",
+            observed_utc=NOW.isoformat() if mode != "stale" else "2026-12-21T02:59:00Z",
+            quote=dict(plan["quote"]),
+        )
+        if mode == "rate":
+            price["quote"]["per_result_micro_usd"] = 121
+        plan["price_pin"] = private.Storage("fake").put(
+            f"budget/apart/{DAY}/price.json", price
+        )
+        if mode == "price_digest":
+            plan["price_pin"]["sha256"] = "0" * 64
+        plan["deployment"] = dict(
+            run=3, attempt=2 if mode == "attempt" else 1, commit=SHA
+        )
         planpin = private.Storage("fake").put(P + "plan.json", plan)
         return " " + planpin["storage_commit"] + " " + planpin["sha256"]
 
@@ -323,3 +384,57 @@ class Cycle(unittest.TestCase):
                 "${{ github.event.comment",
             ):
                 self.assertNotIn(forbidden, workflow)
+
+    def test_recover_before_gsc_evidence(self):
+        with self.assertRaises(ValueError):
+            self.launch(changes={"GSC_OAUTH_CLIENT_ID": ""})
+        self.mode = "denied"
+        with self.assertRaises(PermissionError):
+            self.launch()
+        self.assertFalse(self.files)
+        self.mode = ""
+        self.launch()
+        self.assertIn(G + "receipt.json", self.files)
+
+    def test_price_and_deployment_denials(self):
+        for mode in (
+            "rate",
+            "stale",
+            "price_digest",
+            "attempt",
+            "wrong",
+            "404",
+            "deploy",
+        ):
+            with self.subTest(mode=mode):
+                self.files.clear()
+                self.mode = mode
+                suffix = self.prepare(mode)
+                with self.assertRaises(ValueError):
+                    self.launch("research", suffix)
+                self.assertNotIn(P + "claim.json", self.files)
+                self.assertEqual(self.posts, 0)
+
+    def test_403_requires_deployment(self):
+        suffix = self.prepare()
+        self.mode = "403"
+        self.launch("research", suffix)
+        self.assertEqual(
+            list(
+                self.read(P + "result.json")["identity"]["deployment"][
+                    "checked"
+                ].values()
+            ),
+            ["deployed-file-403"],
+        )
+
+    def test_site_export(self):
+        root = deployment.ROOT
+        self.assertFalse((root / ".nojekyll").exists())
+        self.assertNotIn("_seo", (root / "_config.yml").read_text())
+        archived = subprocess.check_output(["git", "archive", "HEAD", "_seo"], cwd=root)
+        import io
+        import tarfile
+
+        with tarfile.open(fileobj=io.BytesIO(archived)) as site:
+            self.assertEqual(site.getnames(), [])

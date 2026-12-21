@@ -4,9 +4,10 @@ import os
 import sys
 from datetime import datetime, timezone
 
+from deployment import deployment
 from dispatch import ID, OWNER, REPO, REPO_ID, command
 from evidence import collect
-from paid import execute
+from paid import compile_batch, execute
 from private import Storage, decode, receipt, request, valid
 
 
@@ -58,7 +59,18 @@ def run(stage, env, now):
     reports = f"reports/apart/{cycle}/"
     paid = f"paid-research/apart/{cycle}/"
     if stage == "gsc":
-        store.put(reports + "claim.json", identity)
+        valid(
+            all(
+                env[name].strip()
+                for name in (
+                    "GSC_OAUTH_CLIENT_ID",
+                    "GSC_OAUTH_CLIENT_SECRET",
+                    "GSC_OAUTH_REFRESH_TOKEN",
+                )
+            ),
+            "config",
+        )
+        # The verified evidence write itself is the create-only GSC claim.
         data = collect(env, datetime.fromisoformat(cycle).date())
         pin = store.put(reports + "evidence.json", dict(identity=identity, data=data))
         store.put(reports + "receipt.json", dict(identity=identity, evidence=pin))
@@ -76,7 +88,28 @@ def run(stage, env, now):
     verify_run(env, source, "gsc", "completed")
     report = pinned(store, reports + "evidence.json", rec["evidence"])
     valid(report["identity"] == source, "source identity")
-    execute(store, paid, identity, plan, report["data"], env, now)
+    price_pin = plan["price_pin"]
+    valid(price_pin["storage_commit"] != cmd["plan_commit"], "separate price commit")
+    price = pinned(store, f"budget/apart/{cycle}/price.json", price_pin)
+    observed = datetime.fromisoformat(price["observed_utc"])
+    reviewed = datetime.fromisoformat(plan["reviewed_utc"])
+    valid(
+        price["schema"] == "apart-price/1"
+        and price["currency"] == "USD"
+        and price["source"]
+        == "https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api"
+        and price["quote"] == plan["quote"]
+        and price["observed_utc"].endswith(("+00:00", "Z"))
+        and observed <= reviewed <= now
+        and (now - observed).total_seconds() <= 21600,
+        "price pin",
+    )
+    tasks = compile_batch(plan, report["data"], now)
+    identity["price_pin"] = price_pin
+    identity["deployment"] = deployment(
+        env, plan, report["data"], datetime.fromisoformat(cycle).date()
+    )
+    execute(store, paid, identity, tasks, report["data"], env)
 
 
 if __name__ == "__main__":

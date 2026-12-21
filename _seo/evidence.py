@@ -4,6 +4,7 @@ import csv
 import json
 import re
 from datetime import timedelta
+from hashlib import sha256
 from html import unescape
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -62,7 +63,8 @@ def inventory(day):
         url = loc.text
         valid(url.startswith(SITE) and url not in pages, "sitemap")
         route = url[len(SITE) - 1 :]
-        html = (ROOT / (route[1:] or "index.html")).read_text()
+        body = (ROOT / (route[1:] or "index.html")).read_bytes()
+        html = body.decode("utf-8")
         valid(
             re.findall(r'<link rel="canonical" href="([^"]+)"', html) == [url]
             and "noindex" not in html.lower(),
@@ -78,6 +80,7 @@ def inventory(day):
         refs = {u: sources[u] for u in sorted(links & sources.keys())}
         old = baseline.get(route, {})
         pages[url] = dict(
+            sha256=sha256(body).hexdigest(),
             language=lang,
             intent=title,
             owner=old.get("intent_owner", route),

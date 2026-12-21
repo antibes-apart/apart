@@ -89,6 +89,13 @@ class Storage:
             or re.fullmatch(
                 r"/contents/(reports|paid-research)/apart/[0-9-]{10}/[a-z-]+[.]json([?]ref=[0-9a-f]{40})?",
                 path,
+            )
+            or (
+                body is None
+                and re.fullmatch(
+                    r"/contents/budget/apart/[0-9-]{10}/price[.]json[?]ref=[0-9a-f]{40}",
+                    path,
+                )
             ),
             "namespace",
         )

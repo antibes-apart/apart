@@ -211,8 +211,7 @@ def parse_result(raw, expected):
     return {"seed": target["keywords"][0], "cost_micro_usd": actual, "rows": observed}
 
 
-def execute(store, path, identity, plan, evidence, env, now):
-    tasks = compile_batch(plan, evidence, now)
+def execute(store, path, identity, tasks, evidence, env):
     headers, available = balance(env)
     valid(available >= len(tasks) * QUOTE, "insufficient credit")
     known = {key(r["keys"][0]) for r in evidence["tables"]["query,page,country"]}
