@@ -1,5 +1,6 @@
 # Apart Antibes — Master Execution Plan (50 steps)
 
+[Apart research procedure](APART-SEO.md) · REVIEW · [PR #58](https://github.com/antibes-apart/apart/pull/58). Activation requires a verified live cycle.
 **Objective:** turn the site into a useful French Riviera trip-planning product that generates qualified direct booking enquiries. An enquiry is not a reservation. Current baseline: [Search Console checkpoint](README.md), 78 Web impressions and 0 clicks from 13 Sep to 12 Dec 2026; 3 indexed URLs, one duplicate /index.html. Do not equate visits, submitted enquiries, confirmed reservations or revenue.
 
 ## Work agreement
