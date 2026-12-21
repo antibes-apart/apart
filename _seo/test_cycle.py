@@ -75,7 +75,7 @@ class Cycle(unittest.TestCase):
         stage = "gsc" if n == 1 else "research"
         return dict(
             id=n,
-            run_attempt=1,
+            run_attempt=2 if self.mode == "rerun" and n == 1 else 1,
             repository=dict(id=d.REPO_ID),
             event="issue_comment",
             actor=dict(login=d.OWNER),
@@ -91,6 +91,26 @@ class Cycle(unittest.TestCase):
             return dict(access_token="fake")
         self.assertIn("www.apartantibes.com%2F", url)
         self.assertEqual(json.loads(body)["dataState"], "final")
+        if self.mode == "observed" and json.loads(body)["dimensions"] == [
+            "query",
+            "page",
+            "country",
+        ]:
+            return {
+                "rows": [
+                    dict(
+                        keys=[
+                            "synthetic observation",
+                            "https://www.apartantibes.com/",
+                            "gbr",
+                        ],
+                        impressions=10,
+                        clicks=0,
+                        ctr=0,
+                        position=8,
+                    )
+                ]
+            }
         return {}
 
     def vendor(self, url, headers, body=None):
@@ -264,3 +284,42 @@ class Cycle(unittest.TestCase):
         ):
             self.launch()
         self.assertNotIn(G + "receipt.json", self.files)
+
+    def test_observed_intent(self):
+        self.mode = "observed"
+        self.launch()
+        data = self.read(G + "evidence.json")["data"]
+        first = data["proposals"][0]
+        self.assertTrue(first["review_priority"])
+        self.assertEqual(data["pages"][first["url"]]["owner"], "home")
+        self.assertEqual(first["country"], "gbr")
+
+    def test_bad_digest_or_source_rerun(self):
+        suffix = self.prepare()
+        with self.assertRaises(ValueError):
+            self.launch("research", suffix[:-64] + "0" * 64)
+        self.mode = "rerun"
+        with self.assertRaises(ValueError):
+            self.launch("research", suffix)
+        self.assertNotIn(P + "claim.json", self.files)
+
+    def test_workflow_boundaries(self):
+        root = Path(__file__).resolve().parents[1]
+        for stage in ("gsc", "research"):
+            workflow = (
+                root / ".github" / "workflows" / f"apart-seo-{stage}.yml"
+            ).read_text()
+            offline, live = workflow.split("  private:\n")
+            self.assertNotIn("secrets.", offline)
+            self.assertIn("issue_comment:\n    types: [created]", offline)
+            self.assertIn("github.event_name == 'issue_comment'", live)
+            self.assertIn(f"github.event.issue.id == {d.ISSUE_ID}", live)
+            self.assertIn(f"python3 -B _seo/run.py {stage}\n", live)
+            self.assertNotIn("GSC_OAUTH" if stage == "research" else "DATAFORSEO", live)
+            for forbidden in (
+                "schedule:",
+                "workflow_run:",
+                "upload-artifact",
+                "${{ github.event.comment",
+            ):
+                self.assertNotIn(forbidden, workflow)
