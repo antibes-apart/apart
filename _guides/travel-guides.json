@@ -552,6 +552,42 @@
       "publisher": "La Verrerie de Biot — FAQ",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "juan-managed-richelieu": {
+      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-richelieu",
+      "publisher": "Ville d’Antibes Juan-les-Pins — Richelieu",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "juan-managed-lutetia": {
+      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-lutetia-regie-municipale",
+      "publisher": "Ville d’Antibes Juan-les-Pins — Lutetia",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "juan-summer-beach-service": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/nos-plages",
+      "publisher": "Ville d’Antibes Juan-les-Pins — 2026 summer beaches",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-public-managed-concessions": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/plages-mer-nautisme/plages.html",
+      "publisher": "Ville de Cannes — beach directory",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cannes-zamenhof-service": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/plages-mer-nautisme/plages/plage-zamenhof-en-regie-municipale.html",
+      "publisher": "Ville de Cannes — Zamenhof",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-beach-section-directory": {
+      "url": "https://www.nice.fr/nature/plages-mer-et-littoral/",
+      "publisher": "Ville de Nice — beach directory",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1993,6 +2029,17 @@
                 "en": "Check the linked source for current details before choosing an address.",
                 "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
               }
+            },
+            {
+              "source": "nice-beach-section-directory",
+              "text": {
+                "en": "The City of Nice lists public beaches and concession-operated beaches along the Promenade des Anglais separately. Several names appear in both parts of the directory, such as Opéra and Castel. Check the actual public section or concession location on the city’s information rather than assuming a shared name means identical entry or service terms. Confirm any rented seat or restaurant reservation directly with the relevant operator.",
+                "fr": "La Ville de Nice répertorie séparément les plages publiques et sous-concédées le long de la promenade des Anglais. Plusieurs noms apparaissent dans les deux parties de la liste, notamment Opéra et Castel. Vérifiez le secteur public ou le lieu de la concession dans les informations municipales au lieu de supposer qu’un nom commun signifie les mêmes conditions d’accès ou de service. Confirmez directement auprès de l’exploitant concerné toute location de place ou réservation de restaurant."
+              },
+              "fallback": {
+                "en": "Check the city’s current beach directory and the actual public section or operator before planning entry or rental.",
+                "fr": "Vérifiez le répertoire actuel de la Ville et le secteur public ou l’exploitant précis avant de prévoir un accès ou une location."
+              }
             }
           ]
         },
@@ -2193,6 +2240,28 @@
               "fallback": {
                 "en": "Check the linked source for current details before choosing an address.",
                 "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "cannes-public-managed-concessions",
+              "text": {
+                "en": "The Cannes municipal beach directory distinguishes public beaches, a beach under municipal management, and concession-operated beaches. A seafront location alone does not tell you whether it is an ordinary public section or a service with its own admission, rental or booking terms. Check the exact section rather than using a hotel or beach restaurant name as your access point.",
+                "fr": "Le répertoire municipal de Cannes distingue les plages publiques, une plage en régie municipale et les plages concédées. La seule situation en bord de mer ne suffit pas à savoir s’il s’agit d’un secteur public ordinaire ou d’un service ayant ses propres conditions d’entrée, de location ou de réservation. Vérifiez le secteur précis plutôt que de prendre le nom d’un hôtel ou restaurant de plage comme point d’accès."
+              },
+              "fallback": {
+                "en": "Check the city beach directory for the exact location and category of the section you want.",
+                "fr": "Vérifiez le lieu et la catégorie du secteur souhaité dans le répertoire municipal des plages."
+              }
+            },
+            {
+              "source": "cannes-zamenhof-service",
+              "text": {
+                "en": "Cannes identifies Zamenhof near the Martinez hotel as its municipal managed beach, with a seasonal day or half-day booking system described on the city website. It is separate from the public stretch and the neighboring hotel’s beach. Verify the actual season and remaining places with the municipal ticket office; do not assume a reservation for 2027 or a facility in service.",
+                "fr": "Cannes identifie Zamenhof, près de l’hôtel Martinez, comme sa plage en régie municipale, avec un système saisonnier de réservation à la journée ou à la demi-journée décrit sur le site de la Ville. Elle est distincte du secteur public et de la plage de l’hôtel voisin. Vérifiez la saison réelle et les places restantes auprès de la billetterie municipale ; ne présumez ni réservation pour 2027 ni équipement en service."
+              },
+              "fallback": {
+                "en": "Check the Zamenhof municipal booking and actual operating dates, independently of other beaches.",
+                "fr": "Vérifiez la billetterie municipale de Zamenhof et ses dates réelles de fonctionnement, indépendamment des autres plages."
               }
             }
           ]
@@ -2395,6 +2464,39 @@
               "fallback": {
                 "en": "Check the linked source for current details before choosing an address.",
                 "fr": "Vérifiez les informations à jour dans la source liée avant de choisir une adresse."
+              }
+            },
+            {
+              "source": "juan-managed-richelieu",
+              "text": {
+                "en": "The municipal directory identifies Richelieu on boulevard Édouard Baudoin as a municipal managed beach. It is not the same choice as taking your towel to a public section. Check which entrance and service you want, and choose a public beach on days when you do not need a rented seat.",
+                "fr": "Le répertoire municipal identifie Richelieu, boulevard Édouard Baudoin, comme une plage en régie municipale. Ce n’est pas le même choix que d’emporter sa serviette sur un secteur public. Vérifiez le service et l’accès souhaités ; choisissez une plage publique les jours où vous n’avez pas besoin d’une place louée."
+              },
+              "fallback": {
+                "en": "Check the municipal beach directory for the exact public section and managed service you intend to use.",
+                "fr": "Vérifiez dans le répertoire municipal le secteur public précis et le service en régie souhaité."
+              }
+            },
+            {
+              "source": "juan-managed-lutetia",
+              "text": {
+                "en": "The city also identifies Lutetia by boulevard du Littoral as a managed municipal beach. This is a different location from Richelieu. Look up the route from the area where you are staying; a beach service in Juan-les-Pins does not establish a short walk from Old Antibes.",
+                "fr": "La Ville indique également Lutetia, boulevard du Littoral, comme une plage en régie municipale. Le lieu est distinct de Richelieu. Recherchez le trajet depuis votre quartier de séjour : un service de plage à Juan-les-Pins ne garantit pas une courte marche depuis le Vieil Antibes."
+              },
+              "fallback": {
+                "en": "Verify the specific location and walking or bus approach before selecting a managed beach.",
+                "fr": "Vérifiez le lieu précis et l’accès à pied ou en bus avant de retenir un service de plage."
+              }
+            },
+            {
+              "source": "juan-summer-beach-service",
+              "text": {
+                "en": "The city’s 2026 summer beach announcement described lounger rentals and seasonal reservation arrangements for these two municipal beaches. It does not confirm the 2027 season, prices, remaining spaces, supervision dates or access equipment in service. Check the current municipal ticketing and beach notices before planning around a lounger.",
+                "fr": "L’annonce municipale de l’été 2026 décrivait la location de transats et les modalités de réservation saisonnières de ces deux plages en régie. Elle ne confirme ni la saison 2027, ni les prix, ni les places restantes, ni les dates de surveillance ou la mise en service des équipements d’accès. Consultez la billetterie et les avis actuels de la Ville avant d’organiser votre journée autour d’un transat."
+              },
+              "fallback": {
+                "en": "Check the current municipal seasonal service and reservation information; choose an ordinary public beach if the service cannot be confirmed.",
+                "fr": "Vérifiez les services saisonniers et les modalités de réservation municipales ; choisissez une plage publique ordinaire si le service ne peut pas être confirmé."
               }
             }
           ]
