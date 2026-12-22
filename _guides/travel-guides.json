@@ -444,6 +444,36 @@
       "publisher": "INRAE — jardin botanique de la Villa Thuret",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "regional-coast-rail-map": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/zou-cote-d-azur",
+      "publisher": "SNCF TER Sud — Côte d’Azur network",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "regional-airport-stations": {
+      "url": "https://www.nice.aeroport.fr/acces/trains",
+      "publisher": "Aéroport Nice Côte d’Azur — accès train",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "regional-cannes-port": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/plages-mer-nautisme/ports-de-cannes/vieux-port.html",
+      "publisher": "Ville de Cannes — Vieux-Port",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "regional-nice-menton": {
+      "url": "https://www.sncf-connect.com/fr-fr/train/horaires/nice/menton",
+      "publisher": "SNCF Connect — Nice / Menton",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "regional-cannes-antibes-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/cannes/antibes",
+      "publisher": "SNCF Connect — Cannes / Antibes",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1681,16 +1711,18 @@
         "en": {
           "route": "/guides/antibes-vs-nice-where-to-stay.html",
           "title": "Antibes or Nice: where to stay?",
-          "description": "Compare Antibes and Nice as a place to stay, with different reasons to choose each base.",
+          "description": "Choose between Antibes and Nice for a car-free French Riviera stay: airport station, repeated east-coast day trips, city evenings and beaches.",
           "intro": "This choice is mostly about where you want to spend your evenings: inside a larger city or around an old-town harbour and beach stops.",
-          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline."
+          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline.",
+          "search_title": "Where to stay on the French Riviera without a car: Antibes or Nice?"
         },
         "fr": {
           "route": "/fr/guides/antibes-ou-nice-ou-loger.html",
           "title": "Antibes ou Nice : où loger ?",
-          "description": "Comparez Antibes et Nice comme lieu de séjour et voyez quand chaque option convient le mieux.",
+          "description": "Choisissez Antibes ou Nice pour un séjour sans voiture : gare depuis l’aéroport, sorties vers l’est, soirées en ville et plages.",
           "intro": "Ce choix dépend surtout de vos soirées : dans une grande ville ou autour d’un port ancien et de plages proches du centre.",
-          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché."
+          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché.",
+          "search_title": "Où loger sur la Côte d’Azur sans voiture : Antibes ou Nice ?"
         }
       },
       "sections": [
@@ -1786,12 +1818,79 @@
               }
             }
           ]
+        },
+        {
+          "axis": "regional",
+          "title": {
+            "en": "Choose your Riviera base by the trips you will repeat",
+            "fr": "Choisir sa base sur la Côte d’Azur selon les trajets répétés"
+          },
+          "columns": [
+            {
+              "en": "Your priority",
+              "fr": "Votre priorité"
+            },
+            {
+              "en": "What to check before choosing a base",
+              "fr": "À vérifier avant de choisir son logement"
+            }
+          ],
+          "claims": [
+            {
+              "source": "regional-airport-stations",
+              "label": {
+                "en": "Arriving with luggage",
+                "fr": "Arrivée avec bagages"
+              },
+              "text": {
+                "en": "Nice Saint-Augustin is the airport-side rail station; Nice-Ville is a different station reached from the city-side tram area. Choose your accommodation and actual rail stop together, rather than assuming an airport train reaches every central address.",
+                "fr": "Nice Saint-Augustin est la gare côté aéroport ; Nice-Ville est une autre gare, accessible depuis le secteur du tram en ville. Choisissez ensemble l’adresse du logement et l’arrêt réel du train, plutôt que de présumer qu’un trajet depuis l’aéroport dessert toutes les adresses centrales."
+              },
+              "fallback": {
+                "en": "Confirm the airport’s station access and the exact onward stop for your date and luggage needs.",
+                "fr": "Vérifiez auprès de l’aéroport l’accès à la gare et l’arrêt exact pour votre date et vos bagages."
+              }
+            },
+            {
+              "source": "regional-nice-menton",
+              "label": {
+                "en": "Several days east of Nice",
+                "fr": "Plusieurs jours à l’est de Nice"
+              },
+              "text": {
+                "en": "If Menton or other eastern outings recur on separate days, compare Nice as a base first, using date-specific outward and return trains. For a single eastern day in an otherwise local Antibes week, a change of accommodation may add more disruption than value.",
+                "fr": "Si Menton ou d’autres sorties à l’est reviennent plusieurs jours, comparez d’abord Nice comme base, avec les trains aller-retour à vos dates. Pour une seule journée à l’est dans une semaine surtout à Antibes, changer de logement peut être plus contraignant qu’utile."
+              },
+              "fallback": {
+                "en": "Check the destination, last useful return and final walk before choosing either base.",
+                "fr": "Vérifiez la destination, le dernier retour utile et le trajet final à pied avant de choisir."
+              }
+            },
+            {
+              "source": "regional-coast-rail-map",
+              "label": {
+                "en": "A mixed east-and-west stay",
+                "fr": "Un séjour entre est et ouest"
+              },
+              "text": {
+                "en": "The regional rail map places Antibes between Cannes and Nice on the coast. If both directions feature in your plan, compare actual stop-to-door journeys from one Antibes address rather than assuming the map makes every connection short or direct.",
+                "fr": "La carte ferroviaire régionale situe Antibes entre Cannes et Nice sur le littoral. Si les deux directions font partie du séjour, comparez les trajets réels de la gare à l’adresse d’Antibes, sans supposer que la carte garantit une correspondance courte ou directe."
+              },
+              "fallback": {
+                "en": "Use the operator network and check both actual outward and return legs separately.",
+                "fr": "Consultez le réseau de l’opérateur puis vérifiez séparément chaque aller et retour."
+              }
+            }
+          ]
         }
       ],
       "related": [
         "itinerary",
         "rail",
-        "beaches"
+        "beaches",
+        "antibes-vs-cannes",
+        "antibes-vs-menton",
+        "week"
       ]
     },
     "antibes-vs-cannes": {
@@ -1813,16 +1912,18 @@
         "en": {
           "route": "/guides/antibes-vs-cannes-where-to-stay.html",
           "title": "Antibes or Cannes: where to stay?",
-          "description": "Compare Antibes and Cannes as a place to stay, with different reasons to choose each base.",
+          "description": "Compare a central Cannes base with Antibes for a car-free Riviera visit: repeat Palais days, ferry trips and a workable train return.",
           "intro": "Choose the city where your repeat commitments are. A single sightseeing day in Cannes and several early starts at the Palais are different plans.",
-          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline."
+          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline.",
+          "search_title": "Where to stay near Cannes without a car: Antibes or Cannes?"
         },
         "fr": {
           "route": "/fr/guides/antibes-ou-cannes-ou-loger.html",
           "title": "Antibes ou Cannes : où loger ?",
-          "description": "Comparez Antibes et Cannes comme lieu de séjour et voyez quand chaque option convient le mieux.",
+          "description": "Comparez Cannes et Antibes pour un séjour sans voiture : journées au Palais, excursions en bateau et retours en train.",
           "intro": "Choisissez la ville où reviennent vos rendez-vous. Une journée de visite à Cannes et plusieurs débuts de journée au Palais sont deux projets différents.",
-          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché."
+          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché.",
+          "search_title": "Où loger près de Cannes sans voiture : Antibes ou Cannes ?"
         }
       },
       "sections": [
@@ -1918,12 +2019,80 @@
               }
             }
           ]
+        },
+        {
+          "axis": "regional",
+          "title": {
+            "en": "Choose your Riviera base by the trips you will repeat",
+            "fr": "Choisir sa base sur la Côte d’Azur selon les trajets répétés"
+          },
+          "columns": [
+            {
+              "en": "Your priority",
+              "fr": "Votre priorité"
+            },
+            {
+              "en": "What to check before choosing a base",
+              "fr": "À vérifier avant de choisir son logement"
+            }
+          ],
+          "claims": [
+            {
+              "source": "regional-cannes-antibes-return",
+              "label": {
+                "en": "Repeated late finishes or early starts",
+                "fr": "Plusieurs fins tardives ou débuts matinaux"
+              },
+              "text": {
+                "en": "If a specific event ends after your last usable rail return, choose lodging near that event in Cannes or arrange a verified alternative. For several such dates, repeat the check for every day; a convenient daytime route does not establish an evening return.",
+                "fr": "Si une activité précise se termine après le dernier retour ferroviaire utilisable, choisissez un logement proche du lieu à Cannes ou prévoyez une alternative vérifiée. Pour plusieurs dates, refaites le contrôle chaque jour ; une liaison pratique le jour ne garantit pas le retour le soir."
+              },
+              "fallback": {
+                "en": "Work backwards from the actual event end time and check the reverse-direction timetable on each date.",
+                "fr": "Partez de l’heure de fin réelle de l’activité et vérifiez les horaires du retour pour chaque date."
+              }
+            },
+            {
+              "source": "regional-cannes-port",
+              "label": {
+                "en": "The Old Port and an island day",
+                "fr": "Le Vieux-Port et une journée sur une île"
+              },
+              "text": {
+                "en": "For an island outing from Antibes, allow time to go from Cannes station to the port and identify the correct boarding point. Work backwards from the ferry back to Cannes and the onward train rather than treating an island ticket as a complete return journey.",
+                "fr": "Pour une excursion vers une île depuis Antibes, prévoyez le trajet de la gare de Cannes au port et repérez le bon embarcadère. Partez de l’heure du bateau de retour à Cannes et du train suivant plutôt que de considérer le billet maritime comme un retour complet."
+              },
+              "fallback": {
+                "en": "Use the port and actual ferry operator information; confirm the onward rail return before leaving your base.",
+                "fr": "Consultez les informations du port et de l’opérateur maritime ; confirmez le retour en train avant de quitter votre logement."
+              }
+            },
+            {
+              "source": "regional-coast-rail-map",
+              "label": {
+                "en": "Cannes is one stop in a wider Riviera trip",
+                "fr": "Cannes est une étape dans un séjour plus large"
+              },
+              "text": {
+                "en": "If Cannes is just one day and you also plan local beach time or an eastern outing, test a fixed Antibes base against the actual addresses. If several trips are centred on Cannes, compare staying there instead. The coast route map is a starting point, not a timetable.",
+                "fr": "Si Cannes ne représente qu’une journée avec aussi du temps à la plage ou une sortie vers l’est, comparez un logement fixe à Antibes selon les adresses réelles. Si plusieurs sorties se concentrent sur Cannes, envisagez d’y loger. La carte du réseau littoral est un repère, pas un horaire."
+              },
+              "fallback": {
+                "en": "Compare true door-to-door routes on each day and do not assume any last service.",
+                "fr": "Comparez les trajets complets chaque jour, sans présumer du dernier service."
+              }
+            }
+          ]
         }
       ],
       "related": [
         "itinerary",
         "rail",
-        "beaches"
+        "beaches",
+        "cannes-suquet-vieux-port",
+        "lerins",
+        "antibes-vs-nice",
+        "week"
       ]
     },
     "antibes-vs-juan-les-pins": {
