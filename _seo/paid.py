@@ -7,7 +7,7 @@ import unicodedata
 from datetime import datetime
 from decimal import Decimal
 
-from evidence import MARKETS
+from evidence import LEGACY_MARKETS, MARKETS
 from private import request, valid
 
 ENDPOINT = "https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_ideas/live"
@@ -63,15 +63,43 @@ def compile_batch(plan, evidence, now, *, expanded=False):
     seen, tasks = set(), []
     for row in rows:
         seed, market, lang = row["seed"], row["market"], row["language"]
-        country, locale, code = MARKETS[market]
+        valid(isinstance(market, str) and market in MARKETS, "market")
+        spec = MARKETS[market]
+        country, code = spec["gsc_country"], spec["location_code"]
+        valid(
+            isinstance(lang, str) and lang in spec["languages"]
+            and (expanded or LEGACY_MARKETS.get(market) == lang),
+            "query locale",
+        )
         url = row["url"]
+        valid(url in evidence["pages"], "canonical evidence owner")
         page = evidence["pages"][url]
         valid(
-            page["language"] == lang == locale
+            page["language"] in {"en", "fr"}
             and page["current"]
-            and (expanded or any(p["url"] == url for p in evidence["proposals"])),
+            and (expanded or (page["language"] == lang and
+                             any(p["url"] == url for p in evidence["proposals"]))),
             "intent",
         )
+        # Query locale is not inferred from the language of the current
+        # published evidence page, nor from a country-only GSC row.
+        # Cross-locale exploration must pin its actual source page language,
+        # record a deliberate locale rationale, and cite a current linked source.
+        cross = page["language"] != lang
+        linked = page["sources"].get(row.get("context_source"), [])
+        source_current = any(s.get("current") is True for s in linked)
+        if cross:
+            rationale = row.get("locale_reason")
+            valid(
+                expanded and row.get("evidence_language") == page["language"]
+                and isinstance(rationale, str)
+                and 20 <= len(rationale.strip()) <= 500
+                and bool(key(rationale))
+                and source_current,
+                "cross-locale evidence",
+            )
+        elif "evidence_language" in row:
+            valid(row["evidence_language"] == page["language"], "evidence language")
         observed = any(
             r["keys"] == [url, country] and r["impressions"] > 0
             for r in evidence["tables"]["page,country"]
@@ -80,8 +108,8 @@ def compile_batch(plan, evidence, now, *, expanded=False):
             isinstance(row["reason"], str)
             and 15 <= len(row["reason"].strip()) <= 500
             and (
-                (observed and (not expanded or row.get("anchor") != "gap"))
-                or row.get("context_source") in page["sources"]
+                (observed and not cross and (not expanded or row.get("anchor") != "gap"))
+                or source_current
             ),
             "market rationale",
         )
@@ -90,10 +118,10 @@ def compile_batch(plan, evidence, now, *, expanded=False):
             and seed == " ".join(seed.split())
             and all(c.isalnum() or c in " '-’" for c in seed)
             and 2 <= len(key(seed).split()) <= 10
-            and (market, key(seed)) not in seen,
+            and (market, lang, key(seed)) not in seen,
             "seed",
         )
-        seen.add((market, key(seed)))
+        seen.add((market, lang, key(seed)))
         tasks.append(
             dict(
                 keywords=[seed],

@@ -201,8 +201,8 @@ class Harness(unittest.TestCase):
         result = dict(
             se_type="google",
             seed_keywords=task["keywords"],
-            location_code=2826,
-            language_code="en",
+            location_code=task["location_code"],
+            language_code=task["language_code"],
             offset=0,
             items_count=1,
             items=[dict(keyword="synthetic discovery")],
