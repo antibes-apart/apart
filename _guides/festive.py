@@ -9,7 +9,7 @@ from routes import ID, LOCALES
 
 OFFICIAL_HOSTS = {
     "www.antibes-juanlespins.com", "www.antibesjuanlespins.com", "www.nice.fr", "www.explorenicecotedazur.com",
-    "www.lignesdazur.com", "cannes.com", "www.palaisdesfestivals.com", "www.mairie.mc",
+    "www.lignesdazur.com", "autourdemoi.lignesdazur.com", "cannes.com", "www.palaisdesfestivals.com", "www.mairie.mc",
     "www.garesetconnexions.sncf", "www.noel-menton.fr", "www.ville-grasse.fr", "ville.cagnes.fr",
     "www.ter.sncf.com", "www.nicecarnaval.com", "www.fete-du-citron.com", "www.mandelieu-tourisme.com",
     "boutique.mandelieu-tourisme.com", "www.mandelieu.fr", "cotedazurfrance.fr", "vence.fr", "zou.maregionsud.fr",

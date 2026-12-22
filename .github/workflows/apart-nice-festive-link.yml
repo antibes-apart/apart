@@ -1,0 +1,44 @@
+name: Apart festive tram source repair checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source-link:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'feature/apart-nice-festive-l1-link'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact archive delta and both Paris expiry sides
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          d="$RUNNER_TEMP/nice-festive"
+          mkdir -p "$d/base" "$d/head" "$d/pages"
+          git archive "$APART_BASE" | tar -x -C "$d/base"
+          git archive HEAD | tar -x -C "$d/head"
+          python3 -m pip install openpyxl==3.1.5
+          image=ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          docker pull "$image"
+          for label in fresh stale; do
+            case "$label" in fresh) day=2026-12-22;; stale) day=2026-12-23;; esac
+            printf 'time: %s 12:00:00 +0100\n' "$day" > "$d/pages/clock.yml"
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD,dst=/src,readonly" \
+              --mount "type=bind,src=$d/pages,dst=/tmp/output" \
+              --entrypoint jekyll "$image" build --safe --source /src \
+              --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
+            python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$d/$label"
+            diff -rq --exclude=_checks "$d/pages/$label" "$d/$label"
+          done
+          python3 -B _guides/verify_nice_festive_link.py "$d/base" "$d/head" "$d/pages/fresh" "$d/pages/stale"
+          python3 -B -m unittest discover -s _guides -v
