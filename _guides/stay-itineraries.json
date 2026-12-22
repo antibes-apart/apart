@@ -240,16 +240,18 @@
         "en": {
           "route": "/guides/seven-day-antibes-coast-markets-itinerary.html",
           "title": "One week in Antibes: coast, markets and slower days",
-          "description": "A flexible seven-day Antibes base plan with two separate outings, local days and no requirement to move accommodation.",
-          "intro": "A week in Antibes does not need seven day trips. Alternate the seaside with a market, one inland outing and time left unplanned.",
-          "planning": "Keep the longer outings separated. Swap a local day if your date, weather or the last leg makes a trip unsuitable."
+          "description": "Spend seven days on the French Riviera from one Antibes base: two separate outings, beach and market time, weather alternatives and return planning.",
+          "intro": "For a first week on the French Riviera, stay in one place if beach time, markets and flexible meals matter more than seeing every resort. This plan reserves two excursion days and deliberately leaves local time between them.",
+          "planning": "Choose either the main outing or one replacement, not both. Confirm outward and return legs and leave a buffer for the last connection. For a late-arrival weekend, three car-free days or five cultural days, use the shorter plans below rather than compressing this week.",
+          "search_title": "7 days on the French Riviera from Antibes: flexible itinerary"
         },
         "fr": {
           "route": "/fr/guides/semaine-antibes-littoral-marches-itineraire.html",
           "title": "Une semaine à Antibes : littoral, marchés et journées calmes",
-          "description": "Un séjour souple de sept jours avec deux sorties distinctes et des journées locales, sans changer de logement.",
-          "intro": "Une semaine à Antibes n’impose pas sept excursions. Alternez le littoral, le marché, une sortie dans l’arrière-pays et du temps libre.",
-          "planning": "Espacez les sorties. Échangez avec une journée locale si la météo, la date ou le trajet final rendent une excursion inadaptée."
+          "description": "Sept jours sur la Côte d’Azur depuis un seul logement à Antibes : deux excursions espacées, plage, marché, alternatives météo et retours.",
+          "intro": "Pour une première semaine sur la Côte d’Azur, restez au même endroit si la plage, les marchés et les repas flexibles comptent plus que la visite de toutes les stations. Ce programme réserve deux journées d’excursion et laisse du temps sur place entre les deux.",
+          "planning": "Choisissez la sortie principale ou une seule alternative, pas les deux. Vérifiez l’aller et le retour, puis gardez une marge pour la dernière correspondance. Pour un week-end avec arrivée tardive, trois jours sans voiture ou cinq jours culturels, utilisez les séjours courts ci-dessous plutôt que de condenser cette semaine.",
+          "search_title": "7 jours sur la Côte d’Azur depuis Antibes : itinéraire souple"
         }
       },
       "sequence": [
@@ -302,7 +304,23 @@
           "fallback": {
             "en": "With rain or a poor return option, swap this outing for an indoor Antibes visit after checking the venue.",
             "fr": "En cas de pluie ou de retour inadapté, remplacez cette sortie par une visite en intérieur à Antibes après vérification du lieu."
-          }
+          },
+          "swaps": [
+            {
+              "guide": "cannes-suquet-vieux-port",
+              "rationale": {
+                "en": "Choose Cannes instead for a port and old-town walk; check the walk from the railway station and return before leaving.",
+                "fr": "Choisissez plutôt Cannes pour le port et la vieille ville ; vérifiez la marche depuis la gare et le retour avant de partir."
+              }
+            },
+            {
+              "guide": "lerins",
+              "rationale": {
+                "en": "For an island day instead, budget time for the train to Cannes, walk to the ferry and boat return. Check sailings and the last usable train separately; weather can change the plan.",
+                "fr": "Pour une journée sur une île à la place, prévoyez le train vers Cannes, la marche jusqu’au bateau et le retour maritime. Vérifiez séparément les traversées et le dernier train utilisable ; la météo peut modifier le programme."
+              }
+            }
+          ]
         },
         {
           "phase": "rest",
@@ -330,8 +348,8 @@
             "fr": "Une sortie dans l’arrière-pays à Grasse"
           },
           "decision": {
-            "en": "Pick a single perfume-related visit, then check how you will reach the centre and return. Do not book a second stop simply because both are in Grasse.",
-            "fr": "Choisissez une seule visite autour du parfum, puis vérifiez l’accès au centre et le retour. Ne réservez pas deux visites uniquement parce qu’elles sont à Grasse."
+            "en": "Pick a single perfume-related visit. If arriving by train, the station and historic centre are separate legs; check the local connection and return before committing. Do not book a second stop simply because both are in Grasse.",
+            "fr": "Choisissez une seule visite autour du parfum. En train, la gare et le centre historique constituent deux étapes ; vérifiez la correspondance locale et le retour avant de vous engager. Ne réservez pas deux visites uniquement parce qu’elles sont à Grasse."
           },
           "fallback": {
             "en": "If the final leg does not fit, use the day for the stay and move the inland outing only if transport and venue work.",
@@ -353,7 +371,16 @@
           "fallback": {
             "en": "If the beach is not suitable, use town as the main plan and make the waterfront a short option.",
             "fr": "Si la plage ne convient pas, privilégiez la ville et gardez le bord de l’eau comme courte option."
-          }
+          },
+          "swaps": [
+            {
+              "guide": "cap-antibes-coastal-path",
+              "rationale": {
+                "en": "If walking is the priority, use only a currently open coastal section and follow municipal notices; never bypass a closure or assume a full loop.",
+                "fr": "Si la marche est prioritaire, empruntez seulement une portion actuellement ouverte du littoral et suivez les notices municipales ; ne contournez jamais une fermeture et ne présumez pas d’une boucle complète."
+              }
+            }
+          ]
         },
         {
           "phase": "departure",
@@ -372,7 +399,14 @@
             "fr": "Si vous ne partez pas vers l’aéroport, confirmez votre trajet de retour et gardez la promenade locale facultative."
           }
         }
-      ]
+      ],
+      "regional_link": {
+        "guide": "riviera-ter-day-trips",
+        "label": {
+          "en": "Compare rail day trips and check the last leg before choosing an excursion.",
+          "fr": "Comparez les excursions en train et vérifiez le dernier trajet avant de choisir une sortie."
+        }
+      }
     }
   ]
 }

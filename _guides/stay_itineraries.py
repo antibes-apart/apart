@@ -21,9 +21,10 @@ THEMES = {"car-free", "culture", "short-weekend", "coast-markets"}
 LOCAL = {"antibes-car-free", "antibes-provencal-market", "picasso-museum-antibes", "antibes-rainy-day",
          "beach-old-town-stay-antibes", "public-beach-comparison", "nice-airport-antibes-train",
          "self-catering-holiday-antibes"}
+LOCAL_SWAPS = LOCAL | {"cap-antibes-coastal-path"}
 PHASES = {"arrival", "local", "rest", "outing", "departure"}
 HOSTS = {"meteofrance.com", "www.antibes-juanlespins.com", "www.antibesjuanlespins.com",
-         "www.paysdegrassetourisme.fr", "www.ter.sncf.com", "www.nice.aeroport.fr"}
+         "www.paysdegrassetourisme.fr", "www.ter.sncf.com", "www.nice.aeroport.fr", "sillages.paysdegrasse.fr"}
 
 
 
@@ -59,6 +60,24 @@ def select(config, selected):
                 values = localized(day[name])
                 check(values["en"] != values["fr"], f"{key}: untranslated itinerary choice")
             check(day["guide"] != day["alternate"], f"{key}: fallback must be a distinct owner")
+            swaps = day.get("swaps", [])
+            check(isinstance(swaps, list) and len(swaps) <= 2 and
+                  (not swaps or (flexible and day.get("phase") in {"outing", "local"})),
+                  f"{key}: replacements must be bounded and cannot fill boundary or rest days")
+            used = {day["guide"], day["alternate"]}
+            for swap in swaps:
+                check(set(swap) == {"guide", "rationale"} and ID.fullmatch(swap["guide"]) and
+                      swap["guide"] not in used and swap["guide"] not in signature and
+                      (day["phase"] == "outing" or swap["guide"] in LOCAL_SWAPS),
+                      f"{key}: invalid or repeated replacement owner")
+                used.add(swap["guide"])
+                values = localized(swap["rationale"])
+                check(values["en"] != values["fr"], f"{key}: untranslated replacement")
+        regional = plan.get("regional_link")
+        if regional:
+            check(flexible and set(regional) == {"guide", "label"} and
+                  regional["guide"] == "riviera-ter-day-trips", f"{key}: invalid regional rail link")
+            localized(regional["label"])
         required = {d[x] for d in plan["sequence"] for x in ("guide","alternate")}
         if not required <= available.keys():
             continue
@@ -72,7 +91,16 @@ def select(config, selected):
                 out.append(f'<section class="stay-day"><h2>{day_name} {n} · {escape(day["label"][lang])}</h2>'
                            f'<p>{escape(day["decision"][lang])}</p><p>{anchor(day["guide"], lang)}</p>'
                            f'<p><strong>{alternate_label}:</strong> {escape(day["fallback"][lang])} '
-                           f'{anchor(day["alternate"], lang)}</p></section>')
+                           f'{anchor(day["alternate"], lang)}</p>')
+                swaps = [s for s in day.get("swaps", []) if s["guide"] in available]
+                if swaps:
+                    label = "Remplacer cette journée (une seule option)" if lang == "fr" else "Replace this day (choose one option)"
+                    items = "".join(f'<li>{anchor(s["guide"], lang)} — {escape(s["rationale"][lang])}</li>' for s in swaps)
+                    out.append(f'<div class="stay-swaps"><h3>{label}</h3><ul>{items}</ul></div>')
+                out.append('</section>')
+            if regional and regional["guide"] in available:
+                out.append(f'<p class="stay-regional">{escape(regional["label"][lang])} '
+                           f'{anchor(regional["guide"], lang)}</p>')
             tools = "".join(f'<li><a href="{url}">{label}</a></li>' for url, label in SUPPORT[lang])
             return "".join(out) + f'<section class="stay-tools"><h2>{plan_label}</h2><ul>{tools}</ul></section>'
         family = {"id": key, "intent": f"plan-{days}-day-{theme}-stay-from-antibes", "template": "travel",

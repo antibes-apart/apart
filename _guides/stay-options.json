@@ -57,6 +57,14 @@
       "fallback": "Check outward and return legs separately.",
       "reviewed_on": "2026-12-19",
       "review_until": "2027-01-12"
+    },
+    "grasse-centre-connection": {
+      "issuer": "Sillages — gare SNCF / centre-ville",
+      "url": "https://sillages.paysdegrasse.fr/se-deplacer-entre-la-gare-sncf-et-le-centre%E2%80%91ville/",
+      "claim": "Operator documents the railway-station to historic-centre connection; no departure times or fare copied.",
+      "fallback": "Check the actual-date local transfer separately from your train.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
     }
   },
   "options": [
@@ -94,7 +102,8 @@
         "antibes-beaches",
         "grasse-perfume",
         "airport-train",
-        "ter-actual"
+        "ter-actual",
+        "grasse-centre-connection"
       ],
       "fit": {
         "en": "Beach and food time, two separated outings and deliberate rest.",
