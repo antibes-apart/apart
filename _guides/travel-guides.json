@@ -510,6 +510,12 @@
       "publisher": "Compagnie des Autobus de Monaco — Larvotto stop information",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "fort-current-approach": {
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager",
+      "publisher": "Ville d’Antibes Juan-les-Pins · Arrêté 3417/26",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -633,6 +639,15 @@
               "text": {
                 "en": "The municipal closure notice makes an out-and-back walk a better starting plan than a through-route. Check which sections you can use before setting off.",
                 "fr": "L’avis municipal de fermeture invite à prévoir un aller-retour plutôt qu’une traversée. Vérifiez les tronçons accessibles avant le départ."
+              },
+              "through": "2026-12-21",
+              "withdraw": true
+            },
+            {
+              "source": "coast-current-closure",
+              "text": {
+                "en": "The city’s current notice maintains the western coastal-path closure below Villa Eilenroc through 31 May 2027, so choose an out-and-back walk rather than attempting a through-route. Check the current permitted sections before setting off.",
+                "fr": "L’avis actuel de la Ville maintient la fermeture du tronçon ouest sous la villa Eilenroc jusqu’au 31 mai 2027 : choisissez donc une balade aller-retour plutôt qu’une traversée. Vérifiez les tronçons actuellement autorisés avant le départ."
               },
               "fallback": {
                 "en": "Choose a short outing with an easy turnaround. If the coast is unsuitable, use an old-town walk instead.",
@@ -1091,6 +1106,15 @@
               "text": {
                 "en": "The city lists a works order for circulation in the Port Vauban–Fort Carré area. Check the latest orders and posted signs before choosing your approach.",
                 "fr": "La Ville publie un arrêté de circulation lié aux travaux dans le secteur Port Vauban–Fort Carré. Consultez les arrêtés récents et la signalisation avant de choisir votre accès."
+              },
+              "through": "2026-12-21",
+              "withdraw": true
+            },
+            {
+              "source": "fort-current-approach",
+              "text": {
+                "en": "The municipal register lists order 3417/26 covering parking and movement of vehicles and the public in the Port Vauban–Fort Carré works area until 15 May 2027. This does not establish a specific approach or a closure of the monument: consult the order, map and current signs before your visit.",
+                "fr": "Le registre municipal indique l’arrêté 3417/26 concernant le stationnement et la circulation des véhicules et du public dans le secteur des travaux Port Vauban–Fort Carré jusqu’au 15 mai 2027. Cela n’établit ni un accès précis ni une fermeture du monument : consultez l’arrêté, le plan et la signalisation actuelle avant la visite."
               },
               "fallback": {
                 "en": "Check the local orders and posted signs for your approach.",
