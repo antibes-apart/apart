@@ -32,6 +32,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "W": {"nice-old-town-castle-hill"},
     "V": {"ventimiglia-day-trip"},
     "U": {"riviera-market-choice"},
     "T": {"riviera-hilltop-villages"},
