@@ -8,21 +8,21 @@
         "en": "Municipality: Ponteil",
         "fr": "Ville : plage du Ponteil"
       },
-      "claim": "Ponteil is categorized as sandy. City lists aid-post season and access information; no current hours replayed.",
+      "claim": "Ponteil is sandy; municipal listing names seasonal aid post and line 14 stop options.",
       "fallback": "Verify date-specific notices, onsite flags and current access.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
     },
     "gravette": {
       "issuer": "Ville d’Antibes Juan-les-Pins",
-      "url": "https://www.antibes-juanlespins.com/annuaires-des-equipements/plage-de-la-gravette",
+      "url": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-de-la-gravette",
       "label": {
         "en": "Municipality: Gravette",
         "fr": "Ville : plage de la Gravette"
       },
-      "claim": "Gravette is categorized as sandy; official address is in Port Vauban; municipal aid-post information is seasonal.",
+      "claim": "Gravette is sandy, listed at Quai Henri Rambaud in Port Vauban; seasonal aid post and line 14 access.",
       "fallback": "Verify actual access and flags; no assurance that supervision is in force.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
     },
     "fontonne": {
@@ -32,9 +32,9 @@
         "en": "Municipality: Fontonne",
         "fr": "Ville : plage de la Fontonne"
       },
-      "claim": "Fontonne is categorized as pebble; listed address is Route du Bord de mer.",
+      "claim": "Fontonne is pebbled, address Route du Bord de mer; municipal listing names a July–August aid-post season.",
       "fallback": "Check amenities and current local access without assuming equivalence to sandy sites.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
     },
     "ponteil-play": {
@@ -108,14 +108,98 @@
       "fallback": "Read the actual sector and validity before choosing the section.",
       "reviewed_on": "2026-12-19",
       "review_until": "2027-01-12"
+    },
+    "salis": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-de-la-salis",
+      "label": {
+        "en": "Municipality: Salis",
+        "fr": "Ville : plage de la Salis"
+      },
+      "claim": "Sandy Salis, Boulevard James Wyllie, separate seasonal aid posts, line 14 stops named in the listing.",
+      "fallback": "Verify the current approach, seasonal service and actual conditions.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "facility-register": {
+      "issuer": "Ville d’Antibes · data.gouv.fr",
+      "url": "https://www.data.gouv.fr/datasets/plages-dantibes-juan-les-pins/",
+      "label": {
+        "en": "Municipal public-beach inventory",
+        "fr": "Inventaire municipal des plages publiques"
+      },
+      "claim": "Pinned municipal workbook 29 July 2026: historical public rows, individual named sections, showers, toilets and access indications.",
+      "fallback": "Consult the dated facilities table and check current provision separately.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "tourism-beaches": {
+      "issuer": "Office de tourisme d’Antibes",
+      "url": "https://www.antibesjuanlespins.com/decouvrir/les-incontournables/les-plages",
+      "label": {
+        "en": "Tourism office: local beach types",
+        "fr": "Office de tourisme : types de plages locales"
+      },
+      "claim": "Describes sand on Ponteil, Salis and Gravette; eastern pebble coast deeper close to shore; public/private distinctions; no safety guarantee.",
+      "fallback": "Check actual conditions, restrictions and each beach separately.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "public-beaches": {
+      "issuer": "Office de tourisme d’Antibes",
+      "url": "https://www.antibesjuanlespins.com/en/discover/antibes-juan-les-pins-a-mediterranean-city/the-beaches/public-beaches",
+      "label": {
+        "en": "Tourism office: public beaches",
+        "fr": "Office de tourisme : plages publiques"
+      },
+      "claim": "Public beach category is separate from concessions.",
+      "fallback": "Use official public beach list for a date-specific visit.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "line-fourteen": {
+      "issuer": "Envibus",
+      "url": "https://www.envibus.fr/le-reseau/ligne/ligne-14",
+      "label": {
+        "en": "Envibus: line 14 and current alerts",
+        "fr": "Envibus : ligne 14 et alertes"
+      },
+      "claim": "Circular line through Guynemer, Fort Carré and Port de la Salis; individual municipal beach listings name access stops.",
+      "fallback": "Check both directions and actual stop before travelling.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "water-quality": {
+      "issuer": "Ministry of Health",
+      "url": "https://baignades.sante.gouv.fr/baignades/homeMap.do",
+      "label": {
+        "en": "Official bathing water map",
+        "fr": "Carte officielle des eaux de baignade"
+      },
+      "claim": "Public bathing-water observation and classification lookup, not a live safety guarantee.",
+      "fallback": "Check latest local advice and posted flags before swimming.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "handiplage": {
+      "issuer": "CCAS d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/le-centre-communal-daction-sociale/la-handiplage-dantibes",
+      "label": {
+        "en": "CCAS: Salis Handiplage and booking procedure",
+        "fr": "CCAS : Handiplage de la Salis et réservation"
+      },
+      "claim": "Official seasonal assistance, separate registration validation followed by reservation. No date, eligibility or availability guarantee.",
+      "fallback": "Check current CCAS programme, requirements and booking before relying on assistance.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
     }
   },
   "beaches": [
     {
       "name": "Ponteil",
       "choice": {
-        "en": "Choose it if sand and a separately listed play stop fit your outing.",
-        "fr": "Choisissez-la si le sable et une aire de jeux distincte conviennent à votre sortie."
+        "en": "Consider this sandy option if the separately listed playground by the beach car park fits your plan.",
+        "fr": "Envisagez cette plage de sable si l’aire de jeux recensée près du parking vous convient."
       },
       "facts": {
         "surface": {
@@ -123,27 +207,35 @@
           "source": "ponteil"
         },
         "facilities": {
-          "source": "ponteil-play",
-          "value": {
-            "en": "The City lists a playground by the beach, on the Ponteil car-park side.",
-            "fr": "La Ville recense une aire de jeux au bord de la plage, du côté du parking du Ponteil."
-          }
+          "source": "facility-register",
+          "rows": [
+            "PLAGE DU PONTEIL"
+          ]
         },
         "supervision": {
           "source": "ponteil",
           "value": {
-            "en": "The City lists a seasonal aid post; verify the current arrangement separately.",
-            "fr": "La Ville indique un poste de secours saisonnier ; vérifiez séparément le dispositif du jour."
+            "en": "The municipal listing gives a mid-June to mid-September aid-post period. Confirm the calendar for your year and the actual day.",
+            "fr": "La fiche municipale indique une période de poste de secours de mi-juin à mi-septembre. Confirmez le calendrier de votre année et du jour même."
+          },
+          "fallback": {
+            "en": "Check the municipality’s current seasonal arrangements and local flags; no supervision today is claimed.",
+            "fr": "Vérifiez les dispositions saisonnières de la commune et les drapeaux sur place : aucune surveillance du jour n’est confirmée."
           }
         },
         "access": {
           "source": "ponteil",
           "value": {
-            "en": "Use the municipal listing to check the actual approach.",
-            "fr": "Consultez la fiche municipale pour vérifier l’accès."
+            "en": "The municipality names Parking du Ponteil and Ilette as line 14 access stops; verify them and your return with Envibus.",
+            "fr": "La commune indique Parking du Ponteil et Ilette comme arrêts d’accès de la ligne 14 ; vérifiez-les avec Envibus ainsi que le retour."
+          },
+          "fallback": {
+            "en": "Check the actual approach and current transit stops before travelling.",
+            "fr": "Vérifiez l’accès et les arrêts en service avant de partir."
           }
         }
-      }
+      },
+      "choice_source": "ponteil-play"
     },
     {
       "name": "Gravette",
@@ -156,19 +248,74 @@
           "value": "sand",
           "source": "gravette"
         },
-        "facilities": null,
+        "facilities": {
+          "source": "facility-register",
+          "rows": [
+            "PLAGE DE LA GRAVETTE"
+          ]
+        },
         "supervision": {
           "source": "gravette",
           "value": {
-            "en": "The City lists a seasonal aid post; this does not establish supervision today.",
-            "fr": "La Ville indique un poste de secours saisonnier ; cela ne confirme pas une surveillance aujourd’hui."
+            "en": "The municipal directory lists the aid post from 14 June to 15 September. This is not a promise of service for another year or on your visit.",
+            "fr": "L’annuaire municipal indique un poste de secours du 14 juin au 15 septembre. Cela ne garantit pas le service une autre année ni le jour de votre visite."
+          },
+          "fallback": {
+            "en": "Check the municipality’s current seasonal arrangements and local flags; no supervision today is claimed.",
+            "fr": "Vérifiez les dispositions saisonnières de la commune et les drapeaux sur place : aucune surveillance du jour n’est confirmée."
           }
         },
         "access": {
           "source": "gravette",
           "value": {
-            "en": "The municipal listing places it at Port Vauban.",
-            "fr": "La fiche municipale la situe à Port Vauban."
+            "en": "The listing places Gravette at Port Vauban (Quai Henri Rambaud) and names Porte Marine for line 14 access. Confirm the current walking approach and both journeys.",
+            "fr": "La fiche situe la Gravette au port Vauban (quai Henri Rambaud) et indique Porte Marine pour l’accès par la ligne 14. Confirmez le chemin piéton et les deux trajets."
+          },
+          "fallback": {
+            "en": "Check the actual approach and current transit stops before travelling.",
+            "fr": "Vérifiez l’accès et les arrêts en service avant de partir."
+          }
+        }
+      }
+    },
+    {
+      "name": "Salis",
+      "choice": {
+        "en": "A sandy outing beyond the old town towards Cap d’Antibes, when a longer beach stop suits your plans. Compare the two named facilities records rather than assuming equal provision along the shore.",
+        "fr": "Une sortie sur le sable en direction du Cap d’Antibes, au-delà de la vieille ville, si vous souhaitez rester plus longtemps à la plage. Comparez les deux fiches d’équipements nommées sans présumer des mêmes services le long du rivage."
+      },
+      "facts": {
+        "surface": {
+          "source": "salis",
+          "value": "sand"
+        },
+        "facilities": {
+          "source": "facility-register",
+          "rows": [
+            "PLAGE DE LA SALIS 1",
+            "PLAGE DE LA SALIS 2"
+          ]
+        },
+        "supervision": {
+          "source": "salis",
+          "value": {
+            "en": "The municipality lists two separate seasonal aid posts at Salis. Dates differ between the listings; consult them for your visit and do not infer coverage along the whole beach.",
+            "fr": "La commune recense deux postes de secours saisonniers distincts à la Salis. Les dates diffèrent selon les fiches ; consultez-les pour votre visite sans présumer une surveillance de toute la plage."
+          },
+          "fallback": {
+            "en": "Check the municipality’s current seasonal arrangements and local flags; no supervision today is claimed.",
+            "fr": "Vérifiez les dispositions saisonnières de la commune et les drapeaux sur place : aucune surveillance du jour n’est confirmée."
+          }
+        },
+        "access": {
+          "source": "salis",
+          "value": {
+            "en": "The municipal address is Boulevard James Wyllie and the listed line 14 stops are Plage de la Salis and Port de la Salis. Check the actual route, current stop and return with the operator.",
+            "fr": "L’adresse municipale est boulevard James Wyllie et les arrêts indiqués de la ligne 14 sont Plage de la Salis et Port de la Salis. Vérifiez le chemin, l’arrêt en service et le retour avec l’exploitant."
+          },
+          "fallback": {
+            "en": "Check the actual approach and current transit stops before travelling.",
+            "fr": "Vérifiez l’accès et les arrêts en service avant de partir."
           }
         }
       }
@@ -176,16 +323,31 @@
     {
       "name": "Fontonne",
       "choice": {
-        "en": "Choose it only if pebbles work for your group's footing and what you plan to carry.",
-        "fr": "Choisissez-la seulement si les galets conviennent aux déplacements du groupe et aux affaires emportées."
+        "en": "Choose a pebble shore only if the footing and packing suit your group. The east-side coast is not a substitute for checking water depth and conditions at the beach.",
+        "fr": "Choisissez les galets seulement si le sol et les affaires à transporter conviennent au groupe. Sur le littoral est, vérifiez toujours la profondeur et les conditions propres à la plage."
       },
       "facts": {
         "surface": {
           "value": "pebbles",
           "source": "fontonne"
         },
-        "facilities": null,
-        "supervision": null,
+        "facilities": {
+          "source": "facility-register",
+          "rows": [
+            "PLAGE DE LA FONTONNE"
+          ]
+        },
+        "supervision": {
+          "source": "fontonne",
+          "value": {
+            "en": "The municipal listing gives a July–August aid-post period. Confirm the season and the posted flags before relying on supervision.",
+            "fr": "La fiche municipale indique un poste de secours en juillet et août. Confirmez la saison et les drapeaux sur place avant de compter sur la surveillance."
+          },
+          "fallback": {
+            "en": "Check the municipality’s current seasonal arrangements and local flags; no supervision today is claimed.",
+            "fr": "Vérifiez les dispositions saisonnières de la commune et les drapeaux sur place : aucune surveillance du jour n’est confirmée."
+          }
+        },
         "access": {
           "source": "fontonne",
           "value": {
@@ -201,29 +363,36 @@
     "guides": [
       "public-beach-comparison",
       "beach-old-town-stay-antibes",
-      "antibes-with-toddlers"
+      "antibes-with-toddlers",
+      "antibes-car-or-public-transport"
     ],
     "sources": [
-      "city-map"
+      "city-map",
+      "public-beaches",
+      "tourism-beaches",
+      "line-fourteen",
+      "water-quality"
     ],
     "decision": {
-      "en": "Use the surface to choose what to carry; use municipal information separately for access, facilities and supervision. Sand does not tell you how easy entry into the water will be.",
-      "fr": "Choisissez vos affaires selon le sol ; vérifiez séparément l’accès, les équipements et la surveillance auprès de la commune. Le sable ne suffit pas pour juger l’entrée dans l’eau."
+      "en": "These are documented public beach options around Antibes, not a ranking across the French Riviera. Choose the surface and setting first, then check the current route, posted flags and official bathing-water observations. The east-side pebble coast can be deep close to shore according to the tourism office; no beach surface guarantees an easy water entry.",
+      "fr": "Ce sont des plages publiques documentées autour d’Antibes, pas un classement de toute la Côte d’Azur. Choisissez d’abord le sol et le cadre, puis vérifiez l’accès, les drapeaux et les relevés officiels des eaux de baignade. Selon l’office de tourisme, le littoral est de galets peut être profond près du bord ; aucun type de sol ne garantit une entrée facile dans l’eau."
     },
     "locales": {
       "en": {
         "route": "/guides/antibes-sand-or-pebble-beaches.html",
         "title": "Sand or pebble beaches in Antibes: what to choose",
-        "description": "Compare three officially documented Antibes beaches by surface and where a beach stop fits in your day.",
-        "intro": "Choose the surface before you pack for a beach outing, then verify the exact site. Here are a few documented choices, not a list promising that every beach has the same facilities.",
-        "planning": "Check conditions and any local restrictions for your visit. Site listings are not current safety advice."
+        "description": "Compare four public Antibes beaches by sand or pebbles, setting, access and documented facilities for a French Riviera stay.",
+        "intro": "Planning a beach stay on the French Riviera? Start with these four Antibes-area choices and decide whether sand, the harbour, a longer seafront outing or pebbles fits your group. This local guide does not promise uniform facilities.",
+        "planning": "Check conditions and any local restrictions for your visit. Site listings are not current safety advice.",
+        "search_title": "Sand or pebble beaches in Antibes on the French Riviera"
       },
       "fr": {
         "route": "/fr/guides/plages-antibes-sable-ou-galets.html",
         "title": "Plages d’Antibes : sable ou galets ?",
-        "description": "Comparez trois plages d’Antibes selon leur sol et choisissez la halte qui convient à votre journée.",
-        "intro": "Avant de préparer vos affaires, choisissez le type de sol puis vérifiez le lieu précis. Voici quelques options documentées, sans supposer que toutes les plages ont les mêmes équipements.",
-        "planning": "Vérifiez les conditions et les éventuelles restrictions pour votre visite. Les fiches ne remplacent pas les consignes sur place."
+        "description": "Comparez quatre plages publiques d’Antibes par leur sol, cadre, accès et équipements recensés pour un séjour sur la Côte d’Azur.",
+        "intro": "Vous préparez un séjour au bord de la mer sur la Côte d’Azur ? Comparez ces quatre choix autour d’Antibes selon le sable, le port, une sortie plus longue ou les galets. Ce guide local ne présume pas des équipements identiques.",
+        "planning": "Vérifiez les conditions et les éventuelles restrictions pour votre visite. Les fiches ne remplacent pas les consignes sur place.",
+        "search_title": "Plages de sable ou de galets à Antibes, sur la Côte d’Azur"
       }
     }
   },
@@ -235,11 +404,13 @@
         "fr": "Choisir le sol avant de comparer les équipements"
       },
       "body": {
-        "en": "The municipal directory distinguishes sandy Ponteil and Gravette from pebble Fontonne. Use the surface for packing and the facilities table for a separate, date-specific check. It cannot tell you today's sea or supervision conditions.",
-        "fr": "L’annuaire municipal distingue le sable du Ponteil et de la Gravette des galets de la Fontonne. Choisissez vos affaires selon le sol et vérifiez les équipements séparément. Le tableau n’indique ni l’état de la mer ni la surveillance du jour."
+        "en": "The worksheet records separate Salis 1 and Salis 2 entries, not a single combined facility count. Ponteil and Salis 1 have an accessibility indication; an unreported field elsewhere does not mean there is no access. If you need assistance for bathing, use the CCAS Salis Handiplage information to check the seasonal programme and registration validation before requesting a reservation. The source does not establish access or availability for your day.",
+        "fr": "Le tableau distingue la Salis 1 et la Salis 2, pas un total d’équipements à additionner. Le Ponteil et la Salis 1 portent une indication d’accessibilité ; une donnée non renseignée ailleurs ne signifie pas une absence d’accès. Si vous avez besoin d’aide pour la baignade, consultez les informations du CCAS sur la Handiplage de la Salis : vérifiez le dispositif saisonnier et la validation de l’inscription avant de demander une réservation. Ces sources ne confirment ni un accès ni une disponibilité le jour choisi."
       },
       "sources": [
-        "city-map"
+        "city-map",
+        "handiplage",
+        "water-quality"
       ],
       "guides": [
         "beach-old-town-stay-antibes"
@@ -252,12 +423,14 @@
         "fr": "Prévoir une pause jeu ou un lieu de repos"
       },
       "body": {
-        "en": "The City lists a playground beside Ponteil and describes Jardin du Grand Pin as a public pine garden. Use them as separate alternatives, not as promises of shade, opening or suitability. If the beach outing no longer fits, choose the shorter confirmed option.",
-        "fr": "La Ville recense une aire de jeux au bord du Ponteil et décrit le Jardin du Grand Pin comme une pinède publique. Ce sont deux options distinctes, sans garantie d’ombre, d’ouverture ni d’adaptation. Si la plage ne convient plus, choisissez l’option la plus courte que vous avez confirmée."
+        "en": "The City lists a playground beside Ponteil and a separate Jardin du Grand Pin rest option. For a beach outing, choose sandy Ponteil or Salis by the nap window and the verified return, rather than equating sand with a safe swim. The tourism office describes deeper water close to the eastern pebble coast. Check the current flags, entrance and essentials before taking the longer option. No promise of shade, access or suitability.",
+        "fr": "La Ville recense une aire de jeux près du Ponteil et le Jardin du Grand Pin comme halte distincte. Pour une sortie plage, choisissez le Ponteil ou la Salis selon la sieste et le retour vérifié, sans assimiler le sable à une baignade sûre. L’office de tourisme décrit des eaux plus profondes près du littoral est de galets. Vérifiez les drapeaux, l’entrée et les équipements nécessaires avant de prolonger la sortie. Aucune garantie d’ombre, d’accès ou d’adaptation."
       },
       "sources": [
         "ponteil-play",
-        "grand-pin"
+        "grand-pin",
+        "tourism-beaches",
+        "water-quality"
       ],
       "guides": [
         "antibes-rainy-day"
@@ -289,15 +462,17 @@
         "fr": "Une demi-journée : associer une sortie à une halte souple"
       },
       "body": {
-        "en": "If town is the priority, make Gravette an optional port-side stop; if beach is the priority, take what you need for Ponteil and leave a shorter old-town walk for later. If your plans no longer fit, check one indoor option rather than squeezing both into the half-day.",
-        "fr": "Si la ville est prioritaire, gardez la Gravette comme halte facultative près du port. Si vous privilégiez la plage, préparez vos affaires pour le Ponteil et gardez une courte visite de la vieille ville pour plus tard. Si l’organisation ne convient plus, vérifiez une option en intérieur plutôt que de caser les deux sorties."
+        "en": "If town is the priority, keep sandy Gravette as an optional port-side stop. For a beach-first half-day, compare Ponteil and Salis toward Cap d’Antibes, pack once and check how you will return with your gear. Use the existing car-or-transit guide if parking matters. If the trip no longer fits, keep town time or a confirmed indoor option rather than squeezing everything in.",
+        "fr": "Si la ville est prioritaire, gardez la plage de sable de la Gravette comme halte facultative près du port. Pour une demi-journée consacrée à la plage, comparez le Ponteil et la Salis vers le Cap d’Antibes, préparez vos affaires une fois et vérifiez le retour avec le matériel. Si le stationnement compte, consultez le guide voiture ou transports. Si la sortie ne convient plus, gardez du temps en ville ou une option intérieure confirmée plutôt que de tout enchaîner."
       },
       "sources": [
         "gravette",
-        "ponteil"
+        "ponteil",
+        "salis"
       ],
       "guides": [
-        "antibes-rainy-day"
+        "antibes-rainy-day",
+        "antibes-car-or-public-transport"
       ]
     }
   ]
