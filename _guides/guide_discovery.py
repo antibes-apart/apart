@@ -7,7 +7,7 @@ from pipeline import check
 GROUPS = (
     ("travel", "Getting here & getting around", "Venir et se déplacer", {
         "antibes-car-free", "riviera-ter-day-trips", "nice-airport-antibes-train", "antibes-car-or-public-transport",
-        "riviera-transport-pass",
+        "riviera-transport-pass", "riviera-luggage-storage",
     }),
     ("local", "Things to do in Antibes", "Que faire à Antibes ?", {
         "public-beach-comparison", "antibes-sand-or-pebbles", "picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",

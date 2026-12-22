@@ -24,9 +24,9 @@ class PostResearchTests(unittest.TestCase):
             selected = []
             build(out, self.manifest, eligible_data(self.day), release_requested=True, inventory=selected)
             rows = construct(out, self.day)
-            self.assertEqual(len(rows), 179)
-            self.assertEqual(Counter(row[1] for row in rows), {"en": 91, "fr": 88})
-            self.assertEqual(Counter(row[7] for row in rows), {"": 153, "A": 6, "B": 4, "C": 8, "D": 2, "E": 6})
+            self.assertEqual(len(rows), 181)
+            self.assertEqual(Counter(row[1] for row in rows), {"en": 92, "fr": 89})
+            self.assertEqual(Counter(row[7] for row in rows), {"": 155, "A": 6, "B": 4, "C": 8, "D": 2, "E": 6})
             by_owner = {family["id"]: family for family in selected}
             for item in self.config["links"]:
                 for lang in ("fr", "en"):

@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "sources": {
+    "luggage-airport": {
+      "url": "https://www.nice.aeroport.fr/services/services-pratiques/consigne-a-bagages",
+      "publisher": "Nice Côte d’Azur Airport",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "luggage-nice-ville": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/nice/services-commerces/consignes-bag-mobile",
+      "publisher": "SNCF Gares & Connexions — Nice-Ville",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "luggage-antibes-partners": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes/services-commerces/consignes-partenaires",
+      "publisher": "SNCF Gares & Connexions — Antibes",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-luggage-storage": {
+      "cohort": "Z",
+      "locales": {
+        "en": {
+          "route": "/guides/luggage-storage-antibes-nice-airport.html",
+          "title": "Luggage storage in Antibes, Nice-Ville or Nice Airport?",
+          "description": "Compare nearby partner storage in Antibes, the Nice-Ville station service and airport terminal centres. Choose by your arrival or departure route and return for bags before your flight or train.",
+          "intro": "Waiting for agreed accommodation handover, or leaving before your flight? Choose luggage storage according to where you actually need to retrieve the bags later. A service near Antibes station is not the same as a locker inside it; the Nice-Ville service and airport terminals are at different places.",
+          "planning": "If you cannot confirm a suitable drop-off and retrieval window, keep the day flexible with your luggage instead of committing to a fixed visit. Compare current fees and restrictions directly with each operator. Do not rely on early apartment access, late departure or bag storage unless the host has agreed to it separately."
+        },
+        "fr": {
+          "route": "/fr/guides/consigne-bagages-antibes-nice-aeroport.html",
+          "title": "Consigne à bagages à Antibes, Nice-Ville ou à l’aéroport de Nice ?",
+          "description": "Comparez les consignes partenaires près d’Antibes, le service de la gare de Nice-Ville et les centres de services de l’aéroport. Choisissez selon votre arrivée ou votre départ et prévoyez de récupérer vos bagages avant le train ou le vol.",
+          "intro": "Vous attendez la remise convenue de votre logement, ou partez avant votre vol ? Choisissez la consigne selon le lieu où vous devrez réellement récupérer les bagages. Un service près de la gare d’Antibes n’est pas une consigne située dans celle-ci ; le service de Nice-Ville et les terminaux de l’aéroport se trouvent à des endroits différents.",
+          "planning": "Si vous ne pouvez pas confirmer un créneau de dépôt et de retrait adapté, gardez la journée souple avec les bagages plutôt que de vous engager sur une visite fixe. Comparez les tarifs et les restrictions en vigueur auprès de chaque exploitant. Ne comptez pas sur un accès anticipé au logement, un départ tardif ou une consigne sans accord séparé de l’hôte."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Airport storage: choose it if you return to the airport",
+            "fr": "Consigne de l’aéroport : la choisir si vous revenez à l’aéroport"
+          },
+          "claims": [
+            {
+              "source": "luggage-airport",
+              "text": {
+                "en": "Nice Airport specifies dedicated luggage storage at the service centres in Terminals 1 and 2, on the public side before security. Its storage page, rather than the general service-centre information, gives the relevant opening window. Check the exact terminal, storage hours and retrieval before arranging another stop.",
+                "fr": "L’aéroport de Nice indique un service de consigne dans les centres de services des terminaux 1 et 2, côté public avant le contrôle de sûreté. La page propre à la consigne, plutôt que celle du centre de services en général, fournit le créneau d’ouverture pertinent. Vérifiez le terminal exact, les horaires de consigne et le retrait avant de prévoir un autre arrêt."
+              },
+              "fallback": {
+                "en": "Check the airport’s current terminal storage address and dedicated service hours, not the general terminal hours.",
+                "fr": "Vérifiez l’emplacement actuel de la consigne et les horaires du service dédié, pas les horaires généraux du terminal."
+              }
+            },
+            {
+              "source": "luggage-airport",
+              "text": {
+                "en": "The airport asks for official identification and a phone number on deposit, and for the deposit receipt to retrieve bags. It lists valuables and perishable food among items it does not accept. Check the exact bag contents and current conditions before paying; do not assume storage accepts everything.",
+                "fr": "L’aéroport demande une pièce d’identité officielle et un numéro de téléphone lors du dépôt, puis le bulletin de dépôt pour le retrait. Il indique notamment les objets de valeur et denrées périssables parmi les articles refusés. Vérifiez le contenu exact des bagages et les conditions en vigueur avant l’achat ; tout n’est pas forcément accepté."
+              },
+              "fallback": {
+                "en": "Confirm current identification, receipt and item-acceptance requirements at the airport.",
+                "fr": "Confirmez les documents, le bulletin et les restrictions de contenu en vigueur auprès de l’aéroport."
+              }
+            },
+            {
+              "source": "luggage-airport",
+              "text": {
+                "en": "If you leave the bags at a terminal, plan a return to the same storage service before departure. Keep retrieval and airline check-in/security as separate steps. A storage receipt is not airline baggage check-in.",
+                "fr": "Si vous déposez les bagages à un terminal, prévoyez le retour à ce même service avant votre départ. Séparez le retrait de l’enregistrement du vol et du contrôle de sûreté. Un bulletin de dépôt ne vaut pas enregistrement des bagages auprès de la compagnie."
+              },
+              "fallback": {
+                "en": "Confirm the storage retrieval plan and leave time for independent airline departure procedures.",
+                "fr": "Confirmez le retrait des bagages et prévoyez du temps pour les procédures de départ auprès de la compagnie."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Nice-Ville station: an option for a central Nice walk",
+            "fr": "Gare de Nice-Ville : une option pour une promenade dans Nice centre"
+          },
+          "claims": [
+            {
+              "source": "luggage-nice-ville",
+              "text": {
+                "en": "SNCF Gares & Connexions locates the Bagmobile service in the east hall of Nice-Ville station near the waiting room. The page links to a reservation option and lists current opening hours. Nice-Ville is not Nice Saint-Augustin by the airport. Use this location for a central Nice walk only if you can return to the station before retrieval closes.",
+                "fr": "SNCF Gares & Connexions situe le service Bagmobile dans le hall Est de la gare de Nice-Ville, près de la salle d’attente. La page propose un lien de réservation et indique les horaires actuels. Nice-Ville n’est pas Nice Saint-Augustin près de l’aéroport. Choisissez ce lieu pour une promenade centrale seulement si vous pouvez revenir en gare avant la fermeture du retrait."
+              },
+              "fallback": {
+                "en": "Check the exact Nice-Ville storage location, booking and retrieval hours; do not confuse it with the airport station.",
+                "fr": "Vérifiez l’emplacement exact de la consigne de Nice-Ville, la réservation et les horaires de retrait ; ne la confondez pas avec la gare de l’aéroport."
+              }
+            },
+            {
+              "source": "luggage-nice-ville",
+              "text": {
+                "en": "The station listing distinguishes bag sizes and offers a staffed service rather than establishing unlimited locker capacity. Check which bag you have, whether a booking is accepted and the retrieval arrangements; plan the central walking route around the confirmed storage window.",
+                "fr": "La fiche de la gare distingue les formats de bagages et présente un service avec du personnel, pas une capacité illimitée de casiers. Vérifiez le format de votre bagage, l’acceptation d’une réservation et les modalités de retrait ; organisez la promenade centrale selon le créneau de consigne confirmé."
+              },
+              "fallback": {
+                "en": "Check current bag-size conditions, actual availability and retrieval arrangements before selecting the walk.",
+                "fr": "Vérifiez les formats de bagages acceptés, la disponibilité réelle et les modalités du retrait avant de choisir la promenade."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Antibes station area: partner storage, not a confirmed locker inside the station",
+            "fr": "Autour de la gare d’Antibes : consignes partenaires, pas de casier confirmé en gare"
+          },
+          "claims": [
+            {
+              "source": "luggage-antibes-partners",
+              "text": {
+                "en": "The Antibes station listing describes partner luggage storage near the station, selecting a location and time online and handing bags over at the address given in the reservation. It does not establish an in-station locker. Follow the station’s current partner link and check the actual address rather than relying on a previously named business.",
+                "fr": "La fiche de la gare d’Antibes décrit des consignes partenaires à proximité, avec choix du lieu et du créneau en ligne puis remise des bagages à l’adresse indiquée dans la réservation. Elle ne confirme pas de casier situé dans la gare. Suivez le lien partenaire actuel de la gare et vérifiez l’adresse réelle plutôt que de compter sur un commerce nommé auparavant."
+              },
+              "fallback": {
+                "en": "Check the live Antibes station partner directory for actual location and drop-off requirements.",
+                "fr": "Consultez le répertoire partenaire actuel de la gare d’Antibes pour connaître l’emplacement réel et les modalités de dépôt."
+              }
+            },
+            {
+              "source": "luggage-antibes-partners",
+              "text": {
+                "en": "The listing distinguishes online reservation from physical handover and retrieval at the selected location. An online booking interface being accessible does not mean every partner is open around the clock. Confirm that specific business’s opening and return-of-bag arrangements; choose a different plan if they do not fit your accommodation or onward train.",
+                "fr": "La fiche distingue la réservation en ligne du dépôt et du retrait physiques au lieu choisi. L’accessibilité d’une interface de réservation ne signifie pas que chaque partenaire est ouvert à toute heure. Confirmez les horaires de ce commerce précis et les modalités de restitution ; choisissez un autre programme s’ils ne conviennent pas à votre logement ou au train suivant."
+              },
+              "fallback": {
+                "en": "Confirm each selected business’s exact drop-off and retrieval window independently of online reservation hours.",
+                "fr": "Confirmez les créneaux précis de dépôt et de retrait du commerce choisi indépendamment des horaires de réservation en ligne."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "airport",
+        "local",
+        "nice-old-town-castle-hill",
+        "antibes-vs-nice"
+      ],
+      "links_from": {
+        "nice-airport-antibes-train": {
+          "en": "If you need to leave bags before or after a stay, compare the airport and station-area storage choices based on where you will retrieve them.",
+          "fr": "Si vous devez déposer des bagages avant ou après le séjour, comparez les consignes de l’aéroport et des gares selon le lieu où vous les récupérerez."
+        },
+        "antibes-car-free": {
+          "en": "Arriving before your agreed handover? Compare the independent luggage storage choices near the stations and airport.",
+          "fr": "Vous arrivez avant la remise convenue du logement ? Comparez les consignes indépendantes près des gares et de l’aéroport."
+        },
+        "nice-old-town-castle-hill": {
+          "en": "If this walk falls between two travel legs, check the storage location and retrieval window before planning the hill.",
+          "fr": "Si cette promenade s’insère entre deux trajets, vérifiez l’emplacement de la consigne et le créneau de retrait avant de prévoir la colline."
+        },
+        "antibes-vs-nice": {
+          "en": "If your arrival day includes central Nice before continuing to Antibes, compare luggage retrieval locations before deciding where to leave bags.",
+          "fr": "Si votre journée d’arrivée inclut Nice centre avant de poursuivre vers Antibes, comparez les lieux de retrait des bagages avant de choisir une consigne."
+        }
+      }
+    }
+  }
+}
