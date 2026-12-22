@@ -100,6 +100,15 @@ class FestiveTests(unittest.TestCase):
                         block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
                         self.assertEqual(current.count(block), 1)
                         current = current.replace(block, b"")
+                # This old release also predates the Ventimiglia rail-trip owner.
+                trip = self.manifest["travel_guides"]["guides"]["ventimiglia-day-trip"]
+                for lang, (route, _) in RELATED["rail"].items():
+                    if file == route[1:]:
+                        target = trip["locales"][lang]["route"]
+                        label = escape(trip["links_from"]["riviera-ter-day-trips"][lang])
+                        block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
+                        self.assertEqual(current.count(block), 1)
+                        current = current.replace(block, b"")
                 self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):
