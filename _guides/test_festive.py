@@ -118,6 +118,15 @@ class FestiveTests(unittest.TestCase):
                         block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
                         self.assertEqual(current.count(block), 1)
                         current = current.replace(block, b"")
+                # The historical festive release also predates the regional family science owner.
+                family = self.manifest["travel_guides"]["guides"]["riviera-family-nature-science"]
+                for lang, (route, _) in RELATED["rail"].items():
+                    if file == route[1:]:
+                        target = family["locales"][lang]["route"]
+                        label = escape(family["links_from"]["riviera-ter-day-trips"][lang])
+                        block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
+                        self.assertEqual(current.count(block), 1)
+                        current = current.replace(block, b"")
                 self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):

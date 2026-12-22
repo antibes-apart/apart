@@ -13,13 +13,13 @@ PAIRS={
 }
 PATHS={p for pair in PAIRS.values() for p in pair.values()}
 
-def verify(before, after):
+def verify(before, after, *, expected_count=175):
     a,b=files(before),files(after)
     assert a.keys()==b.keys()
     delta={p for p in a if a[p]!=b[p]}
     assert delta==PATHS,delta
     assert a["sitemap.xml"]==b["sitemap.xml"]
-    assert len(sitemap(a["sitemap.xml"]))==175
+    assert len(sitemap(a["sitemap.xml"]))==expected_count
     links=read_json(ROOT/"culture-transport-links.json")["links"]
     for owner,pair in PAIRS.items():
         for lang,path in pair.items():
@@ -32,7 +32,7 @@ def verify(before, after):
                 body=body.replace(paragraph,b"")
             assert body==a[path],path
             assert b[path].count(b'data-enquiry-surface="guide"')==1
-    print("Eight exact localized reciprocal links, six existing pages, unchanged 175 sitemap and all other bytes.")
+    print("Eight exact localized reciprocal links, six existing pages, unchanged sitemap and all other bytes.")
 
 if __name__=="__main__":
     verify(Path(sys.argv[1]),Path(sys.argv[2]))

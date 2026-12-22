@@ -11,6 +11,7 @@ from stay_comparisons import comparison_section, validate_comparison
 from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
+    "www.parc-phoenix.org",
     "museephotographie.nice.fr",
     "www.comune.ventimiglia.im.it", "ventimiglia.it",
     "www.menton.fr", "cannes.com",
@@ -32,6 +33,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "X": {"riviera-family-nature-science"},
     "W": {"nice-old-town-castle-hill"},
     "V": {"ventimiglia-day-trip"},
     "U": {"riviera-market-choice"},
