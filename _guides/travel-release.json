@@ -180,6 +180,10 @@
     "riviera-luggage-storage": {
       "en": "/guides/luggage-storage-antibes-nice-airport.html",
       "fr": "/fr/guides/consigne-bagages-antibes-nice-aeroport.html"
+    },
+    "riviera-coastal-cycle-rail": {
+      "en": "/guides/french-riviera-cycling-train-return.html",
+      "fr": "/fr/guides/cote-azur-velo-retour-train.html"
     }
   }
 }
