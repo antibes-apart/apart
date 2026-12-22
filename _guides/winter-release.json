@@ -23,5 +23,33 @@
       "en": "/guides/monte-carlo-rally.html",
       "fr": "/fr/guides/rallye-monte-carlo-depuis-antibes.html"
     }
+  },
+  "renewals": {
+    "mandelieu-mimosa-festival": {
+      "mimosa": {
+        "url": "https://www.mandelieu-tourisme.com/evenementiel/mimosa/fete-mimosa/",
+        "publisher": "Office de tourisme de Mandelieu-La Napoule",
+        "reviewed_on": "2026-12-22",
+        "expires_on": "2027-01-05"
+      },
+      "mimosa-parade": {
+        "url": "https://boutique.mandelieu-tourisme.com/fete-mimosa.html",
+        "publisher": "Billetterie officielle de Mandelieu Tourisme",
+        "reviewed_on": "2026-12-22",
+        "expires_on": "2027-01-05"
+      },
+      "mimosa-access": {
+        "url": "https://www.mandelieu.fr/17209-le-reseau-de-transport-de-cannes-pays-de-lerins-palm-bus.htm",
+        "publisher": "Ville de Mandelieu-La Napoule",
+        "reviewed_on": "2026-12-22",
+        "expires_on": "2027-01-05"
+      },
+      "mimosa-rail": {
+        "url": "https://www.sncf-connect.com/train/horaires/mandelieu-la-napoule/antibes",
+        "publisher": "SNCF Connect",
+        "reviewed_on": "2026-12-22",
+        "expires_on": "2027-01-05"
+      }
+    }
   }
 }
