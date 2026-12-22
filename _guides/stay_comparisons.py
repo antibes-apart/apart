@@ -11,7 +11,12 @@ AXES = ("arrival", "shore", "daily")
 def validate_comparison(guide):
     comparison = guide["comparison"]
     check(isinstance(comparison["other"], str) and comparison["other"].strip(), "Missing comparison destination")
-    check(tuple(section.get("axis") for section in guide["sections"]) == AXES, "Unexpected comparison axis")
+    axes = tuple(section.get("axis") for section in guide["sections"])
+    check(axes in (AXES, AXES + ("regional",)), "Unexpected comparison axis")
+    if axes[-1] == "regional":
+        section = guide["sections"][-1]
+        check(len(section.get("columns", [])) == 2 and len(section["claims"]) >= 2,
+              "Regional comparison must expose distinct scenario choices")
     check(all(len({c["source"] for c in row["claims"]}) >= 2 for row in guide["sections"]),
           "Each comparison axis needs distinct evidence for both places")
     decisions = comparison["decision"]
