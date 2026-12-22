@@ -32,7 +32,7 @@ OFFICIAL_HOSTS = {
     "www.mnhn.fr", "www.menton-riviera-merveilles.fr", "boutique.menton-riviera-merveilles.fr", "www.ter.sncf.com",
     "www.musee-matisse-nice.org", "www.villakerylos.fr", "www.villa-ephrussi.com", "villa-ephrussi.com",
     "musee.oceano.org", "www.palais.mc", "www.cam.mc", "www.roquebrune-cap-martin.fr",
-    "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
+    "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "usines-parfum.fragonard.com", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
     "AA": {"riviera-coastal-cycle-rail"},
