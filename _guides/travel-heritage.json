@@ -83,14 +83,14 @@
           },
           "claims": [
             {
-              "source": "rocher-oceano",
+              "source": "family-ocean-museum",
               "text": {
-                "en": "Choose the Oceanographic Museum for the aquariums and marine exhibits. Check the museum’s own calendar before committing to the trip.",
-                "fr": "Choisissez le Musée océanographique pour les aquariums et les expositions sur la mer. Vérifiez le calendrier du musée avant de prévoir la sortie."
+                "en": "Choose the Oceanographic Museum for marine exhibits, but its official visitor notice currently announces renovation of the Mediterranean Aquarium without a reopening date. The museum lists the Tropical Aquarium, Great Shark Lagoon and other exhibits as still available; verify the exact areas and admission for your date.",
+                "fr": "Choisissez le Musée océanographique pour les expositions marines, mais son avis officiel de visite annonce actuellement la rénovation de l’aquarium Méditerranée, sans date de réouverture. Le musée indique que l’aquarium tropical, le grand lagon aux requins et d’autres expositions restent accessibles ; vérifiez les espaces précis et l’entrée pour votre date."
               },
               "fallback": {
-                "en": "Check the museum’s current calendar and admission.",
-                "fr": "Vérifiez le calendrier et les modalités d’entrée du musée."
+                "en": "Check the museum’s current renovation status, exhibits and admission before committing.",
+                "fr": "Vérifiez les travaux en cours, les expositions et les modalités d’entrée du musée avant de prévoir la sortie."
               }
             },
             {
