@@ -54,6 +54,18 @@
       "publisher": "TER Provence-Alpes-Côte d’Azur",
       "reviewed_on": "2026-12-18",
       "expires_on": "2027-01-12"
+    },
+    "sudazur-pass": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/tarifs-cartes/bons-plans/pass-sudazur-explore",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "airport-pass": {
+      "url": "https://www.nice.aeroport.fr/acces/transports-en-commun",
+      "publisher": "Aéroport Nice Côte d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -254,6 +266,117 @@
         "rail",
         "itinerary"
       ]
+    },
+    "riviera-transport-pass": {
+      "cohort": "S",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-transport-pass.html",
+          "title": "French Riviera transport pass or individual tickets?",
+          "description": "Choose between a regional train, tram and bus pass and individual fares for a car-free French Riviera holiday. Check coverage and purchase conditions.",
+          "intro": "Staying in Antibes, Nice or Cannes? Count the trips you actually want to take before choosing a regional pass. A beach-heavy stay and a multi-town itinerary have different transport needs.",
+          "planning": "Map the outbound and return journeys for each day, include local bus or tram connections, then compare current operator fares. Do not treat a pass as an automatic saving."
+        },
+        "fr": {
+          "route": "/fr/guides/pass-transports-cote-azur.html",
+          "title": "Côte d’Azur : pass transports ou billets individuels ?",
+          "description": "Choisissez un pass régional train, tram et bus ou des billets individuels pour vos vacances sans voiture sur la Côte d’Azur. Vérifiez le périmètre et les conditions.",
+          "intro": "Vous séjournez à Antibes, Nice ou Cannes ? Comptez les déplacements réellement prévus avant de choisir un pass régional. Un séjour surtout balnéaire et des excursions dans plusieurs villes ne nécessitent pas les mêmes titres.",
+          "planning": "Notez les allers et retours de chaque journée, avec les correspondances en bus ou tram, puis comparez les tarifs actuellement proposés. Un pass n’est pas automatiquement plus économique."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Which ticket fits your plans?",
+            "fr": "Quel titre correspond à votre séjour ?"
+          },
+          "claims": [
+            {
+              "source": "sudazur-pass",
+              "text": {
+                "en": "The operator describes the SudAzur Explore tourist pass in 3-, 7- and 14-day versions, combining participating trains, trams and buses. Consider it for several travel days across the region; for two local outings and several beach days, compare individual tickets instead. Start by counting the days and journeys, not assuming every holiday day needs transport.",
+                "fr": "L’opérateur présente le pass touristique SudAzur Explore en formules de 3, 7 et 14 jours, combinant les trains, trams et bus participants. Envisagez-le pour plusieurs journées de déplacement dans la région ; pour deux sorties locales et plusieurs journées de plage, comparez plutôt les billets individuels. Comptez d’abord les journées et trajets utiles, sans supposer que chaque jour nécessite un transport."
+              },
+              "fallback": {
+                "en": "Check today’s tourist-pass durations, participating networks and individual fares before comparing your trip options.",
+                "fr": "Vérifiez les durées, réseaux participants et tarifs individuels en vigueur avant de comparer vos options."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Where does the regional pass reach?",
+            "fr": "Jusqu’où va le pass régional ?"
+          },
+          "claims": [
+            {
+              "source": "sudazur-pass",
+              "text": {
+                "en": "The listed rail coverage includes the coast from Théoule-sur-Mer to Menton-Garavan, the Grasse–Cannes line and Nice–Tende; listed urban networks include Envibus, Palm Bus, Lignes d’Azur and Monaco’s CAM. This can suit a Cannes market day, a Nice city outing and a Monaco visit from one base. Do not assume validity west of the covered coast, on long-distance trains, ferries or unlisted services. Verify each leg.",
+                "fr": "Le périmètre ferroviaire annoncé comprend le littoral de Théoule-sur-Mer à Menton-Garavan, la ligne Grasse–Cannes et Nice–Tende ; les réseaux urbains indiqués comprennent Envibus, Palm Bus, Lignes d’Azur et la CAM à Monaco. Cela peut convenir à une sortie au marché de Cannes, une journée à Nice et une visite de Monaco depuis un même logement. Ne supposez pas une validité à l’ouest du périmètre, dans les trains grandes lignes, sur les bateaux ou les services non cités. Vérifiez chaque trajet."
+              },
+              "fallback": {
+                "en": "Check the latest map and operator conditions for every leg, especially beyond the current covered region, specialist services and ferries.",
+                "fr": "Consultez la carte et les conditions à jour pour chaque trajet, notamment au-delà du périmètre, sur les services spécifiques et les bateaux."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Where to obtain a pass",
+            "fr": "Où obtenir le pass"
+          },
+          "claims": [
+            {
+              "source": "sudazur-pass",
+              "text": {
+                "en": "SNCF lists the Envibus transport hub on Boulevard Vautrin near Antibes station as a point of sale. Lignes d’Azur tram machines can also issue or reload the pass. At regional train ticket machines, a compatible smartcard is required first. Check the sales location, card requirement, opening hours and actual activation rules before departure.",
+                "fr": "SNCF indique le pôle d’échanges Envibus du boulevard Vautrin, près de la gare d’Antibes, comme point de vente. Des distributeurs de tram Lignes d’Azur peuvent également délivrer ou recharger le pass. Aux distributeurs régionaux des gares, il faut déjà disposer d’une carte compatible. Vérifiez le lieu de vente, le support, les horaires et les conditions d’activation avant le départ."
+              },
+              "fallback": {
+                "en": "Ask the operator where to buy the current pass, which card is required and how to activate it. Do not assume a vending machine can issue a new card.",
+                "fr": "Vérifiez auprès de l’opérateur où acheter le pass, quel support est nécessaire et comment l’activer. Un distributeur ne délivre pas nécessairement une carte neuve."
+              }
+            },
+            {
+              "source": "airport-pass",
+              "text": {
+                "en": "Nice Airport lists SudAzur Explore among the ticket choices at its terminal tram machines. It also distinguishes the free terminal-to-Grand-Arénas tram segment from travel farther into Nice and lists special airport tickets separately. For airport express buses or other special services, check the exact acceptance rules rather than assuming the pass covers them.",
+                "fr": "L’aéroport de Nice mentionne SudAzur Explore parmi les titres proposés aux distributeurs des stations de tram des terminaux. Il distingue aussi le trajet gratuit entre terminaux et Grand-Arénas des déplacements plus loin vers Nice et présente séparément les titres aéroport spécifiques. Pour les bus express de l’aéroport ou d’autres services particuliers, vérifiez les conditions d’acceptation au lieu de présumer leur inclusion."
+              },
+              "fallback": {
+                "en": "Check current airport ticket and transfer rules for the terminal, your destination and the exact service.",
+                "fr": "Vérifiez les titres et les conditions de correspondance en vigueur pour votre terminal, votre destination et le service précis."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "local",
+        "airport",
+        "transport",
+        "week",
+        "budget"
+      ],
+      "links_from": {
+        "antibes-car-free": {
+          "en": "Which ticket should you buy? Compare a regional transport pass with individual tickets.",
+          "fr": "Quel titre acheter ? Comparez un pass régional et des billets individuels."
+        },
+        "riviera-ter-day-trips": {
+          "en": "Planning several rail and local transport days? Compare regional pass coverage.",
+          "fr": "Plusieurs journées en TER et transports locaux ? Comparez le périmètre du pass régional."
+        },
+        "nice-airport-antibes-train": {
+          "en": "Arriving at Nice Airport? Check regional pass purchase and transfer choices.",
+          "fr": "Arrivée à l’aéroport de Nice ? Vérifiez l’achat du pass régional et les correspondances."
+        }
+      }
     }
   }
 }

@@ -88,6 +88,18 @@ class FestiveTests(unittest.TestCase):
                         block = render_link(entry, lang, week["locales"][lang]["route"]).encode()
                         self.assertEqual(current.count(block), 1)
                         current = current.replace(block, b"")
+                # This same historical release also predates the regional ticket owner.
+                ticket = self.manifest["travel_guides"]["guides"]["riviera-transport-pass"]
+                for owner, labels in ticket["links_from"].items():
+                    source = next(f for f in self.manifest["families"] if f["id"] == owner)
+                    for lang, page in source["locales"].items():
+                        if file != page["route"][1:]:
+                            continue
+                        target = ticket["locales"][lang]["route"]
+                        label = escape(labels[lang])
+                        block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
+                        self.assertEqual(current.count(block), 1)
+                        current = current.replace(block, b"")
                 self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):
