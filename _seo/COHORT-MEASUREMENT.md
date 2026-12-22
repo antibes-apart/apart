@@ -25,3 +25,21 @@ Interpret the tables separately:
 - A pre-publication finalized period is a baseline, not a result of a later release. Preserve separately pinned reports, and compare equivalent finalized periods once sufficient post-release data exists. The script does not infer a ranking lift or assign conversion attribution.
 
 For a receipt with a verified page_only pin, add both `--page-only /private/page-only.json` and `--page-storage-commit EXACT_PRIVATE_COMMIT` to the same command. Verify the receipt against its authenticated create commit first. Offline checks cannot establish remote provenance. The output adds page_only.current and page_only.previous per canonical, plus window coverage and the source pin. Missing rows remain null. Truncation blocks this import. Omit both options to retain the historical dimensional report.
+
+## Fifteen-day internal-link review (offline shortlist, not a workflow)
+
+Use the page-only supplement and exact receipt from the existing authorized cycle, not query/page/country rows in its place. With the verified inventory and exact source checkout:
+
+```sh
+python3 -B _seo/link_review.py \
+  --inventory /private/current-canonical-inventory.csv --inventory-sha256 INVENTORY_SHA256 \
+  --receipt /private/receipt.json --evidence /private/evidence.json \
+  --page-only /private/page-only.json --page-storage-commit EXACT_PRIVATE_COMMIT \
+  --as-of YYYY-MM-DD --output /private/link-review.json
+```
+
+The input byte pin, receipt identity, finalized adjacent 28-day windows and canonical inventory/sitemap are validated through the existing measurement adapter. For a legacy receipt without a page-only pin, omit the inventory and page-only arguments; it returns `page-only-evidence-unavailable` with null coverage and no ranked pages, rather than misusing the old dimensional rows. A receipt with a supplement pin cannot silently omit that file. No network or provider activity is triggered and the output is create-only, mode 0600, outside the public checkout.
+
+Rank at most ten observed current pages with actual positive clicks, and at most fifteen weak pages with position 8–30 inclusive and at least five observed impressions. Five is a conservative screening floor, not statistical significance; there is no quota to fill. Missing, suppressed and unreturned rows are unknown, not zero. Prior period observations remain separate and missing prior values null. A positive authority signal from home or another protected route may be reported but never becomes an editorial link proposal. Only distinct same-language guide owners with shared registered concepts, exact unchanged source-page byte pins, and current scoped official-source evidence qualify as provisional pairs. Existing literal links in committed source HTML are excluded. At most three donors per target. The output deliberately leaves anchor, placement and draft sentence null: the operator must confirm actual current rendered HTML, existing dynamic links, topical relevance, source expiry and read the actual passage before proposing a descriptive anchor and one contextual sentence. No automatic editing, new URL, scheduling, sitemap submission or attribution. If no qualifying sample exists, wait for the next authorized finalized evidence; do not pad results.
+
+Synthetic tests cover null/suppressed rows, legacy receipts, threshold and cap behavior, exact current owner/source bytes, expiry, duplicate literal-link avoidance, cross-language/owner and protected exclusions, and incomplete page-window rejection. The existing page-only operator fixture also exercises the exact private receipt/CLI join. This is a private review aid, not a measured improvement or authority claim. Run once with an appropriate existing consented review cadence; no extra GSC or DataForSEO requests.
