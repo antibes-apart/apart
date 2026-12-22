@@ -6,7 +6,7 @@ from playwright.sync_api import expect,sync_playwright
 from browser_checks import serve
 from build import ORIGIN
 
-CASES=(("guides/antibes-vs-cannes-where-to-stay.html","fr/guides/antibes-ou-cannes-ou-loger.html","Zamenhof","Zamenhof","day or half-day booking","à la journée ou à la demi-journée"),("guides/antibes-vs-juan-les-pins-where-to-stay.html","fr/guides/antibes-ou-juan-les-pins-ou-loger.html","Lutetia","Lutetia","2026 summer beach announcement","annonce municipale de l’été 2026"),("guides/antibes-vs-nice-where-to-stay.html","fr/guides/antibes-ou-nice-ou-loger.html","Opéra and Castel","Opéra et Castel","concession-operated beaches","plages publiques et sous-concédées"))
+CASES=(("guides/antibes-vs-cannes-where-to-stay.html","fr/guides/antibes-ou-cannes-ou-loger.html","identifies Zamenhof near the Martinez hotel","identifie Zamenhof, près de l’hôtel Martinez","day or half-day booking","à la journée ou à la demi-journée"),("guides/antibes-vs-juan-les-pins-where-to-stay.html","fr/guides/antibes-ou-juan-les-pins-ou-loger.html","identifies Lutetia by boulevard du Littoral","indique également Lutetia, boulevard du Littoral","2026 summer beach announcement","annonce municipale de l’été 2026"),("guides/antibes-vs-nice-where-to-stay.html","fr/guides/antibes-ou-nice-ou-loger.html","Opéra and Castel","Opéra et Castel","concession-operated beaches","plages publiques et sous-concédées"))
 
 def check(browser,origin,width,lang,live,case):
     en,fr,claim_en,claim_fr,detail_en,detail_fr=case
