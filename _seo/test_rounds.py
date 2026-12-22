@@ -126,6 +126,30 @@ class Rounds(fixture.Harness):
         )
         self.assertIsNone(self.send(self.plan(1, selections=[row])))
 
+    def test_cross_locale_gap_actual_dispatch_payload_and_denial(self):
+        baseline = self.files.copy()
+        row = dict(
+            self.template["selections"][0],
+            seed="synthetic regional query",
+            anchor="gap",
+            decision="transport",
+            focus="synthetic separate airport choice",
+            gap="Synthetic missing transfer comparison",
+            ownership_check="No dedicated owner after bilingual review",
+            stay_link="Synthetic overnight relevance for this travel decision",
+            market="RO", language="ro", evidence_language="en",
+            locale_reason="Native Romanian query for related French Riviera decision",
+        )
+        self.assertIsNone(self.send(self.plan(1, selections=[row])))
+        claim = self.read(P + "claim.json")
+        self.assertEqual(claim["tasks"][0]["location_code"], 2642)
+        self.assertEqual(claim["tasks"][0]["language_code"], "ro")
+        self.assertEqual(self.read(P + "r1-receipt.json")["status"], "SETTLED")
+        self.files = baseline.copy()
+        self.assertTrue(self.send(self.plan(1, selections=[dict(row, locale_reason="")])))
+        self.assertNotIn(P + "claim.json", self.files)
+        self.assertEqual(self.posts, 1)
+
     def test_denials(self):
         self.assertIsNone(self.send(self.plan(1)))
         baseline = self.files.copy()

@@ -3,6 +3,9 @@
 import csv
 import json
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 from datetime import timedelta
 from hashlib import sha256
 from html import unescape
@@ -44,22 +47,57 @@ def property_check(headers):
         return "unconfirmed"
 
 
+# Reviewed allowed market/query locale pairs from DataForSEO Labs Google country
+# list dated 2026-11-02. Scope is Western/Central Europe + Romania, not every
+# provider-supported combination. Luxembourg is monitored in GSC but absent
+# from this provider CSV; never invent a Luxembourg paid location.
+# https://cdn.dataforseo.com/v3/locations/locations_and_languages_dataforseo_labs_2026_11_02.csv
+# sha256:4634f2437cca5cd8edb773114dfe6bc9e89864d9b8b5154f246901b09bf8a6b3
 MARKETS = {
-    "GB": ("gbr", "en", 2826),
-    "IE": ("irl", "en", 2372),
-    "FR": ("fra", "fr", 2250),
-    "BE": ("bel", "fr", 2056),
-    "CH": ("che", "fr", 2756),
-    "US": ("usa", "en", 2840),
-    "CA": ("can", "en", 2124),
-    "AU": ("aus", "en", 2036),
+    code: dict(gsc_country=country, location_code=location, languages=languages)
+    for code, country, location, languages in (
+        ("AT", "aut", 2040, ("de",)),
+        ("BE", "bel", 2056, ("fr", "nl", "de")),
+        ("CZ", "cze", 2203, ("cs",)),
+        ("FR", "fra", 2250, ("fr",)),
+        ("DE", "deu", 2276, ("de",)),
+        ("HU", "hun", 2348, ("hu",)),
+        ("IE", "irl", 2372, ("en",)),
+        ("IT", "ita", 2380, ("it",)),
+        ("NL", "nld", 2528, ("nl",)),
+        ("PL", "pol", 2616, ("pl",)),
+        ("PT", "prt", 2620, ("pt",)),
+        ("RO", "rou", 2642, ("ro",)),
+        ("SK", "svk", 2703, ("sk",)),
+        ("ES", "esp", 2724, ("es",)),
+        ("CH", "che", 2756, ("de", "fr", "it")),
+        ("GB", "gbr", 2826, ("en",)),
+    )
 }
+# Legacy plans retain same-language evidence and only previously supported
+# European defaults. New cross-locale exploration uses expanded reviewed rounds.
+LEGACY_MARKETS = {"GB": "en", "IE": "en", "FR": "fr", "BE": "fr", "CH": "fr"}
+
+
+def canonical_census(day):
+    """Reuse the actual current manifest, release inventory and reciprocal checks."""
+    with TemporaryDirectory() as work:
+        output = Path(work) / "canonical-inventory.csv"
+        subprocess.run(
+            [sys.executable, "-B", str(ROOT / "_guides/canonical_inventory.py"),
+             str(ROOT), str(output), "--as-of", day.isoformat()],
+            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=ROOT,
+        )
+        with output.open(encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file))
+    census = {row["route"]: row for row in rows}
+    valid(len(census) == len(rows), "canonical census")
+    return census
 
 
 def inventory(day):
     guides = ROOT / "_guides"
-    with (guides / "canonical-intent-pr44.csv").open() as f:
-        baseline = {r["route"]: r for r in csv.DictReader(f)}
+    baseline = canonical_census(day)
     sources = {}
     for file in sorted(guides.glob("*.json")):
         records = json.loads(file.read_text())
@@ -108,17 +146,20 @@ def inventory(day):
         )
         links = set(re.findall(r'href="([^"]+)"', unescape(html)))
         refs = {u: sources[u] for u in sorted(links & sources.keys())}
-        old = baseline.get(route, {})
+        owner = baseline[route]
+        valid(owner["language"] == lang and bool(owner["intent_owner"]), "ownership")
         pages[url] = dict(
             sha256=sha256(body).hexdigest(),
             language=lang,
             intent=title,
-            owner=old.get("intent_owner", route),
-            group=old.get("intent_group", "stay planning"),
+            owner=owner["intent_owner"],
+            group=owner["intent_group"],
+            publication_cohort=owner["publication_cohort"],
             sources=refs,
             current=bool(refs)
             and all(any(s["current"] for s in group) for group in refs.values()),
         )
+    valid(set(pages) == {SITE + route.lstrip("/") for route in baseline}, "canonical census")
     return pages
 
 
