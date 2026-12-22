@@ -1,5 +1,6 @@
 from copy import deepcopy
 from datetime import date
+from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -63,10 +64,21 @@ class FestiveTests(unittest.TestCase):
         released = [node.text for node in XML.fromstring(new["sitemap.xml"]).findall(".//{*}loc")]
         self.assertCountEqual(released, existing + [f"{ORIGIN}/{path}" for path in self.routes])
         self.assertEqual((len(existing), len(released)), (15, 25))
+        # The earlier partial release has no island guide. Remove only the
+        # exact localized TER link to that later owner, never arbitrary markup.
+        from travel_guides import RELATED
+        island = self.manifest["travel_guides"]["guides"]["lerins"]
         for file, data in old.items():
             if file not in {"about.html", "sitemap.xml"}:
                 from re import sub
                 current = sub(rb'<section class="(?:stay-planning|transport-resolution|beach-planning)">.*?</section>', b"", (SITE / file).read_bytes())
+                for lang, (route, _) in RELATED["rail"].items():
+                    if file == route[1:]:
+                        target = island["locales"][lang]["route"]
+                        label = escape(island["links_from"]["riviera-ter-day-trips"][lang])
+                        block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
+                        self.assertEqual(current.count(block), 1)
+                        current = current.replace(block, b"")
                 self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):
