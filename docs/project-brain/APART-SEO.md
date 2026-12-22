@@ -2,6 +2,14 @@
 
 [Implementation PR #58](https://github.com/antibes-apart/apart/pull/58) · REVIEW · branch `apart-reviewed-research`. This is a separate research cycle after the accepted guide work. No live run or recurrence is implied. Dot owns selection, acceptance, launch and private reporting after each stage. Suggested Tuesday and Friday, Europe/Paris, with 20 minutes between stages. Stop if the previous stage is incomplete. Never schedule GitHub cron, chain workflows or use browser sessions.
 
+### Page-only evidence for internal link reviews
+
+[Draft PR #98](https://github.com/antibes-apart/apart/pull/98) at `a6833a8059528f287604015d033663f4a07b1106` is under review. Offline fixtures only. No live collection or schedule change. With this proposal the existing GSC command also requests finalized web results grouped only by page for D−31 through D−4 and D−59 through D−32. The create-only claim remains evidence.json. Before accepting receipt.json, verify its page_only pin for page-only.json at the exact private storage commit, including basename, byte count and SHA-256. Match both files to the same run identity and cycle. Stop on any partial write. Earlier receipts lack this supplement.
+
+For the 15-day review, use the latest verified pair of windows. Each window records batch sizes, unmatched URL count and the exact canonical inventory with returned clicks, impressions, CTR and position. A null means no exact row was returned. Keep observed zeros. Never substitute country or query sums. At five full batches of 600 rows the window is marked truncated and offline comparison is blocked. Even a short final batch cannot rule out provider suppression. These observations alone cannot establish indexing, link authority or causality. Keep all report data private.
+
+The optional offline cohort import requires both `--page-only` and `--page-storage-commit`. See `_seo/COHORT-MEASUREMENT.md` on the review branch.
+
 ## Activation checklist
 
 * Merge reviewed code to Apart main and verify successful Pages deployment and current canonical ownership. Confirm [issue #57](https://github.com/antibes-apart/apart/issues/57) (ID 7150620741) is locked. Use only the authenticated GitHub connector as owner `antibes-apart` (214817199) in `antibes-apart/apart` (996034391). One new single-line comment per stage, no edits, attempt 1 within 20 minutes. D is today's Paris date YYYY-MM-DD. No second cycle that day.
