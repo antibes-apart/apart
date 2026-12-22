@@ -48,7 +48,7 @@ class CoastalAccess(TestCase):
 
     def test_canonical_pair_and_no_new_owner(self):
         locations = [x.text for x in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")]
-        self.assertEqual((len(locations), len(set(locations))), (183, 183))
+        self.assertEqual((len(locations), len(set(locations))), (185, 185))
         for pair in (self.routes, {l:p["route"] for l,p in self.transport.items()}):
             for lang, route in pair.items():
                 html = (SITE / route[1:]).read_text()
