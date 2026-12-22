@@ -173,6 +173,46 @@ def summarize(report, owners):
     }
 
 
+def read_page_only(blob, commit, receipt, report):
+    from evidence import PAGE_BATCHES, PAGE_LIMIT, page_metrics, page_scope
+    from private import receipt as make_pin
+
+    from dispatch import SHA
+
+    require(SHA.fullmatch(receipt["evidence"]["storage_commit"])
+            and SHA.fullmatch(report["identity"]["commit"])
+            and report["identity"]["date"] == report["identity"]["cycle"]
+            and report["identity"]["attempt"] == 1, "Page source mismatch")
+    require(make_pin("page-only.json", commit, blob) == receipt["page_only"],
+            "Page byte pin mismatch")
+    supplement = json.loads(blob)
+    identity = report["identity"]
+    require(supplement["identity"] == identity == receipt["identity"]
+            and supplement["data"]["property"] == PROPERTY, "Page identity mismatch")
+    day = date.fromisoformat(identity["cycle"])
+    windows = supplement["data"]["windows"]
+    require(set(windows) == {"current", "previous"}, "Page windows")
+    for label, offset in (("current", 0), ("previous", 28)):
+        window = windows[label]
+        scope = page_scope(day, offset)
+        require(window["scope"] == scope, "Page scope mismatch")
+        if not offset:
+            require(all(report["data"]["period"][key] == scope[key]
+                        for key in ("startDate", "endDate")), "Cycle mismatch")
+        counts = window["batch_rows"]
+        require(isinstance(counts, list) and 1 <= len(counts) <= PAGE_BATCHES
+                and all(type(n) is int and n == PAGE_LIMIT for n in counts[:-1])
+                and type(counts[-1]) is int and 0 <= counts[-1] < PAGE_LIMIT
+                and window["truncated"] is False, "Incomplete page window")
+        pages = window["pages"]
+        require(set(pages) == set(report["data"]["pages"]), "Page inventory mismatch")
+        observed = [row for row in pages.values() if row is not None]
+        require(type(window["unmatched"]) is int and window["unmatched"] >= 0
+                and len(observed) + window["unmatched"] == sum(counts)
+                and all(page_metrics(row) == row for row in observed), "Page coverage")
+    return windows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
@@ -180,14 +220,31 @@ def main():
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--inventory-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--page-only", type=Path)
+    parser.add_argument("--page-storage-commit")
     args = parser.parse_args()
+    require(bool(args.page_only) == bool(args.page_storage_commit), "Page file and commit required")
     require(not args.output.resolve().is_relative_to(ROOT), "Output must be outside public checkout")
     inventory = args.inventory.read_bytes()
     require(digest(inventory) == args.inventory_sha256, "Inventory byte pin mismatch")
     owners = read_inventory(inventory, (ROOT / "sitemap.xml").read_bytes())
     evidence = args.evidence.read_bytes()
-    report = read_evidence(evidence, json.loads(args.receipt.read_bytes()))
+    receipt = json.loads(args.receipt.read_bytes())
+    report = read_evidence(evidence, receipt)
     result = summarize(report, owners)
+    if args.page_only:
+        windows = read_page_only(args.page_only.read_bytes(), args.page_storage_commit,
+                                 receipt, report)
+        result["page_only_pin"] = receipt["page_only"]
+        result["page_only_coverage"] = {
+            label: {k: v for k, v in window.items() if k != "pages"}
+            for label, window in windows.items()
+        }
+        for page in result["pages"]:
+            page["page_only"] = {
+                label: window["pages"].get(page["canonical"])
+                for label, window in windows.items()
+            }
     result["inventory_sha256"] = digest(inventory)
     result["evidence_sha256"] = digest(evidence)
     # File is private by design; never print query rows or report content.

@@ -206,6 +206,8 @@ class Harness(unittest.TestCase):
         )
         self.assertEqual(json.loads(body)["type"], "web")
         self.assertEqual(json.loads(body)["dataState"], "final")
+        if json.loads(body)["dimensions"] == ["page"]:
+            return dict(responseAggregationType="byPage")
         if self.mode == "observed" and json.loads(body)["dimensions"] == [
             "query",
             "page",
@@ -592,7 +594,7 @@ class Cycle(Harness):
                 halt("analytics-query-page-country", " HTTP 403 property-check 404"),
             )
         self.assertFalse(self.files)
-        with patch("private.Storage.put", side_effect=[{}, failure(422)]):
+        with patch("private.Storage.put", side_effect=[{}, {}, failure(422)]):
             self.assertEqual(
                 self.launch(cli=True), halt("receipt-write-verify", " HTTP 4xx")
             )
