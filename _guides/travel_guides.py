@@ -11,7 +11,7 @@ from stay_comparisons import comparison_section, validate_comparison
 from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
-    "www.trans-cote-azur.com", "www.riviera-lines.com",
+    "www.trans-cote-azur.com", "www.riviera-lines.com", "www.anthea-antibes.fr",
     "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
     "www.envibus.fr", "www.biot-tourisme.com", "zou.maregionsud.fr", "www.saint-pauldevence.com",
     "www.cannes.com", "www.cannes-ilesdelerins.com", "www.explorenicecotedazur.com",
@@ -45,6 +45,8 @@ COHORTS = {
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
 RELATED = {
+    "transport": {"en": ("/guides/antibes-car-or-public-transport.html", "Compare car and public transport choices"),
+                  "fr": ("/fr/guides/antibes-voiture-ou-transports.html", "Comparer la voiture et les transports en commun")},
     "budget": {"en": ("/tools/holiday-budget.html", "Plan your holiday budget"),
                "fr": ("/fr/outils/budget-vacances.html", "Prévoir le budget du séjour")},
     "rail": {"en": ("/guides/french-riviera-without-car-ter.html", "Compare Riviera trips by train"),
@@ -145,25 +147,29 @@ def render_claim(claim, sources, lang, today, pages_source):
     return markup + suffix
 
 
+def render_section(section, sources, lang, today, pages_source):
+    heading = escape(localized(section["title"])[lang])
+    check(section["claims"], "Travel section needs reviewed evidence")
+    cards = [render_claim(claim, sources, lang, today, pages_source) for claim in section["claims"]]
+    if "columns" in section:
+        check(len(section["columns"]) == 2 and len(cards) >= 2, "Comparison needs two columns and multiple choices")
+        headings = "".join(f'<th scope="col">{escape(localized(col)[lang])}</th>' for col in section["columns"])
+        rows = "".join(f'<tr><th scope="row">{escape(localized(claim["label"])[lang])}</th><td>{card}</td></tr>'
+                       for claim, card in zip(section["claims"], cards))
+        cards = (f'<table class="travel-choices" aria-label="{heading}"><thead><tr>{headings}</tr></thead>'
+                 f'<tbody>{rows}</tbody></table>')
+    else:
+        cards = "".join(cards)
+    return f'<section><h2>{heading}</h2>{cards}</section>'
+
+
 def render(raw, guide, sources, lang, today, pages_source):
     sections = [comparison_section(guide["comparison"], lang)] if guide["cohort"] == "P" else []
     if guide["cohort"] == "Q":
         sections.append(profile_section(guide["profile"], lang,
                                         lambda claim: render_claim(claim, sources, lang, today, pages_source)))
     for section in guide["sections"]:
-        heading = escape(localized(section["title"])[lang])
-        check(section["claims"], "Travel section needs reviewed evidence")
-        cards = [render_claim(claim, sources, lang, today, pages_source) for claim in section["claims"]]
-        if "columns" in section:
-            check(len(section["columns"]) == 2 and len(cards) >= 2, "Comparison needs two columns and multiple choices")
-            headings = "".join(f'<th scope="col">{escape(localized(col)[lang])}</th>' for col in section["columns"])
-            rows = "".join(f'<tr><th scope="row">{escape(localized(claim["label"])[lang])}</th><td>{card}</td></tr>'
-                           for claim, card in zip(section["claims"], cards))
-            cards = (f'<table class="travel-choices" aria-label="{heading}"><thead><tr>{headings}</tr></thead>'
-                     f'<tbody>{rows}</tbody></table>')
-        else:
-            cards = "".join(cards)
-        sections.append(f'<section><h2>{heading}</h2>{cards}</section>')
+        sections.append(render_section(section, sources, lang, today, pages_source))
     if guide.get("month"):
         sections.append(climate_section(raw["climate"], guide["month"], lang))
     related = []

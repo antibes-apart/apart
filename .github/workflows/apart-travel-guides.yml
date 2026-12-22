@@ -110,3 +110,38 @@ jobs:
           docker pull ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
           bash _guides/verify_travel_pages.sh "$RUNNER_TEMP/jekyll"
           python3 -B _guides/browser_lerins.py "$RUNNER_TEMP/jekyll/actual"
+
+  coastal-access:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'apart-coastal-access'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install guide tests
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify precise public delta and source build
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --check "$APART_BASE" HEAD
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          python3 -B _guides/verify_coastal_access_export.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          python3 -B _guides/build.py --as-of 2026-12-22 --release --output "$RUNNER_TEMP/source"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/source"
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _tourism
+          python3 -B -m unittest discover -s _tools
+          node --test _tools/test_model.mjs
+      - name: Check Paris build clock and no-script navigation
+        run: |
+          docker pull ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          bash _guides/verify_travel_pages.sh "$RUNNER_TEMP/jekyll"
+          python3 -B _guides/browser_coastal_access.py "$RUNNER_TEMP/jekyll/actual" "$RUNNER_TEMP/jekyll/stale"

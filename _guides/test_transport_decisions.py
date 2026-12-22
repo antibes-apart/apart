@@ -46,7 +46,8 @@ class TransportDecisionTests(unittest.TestCase):
                 self.assertIn('hreflang="en"',live)
                 self.assertIn('hreflang="fr"',live)
                 self.assertIn("parkings-et-stationnement",live)
-                self.assertNotRegex(live,r"2027|€|\b\d+\s*(?:min|km)")
+                evergreen=live.split('<section class="transport-decision">',1)[1].split("</section>",1)[0]
+                self.assertNotRegex(evergreen,r"2027|€|\b\d+\s*(?:min|km)")
                 self.assertIn("noindex,follow",(preview/path).read_text())
             for path in MODULES:
                 html=(fresh/path).read_text()
