@@ -56,13 +56,26 @@ class TravelGuideTests(unittest.TestCase):
             "guides/voiles-antibes-visit.html", "fr/guides/voiles-antibes-depuis-antibes.html",
             "guides/mipim-cannes-from-antibes.html", "fr/guides/mipim-cannes-depuis-antibes.html",
             "guides/cannes-lions-from-antibes.html", "fr/guides/cannes-lions-depuis-antibes.html",
-            "guides/grasse-expo-rose-visit.html", "fr/guides/grasse-expo-rose-depuis-antibes.html"})
+            "guides/grasse-expo-rose-visit.html", "fr/guides/grasse-expo-rose-depuis-antibes.html",
+            "guides/french-riviera-museum-weekend.html", "fr/guides/week-end-aux-musees-cote-azur.html"})
         # The historical no-travel export has no seasonal hub; only its exact link is absent.
         from re import subn
         for path in ("guides/grasse-expo-rose-visit.html", "fr/guides/grasse-expo-rose-depuis-antibes.html"):
             normalized, count = subn(rb'<section class="annual-planning">.*?</section>', b"", new[path])
             self.assertEqual(count, 1)
             self.assertEqual(normalized, old[path])
+        # The annual museum event has reciprocal links to three later travel owners.
+        from html import escape
+        event = next(e for e in self.manifest["annual_events"]["events"] if e["id"] == "riviera-museum-weekend")
+        for lang, page in event["locales"].items():
+            path = page["route"][1:]
+            current = new[path]
+            for owner in event["links_from"]:
+                source = self.manifest["travel_guides"]["guides"][owner]["locales"][lang]
+                block = f'<p class="trip-option"><a href="{source["route"]}">{escape(source["title"])}</a></p>'.encode()
+                self.assertEqual(current.count(block), 1)
+                current = current.replace(block, b"")
+            self.assertEqual(current, old[path])
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
         self.assertCountEqual(sitemap(fresh), sitemap(stale))
         for pair in self.routes.values():

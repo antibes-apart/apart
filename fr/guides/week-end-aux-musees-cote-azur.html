@@ -1,0 +1,74 @@
+---
+layout: null
+---
+{% assign annual_day = site.time | date: '%Y%m%d' | plus: 0 %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Week-end aux Musées sur la Côte d’Azur depuis Antibes | Apart Antibes</title>
+<meta name="description" content="Préparez le week-end régional des musées depuis Antibes : animations en famille, visites culturelles, droit d’entrée et réservation selon les lieux.">
+<link rel="canonical" href="https://www.apartantibes.com/fr/guides/week-end-aux-musees-cote-azur.html">
+<link rel="alternate" hreflang="en" href="https://www.apartantibes.com/guides/french-riviera-museum-weekend.html">
+<link rel="alternate" hreflang="fr" href="https://www.apartantibes.com/fr/guides/week-end-aux-musees-cote-azur.html">
+<link rel="icon" href="/images/favicon.png">
+<link rel="stylesheet" href="/styles/menu.css?v=2">
+<link rel="stylesheet" href="/styles/style.css">
+<link rel="stylesheet" href="/styles/contact-shortcuts.css">
+<style>
+main h1 { line-height: 1.2; text-wrap: balance; }
+.group-links ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.group-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+  color: #005e69; background: #eef5f5; border: 1px solid #c9dedf; border-radius: .35rem; }
+.comparison-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem; list-style: none; padding: 0; }
+.comparison-cards > li { border: 1px solid #d5dfdf; border-radius: .4rem; background: #fff; padding: .75rem; }
+.comparison-cards h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.comparison-cards dl { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; margin: 0; }
+.comparison-cards dt { font-weight: 600; }
+.comparison-cards dd { margin: 0; }
+</style>
+</head>
+<body class="with-contact-dock">
+<div class="contact-dock-page" tabindex="0" role="region" aria-label="Contenu de la page">
+<nav class="navbar">
+      <a class="logo" href="/?lang=fr">Antibes Apartment</a>
+      <ul class="nav-links" id="site-links">
+        <li><a href="/?lang=fr">Accueil</a></li>
+        <li><a href="/about.html?lang=fr">À propos de l’appartement</a></li>
+        <li><a href="/contact.html?lang=fr">Contact et réservation</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="site-links" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </nav>
+<main class="container">
+<p><a href="/about.html?lang=fr">À propos de l’appartement</a> · <a lang="en" href="/guides/french-riviera-museum-weekend.html">English</a></p>
+<h1>Mon Week-end aux Musées sur la Côte d’Azur depuis Antibes</h1>
+
+<p>Préparez vos déplacements et vérifiez les conditions d’entrée séparément de votre hébergement.</p><p class="trip-option"><a href="/fr/guides/antibes-en-janvier.html">Antibes en janvier</a></p><p class="trip-option"><a href="/fr/guides/picasso-museum-antibes.html">Musée Picasso : préparer la visite</a></p><p class="trip-option"><a href="/fr/guides/fort-carre-antibes.html">Fort Carré d’Antibes : préparer la visite</a></p>
+
+<section><h2>Prochaine édition</h2><p>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<time datetime="2027-01-30">30/01/2027</time> – <time datetime="2027-01-31">31/01/2027</time>{% else %}Vérifiez les dates de la prochaine édition auprès de l’organisateur.{% endif %}</p>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<p>Lieu indiqué : Côte d’Azur · Monaco</p><p>Choisissez une animation à horaire fixe à Antibes et, si cela vous convient, une autre ville le lendemain. Le programme 2027 se répartit entre plusieurs lieux.</p><p>Vérifiez d’abord le lieu et la séance, puis le billet et le transport. Un atelier gratuit ne rend pas l’entrée du musée gratuite.</p>{% else %}<p>Revérifiez l’accès, les horaires et les conditions auprès de l’organisateur.</p>{% endif %}<p><a href="https://cotedazurfrance.fr/a-faire/art-et-culture/mon-week-end-aux-musees/">Programme officiel</a> · <a href="https://www.antibes-juanlespins.com/activites-musees">Informations pratiques</a></p></section><section class="annual-visitor-decisions"><h2>Choisir son accès et son billet</h2><ul><li>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<p>L’organisateur prévoit un programme régional les 30 et 31 janvier. Les animations et ateliers annoncés sont gratuits, mais certains musées demandent un droit d’entrée. Certaines séances nécessitent une inscription préalable et le nombre de places peut être limité. Consultez chaque fiche sans présumer d’un week-end de musées gratuits.</p>{% else %}<p>Consultez l’édition actuelle et chaque activité pour les dates, droits d’entrée, âges et inscriptions.</p>{% endif %}<p><a href="https://cotedazurfrance.fr/a-faire/art-et-culture/mon-week-end-aux-musees/">Organisateur régional : programme et accès</a></p></li><li>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<p>L’organisateur annonce le samedi 30 janvier à 10 h 15 une animation Picasso pour les enfants de trois ans et demi à cinq ans accompagnés d’un parent. Le groupe est limité, l’entrée du musée payante et la réservation obligatoire au moins 48 heures avant l’animation. Il s’agit d’une séance précise et non d’une visite tout public.</p>{% else %}<p>Vérifiez le programme Picasso actuel, les âges, le droit d’entrée et l’inscription avant la visite.</p>{% endif %}<p><a href="https://cotedazurfrance.fr/offres/un-tableau-peut-en-cacher-un-autre-au-musee-picasso-antibes-antibes-fr-6934652/">Musée Picasso : animation précise</a></p></li><li>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<p>L’atelier mosaïque du Fort Carré est aussi annoncé le samedi 30 janvier à 10 h 15, pour les familles avec enfants à partir de cinq ans et demi. L’accès au fort est payant ; la réservation de l’atelier est obligatoire au moins 48 heures à l’avance. Les deux animations antiboises se chevauchent : choisissez-en une plutôt que de prévoir les deux.</p>{% else %}<p>Vérifiez l’animation du Fort Carré et ses conditions d’accès indépendamment d’une visite ordinaire du fort.</p>{% endif %}<p><a href="https://cotedazurfrance.fr/offres/tout-en-couleurs-au-fort-carre-antibes-antibes-fr-6934637/">Fort Carré : animation précise</a></p></li><li>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<p>L’agenda municipal des activités est la destination d’inscription indiquée pour les deux ateliers d’Antibes. Vérifiez la séance choisie et sa confirmation ; une fiche d’activité ne vaut pas réservation.</p>{% else %}<p>Consultez l’agenda municipal des activités pour les consignes d’inscription en vigueur.</p>{% endif %}<p><a href="https://www.antibes-juanlespins.com/activites-musees">Ville d’Antibes : activités et inscriptions</a></p></li><li>{% if annual_day >= 20261222 and annual_day <= 20270112 %}<p>Pour une autre sortie à Nice, le musée national Marc Chagall publie son programme spécial uniquement le dimanche 31 janvier, avec visites créatives et visites guidées des collections. Il recommande vivement la réservation ; vérifiez votre séance et le droit d’entrée au musée séparément. Ne vous fiez pas aux seules dates régionales pour ce lieu.</p>{% else %}<p>Consultez le programme actuel du musée lui-même et confirmez la séance et le droit d’entrée.</p>{% endif %}<p><a href="https://musees-nationaux-alpesmaritimes.fr/chagall/agenda/evenement/mon-week-end-aux-musees-1">Musée Marc Chagall : programme du lieu</a></p></li></ul></section><section><h2>À consulter aussi</h2><ul><li><a href="/fr/guides/antibes-sans-voiture.html">Antibes sans voiture</a></li></ul></section>
+<section>
+<h2>Avant votre visite</h2>
+<p>Recontrôlez les transports pour votre jour de visite, y compris le retour.</p>
+</section>
+<section>
+<h2>Préparer la suite du séjour</h2>
+<div class="enquiry-cta" data-enquiry-surface="guide"><a href="/contact.html?lang=fr#enquiry">Demander un séjour</a></div>
+
+</section>
+</main>
+</div>
+<div class="contact-dock"><nav class="contact-shortcuts" aria-label="Raccourcis de contact">
+      <a class="contact-shortcuts-enquiry" href="/contact.html?lang=fr#enquiry">Demander un séjour</a>
+      <a class="contact-shortcuts-social contact-shortcuts-whatsapp" href="https://wa.me/33627335434" target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp" title="Écrire sur WhatsApp">
+        <img src="/images/whatsapp.png" width="24" height="24" alt="">
+      </a>
+      <a class="contact-shortcuts-social contact-shortcuts-facebook" href="https://www.facebook.com/share/1Cyw8byQnk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Retrouvez-nous sur Facebook" title="Retrouvez-nous sur Facebook">
+        <img src="/images/facebook.png" width="24" height="24" alt="">
+      </a>
+    </nav></div>
+<script src="/scripts/menu.5913cfa68242.js" defer></script>
+</body>
+</html>

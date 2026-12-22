@@ -25,10 +25,10 @@ class AnnualEventTests(unittest.TestCase):
     def test_scoped_release_and_stable_fallback(self):
         approved = self.manifest["annual_release"]
         routes = {route for pair in approved["routes"].values() for route in pair.values()}
-        self.assertEqual(len(routes), 14)
+        self.assertEqual(len(routes), 16)
         with TemporaryDirectory() as work:
             root = Path(work)
-            data = build.eligible_data(dt("2026-12-15"))
+            data = build.eligible_data(dt("2026-12-22"))
             old = {k: v for k, v in self.manifest.items() if k != "annual_release"}
             build.build(root / "old", old, data, release_requested=True, render_pages=True)
             build.build(root / "fresh", self.manifest, data, release_requested=True, render_pages=True)
@@ -40,9 +40,22 @@ class AnnualEventTests(unittest.TestCase):
             self.assertEqual(urls(root / "fresh") - urls(root / "old"), {build.ORIGIN + p for p in routes})
             for p in (root / "old").rglob("*"):
                 if p.is_file() and p.name not in {"about.html", "sitemap.xml"}:
-                    self.assertEqual(p.read_bytes(), (root / "fresh" / p.relative_to(root / "old")).read_bytes())
+                    old_text=p.read_bytes()
+                    new_text=(root / "fresh" / p.relative_to(root / "old")).read_bytes()
+                    from html import escape
+                    m=next(e for e in self.manifest["annual_events"]["events"] if e["id"]=="riviera-museum-weekend")
+                    for owner, labels in m["links_from"].items():
+                        source=self.manifest["travel_guides"]["guides"][owner]
+                        for lang, page in source["locales"].items():
+                            if p.relative_to(root / "old").as_posix() != page["route"][1:]:
+                                continue
+                            target=m["locales"][lang]["route"]
+                            block=f'<p class="trip-option"><a href="{target}">{escape(labels[lang])}</a></p>'.encode()
+                            self.assertEqual(new_text.count(block),1)
+                            new_text=new_text.replace(block,b"")
+                    self.assertEqual(old_text,new_text)
             for key, pair in approved["routes"].items():
-                has_dates = key in {"voiles-antibes", "monte-carlo-masters", "monaco-grand-prix", "nice-cannes-marathon"}
+                has_dates = key in {"voiles-antibes", "monte-carlo-masters", "monaco-grand-prix", "nice-cannes-marathon", "riviera-museum-weekend"}
                 for locale, path in pair.items():
                     fresh = (root / "fresh" / path[1:]).read_text()
                     stale = (root / "stale" / path[1:]).read_text()

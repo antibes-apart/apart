@@ -306,6 +306,143 @@
       "reviewed_on": "2026-12-15",
       "date_review_until": "2027-01-12",
       "access_review_until": "2027-01-12"
+    },
+    {
+      "id": "riviera-museum-weekend",
+      "name": "Mon Week-end aux Musées",
+      "dates": [
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "venue": "Côte d’Azur · Monaco",
+      "official": "https://cotedazurfrance.fr/a-faire/art-et-culture/mon-week-end-aux-musees/",
+      "access": "https://www.antibes-juanlespins.com/activites-musees",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-museum-weekend.html",
+          "title": "Mon Week-end aux Musées: a French Riviera museum weekend",
+          "description": "Plan the regional museum weekend from Antibes: choose family or cultural sessions, check separate admission and reserve where required.",
+          "intro": "Choose one timed activity in Antibes and, if it suits your visit, another town the following day. The 2027 programme spans multiple venues, not one festival site.",
+          "planning": "Check the venue and session first, then the ticket and transport. A free workshop does not make entry to the museum free."
+        },
+        "fr": {
+          "route": "/fr/guides/week-end-aux-musees-cote-azur.html",
+          "title": "Mon Week-end aux Musées sur la Côte d’Azur depuis Antibes",
+          "description": "Préparez le week-end régional des musées depuis Antibes : animations en famille, visites culturelles, droit d’entrée et réservation selon les lieux.",
+          "intro": "Choisissez une animation à horaire fixe à Antibes et, si cela vous convient, une autre ville le lendemain. Le programme 2027 se répartit entre plusieurs lieux.",
+          "planning": "Vérifiez d’abord le lieu et la séance, puis le billet et le transport. Un atelier gratuit ne rend pas l’entrée du musée gratuite."
+        }
+      },
+      "lane": "M",
+      "reviewed_on": "2026-12-22",
+      "date_review_until": "2027-01-12",
+      "access_review_until": "2027-01-12",
+      "decision_support": [
+        {
+          "id": "museum-weekend-terms",
+          "url": "https://cotedazurfrance.fr/a-faire/art-et-culture/mon-week-end-aux-musees/",
+          "label": {
+            "en": "Regional organiser: programme and access",
+            "fr": "Organisateur régional : programme et accès"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The organiser announces a regional programme over 30–31 January. The published activities and workshops are free, but some museums charge admission. Some sessions require advance registration and places may be limited. Check the listing of each activity rather than assuming a free museum weekend.",
+            "fr": "L’organisateur prévoit un programme régional les 30 et 31 janvier. Les animations et ateliers annoncés sont gratuits, mais certains musées demandent un droit d’entrée. Certaines séances nécessitent une inscription préalable et le nombre de places peut être limité. Consultez chaque fiche sans présumer d’un week-end de musées gratuits."
+          },
+          "fallback": {
+            "en": "Consult the current edition and each activity for dates, admission charges, age range and registration.",
+            "fr": "Consultez l’édition actuelle et chaque activité pour les dates, droits d’entrée, âges et inscriptions."
+          }
+        },
+        {
+          "id": "museum-weekend-picasso",
+          "url": "https://cotedazurfrance.fr/offres/un-tableau-peut-en-cacher-un-autre-au-musee-picasso-antibes-antibes-fr-6934652/",
+          "label": {
+            "en": "Picasso Museum: specific activity",
+            "fr": "Musée Picasso : animation précise"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The organiser lists a Saturday 30 January 10:15 Picasso activity for children aged three and a half to five with an accompanying parent. It has a small group limit, paid museum entry and compulsory registration at least 48 hours before the activity. This is one session, not a general all-ages visit.",
+            "fr": "L’organisateur annonce le samedi 30 janvier à 10 h 15 une animation Picasso pour les enfants de trois ans et demi à cinq ans accompagnés d’un parent. Le groupe est limité, l’entrée du musée payante et la réservation obligatoire au moins 48 heures avant l’animation. Il s’agit d’une séance précise et non d’une visite tout public."
+          },
+          "fallback": {
+            "en": "Check the current Picasso programme, age range, admission and registration before arranging the visit.",
+            "fr": "Vérifiez le programme Picasso actuel, les âges, le droit d’entrée et l’inscription avant la visite."
+          }
+        },
+        {
+          "id": "museum-weekend-fort",
+          "url": "https://cotedazurfrance.fr/offres/tout-en-couleurs-au-fort-carre-antibes-antibes-fr-6934637/",
+          "label": {
+            "en": "Fort Carré: specific activity",
+            "fr": "Fort Carré : animation précise"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The Fort Carré mosaic workshop is also listed for Saturday 30 January at 10:15, for families with children aged five and a half or older. Admission to the fort is paid; the workshop requires registration at least 48 hours ahead. These two Antibes activities overlap, so pick one rather than promising both.",
+            "fr": "L’atelier mosaïque du Fort Carré est aussi annoncé le samedi 30 janvier à 10 h 15, pour les familles avec enfants à partir de cinq ans et demi. L’accès au fort est payant ; la réservation de l’atelier est obligatoire au moins 48 heures à l’avance. Les deux animations antiboises se chevauchent : choisissez-en une plutôt que de prévoir les deux."
+          },
+          "fallback": {
+            "en": "Check the Fort Carré activity and its entry requirements separately from an ordinary fort visit.",
+            "fr": "Vérifiez l’animation du Fort Carré et ses conditions d’accès indépendamment d’une visite ordinaire du fort."
+          }
+        },
+        {
+          "id": "museum-weekend-antibes-agenda",
+          "url": "https://www.antibes-juanlespins.com/activites-musees",
+          "label": {
+            "en": "City of Antibes: activities and registration",
+            "fr": "Ville d’Antibes : activités et inscriptions"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The municipal activities agenda is the registration destination indicated for the two Antibes workshops. Check your selected activity and its confirmation; a listing alone is not a reservation.",
+            "fr": "L’agenda municipal des activités est la destination d’inscription indiquée pour les deux ateliers d’Antibes. Vérifiez la séance choisie et sa confirmation ; une fiche d’activité ne vaut pas réservation."
+          },
+          "fallback": {
+            "en": "Use the municipal activity agenda to find the current registration instructions.",
+            "fr": "Consultez l’agenda municipal des activités pour les consignes d’inscription en vigueur."
+          }
+        },
+        {
+          "id": "museum-weekend-chagall",
+          "url": "https://musees-nationaux-alpesmaritimes.fr/chagall/agenda/evenement/mon-week-end-aux-musees-1",
+          "label": {
+            "en": "Marc Chagall Museum: venue programme",
+            "fr": "Musée Marc Chagall : programme du lieu"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "For a separate Nice outing, the national Marc Chagall museum publishes its special programme for Sunday 31 January only, with creative visits and guided collection visits. It strongly recommends booking; verify your exact session and any museum admission separately. Do not rely on a wider regional weekend date for the venue.",
+            "fr": "Pour une autre sortie à Nice, le musée national Marc Chagall publie son programme spécial uniquement le dimanche 31 janvier, avec visites créatives et visites guidées des collections. Il recommande vivement la réservation ; vérifiez votre séance et le droit d’entrée au musée séparément. Ne vous fiez pas aux seules dates régionales pour ce lieu."
+          },
+          "fallback": {
+            "en": "Use the museum’s own current programme and confirm the particular session and admission.",
+            "fr": "Consultez le programme actuel du musée lui-même et confirmez la séance et le droit d’entrée."
+          }
+        }
+      ],
+      "links_from": {
+        "antibes-month-1": {
+          "en": "For a specific winter museum weekend, check the annual regional programme and reservations.",
+          "fr": "Pour un week-end précis aux musées en hiver, consultez le programme régional et les inscriptions."
+        },
+        "picasso-museum-antibes": {
+          "en": "Visiting during Mon Week-end aux Musées? Check the separate timed activity.",
+          "fr": "Vous venez pour Mon Week-end aux Musées ? Vérifiez l’animation à horaire fixe."
+        },
+        "fort-carre-antibes": {
+          "en": "Compare the annual museum weekend activities before booking a fort workshop.",
+          "fr": "Comparez les animations du week-end annuel aux musées avant de réserver un atelier au fort."
+        }
+      }
     }
   ]
 }
