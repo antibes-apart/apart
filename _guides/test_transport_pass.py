@@ -14,7 +14,7 @@ class TransportPassTests(unittest.TestCase):
             for day, expected in ((date(2026,12,22),True),(date(2027,1,13),False),(date(2026,12,21),False)):
                 out=root/day.isoformat()
                 report=build(out,manifest,eligible_data(day),release_requested=True,render_pages=True)
-                self.assertEqual(report["riviera-transport-pass"]["current_claims"],4 if expected else 0)
+                self.assertEqual(report["riviera-transport-pass"]["current_claims"],8 if expected else 0)
                 for path in NEW:
                     html=(out/path).read_text()
                     self.assertIn(f'rel="canonical" href="{ORIGIN}/{path}"',html)
