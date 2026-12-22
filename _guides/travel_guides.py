@@ -29,6 +29,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "T": {"riviera-hilltop-villages"},
     "S": {"riviera-transport-pass"},
     "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11"},
     "N": {"grasse", "biot", "saint-paul-de-vence", "lerins", "eze"},

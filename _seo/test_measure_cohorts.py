@@ -92,11 +92,11 @@ class MeasurementTests(unittest.TestCase):
                             str(ROOT), str(out), "--as-of", "2026-12-22"], check=True,
                            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             rows = read_inventory(out.read_bytes(), (ROOT / "sitemap.xml").read_bytes())
-            self.assertEqual(len(rows), 167)
-            self.assertEqual(Counter(row["language"] for row in rows.values()), {"en":85,"fr":82})
-            self.assertEqual(Counter(row["next60_link_cohort"] for row in rows.values()), {"":161,"F":6})
+            self.assertEqual(len(rows), 169)
+            self.assertEqual(Counter(row["language"] for row in rows.values()), {"en":86,"fr":83})
+            self.assertEqual(Counter(row["next60_link_cohort"] for row in rows.values()), {"":163,"F":6})
             self.assertEqual(Counter(row["followup50_cohort"] for row in rows.values()),
-                             {"":151,"A":4,"B":4,"C":4,"D":4})
+                             {"":153,"A":4,"B":4,"C":4,"D":4})
 
 
 if __name__ == "__main__":
