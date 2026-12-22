@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "sources": {
+    "inland-merveilles-line": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/decouvrir/trains-touristiques/vallee-de-la-roya",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-merveilles-season": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/decouvrir/trains-touristiques/train-merveilles",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-merveilles-works": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic/travaux",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-breil": {
+      "url": "https://www.menton-riviera-merveilles.fr/mercantour-roya-bevera/vallee-de-la-roya/breil-sur-roya/",
+      "publisher": "Office de Tourisme Menton Riviera & Merveilles",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-pignes-station": {
+      "url": "https://www.cpzou.fr/nos-gares/gare-de-nice/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-pignes-works": {
+      "url": "https://www.cpzou.fr/infos/infos-trafic-en-temps-reel-2/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-pignes-future": {
+      "url": "https://www.cpzou.fr/actualites/reouverture-en-100-train-nice-digne-les-bains/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-pignes-steam": {
+      "url": "https://www.cpzou.fr/excursions/excursions-vapeur/train-des-pignes-historique-a-vapeur/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-pignes-entrevaux": {
+      "url": "https://www.cpzou.fr/excursions/excursion-entrevaux-1-jour/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-pignes-timetable": {
+      "url": "https://www.cpzou.fr/telecharger-nos-horaires-et-plans/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-nice-outward": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "inland-nice-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-inland-rail-choice": {
+      "cohort": "Y",
+      "locales": {
+        "en": {
+          "route": "/guides/train-des-pignes-or-merveilles-from-antibes.html",
+          "title": "Train des Pignes or Train des Merveilles: inland rail from Antibes",
+          "description": "Compare two contrasting inland rail trips from the French Riviera, the two separate Nice departure stations, ordinary train service, seasonal guides or steam excursions and work-related substitutions.",
+          "intro": "Want a day away from the coastal railway? The Train des Merveilles heads towards the Roya valley while the Train des Pignes follows a different inland line. Pick one corridor and one main stop rather than combining the two in a day. The operators, Nice departure stations and special tourist experiences are distinct.",
+          "planning": "Check Antibes–Nice, the correct inland operator, the entire return and any connection between the Nice stations independently. A tourism programme is not a timetable, and an announcement of future reopening does not establish a train on your chosen date. If the inland return does not fit, retain a coastal outing."
+        },
+        "fr": {
+          "route": "/fr/guides/train-pignes-ou-merveilles-depuis-antibes.html",
+          "title": "Train des Pignes ou Train des Merveilles : arrière-pays depuis Antibes",
+          "description": "Comparez deux excursions ferroviaires dans l’arrière-pays depuis la Côte d’Azur, les deux gares distinctes de départ à Nice, les trains ordinaires, les animations saisonnières ou la vapeur, et les substitutions liées aux travaux.",
+          "intro": "Envie d’une journée hors du train du littoral ? Le Train des Merveilles s’oriente vers la vallée de la Roya tandis que le Train des Pignes suit une autre ligne vers l’arrière-pays. Choisissez un seul axe et une seule visite principale plutôt que les deux trains dans la journée. Les exploitants, les gares niçoises de départ et les expériences touristiques spéciales sont distincts.",
+          "planning": "Vérifiez indépendamment Antibes–Nice, le bon exploitant de la ligne intérieure, le retour complet et les éventuelles correspondances entre les gares de Nice. Un programme touristique n’est pas un horaire, et l’annonce d’une réouverture future ne prouve pas l’existence d’un train à votre date. Si le retour intérieur ne convient pas, gardez une excursion littorale."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Start at the right Nice station",
+            "fr": "Partir de la bonne gare niçoise"
+          },
+          "claims": [
+            {
+              "source": "inland-nice-outward",
+              "text": {
+                "en": "The Antibes–Nice SNCF search is the first leg. Select Nice-Ville in the centre and check the actual arrival; Nice Saint-Augustin is a different station near the airport. Do not book the inland leg before checking the transfer to its actual departure station.",
+                "fr": "La recherche SNCF Antibes–Nice correspond au premier trajet. Sélectionnez Nice-Ville en centre-ville et vérifiez l’arrivée réelle ; Nice Saint-Augustin est une autre gare, près de l’aéroport. Ne réservez pas le train intérieur avant d’avoir vérifié le transfert vers sa gare de départ réelle."
+              },
+              "fallback": {
+                "en": "Check your Antibes–Nice arrival station and any subsequent urban connection.",
+                "fr": "Vérifiez votre gare d’arrivée Antibes–Nice et l’éventuelle correspondance urbaine."
+              }
+            },
+            {
+              "source": "inland-merveilles-line",
+              "text": {
+                "en": "For the Train des Merveilles, SNCF identifies the Nice-Ville–Drap–Breil–Tende line. Choose the outward and return from the same operator’s current search, and distinguish a regular TER train from any guided tourist departure.",
+                "fr": "Pour le Train des Merveilles, la SNCF identifie la ligne Nice-Ville–Drap–Breil–Tende. Choisissez l’aller et le retour dans la recherche actuelle du même exploitant, et distinguez le TER ordinaire d’un éventuel départ touristique commenté."
+              },
+              "fallback": {
+                "en": "Check the current SNCF inland route, departure station and actual service.",
+                "fr": "Vérifiez auprès de la SNCF la ligne intérieure actuelle, la gare de départ et le service réel."
+              }
+            },
+            {
+              "source": "inland-pignes-station",
+              "text": {
+                "en": "For the Train des Pignes, the operator specifies its Gare de Nice CP at 4 bis rue Alfred Binet and expressly distinguishes it from SNCF Nice-Ville/Gare Thiers. Allow a separate transfer after arriving from Antibes. Do not assume a through ticket or an interchangeable station.",
+                "fr": "Pour le Train des Pignes, l’exploitant situe sa gare de Nice CP au 4 bis rue Alfred Binet et la distingue expressément de la gare SNCF Nice-Ville/Gare Thiers. Prévoyez un transfert distinct après votre arrivée d’Antibes. Ne supposez ni billet direct ni gare interchangeable."
+              },
+              "fallback": {
+                "en": "Use the current CP station address and check the transfer rather than assuming a departure at Nice-Ville.",
+                "fr": "Consultez l’adresse actuelle de la gare CP et vérifiez le transfert plutôt que de présumer un départ de Nice-Ville."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Merveilles: the Roya valley rather than a fixed guided departure",
+            "fr": "Merveilles : la vallée de la Roya plutôt qu’un départ commenté fixe"
+          },
+          "claims": [
+            {
+              "source": "inland-breil",
+              "text": {
+                "en": "Menton’s regional tourist office describes Breil-sur-Roya as a village framed by mountains with Italian-influenced heritage. If the actual train return allows a shorter inland stop, use the village as the main decision rather than attempting to visit every stop up to Tende. Check any church or museum interior independently.",
+                "fr": "L’office de tourisme régional de Menton décrit Breil-sur-Roya comme un village entouré de montagnes, au patrimoine d’influence italienne. Si le retour ferroviaire réel permet une halte intérieure plus courte, choisissez le village comme visite principale plutôt que de multiplier les arrêts jusqu’à Tende. Vérifiez indépendamment les accès intérieurs à une église ou un musée."
+              },
+              "fallback": {
+                "en": "Confirm current rail access and choose a suitable village visit from official tourism information.",
+                "fr": "Confirmez l’accès ferroviaire actuel et choisissez une visite de village adaptée d’après les informations touristiques officielles."
+              }
+            },
+            {
+              "source": "inland-merveilles-season",
+              "text": {
+                "en": "The SNCF tourist programme announces a new Train des Merveilles guided season in 2027, but the reviewed page does not establish a specific 2027 guided departure. Do not assume commentary is included on every ordinary train. Check the programme once your date is known.",
+                "fr": "Le programme touristique SNCF annonce une nouvelle saison commentée du Train des Merveilles en 2027, mais la page vérifiée n’établit pas de départ commenté précis en 2027. Ne supposez pas que les commentaires sont compris dans chaque train ordinaire. Vérifiez le programme une fois votre date connue."
+              },
+              "fallback": {
+                "en": "Check whether any guided departure is actually announced and available for your date.",
+                "fr": "Vérifiez si un départ commenté est réellement annoncé et disponible pour votre date."
+              }
+            },
+            {
+              "source": "inland-merveilles-works",
+              "text": {
+                "en": "SNCF publishes current works notices separately from tourism information. Check both outward and return for any interruption, changed departure or substitute coach before relying on a given route; a past disruption notice does not establish today’s service.",
+                "fr": "La SNCF publie les avis de travaux actuels séparément des informations touristiques. Vérifiez l’aller et le retour pour toute interruption, modification de départ ou substitution en autocar avant de compter sur un itinéraire ; un avis ancien ne prouve pas le service du jour."
+              },
+              "fallback": {
+                "en": "Check the official works and timetable information for both dated legs.",
+                "fr": "Vérifiez les travaux et les horaires officiels pour les deux trajets datés."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Pignes: the other railway, with regular and heritage services",
+            "fr": "Pignes : l’autre ligne ferroviaire, avec services réguliers et patrimoniaux"
+          },
+          "claims": [
+            {
+              "source": "inland-pignes-entrevaux",
+              "text": {
+                "en": "The CP operator describes Entrevaux as a medieval village with a citadel above it. Use the village as a shorter-stop option if the day’s actual regular service allows it; a possible citadel visit requires separate access and opening checks.",
+                "fr": "L’exploitant CP décrit Entrevaux comme un village médiéval dominé par sa citadelle. Gardez le village comme option de halte plus courte si le service régulier réel de la journée le permet ; une éventuelle visite de la citadelle nécessite une vérification séparée de l’accès et des ouvertures."
+              },
+              "fallback": {
+                "en": "Check the actual village rail stop and any citadel access separately.",
+                "fr": "Vérifiez l’arrêt ferroviaire réel du village et séparément tout accès à la citadelle."
+              }
+            },
+            {
+              "source": "inland-pignes-works",
+              "text": {
+                "en": "The operator’s live traffic page states that the Saint-André-les-Alpes to Digne-les-Bains section is substituted by coach during the Moriez tunnel works. Some stops are omitted in the substitution and station counters can change. If the closure affects your route, check actual conditions before buying and avoid assuming the whole journey is by train.",
+                "fr": "La page trafic de l’exploitant indique que la section de Saint-André-les-Alpes à Digne-les-Bains est substituée en autocar pendant les travaux du tunnel de Moriez. Certains arrêts sont omis et les guichets peuvent changer. Si ces travaux concernent votre trajet, vérifiez les conditions réelles avant l’achat et ne supposez pas un parcours intégralement en train."
+              },
+              "fallback": {
+                "en": "Check the current CP works, substitutions, served stops and ticket arrangements for the exact date.",
+                "fr": "Vérifiez les travaux CP, les substitutions, les arrêts desservis et les modalités de titres pour votre date exacte."
+              }
+            },
+            {
+              "source": "inland-pignes-future",
+              "text": {
+                "en": "The operator’s release dated 30 November 2026 announces return of the full Nice–Digne-les-Bains rail service in the first half of 2027, without a precise reopening date. Treat this as a future announcement, not proof of an all-rail service yet.",
+                "fr": "Le communiqué de l’exploitant daté du 30 novembre 2026 annonce le retour du service ferroviaire intégral Nice–Digne-les-Bains au premier semestre 2027, sans date de réouverture précise. Considérez cette annonce comme future, pas comme preuve d’un trajet déjà entièrement en train."
+              },
+              "fallback": {
+                "en": "Check the actual reopening and dated route with CP before assuming an all-rail journey.",
+                "fr": "Vérifiez la réouverture réelle et le trajet daté auprès de CP avant de supposer un parcours entièrement en train."
+              }
+            },
+            {
+              "source": "inland-pignes-steam",
+              "text": {
+                "en": "The historic Train des Pignes steam experience is a separate excursion from the ordinary line; the operator places its departure at Puget-Théniers and announces a 2027 season. Specific 2027 steam dates are not established in the reviewed notice. Check the actual programme and separate ticket before planning the connection.",
+                "fr": "Le Train des Pignes historique à vapeur est une excursion distincte de la ligne régulière ; l’exploitant situe son départ à Puget-Théniers et annonce une saison 2027. Les dates précises de vapeur pour 2027 ne sont pas établies dans l’avis vérifié. Vérifiez le programme réel et le billet distinct avant de préparer la correspondance."
+              },
+              "fallback": {
+                "en": "Check the heritage excursion operator’s schedule, departure station and ticket separately from regular service.",
+                "fr": "Vérifiez séparément le calendrier de l’excursion patrimoniale, sa gare de départ et son titre, par rapport au train régulier."
+              }
+            },
+            {
+              "source": "inland-pignes-timetable",
+              "text": {
+                "en": "Use CP’s own current timetable downloads to find the return service for your chosen stop. A traveller going back to Antibes also needs the separate transfer between the two Nice stations. If that itinerary leaves too little time for the village, choose an earlier or different outing.",
+                "fr": "Utilisez les horaires actuels de CP pour trouver le retour depuis votre halte choisie. Pour rentrer à Antibes, il faut aussi le transfert distinct entre les deux gares niçoises. Si cet itinéraire laisse trop peu de temps pour le village, choisissez une sortie plus courte ou différente."
+              },
+              "fallback": {
+                "en": "Check the exact CP return and the transfer back to Nice-Ville.",
+                "fr": "Vérifiez le retour CP exact et le transfert jusqu’à Nice-Ville."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Protect the return to Antibes",
+            "fr": "Préserver le retour à Antibes"
+          },
+          "claims": [
+            {
+              "source": "inland-nice-return",
+              "text": {
+                "en": "Search the Nice–Antibes return journey separately. Work back from the confirmed train, allowing time to reach the correct Nice departure station. If the inland operator cannot confirm a practical return, retain a simpler coastal day rather than counting on a later unverified connection.",
+                "fr": "Recherchez séparément le retour Nice–Antibes. Partez du train confirmé pour organiser le trajet jusqu’à la bonne gare niçoise. Si l’exploitant intérieur ne confirme pas un retour pratique, gardez une journée littorale plus simple plutôt que de compter sur une correspondance tardive non vérifiée."
+              },
+              "fallback": {
+                "en": "Confirm the exact Nice–Antibes return and the preceding connection before extending your outing.",
+                "fr": "Confirmez le retour Nice–Antibes exact et la correspondance précédente avant de prolonger la sortie."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "riviera-hilltop-villages",
+        "riviera-transport-pass",
+        "antibes-vs-nice",
+        "week"
+      ],
+      "links_from": {
+        "riviera-ter-day-trips": {
+          "en": "For an inland railway rather than another seaside stop, compare the Train des Pignes and the Train des Merveilles.",
+          "fr": "Pour une ligne intérieure plutôt qu’un autre arrêt littoral, comparez le Train des Pignes et le Train des Merveilles."
+        },
+        "riviera-hilltop-villages": {
+          "en": "Prefer a railway-led outing to a hilltop bus transfer? Compare the two inland train corridors.",
+          "fr": "Vous préférez une sortie ferroviaire à une correspondance en bus vers un village perché ? Comparez les deux axes ferroviaires intérieurs."
+        },
+        "riviera-transport-pass": {
+          "en": "Heading inland beyond your usual coastal trips? Check the separate Nice stations, operators and return options before choosing tickets.",
+          "fr": "Vous partez vers l’arrière-pays au-delà des excursions littorales habituelles ? Vérifiez les gares niçoises distinctes, les exploitants et les retours avant de choisir vos titres."
+        },
+        "antibes-vs-nice": {
+          "en": "If an inland sightseeing train affects your choice of base, compare the two Nice departure stations and return chains.",
+          "fr": "Si une excursion ferroviaire dans l’arrière-pays influence votre choix de pied-à-terre, comparez les deux gares niçoises de départ et les trajets de retour."
+        }
+      }
+    }
+  }
+}

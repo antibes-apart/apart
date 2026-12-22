@@ -46,7 +46,7 @@ class BeachSelection(TestCase):
 
     def test_existing_owner_and_contextual_links(self):
         locations=[item.text for item in ElementTree.parse(SITE/"sitemap.xml").findall(".//{*}loc")]
-        self.assertEqual((len(locations),len(set(locations))),(177,177))
+        self.assertEqual((len(locations),len(set(locations))),(179,179))
         for lang,path in self.paths.items():
             html=(SITE/path[1:]).read_text()
             self.assertEqual(locations.count(ORIGIN+path),1)
