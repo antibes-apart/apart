@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "sources": {
+    "cycle-cannes-nice": {
+      "url": "https://www.lamediterraneeavelo.com/itineraire/cannes-nice",
+      "publisher": "La Méditerranée à vélo — official route",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cycle-nice-menton": {
+      "url": "https://www.lamediterraneeavelo.com/itineraire/nice-menton",
+      "publisher": "La Méditerranée à vélo — official route",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cycle-rail-carriage": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/services-contacts/voyager-avec-velo/a-bord",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cycle-rail-booking": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/services-contacts/voyager-avec-velo/reservation-velo",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cycle-rail-faq": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/services-contacts/questions-reponses",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "cycle-nice-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-coastal-cycle-rail": {
+      "cohort": "AA",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-cycling-train-return.html",
+          "title": "Cycling on the French Riviera from Antibes: short ride or one-way with train return?",
+          "description": "Compare the official Cannes–Nice mixed cycle route and the more demanding Nice–Menton stage. Decide whether to turn back or arrange an independent bike-compatible train return.",
+          "intro": "A marked cycle route is not a continuous protected cycleway. From Antibes, choose a manageable part of the coast and check the types of roads and station approaches. A one-way plan depends on whether the return train will actually accept your bicycle. Do not rely on a passenger pass alone.",
+          "planning": "If the train cannot take your bike, you need an independently feasible return plan. Choose a shorter out-and-back rather than committing to a one-way journey with an uncertain return. Check current road and weather conditions; no route is guaranteed safe or suitable for children."
+        },
+        "fr": {
+          "route": "/fr/guides/cote-azur-velo-retour-train.html",
+          "title": "Côte d’Azur à vélo depuis Antibes : sortie courte ou aller simple avec retour en train ?",
+          "description": "Comparez l’itinéraire mixte officiel Cannes–Nice et l’étape plus exigeante Nice–Menton. Choisissez entre un aller-retour à vélo et un retour ferroviaire qui accepte réellement le vélo.",
+          "intro": "Un itinéraire cyclable balisé n’est pas une piste cyclable protégée sans interruption. Depuis Antibes, choisissez un tronçon du littoral adapté à votre pratique et vérifiez les types de voies et les accès aux gares. Un aller simple dépend de l’acceptation réelle du vélo dans le train retour. Ne comptez pas sur le seul titre du voyageur.",
+          "planning": "Si le train ne peut pas prendre votre vélo, il vous faut une solution de retour réalisable indépendamment. Choisissez un aller-retour plus court plutôt qu’un aller simple avec un retour incertain. Vérifiez la circulation et la météo actuelles ; aucun itinéraire n’est garanti sûr ou adapté aux enfants."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Cannes–Nice: choose only the section you intend to ride",
+            "fr": "Cannes–Nice : choisir seulement le tronçon prévu"
+          },
+          "claims": [
+            {
+              "source": "cycle-cannes-nice",
+              "text": {
+                "en": "The official Méditerranée à vélo stage between Cannes and Nice passes through Antibes and alternates between cycle paths, lanes and shared roads. The route also identifies provisional sections and busy junctions, so do not equate signed wayfinding with a separated path throughout. Inspect the map for the specific segment and current changes before leaving.",
+                "fr": "L’étape officielle de La Méditerranée à vélo entre Cannes et Nice traverse Antibes et alterne pistes, bandes cyclables et voies partagées. L’itinéraire indique également des tronçons provisoires et des carrefours fréquentés : ne confondez donc pas balisage et piste séparée de bout en bout. Consultez la carte du tronçon précis et les changements actuels avant le départ."
+              },
+              "fallback": {
+                "en": "Check the official route map, current route changes and whether the exact segment has shared or separated roads.",
+                "fr": "Vérifiez la carte officielle, les modifications actuelles et les voies partagées ou séparées du tronçon précis."
+              }
+            },
+            {
+              "source": "cycle-cannes-nice",
+              "text": {
+                "en": "The route lists nearby coastal railway stations including Antibes, Biot, Villeneuve-Loubet, Cagnes-sur-Mer and Nice-Ville. It also notes that links to the Cannes and Nice stations are still being developed. Treat a station as a possible turnaround or return decision, not a guarantee of a directly connected cycle path or bicycle carriage.",
+                "fr": "L’itinéraire cite des gares littorales dont Antibes, Biot, Villeneuve-Loubet, Cagnes-sur-Mer et Nice-Ville. Il indique également des liaisons vers les gares de Cannes et Nice encore en aménagement. Prenez une gare comme option de demi-tour ou de retour, sans garantie de liaison cyclable directe ni d’embarquement du vélo."
+              },
+              "fallback": {
+                "en": "Check the station approach and actual bicycle return before relying on any railway stop.",
+                "fr": "Vérifiez l’accès à la gare et le retour réel du vélo avant de compter sur un arrêt ferroviaire."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Nice–Menton is a different riding choice",
+            "fr": "Nice–Menton constitue un autre choix cycliste"
+          },
+          "claims": [
+            {
+              "source": "cycle-nice-menton",
+              "text": {
+                "en": "The official Nice–Menton stage describes a demanding profile including the Col d’Èze and mainly roads shared with motor traffic, apart from a short cycleway section near Villefranche-sur-Mer. It is not simply a continuation of an easy seafront ride. Select a different shorter outing if the profile or traffic mix is unsuitable.",
+                "fr": "L’étape officielle Nice–Menton décrit un profil exigeant avec le col d’Èze et surtout des voies partagées avec le trafic motorisé, à l’exception d’une courte section cyclable vers Villefranche-sur-Mer. Ce n’est pas simplement la suite d’une promenade facile en bord de mer. Retenez une autre sortie plus courte si le profil ou le type de circulation ne convient pas."
+              },
+              "fallback": {
+                "en": "Check the current map and profile for the Nice–Menton stage before committing to it.",
+                "fr": "Vérifiez la carte et le profil actuels de l’étape Nice–Menton avant de vous y engager."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "A train ticket does not guarantee a bicycle space",
+            "fr": "Un billet de train ne garantit pas une place vélo"
+          },
+          "claims": [
+            {
+              "source": "cycle-rail-carriage",
+              "text": {
+                "en": "The SNCF regional bicycle page describes dedicated spaces subject to availability on most ordinary services, with bicycle access refused when trains are crowded. It specifically excludes bulky cargo bicycles, tandems and undismantled trailers. Confirm your exact equipment and train; do not treat a family cargo bike like an ordinary bicycle.",
+                "fr": "La page régionale SNCF consacrée aux vélos décrit des espaces dédiés dans la limite des places disponibles sur la plupart des services ordinaires, avec accès des vélos refusé en cas de forte affluence. Elle exclut expressément les vélos cargos, tandems et remorques non démontées volumineux. Confirmez votre matériel précis et votre train ; un vélo cargo familial ne doit pas être assimilé à un vélo ordinaire."
+              },
+              "fallback": {
+                "en": "Confirm current permitted bicycle types, capacity rules and whether your exact train accepts your equipment.",
+                "fr": "Confirmez les types de vélos autorisés, les règles de capacité et l’acceptation de votre matériel dans le train précis."
+              }
+            },
+            {
+              "source": "cycle-rail-booking",
+              "text": {
+                "en": "SNCF’s dedicated reservation information specifies a seasonal scheme for listed trains and dates in 2026. Do not extend those conditions to the 2027 season or infer that every coastal train requires or accepts a bicycle reservation. Check the operator’s current conditions for the actual departure; if a reservation is required, arrange that separately from a passenger ticket.",
+                "fr": "Les informations de réservation dédiées de la SNCF précisent un dispositif saisonnier pour des trains et dates listés en 2026. Ne prolongez pas ces conditions à la saison 2027 et ne déduisez pas que chaque train littoral exige ou accepte une réservation vélo. Vérifiez les conditions actuelles de l’exploitant pour le départ réel ; si une réservation est requise, organisez-la séparément du billet voyageur."
+              },
+              "fallback": {
+                "en": "Check current seasonal bicycle reservation conditions for the exact train and travel date.",
+                "fr": "Vérifiez les conditions actuelles de réservation vélo saisonnière pour le train précis et la date du trajet."
+              }
+            },
+            {
+              "source": "cycle-rail-faq",
+              "text": {
+                "en": "The regional operator’s general FAQ warns that bicycles are not accepted in regular or substitute road coaches. A disruption-specific arrangement can differ, so if your train is replaced, do not assume there will be room for your bicycle on the bus. Verify the actual service and choose another plan if carriage cannot be confirmed.",
+                "fr": "La FAQ générale de l’exploitant régional avertit que les vélos ne sont pas acceptés dans les autocars réguliers ou de substitution. Une disposition propre à une perturbation peut différer : si le train est remplacé, ne supposez pas une place pour votre vélo dans le car. Vérifiez le service réel et choisissez un autre programme si l’embarquement ne peut être confirmé."
+              },
+              "fallback": {
+                "en": "Check current disruption and replacement service rules. Do not count on bicycle carriage by coach without confirmation.",
+                "fr": "Vérifiez les règles actuelles en cas de perturbation et de substitution. Ne comptez pas sur la prise en charge du vélo en autocar sans confirmation."
+              }
+            },
+            {
+              "source": "cycle-nice-return",
+              "text": {
+                "en": "For a one-way ride towards Nice, search the actual Nice–Antibes return journey independently and check its departure station. Then verify bicycle carriage with the regional operator for the service you plan to use. If you cannot establish both the route and the return, choose a shorter out-and-back with enough time and energy for both directions.",
+                "fr": "Pour un aller simple vers Nice, recherchez indépendamment le retour Nice–Antibes réel et vérifiez sa gare de départ. Vérifiez ensuite l’embarquement du vélo auprès de l’exploitant régional pour le service prévu. Si vous ne pouvez pas établir à la fois le parcours et le retour, choisissez un aller-retour plus court avec assez de temps et d’énergie pour les deux sens."
+              },
+              "fallback": {
+                "en": "Confirm your actual rail return and bicycle carriage, not just passenger departure times.",
+                "fr": "Confirmez le retour ferroviaire réel et la prise en charge du vélo, pas seulement les horaires du voyageur."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "riviera-transport-pass",
+        "local",
+        "antibes-vs-cannes",
+        "week"
+      ],
+      "links_from": {
+        "riviera-ter-day-trips": {
+          "en": "Planning to take a cycle on the train? Compare coastal cycling sections and actual bicycle carriage requirements.",
+          "fr": "Vous comptez emporter un vélo dans le train ? Comparez les tronçons cyclables littoraux et les conditions réelles d’embarquement du vélo."
+        },
+        "riviera-transport-pass": {
+          "en": "If you will bring a bicycle, check the separate bicycle-space decision rather than assuming a passenger pass covers boarding.",
+          "fr": "Si vous emportez un vélo, vérifiez séparément la disponibilité des places vélo plutôt que de présumer que le titre voyageur garantit l’embarquement."
+        },
+        "antibes-car-free": {
+          "en": "For a bicycle-led outing rather than a walking trip, compare the mixed coastal route and the possible train return.",
+          "fr": "Pour une sortie à vélo plutôt qu’à pied, comparez le parcours littoral mixte et l’éventuel retour en train."
+        },
+        "antibes-vs-cannes": {
+          "en": "Considering a cycling day between towns? Check the official mixed-route information and the return requirements independently.",
+          "fr": "Vous envisagez une journée à vélo entre les villes ? Vérifiez indépendamment le parcours mixte officiel et les conditions du retour."
+        }
+      }
+    }
+  }
+}

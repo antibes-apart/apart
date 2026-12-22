@@ -716,7 +716,7 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
 def site_manifest():
     manifest = read_json(ROOT / "families.json")
     manifest["travel_guides"] = seasonal = read_json(ROOT / "travel-guides.json")
-    for filename in ("travel-reserve.json", "travel-heritage.json", "travel-west.json", "travel-family.json", "travel-inland.json", "travel-luggage.json"):
+    for filename in ("travel-reserve.json", "travel-heritage.json", "travel-west.json", "travel-family.json", "travel-inland.json", "travel-luggage.json", "travel-cycle.json"):
         reserve = read_json(ROOT / filename)
         check(set(reserve) == {"version", "sources", "guides"} and reserve["version"] == seasonal["version"],
               f"Invalid travel reserve schema: {filename}")

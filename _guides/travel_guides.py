@@ -11,6 +11,7 @@ from stay_comparisons import comparison_section, validate_comparison
 from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
+    "www.lamediterraneeavelo.com",
     "www.cpzou.fr",
     "www.parc-phoenix.org",
     "museephotographie.nice.fr",
@@ -34,6 +35,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "AA": {"riviera-coastal-cycle-rail"},
     "Z": {"riviera-luggage-storage"},
     "Y": {"riviera-inland-rail-choice"},
     "X": {"riviera-family-nature-science"},
