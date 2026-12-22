@@ -29,6 +29,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "S": {"riviera-transport-pass"},
     "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11"},
     "N": {"grasse", "biot", "saint-paul-de-vence", "lerins", "eze"},
     "O": {"picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
@@ -45,6 +46,8 @@ COHORTS = {
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
 RELATED = {
+    "airport": {"en": ("/guides/nice-airport-to-antibes-by-train.html", "Plan the airport-to-Antibes rail transfer"),
+                "fr": ("/fr/guides/aeroport-nice-antibes-en-train.html", "Prévoir le trajet de l’aéroport à Antibes en train")},
     "week": {"en": ("/guides/seven-day-antibes-coast-markets-itinerary.html", "Plan a flexible week on the French Riviera"),
              "fr": ("/fr/guides/semaine-antibes-littoral-marches-itineraire.html", "Prévoir une semaine souple sur la Côte d’Azur")},
     "transport": {"en": ("/guides/antibes-car-or-public-transport.html", "Compare car and public transport choices"),

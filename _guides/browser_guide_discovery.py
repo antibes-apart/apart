@@ -21,6 +21,8 @@ def guide_link(page, path):
 def evaluate(browser, directory):
     from browser_checks import serve
     from build import site_manifest
+    from guide_discovery import group_register
+    expected_pairs = len(group_register())
     with serve(directory) as origin:
         for width, js in ((320, False), (390, True), (1280, True)):
             with browser.new_context(viewport={"width": width, "height": 780},
@@ -33,7 +35,7 @@ def evaluate(browser, directory):
                     page = context.new_page()
                     assert page.goto(origin + "/about.html").status == 200
                     nav = page.get_by_role("navigation", name="Guides", exact=True)
-                    assert nav.locator('a[href^="/guides/"],a[href^="/fr/guides/"]').count() == 156
+                    assert nav.locator('a[href^="/guides/"],a[href^="/fr/guides/"]').count() == 2 * expected_pairs
                     switch = nav.locator(f':scope > p a[href="#guides-{locale}"]')
                     switch.press("Enter")
                     page.wait_for_url(origin + "/about.html#guides-" + locale)
@@ -41,7 +43,7 @@ def evaluate(browser, directory):
                     expect(heading).to_be_focused()
                     section = nav.locator(f'section[lang="{locale}"]')
                     expect(section.locator("details")).to_have_count(6)
-                    assert section.locator('a[href$=".html"]').count() == 78
+                    assert section.locator('a[href$=".html"]').count() == expected_pairs
                     assert nav.locator("details[open]").count() == 0
                     page.keyboard.press("Tab")
                     expect(section.locator(f'a[href="#guides-{"fr" if locale == "en" else "en"}"]')).to_be_focused()
