@@ -499,6 +499,10 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
                     dest = target["locales"][locale]["route"]
                     details[route] = details.get(route, "") + (
                         f'<p class="trip-option"><a href="{escape(dest)}">{escape(labels[locale])}</a></p>')
+                    if target.get("reciprocal_discovery"):
+                        title = owners[owner][locale]["title"]
+                        details[dest] = details.get(dest, "") + (
+                            f'<p class="trip-option"><a href="{escape(route)}">{escape(title)}</a></p>')
         if manifest.get("semantic_navigation") and (release_requested or manifest.get("travel_preview")):
             from semantic_navigation import inject
             hubs, context_links = inject(manifest["semantic_navigation"], selected)

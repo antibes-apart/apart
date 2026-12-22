@@ -31,7 +31,7 @@ GROUPS = (
     }),
     ("events", "Festivals, sport & events", "Festivals, sport et événements", {
         "riviera-christmas-markets", "antibes-christmas-market", "nice-christmas-market",
-        "cannes-christmas-market", "monaco-christmas-village", "mipim", "film", "lions", "mipcom", "yacht",
+        "cannes-christmas-market", "monaco-christmas-village", "mipim", "film", "lions", "mipcom", "yacht", "riviera-museum-weekend",
         "jazz-a-juan", "voiles-antibes", "antibes-art-fair", "grasse-expo-rose", "monte-carlo-masters",
         "monaco-grand-prix", "nice-cannes-marathon", "nice-carnival", "menton-lemon-festival",
         "mandelieu-mimosa-festival", "violet-festival-tourrettes", "monte-carlo-rally",

@@ -9,10 +9,13 @@ from routes import ID, LOCALES
 HOSTS = {
     "K": {"jazzajuan.com", "www.voilesdantibes.com", "www.antibesartfair.com",
           "www.ville-grasse.fr", "www.paysdegrassetourisme.fr"},
+    "M": {"cotedazurfrance.fr", "www.antibes-juanlespins.com"},
     "L": {"montecarlotennismasters.com", "acm.mc", "www.marathon06.com"},
 }
-DECISION_HOSTS = {**HOSTS, "K": HOSTS["K"] | {"www.antibesjuanlespins.com"}}
+DECISION_HOSTS = {**HOSTS, "K": HOSTS["K"] | {"www.antibesjuanlespins.com"},
+                  "M": HOSTS["M"] | {"musees-nationaux-alpesmaritimes.fr"}}
 RELEASE_IDS = {
+    "M": {"riviera-museum-weekend"},
     "K": {"jazz-a-juan", "voiles-antibes", "antibes-art-fair", "grasse-expo-rose"},
     "L": {"monte-carlo-masters", "monaco-grand-prix", "nice-cannes-marathon"},
 }
@@ -127,6 +130,13 @@ def select(raw, today, *, approval=None, pages_source=False):
         family = {"id": key, "intent": f"{key}-annual-visit", "template": "festive", "annual": True,
                   "parent": "/about.html", "locales": localized,
                   "approval": {"content_reviewed": approval is not None, "index_release": approval is not None}}
+        if "links_from" in event:
+            check(all(ID.fullmatch(owner) and set(labels) == set(LOCALES)
+                      and all(isinstance(x, str) and x.strip() for x in labels.values())
+                      and labels["en"] != labels["fr"]
+                      for owner, labels in event["links_from"].items()), "Invalid annual discovery link")
+            family["links_from"] = event["links_from"]
+            family["reciprocal_discovery"] = True
         result.append((family, body))
         statuses[key] = {"lane": lane, "dates_current": bounds is not None and reviewed <= today <= date_until,
                          "access_current": reviewed <= today <= access_until, "release_approved": approval is not None}
