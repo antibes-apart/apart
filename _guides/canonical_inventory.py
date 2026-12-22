@@ -16,7 +16,7 @@ from pipeline import check, parse_date
 from semantic_navigation import registry
 
 FIELDS = ("route", "language", "intent_owner", "intent_group", "publication_cohort", "concepts",
-          "intent", "next60_enrichment_cohort")
+          "intent", "next60_enrichment_cohort", "next60_link_cohort", "followup50_cohort")
 CORE = {
     "/": ("home", "en", "accommodation", "core"),
     "/about.html": ("about", "en", "accommodation", "core"),
@@ -42,6 +42,15 @@ NEXT60 = {
     "C": {"antibes-sand-or-pebbles", "public-beach-comparison", "antibes-with-toddlers", "beach-old-town-stay-antibes"},
     "D": {"seven-day-antibes-coast-markets-stay"},
     "E": {"nice-carnival", "mandelieu-mimosa-festival", "antibes-month-4"},
+}
+
+
+NEXT60_F = {"riviera-ter-day-trips", "seven-day-antibes-coast-markets-stay", "antibes-month-2"}
+FOLLOWUP50 = {
+    "A": {"antibes-vs-nice", "antibes-vs-cannes"},
+    "B": {"antibes-season-by-interest", "grasse-expo-rose"},
+    "C": {"antibes-vs-juan-les-pins", "antibes-vs-monaco"},
+    "D": {"jazz-a-juan", "monte-carlo-masters"},
 }
 
 
@@ -103,6 +112,7 @@ def construct(directory, as_of=None):
     paths = {route: (*record, record[0], "") for route, record in CORE.items()}
     paired = {}
     enrich = {owner: name for name, owners in NEXT60.items() for owner in owners}
+    followup = {owner: name for name, owners in FOLLOWUP50.items() for owner in owners}
     for family in selected:
         owner = family["id"]
         check(owner in labels, f"Missing publication history for released owner {owner}")
@@ -128,7 +138,8 @@ def construct(directory, as_of=None):
         if route in paired:
             check(all(page.alternates.get(lang) == target for lang, target in paired[route].items()),
                   f"Missing reciprocal locale alternate {route}")
-        rows.append((route, locale, owner, group, cohort, "|".join(sorted(known.get(owner, ()))), intent, next60))
+        rows.append((route, locale, owner, group, cohort, "|".join(sorted(known.get(owner, ()))), intent, next60,
+                     "F" if owner in NEXT60_F else "", followup.get(owner, "")))
     check(seen == paths.keys(), f"Published intent manifest does not equal baseline ({sorted(paths.keys() - seen)})")
     return sorted(rows)
 
