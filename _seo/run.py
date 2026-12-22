@@ -90,7 +90,7 @@ def run(stage, env, now, mark=lambda *_: None):
     tasks = compile_batch(plan, report["data"], now, expanded=expanded)
     identity["price_pin"] = plan["price_pin"]
     identity["deployment"] = deployment(
-        env, plan, report["data"], datetime.fromisoformat(cycle).date()
+        env, plan, report["data"], datetime.fromisoformat(cycle).date(), store
     )
     if expanded:
         execute_round(

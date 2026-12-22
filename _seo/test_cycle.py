@@ -1,6 +1,11 @@
 """Synthetic event -> production entry point -> fake HTTP boundary."""
 
 import base64
+import io
+import tarfile
+import zipfile
+from functools import lru_cache
+from hashlib import sha256
 import json
 import subprocess
 import tempfile
@@ -26,6 +31,26 @@ P = f"paid-research/apart/{DAY}/"
 SHA = "a" * 40
 
 
+@lru_cache(maxsize=1)
+def rendered_fixture():
+    pages = evidence.inventory(NOW.date())
+    files = {url.removeprefix(deployment.SITE) or "index.html":
+             (deployment.ROOT / (url.removeprefix(deployment.SITE) or "index.html")).read_bytes()
+             for url in pages}
+    files = {name: body + b"\n<!-- synthetic built artifact -->\n" for name, body in files.items()}
+    files["sitemap.xml"] = (deployment.ROOT / "sitemap.xml").read_bytes()
+    archive = io.BytesIO()
+    with tarfile.open(fileobj=archive, mode="w") as tar:
+        for path, body in files.items():
+            info = tarfile.TarInfo("./" + path)
+            info.size = len(body)
+            tar.addfile(info, io.BytesIO(body))
+    zipped = io.BytesIO()
+    with zipfile.ZipFile(zipped, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("artifact.tar", archive.getvalue())
+    return files, zipped.getvalue()
+
+
 class Harness(unittest.TestCase):
     def setUp(self):
         self.files = {}
@@ -38,6 +63,7 @@ class Harness(unittest.TestCase):
             ("run.request", self.github),
             ("deployment.request", self.pages),
             ("deployment.public_bytes", self.origin),
+            ("deployment.artifact_download", self.download),
             ("evidence.request", self.google),
             ("paid.request", self.vendor),
             ("socket.socket.connect", AssertionError("network forbidden")),
@@ -58,12 +84,16 @@ class Harness(unittest.TestCase):
         path = path.removeprefix("/contents/")
         if body:
             if path in self.files or "sha" in body:
+                if path.startswith("deployments/"):
+                    raise HTTPError(path, 422, "create-only conflict", {}, None)
                 raise FileExistsError
             self.assertEqual(expected, 201)
             commit = f"{len(self.files) + 1:040x}"
             self.files[path] = (commit, body["content"])
             return dict(commit=dict(sha=commit))
         name, sep, ref = path.partition("?ref=")
+        if name.startswith("deployments/") and name not in self.files:
+            raise HTTPError(path, 404, "missing", {}, None)
         commit, data = self.files[name]
         if sep:
             self.assertEqual(ref, commit)
@@ -83,14 +113,25 @@ class Harness(unittest.TestCase):
             return dict(
                 jobs=[
                     dict(
-                        name="deploy",
+                        name=name,
+                        id=123 if name == "build" else 124,
+                        started_at=NOW.isoformat(), completed_at=NOW.isoformat(),
                         run_id=3,
                         run_attempt=1,
                         head_sha=SHA,
                         conclusion="failure" if self.mode == "deploy" else "success",
-                    )
+                    ) for name in ("build", "deploy")
                 ]
             )
+        if "/artifacts?" in url:
+            if self.mode == "artifact-deleted":
+                return dict(artifacts=[])
+            body = rendered_fixture()[1]
+            return dict(artifacts=[dict(id=4, name="github-pages", size_in_bytes=len(body),
+              digest="sha256:" + ("0"*64 if self.mode == "badartifact" else sha256(body).hexdigest()),
+              created_at=NOW.isoformat(), expired=self.mode == "expired",
+              workflow_run=dict(id=3, repository_id=d.REPO_ID,
+              head_repository_id=d.REPO_ID, head_branch="main", head_sha=("b"*40 if self.mode == "wrongartifactcommit" else SHA)))])
         return dict(
             workflow_runs=[
                 dict(
@@ -108,12 +149,18 @@ class Harness(unittest.TestCase):
             ]
         )
 
+    def download(self, item, headers):
+        self.assertFalse(item["expired"])
+        return rendered_fixture()[1]
+
     def origin(self, url):
         if self.mode in ("403", "404"):
             raise HTTPError(url, int(self.mode), "blocked", {}, None)
         if self.mode == "wrong":
             return b'<link rel="canonical" href="https://invalid.example/">'
-        return (deployment.ROOT / url.removeprefix(deployment.SITE)).read_bytes()
+        if self.mode == "origin-timeout":
+            raise TimeoutError
+        return rendered_fixture()[0][url.removeprefix(deployment.SITE) or "index.html"]
 
     def github(self, url, headers):
         n = int(url.split("/")[-1])
@@ -435,6 +482,9 @@ class Cycle(Harness):
             "wrong",
             "404",
             "deploy",
+            "badartifact",
+            "wrongartifactcommit",
+            "expired",
         ):
             with self.subTest(mode=mode):
                 self.files.clear()
@@ -455,8 +505,40 @@ class Cycle(Harness):
                     "checked"
                 ].values()
             ),
-            ["deployed-file-403"],
+            ["artifact-verified-origin-403"],
         )
+
+    def test_expired_render_proof_and_origin_timeout(self):
+        for mode in ("expired", "artifact-deleted", "origin-timeout"):
+            with self.subTest(mode=mode):
+                self.mode = ""
+                self.files.clear()
+                suffix = self.prepare()
+                proof = dict(run=3, attempt=1, commit=SHA)
+                build = dict(id=123, started_at=NOW.isoformat(), completed_at=NOW.isoformat())
+                item = self.pages("/artifacts?", {})["artifacts"][0]
+                manifest = deployment.render_manifest(rendered_fixture()[1], item, proof, build, evidence.inventory(NOW.date()))
+                private.Storage("fake").put(deployment.proof_path(proof), manifest)
+                self.mode = mode
+                self.launch("research", suffix)
+                identity = self.read(P + "result.json")["identity"]["deployment"]
+                self.assertEqual(list(identity["checked"].values()),
+                    ["artifact-verified-origin-timeout" if mode == "origin-timeout" else "origin"])
+                self.assertEqual(identity["artifact"], manifest["artifact"])
+
+    def test_stored_render_wrong_commit_fails_before_claim(self):
+        suffix = self.prepare()
+        proof = dict(run=3, attempt=1, commit=SHA)
+        build = dict(id=123, started_at=NOW.isoformat(), completed_at=NOW.isoformat())
+        item = self.pages("/artifacts?", {})["artifacts"][0]
+        manifest = deployment.render_manifest(rendered_fixture()[1], item, proof, build, evidence.inventory(NOW.date()))
+        manifest["deployment"] = dict(proof, commit="b"*40)
+        private.Storage("fake").put(deployment.proof_path(proof), manifest)
+        self.mode = "expired"
+        with self.assertRaises(ValueError):
+            self.launch("research", suffix)
+        self.assertNotIn(P + "claim.json", self.files)
+        self.assertEqual(self.posts, 0)
 
     def test_site_export(self):
         root = deployment.ROOT

@@ -94,6 +94,10 @@ class Storage:
                 r"/contents/paid-research/apart/[0-9-]{10}/r[123]-reconciliation-[1-9][0-9]{0,19}(-provider|-diagnostic)?[.]json([?]ref=[0-9a-f]{40})?",
                 path,
             )
+            or re.fullmatch(
+                r"/contents/deployments/apart/[0-9a-f]{40}/[1-9][0-9]{0,19}-[1-9][0-9]{0,5}[.]json([?]ref=[0-9a-f]{40})?",
+                path,
+            )
             or (
                 body is None
                 and re.fullmatch(
