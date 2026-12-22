@@ -72,11 +72,13 @@ def run(stage, env, now, mark=lambda *_: None):
             "config",
         )
         # The verified evidence write itself is the create-only GSC claim.
-        data = collect(env, datetime.fromisoformat(cycle).date(), mark)
+        data, totals = collect(env, datetime.fromisoformat(cycle).date(), mark)
         mark("evidence-write-verify")
         pin = store.put(reports + "evidence.json", dict(identity=identity, data=data))
+        mark("page-write-verify")
+        page_pin = store.put(reports + "page-only.json", dict(identity=identity, data=totals))
         mark("receipt-write-verify")
-        store.put(reports + "receipt.json", dict(identity=identity, evidence=pin))
+        store.put(reports + "receipt.json", dict(identity=identity, evidence=pin, page_only=page_pin))
         return
     plan = read_plan(store, paid, identity)
     rec = pinned(store, reports + "receipt.json", plan["gsc_receipt"])
@@ -112,6 +114,8 @@ GSC_PHASES = frozenset(
         "oauth-scope",
         "oauth-token",
         *QUERIES.values(),
+        "analytics-page",
+        "page-write-verify",
         "proposals",
         "evidence-write-verify",
         "receipt-write-verify",

@@ -1,6 +1,8 @@
 """Build the current bilingual canonical inventory and finalized search evidence."""
 
 import csv
+from decimal import Decimal
+from math import isfinite
 import json
 import re
 import subprocess
@@ -267,6 +269,11 @@ def collect(env, day, mark):
                     countries=signals.get(url, {}),
                 )
             )
+    mark("analytics-page")
+    windows = {
+        label: page_window(headers, pages, page_scope(day, offset))
+        for label, offset in (("current", 0), ("previous", 28))
+    }
     return dict(
         property=SITE,
         period=period,
@@ -275,4 +282,60 @@ def collect(env, day, mark):
         proposals=proposals,
         markets=MARKETS,
         sparse=len(queries) < 10,
+    ), dict(property=SITE, windows=windows)
+
+
+PAGE_LIMIT = 600
+PAGE_BATCHES = 5
+
+
+def page_scope(day, offset):
+    return dict(
+        startDate=str(day - timedelta(days=31 + offset)),
+        endDate=str(day - timedelta(days=4 + offset)),
+        dimensions=["page"], aggregationType="byPage",
+        dataState="final", type="web", rowLimit=PAGE_LIMIT,
     )
+
+
+def page_metrics(row):
+    clicks, impressions, ctr, position = (
+        row[key] for key in ("clicks", "impressions", "ctr", "position")
+    )
+    valid(all(type(value) in (int, float, Decimal) and isfinite(value)
+              for value in (clicks, impressions, ctr, position)), "page numbers")
+    valid(0 <= clicks <= impressions and int(clicks) == clicks
+          and int(impressions) == impressions and 0 <= ctr <= 1
+          and position >= 0, "page metrics")
+    return dict(clicks=int(clicks), impressions=int(impressions),
+                ctr=float(ctr), position=float(position))
+
+
+def page_window(headers, pages, scope):
+    seen = set()
+    observed = {}
+    counts = []
+    for batch in range(PAGE_BATCHES):
+        body = dict(scope, startRow=batch * PAGE_LIMIT)
+        response = request(SITE_ENDPOINT + "/searchAnalytics/query", headers,
+                           json.dumps(body).encode())
+        valid(isinstance(response, dict) and "error" not in response
+              and response.get("responseAggregationType") == "byPage", "page scope")
+        rows = response.get("rows", [])
+        valid(isinstance(rows, list) and len(rows) <= PAGE_LIMIT, "page rows")
+        counts.append(len(rows))
+        for row in rows:
+            keys = row["keys"]
+            valid(isinstance(keys, list) and len(keys) == 1
+                  and isinstance(keys[0], str) and keys[0].startswith(SITE)
+                  and keys[0] not in seen, "page key")
+            url = keys[0]
+            seen.add(url)
+            metrics = page_metrics(row)
+            if url in pages:
+                observed[url] = metrics
+        if len(rows) < PAGE_LIMIT:
+            break
+    return dict(scope=scope, batch_rows=counts, truncated=counts[-1] == PAGE_LIMIT,
+                unmatched=len(seen) - len(observed),
+                pages={url: observed.get(url) for url in pages})

@@ -23,3 +23,5 @@ Interpret the tables separately:
 - Page-device data was not acquired by the existing workflow. Country-device is site-wide only.
 - An absent page or query row means the current evidence does not establish a value. Even an untruncated result can omit anonymous queries. Indexation, enquiries, and orders are not measured by this script.
 - A pre-publication finalized period is a baseline, not a result of a later release. Preserve separately pinned reports, and compare equivalent finalized periods once sufficient post-release data exists. The script does not infer a ranking lift or assign conversion attribution.
+
+For a receipt with a verified page_only pin, add both `--page-only /private/page-only.json` and `--page-storage-commit EXACT_PRIVATE_COMMIT` to the same command. Verify the receipt against its authenticated create commit first. Offline checks cannot establish remote provenance. The output adds page_only.current and page_only.previous per canonical, plus window coverage and the source pin. Missing rows remain null. Truncation blocks this import. Omit both options to retain the historical dimensional report.
