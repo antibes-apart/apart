@@ -94,9 +94,9 @@ class MeasurementTests(unittest.TestCase):
             rows = read_inventory(out.read_bytes(), (ROOT / "sitemap.xml").read_bytes())
             self.assertEqual(len(rows), 185)
             self.assertEqual(Counter(row["language"] for row in rows.values()), {"en":94,"fr":91})
-            self.assertEqual(Counter(row["next60_link_cohort"] for row in rows.values()), {"":177,"F":6})
+            self.assertEqual(Counter(row["next60_link_cohort"] for row in rows.values()), {"":179,"F":6})
             self.assertEqual(Counter(row["followup50_cohort"] for row in rows.values()),
-                             {"":167,"A":4,"B":4,"C":4,"D":4})
+                             {"":169,"A":4,"B":4,"C":4,"D":4})
 
 
 if __name__ == "__main__":
