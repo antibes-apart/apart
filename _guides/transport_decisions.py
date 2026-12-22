@@ -13,7 +13,7 @@ HOSTS = {"www.antibes-juanlespins.com", "www.ter.sncf.com", "www.sncf-connect.co
          "www.envibus.fr", "www.apartantibes.com"}
 
 
-def select(config, selected, day, home):
+def select(config, selected, day, home, *, pages_source=False):
     check(set(config) == {"version","sources","nodes","legs","decision","modules"} and config["version"] == 1,
           "Unknown transport-decision schema")
     sources, nodes, legs = (config[k] for k in ("sources","nodes","legs"))
@@ -62,14 +62,30 @@ def select(config, selected, day, home):
             out.append(f'<li>{start} → {end}: {source(l["source"],lang)}</li>')
         return "<ul>"+"".join(out)+"</ul>" if out else ""
 
+    # Parking uses the same expiry/fallback renderer as travel guide claims.
+    # This leaves the original transport graph and its evergreen claims intact.
+    from travel_guides import read_sources, render_section
+    parking = p.get("parking")
+    if parking:
+        check(set(parking) == {"heading", "columns", "sources", "claims"},
+              "Unknown parking choice schema")
+        parking_sources = read_sources(parking["sources"])
+        parking_section = {**parking, "title": parking["heading"]}
+        for key, evidence in parking_sources.items():
+            report["parking-" + key] = {"current": evidence.current(day),
+                                         "review_until": str(evidence.expires_on),
+                                         "dated_public_claim": True}
     html={}
     for lang in LOCALES:
         guide_links = "".join(f'<li>{anchor(owners[k]["locales"][lang]["route"], owners[k]["locales"][lang]["title"])}</li>'
                               for k in p["guides"])
         html[lang] = (f'<section class="transport-decision"><h2>{text(p["heading"],lang)}</h2>{blocks(p,lang)}'
                       + nav(p,lang) + "<ul>" + guide_links + "</ul></section>")
+        if parking:
+            html[lang] += render_section(parking_section, parking_sources, lang, day, pages_source)
     family={"id":p["id"], "intent":"choose-car-or-public-transport-antibes-stay",
             "template":"travel","parent":"/about.html","locales":p["locales"],
+            "travel_pages_source":bool(parking and pages_source), "choice_table":bool(parking),
             "approval":{"content_reviewed":True,"index_release":False}}
     modules={}
     for item in config["modules"]:

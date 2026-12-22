@@ -522,7 +522,8 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
         if manifest.get("transport_decisions") and (release_requested or manifest.get("travel_preview")):
             from transport_decisions import select as transport_decisions
             decisions, modules, facts = transport_decisions(manifest["transport_decisions"], selected,
-                                                            parse_date(data["as_of"]), (SITE / "index.html").read_text())
+                                                            parse_date(data["as_of"]), (SITE / "index.html").read_text(),
+                                                            pages_source=release_requested and not render_pages)
             validate_manifest({**manifest, "families": [*(family for family, _ in selected),
                                                         *(family for family, _ in decisions)]})
             selected.extend(decisions)

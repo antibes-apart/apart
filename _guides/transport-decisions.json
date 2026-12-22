@@ -249,7 +249,8 @@
       "riviera-ter-day-trips",
       "nice-airport-antibes-train",
       "biot",
-      "grasse"
+      "grasse",
+      "cap-antibes-coastal-path"
     ],
     "sources": [
       "city-parking",
@@ -303,7 +304,90 @@
           "fr": "Partez de l’heure de présence à l’aéroport et remontez jusqu’au départ du logement, en incluant chaque correspondance. Pour une arrivée tardive, prévoyez de rester sur place le premier soir si les trajets ne sont pas confirmés. Demandez séparément à l’hôte comment récupérer les clés, sans présumer d’une consigne ni d’un accès anticipé."
         }
       }
-    ]
+    ],
+    "parking": {
+      "heading": {
+        "en": "Choose parking for the outing, not just for Antibes",
+        "fr": "Choisir le parking selon votre sortie, pas seulement selon la ville"
+      },
+      "columns": [
+        {
+          "en": "Where are you going?",
+          "fr": "Où allez-vous ?"
+        },
+        {
+          "en": "Where to look and what to verify",
+          "fr": "Où chercher et que vérifier"
+        }
+      ],
+      "sources": {
+        "tourism-parking": {
+          "url": "https://www.antibesjuanlespins.com/antibes-pratique/se-deplacer/les-parkings",
+          "publisher": "Office de Tourisme d’Antibes Juan-les-Pins",
+          "reviewed_on": "2026-12-22",
+          "expires_on": "2027-01-12"
+        },
+        "venue-parking": {
+          "url": "https://www.anthea-antibes.fr/fr/informations-pratiques/tarifs-acces-et-horaires",
+          "publisher": "Théâtre anthéa",
+          "reviewed_on": "2026-12-22",
+          "expires_on": "2027-01-12"
+        },
+        "garoupe-parking": {
+          "url": "https://www.antibes-juanlespins.com/information/actualites/la-garoupe-accessible-pendant-les-travaux",
+          "publisher": "Ville d’Antibes Juan-les-Pins",
+          "reviewed_on": "2026-12-22",
+          "expires_on": "2026-12-31"
+        }
+      },
+      "claims": [
+        {
+          "source": "tourism-parking",
+          "text": {
+            "en": "The tourist office lists Salis parking on Boulevard James Wyllie and Ponteil parking on Avenue Maréchal Leclerc, both with seasonal charging between June and September. These are beach-area choices, not guarantees of a space or a free overnight stay. Check current signs and municipal rules.",
+            "fr": "L’office de tourisme recense les parkings de la Salis sur le boulevard James Wyllie et du Ponteil sur l’avenue Maréchal Leclerc, avec stationnement payant en saison de juin à septembre. Ce sont des options près des plages, sans garantie de place ni de gratuité la nuit. Vérifiez la signalisation et les règles municipales."
+          },
+          "fallback": {
+            "en": "Check the official parking directory and local signs for Salis or Ponteil. Do not assume free parking or a space on the day.",
+            "fr": "Consultez l’annuaire officiel et la signalisation de la Salis ou du Ponteil. Ne présumez ni la gratuité ni la disponibilité."
+          },
+          "label": {
+            "en": "Salis / Ponteil beach",
+            "fr": "Plages de la Salis / du Ponteil"
+          }
+        },
+        {
+          "source": "venue-parking",
+          "text": {
+            "en": "For a show at anthéa, the venue describes an underground car park reached near the tennis courts on Avenue Jules Grec and two separate outdoor car parks. It does not operate them. Check the rules, actual closing time and return on the day of the show; do not use this as a trailhead or overnight recommendation.",
+            "fr": "Pour un spectacle à anthéa, le théâtre indique un parking souterrain près des courts de tennis avenue Jules Grec et deux parkings extérieurs distincts. Il ne les gère pas. Vérifiez les règles, l’heure réelle de fermeture et le retour le jour du spectacle ; ce n’est ni une recommandation pour le sentier ni pour la nuit."
+          },
+          "fallback": {
+            "en": "Use the theatre’s access and parking information for your performance, then check the car park’s current rules.",
+            "fr": "Consultez les informations d’accès et de stationnement du théâtre pour votre spectacle, puis les règles à jour du parking."
+          },
+          "label": {
+            "en": "anthéa theatre",
+            "fr": "Théâtre anthéa"
+          }
+        },
+        {
+          "source": "garoupe-parking",
+          "text": {
+            "en": "For Tirepoil the city’s autumn works notice points to Avenue André Sella at Garoupe. The access arrangement may change when the works end. Consult the coastal path guide before deciding to drive there and keep an alternative if access or parking does not fit.",
+            "fr": "Pour Tirepoil, l’avis municipal de travaux de l’automne indique l’avenue André Sella à la Garoupe. L’accès peut changer à la fin du chantier. Consultez le guide du sentier avant de prendre la voiture et gardez une autre sortie si l’accès ou le stationnement ne conviennent pas."
+          },
+          "fallback": {
+            "en": "Check the Garoupe works notice and the coastal path guide for the actual entrance and parking arrangement.",
+            "fr": "Consultez l’avis de travaux de la Garoupe et le guide du sentier pour l’entrée et le stationnement du jour."
+          },
+          "label": {
+            "en": "Cap d’Antibes / Tirepoil",
+            "fr": "Cap d’Antibes / Tirepoil"
+          }
+        }
+      ]
+    }
   },
   "modules": [
     {
