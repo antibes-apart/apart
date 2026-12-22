@@ -6,6 +6,7 @@ import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError
 
 from dispatch import ID, OWNER, REPO, REPO_ID, command, PARIS
 from paid import ENDPOINT, ROUND_QUOTE, cost_micro
@@ -23,11 +24,18 @@ def instant(value):
     return dt
 
 
-def source_window(env, identity, now):
+def github_instant(value):
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    valid(dt.utcoffset() is not None, "missing GitHub time zone")
+    return dt.astimezone(timezone.utc)
+
+
+def source_window(env, identity, now, mark=lambda *_: None):
     run_id = identity["run"]
     valid(ID.fullmatch(run_id) and identity["attempt"] == 1, "source identity")
     url = f"https://api.github.com/repos/{REPO}/actions/runs/{run_id}"
     headers = {"Authorization": "Bearer " + env["GITHUB_TOKEN"]}
+    mark("source-run")
     run = request(url, headers)
     valid(
         run["id"] == int(run_id) and run["run_attempt"] == 1
@@ -38,20 +46,24 @@ def source_window(env, identity, now):
         and run["status"] == "completed" and run["conclusion"] in ("failure", "cancelled", "timed_out"),
         "original run not failed",
     )
-    jobs = request(url + "/jobs?per_page=100", headers)
+    # The attempt-specific endpoint proves attempt 1 even when a Job object
+    # omits run_attempt (as in the documented GitHub REST example).
+    mark("source-job")
+    jobs = request(url + "/attempts/1/jobs?per_page=100", headers)
     valid(jobs["total_count"] == len(jobs["jobs"]) <= 100, "jobs incomplete")
     (job,) = [j for j in jobs["jobs"] if j["name"] == "private"]
     valid(
-        job["run_id"] == int(run_id) and job["run_attempt"] == 1
+        job["run_id"] == int(run_id) and job.get("run_attempt", 1) == 1
         and job["head_sha"] == identity["commit"] and job["status"] == "completed"
         and job["conclusion"] in ("failure", "cancelled", "timed_out"), "original job",
     )
+    mark("source-step")
     (step,) = [s for s in job["steps"] if s["name"] == "Run python3 -B _seo/run.py research"]
     valid(step["status"] == "completed" and step["conclusion"] in ("failure", "cancelled", "timed_out"),
           "original step")
-    start, end = instant(step["started_at"]), instant(step["completed_at"])
+    start, end = github_instant(step["started_at"]), github_instant(step["completed_at"])
     valid(
-        instant(run["run_started_at"]) <= start <= end <= now - timedelta(minutes=5)
+        github_instant(run["run_started_at"]) <= start <= end <= now - timedelta(minutes=5)
         and end - start <= timedelta(minutes=10)
         and start.astimezone(PARIS).date().isoformat() == identity["cycle"]
         and now - start <= timedelta(days=28), "unsafe provider-history window",
@@ -134,7 +146,7 @@ def task_key(t):
     return k[0], t["language_code"], t["location_code"], t["limit"]
 
 
-def free_list(env, start, end):
+def free_list(env, start, end, mark=lambda *_: None):
     # Constant read-only ID-list path, no configurable URL and no paid execution.
     auth = base64.b64encode((env["DATAFORSEO_LOGIN"] + ":" + env["DATAFORSEO_PASSWORD"]).encode()).decode()
     headers = {"Authorization": "Basic " + auth, "Content-Type": "application/json"}
@@ -142,7 +154,9 @@ def free_list(env, start, end):
     window = {"datetime_from": (start - timedelta(seconds=10)).strftime(fmt),
               "datetime_to": (end + timedelta(seconds=10)).strftime(fmt),
               "limit": 1000, "offset": 0, "sort": "asc", "include_metadata": True}
+    mark("provider-request")
     raw = request(FREE, headers, json.dumps([window]).encode())
+    mark("provider-envelope")
     (task,) = raw["tasks"]
     rows = task["result"]
     valid(raw["status_code"] == task["status_code"] == 20000
@@ -202,7 +216,7 @@ def reconcile_rows(rows, tasks, saved, start, end):
     # The paid loop exited on the first failure; no later task could start.
     valid(all(i <= next_index for i in matches), "unexpected later provider task")
     extra = matches.get(next_index)
-    if extra and extra["done_utc"]:
+    if extra and extra["done_utc"] and (extra["status"] == "20000" or int(extra["status"]) >= 40000):
         exact = sum(saved) + extra["cost_micro_usd"]
         state = "PROVIDER_HISTORY_COMPLETED"
     else:
@@ -212,12 +226,28 @@ def reconcile_rows(rows, tasks, saved, start, end):
     return state, exact, [matches[i] for i in sorted(matches)]
 
 
-def run(env, now):
+def run(env, now, mark=lambda *_: None):
+    mark("command")
     cmd = command(env, "reconcile", now=now)
+    mark("private-storage")
     store = Storage(env["SEO_OPS_STORAGE_TOKEN"])
+    mark("original-seals")
     root, identity, claim, original, saved, prior = read_sealed(store, cmd)
-    start, end = source_window(env, identity, now)
-    window, rows = free_list(env, start, end)
+    start, end = source_window(env, identity, now, mark)
+    window, rows = free_list(env, start, end, mark)
+    # A separate, minimal immutable acknowledgment proves a zero-cost provider
+    # response was received even if the subsequent exact-match gate rejects it.
+    name = f"r{cmd['round']}-reconciliation-{env['GITHUB_RUN_ID']}"
+    mark("provider-readback")
+    provider = store.put(root + name + "-provider.json", {
+        "schema": "apart-cost-provider-receipt/1",
+        "original_run": identity["run"], "round": cmd["round"],
+        "original_receipt_sha256": cmd["source_receipt_sha256"],
+        "reconciliation_run": env["GITHUB_RUN_ID"], "checked_utc": now.isoformat(),
+        "endpoint": FREE, "request_cost_micro_usd": 0, "window": window,
+        "provider_row_count": len(rows),
+    })
+    mark("provider-match")
     state, exact, matched = reconcile_rows(rows, claim["tasks"], saved, start, end)
     report = {
         "schema": "apart-cost-reconciliation/1", "status": state,
@@ -225,6 +255,7 @@ def run(env, now):
         "original_receipt_sha256": cmd["source_receipt_sha256"], "claim": original["claim"],
         "checked_utc": now.isoformat(), "reconciliation_run": env["GITHUB_RUN_ID"],
         "endpoint": FREE, "request_cost_micro_usd": 0, "window": window, "matched": matched,
+        "provider_receipt": provider,
         "known_round_actual_micro_usd": sum(saved), "provider_round_actual_micro_usd": exact,
         "known_cycle_actual_micro_usd": prior + sum(saved),
         "provider_cycle_actual_micro_usd": None if exact is None else prior + exact,
@@ -234,14 +265,33 @@ def run(env, now):
         ),
     }
     # New immutable report; do not rewrite original claims/results/receipts.
-    store.put(root + f"r{cmd['round']}-reconciliation-{env['GITHUB_RUN_ID']}.json", report)
+    mark("private-result")
+    store.put(root + name + ".json", report)
 
 
-def main():
+# Only these locally defined labels and an allowlisted HTTP code cross the
+# process boundary. Never echo exception text, URLs, credentials or metadata.
+PHASES = frozenset({"command", "private-storage", "original-seals", "source-run",
+                    "source-job", "source-step", "provider-request", "provider-envelope",
+                    "provider-readback", "provider-match", "private-result"})
+
+
+def main(env=None, now=None):
+    phase = None
+
+    def mark(label):
+        nonlocal phase
+        valid(label in PHASES, "diagnosis label")
+        phase = label
+
     try:
-        run(os.environ, datetime.now(timezone.utc))
-    except Exception:
-        return "Apart cost reconciliation halted. Check private report before further action."
+        run(env if env is not None else os.environ, now or datetime.now(timezone.utc), mark)
+    except Exception as error:
+        status = ""
+        if isinstance(error, HTTPError) and type(error.code) is int and 300 <= error.code < 600:
+            status = f" HTTP {error.code}"
+        diagnostic = phase if phase in PHASES else "unknown"
+        return f"Apart cost reconciliation halted [{diagnostic}]{status}. Check private report before further action."
     return None
 
 

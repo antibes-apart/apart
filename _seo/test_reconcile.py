@@ -5,6 +5,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 import dispatch
 import private
@@ -47,6 +48,8 @@ class ReconcileRows(unittest.TestCase):
         self.assertEqual(self.match(self.rows[:1])[:2], ("NO_PROVIDER_RECORD", None))
         self.rows[1]["datetime_done"] = None
         self.assertEqual(self.match(self.rows)[:2], ("PROVIDER_HISTORY_PENDING", None))
+        self.rows[1].update(datetime_done=DONE, status="20100")
+        self.assertEqual(self.match(self.rows)[:2], ("PROVIDER_HISTORY_PENDING", None))
 
     def test_completed_error_still_reports_cost(self):
         self.rows[1].update(status="50401", cost=Decimal("0"))
@@ -71,19 +74,38 @@ class ReconcileRows(unittest.TestCase):
                    event="issue_comment", actor=dict(login=dispatch.OWNER),
                    head_sha=SHA, head_branch="main", path=".github/workflows/apart-seo-research.yml",
                    status="completed", conclusion="failure", run_started_at=START.isoformat())
-        job = dict(name="private", run_id=42, run_attempt=1, head_sha=SHA,
+        job = dict(name="private", run_id=42, head_sha=SHA,
                    status="completed", conclusion="failure",
                    steps=[dict(name="Run python3 -B _seo/run.py research", status="completed",
-                               conclusion="failure", started_at=START.isoformat(), completed_at=END.isoformat())])
-        with patch("reconcile.request", side_effect=[run, dict(total_count=1, jobs=[job])]):
+                               conclusion="failure", started_at=START.astimezone(timezone(timedelta(hours=-8))).isoformat(),
+                               completed_at=END.astimezone(timezone(timedelta(hours=-8))).isoformat())])
+        with patch("reconcile.request", side_effect=[run, dict(total_count=1, jobs=[job])]) as req:
             self.assertEqual(reconcile.source_window({"GITHUB_TOKEN": "fixture"}, identity, NOW),
                              (START, END))
+            self.assertTrue(req.call_args.args[0].endswith("/attempts/1/jobs?per_page=100"))
+        with patch("reconcile.request", side_effect=[run, dict(total_count=1, jobs=[dict(job, run_attempt=2)])]):
+            with self.assertRaises(ValueError):
+                reconcile.source_window({"GITHUB_TOKEN": "fixture"}, identity, NOW)
         with patch("reconcile.request", return_value=dict(run, conclusion="success")):
             with self.assertRaises(ValueError):
                 reconcile.source_window({"GITHUB_TOKEN": "fixture"}, identity, NOW)
         with patch("reconcile.request", side_effect=[run, dict(total_count=1, jobs=[job])]):
             with self.assertRaises(ValueError):
                 reconcile.source_window({"GITHUB_TOKEN": "fixture"}, identity, END + timedelta(minutes=1))
+
+    def test_sanitized_diagnostic(self):
+        def fail(env, now, mark):
+            mark("provider-request")
+            raise HTTPError("https://secret.invalid/?key=private", 403, "private", {}, None)
+        with patch("reconcile.run", side_effect=fail):
+            self.assertEqual(reconcile.main({}, NOW),
+                             "Apart cost reconciliation halted [provider-request] HTTP 403. Check private report before further action.")
+        def malformed(env, now, mark):
+            mark("provider-envelope")
+            raise ValueError("private raw data")
+        with patch("reconcile.run", side_effect=malformed):
+            self.assertEqual(reconcile.main({}, NOW),
+                             "Apart cost reconciliation halted [provider-envelope]. Check private report before further action.")
 
     def test_exact_free_url_envelope(self):
         task_response = dict(status_code=20000, cost=0, path=["v3", "dataforseo_labs", "id_list"],
@@ -124,8 +146,19 @@ class Sealed(fixture.Rounds):
         report = self.read(P + "r2-reconciliation-100.json")
         self.assertEqual(report["provider_cycle_actual_micro_usd"], 36000)
         self.assertEqual(report["original_status"], "UNCERTAIN")
+        prov = self.read(P + "r2-reconciliation-100-provider.json")
+        self.assertEqual(prov["request_cost_micro_usd"], 0)
+        self.assertEqual(prov["provider_row_count"], 1)
+        self.assertNotIn("metadata", prov)
+        self.assertEqual(report["provider_receipt"]["file"], "r2-reconciliation-100-provider.json")
         self.assertEqual(self.posts, 2)
         self.assertEqual(template, {k: self.files[k] for k in template})
+        # A rejected matching step still leaves the zero-cost response receipt,
+        # without storing raw metadata or pretending the paid run succeeded.
+        with patch("reconcile.command", return_value=cmd), patch("reconcile.source_window", return_value=(START, END)), patch("reconcile.free_list", return_value=({}, [row(3, claim["tasks"][1])])):
+            self.assertRaises(ValueError, reconcile.run, dict(env, GITHUB_RUN_ID="101"), NOW)
+        self.assertIn(P + "r2-reconciliation-101-provider.json", self.files)
+        self.assertNotIn(P + "r2-reconciliation-101.json", self.files)
         with self.assertRaises(ValueError):
             reconcile.read_sealed(store, dict(cmd, source_receipt_sha256="0" * 64))
 

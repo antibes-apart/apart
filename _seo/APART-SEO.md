@@ -86,3 +86,13 @@ proves a charge of zero, and an ambiguous/malformed list fails closed. Repeating
 a *new owner-issued reconciliation command* is read-only at the provider and
 does not overwrite previous evidence. The original paid result remains
 `UNCERTAIN`; no next-round authorization is opened by this workflow.
+
+The original failed step is inspected using GitHub's exact attempt-1 job
+listing; GitHub's offset-aware timestamps are converted to UTC while provider
+task-history timestamps must already be UTC. If the provider response passes the
+zero-cost envelope gate, the workflow creates a separate immutable
+`rN-reconciliation-<workflow-run-id>-provider.json` with only the query window,
+response row count and zero request cost before matching. A later matching
+failure therefore cannot erase evidence that a free provider response was
+received. Public failure logs disclose only a fixed phase label and, where
+available, an HTTP status number; no exception text or response data is shown.
