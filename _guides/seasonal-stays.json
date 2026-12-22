@@ -84,6 +84,54 @@
       "fallback": "Check outward and return before placing the event in a stay.",
       "reviewed_on": "2026-12-19",
       "review_until": "2027-01-12"
+    },
+    "spring-garavan": {
+      "issuer": "Muséum national d’histoire naturelle",
+      "url": "https://www.mnhn.fr/fr/jardin-botanique-val-rahmeh-menton",
+      "label": {
+        "en": "Val Rahmeh: visitor information",
+        "fr": "Val Rahmeh : informations de visite"
+      },
+      "claim": "Official botanical garden visitor source; no actual opening or blossom date reproduced.",
+      "fallback": "Confirm actual date, visitor conditions, and final approach with the venue; choose another verified option if unsuitable.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "spring-ephrussi": {
+      "issuer": "Villa Ephrussi de Rothschild",
+      "url": "https://villa-ephrussi.com/fr/preparer-sa-visite/conditions-dacces",
+      "label": {
+        "en": "Villa Ephrussi: access conditions",
+        "fr": "Villa Ephrussi : conditions d’accès"
+      },
+      "claim": "Operator publishes actual access and visiting conditions; no dated opening, ticket or accessibility promise.",
+      "fallback": "Confirm actual date, visitor conditions, and final approach with the venue; choose another verified option if unsuitable.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "spring-cimiez": {
+      "issuer": "Musée Matisse de Nice",
+      "url": "https://www.musee-matisse-nice.org/fr/informations-pratiques/",
+      "label": {
+        "en": "Musée Matisse: practical information",
+        "fr": "Musée Matisse : informations pratiques"
+      },
+      "claim": "Operator provides visitor access and actual opening information; no current exhibition or schedule reproduced.",
+      "fallback": "Confirm actual date, visitor conditions, and final approach with the venue; choose another verified option if unsuitable.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
+    },
+    "spring-thuret": {
+      "issuer": "INRAE — jardin botanique de la Villa Thuret",
+      "url": "https://jardin-thuret.hub.inrae.fr/visiter-le-jardin/horaires-et-plan-d-acces",
+      "label": {
+        "en": "Thuret garden: opening and entrance",
+        "fr": "Jardin Thuret : ouverture et accès"
+      },
+      "claim": "Operator publishes opening and entrance; no opening schedule or blossom prediction reproduced.",
+      "fallback": "Confirm actual date, visitor conditions, and final approach with the venue; choose another verified option if unsuitable.",
+      "reviewed_on": "2026-12-22",
+      "review_until": "2027-01-12"
     }
   },
   "seasons": {
@@ -103,7 +151,57 @@
       "fallback": {
         "en": "If the event is not confirmed or the weather does not suit, keep one short local cultural option instead of planning several stops.",
         "fr": "Si l’événement n’est pas confirmé ou si la météo ne convient pas, gardez une seule option culturelle locale plutôt que de multiplier les étapes."
-      }
+      },
+      "regional_choices": [
+        {
+          "owner": "antibes-month-4",
+          "source": "spring-thuret",
+          "label": {
+            "en": "A short local garden or coastal day",
+            "fr": "Un jardin local ou une balade côtière courte"
+          },
+          "decision": {
+            "en": "If the forecast is unsettled, a local outing makes it easier to change plans. Check the Villa Thuret entrance and opening for the date; choose an indoor Antibes visit instead if it does not fit.",
+            "fr": "Si la météo est incertaine, une sortie locale facilite les changements. Vérifiez l’entrée et l’ouverture de la Villa Thuret à votre date ; préférez une visite en intérieur à Antibes si elle ne convient pas."
+          }
+        },
+        {
+          "owner": "menton-garavan-gardens",
+          "source": "spring-garavan",
+          "label": {
+            "en": "A botanical garden day to the east",
+            "fr": "Une journée botanique vers l’est"
+          },
+          "decision": {
+            "en": "If the plants rather than swimming are the reason to travel, compare Garavan’s gardens and verify the actual visit style, station and approach. Do not rely on a particular flowering week or an accessible route without confirmation.",
+            "fr": "Si les plantes plutôt que la baignade motivent le trajet, comparez les jardins de Garavan puis vérifiez les modalités de visite, la gare et le dernier accès. Ne comptez ni sur une semaine précise de floraison ni sur un itinéraire accessible sans confirmation."
+          }
+        },
+        {
+          "owner": "beaulieu-cap-ferrat-villas",
+          "source": "spring-ephrussi",
+          "label": {
+            "en": "Gardens and architecture in one visit",
+            "fr": "Jardins et architecture lors d’une seule visite"
+          },
+          "decision": {
+            "en": "If a villa and garden are the priority, choose Cap Ferrat after checking the actual entrance, onward transfer and garden conditions. Plan one site rather than automatically adding another paid villa; preserve a return buffer.",
+            "fr": "Si la priorité est une villa avec jardin, choisissez le Cap Ferrat après vérification de l’entrée, de la correspondance et des conditions du jardin. Prévoyez un seul lieu plutôt qu’une deuxième villa payante systématiquement ; gardez une marge pour le retour."
+          }
+        },
+        {
+          "owner": "nice-cimiez-museums",
+          "source": "spring-cimiez",
+          "label": {
+            "en": "A museum-focused day if outdoor plans do not fit",
+            "fr": "Une journée de musée si les sorties en plein air ne conviennent pas"
+          },
+          "decision": {
+            "en": "For an indoor-focused regional day, check the Cimiez museum opening and transport after the train. If a museum or second leg cannot be confirmed, keep the day local rather than assuming a regional journey will solve the weather problem.",
+            "fr": "Pour une excursion régionale principalement en intérieur, vérifiez l’ouverture du musée de Cimiez et le trajet après le train. Si le musée ou la correspondance ne peuvent pas être confirmés, restez sur place plutôt que de supposer qu’un long trajet résoudra le problème météo."
+          }
+        }
+      ]
     },
     "summer": {
       "guides": [
@@ -179,16 +277,18 @@
       "en": {
         "route": "/guides/when-to-stay-in-antibes-by-interest.html",
         "title": "When to stay in Antibes: choose by what you want to do",
-        "description": "Compare spring, summer, autumn and winter by the kind of visit you want and the checks each one needs.",
+        "description": "Choose the French Riviera season by trip purpose: spring gardens and museum alternatives, summer coast and events, autumn and winter plans. Compare local access before travel.",
         "intro": "Choose an activity you would still travel for, then choose the season around it. A beach stay, a festival evening and an inland cultural outing each need a different fallback.",
-        "planning": "Use the framework for planning, then confirm the current organiser, venue and transport dates separately."
+        "planning": "Use the framework for planning, then confirm the current organiser, venue and transport dates separately.",
+        "search_title": "When to visit the French Riviera: spring or summer stay from Antibes?"
       },
       "fr": {
         "route": "/fr/guides/quand-sejourner-antibes-selon-vos-envies.html",
         "title": "Quand séjourner à Antibes selon vos envies ?",
-        "description": "Comparez printemps, été, automne et hiver selon votre sortie principale et les vérifications à faire.",
+        "description": "Choisissez la saison sur la Côte d’Azur selon votre séjour : jardins et musées au printemps, littoral et événements estivaux, automne et hiver. Vérifiez les accès avant de partir.",
         "intro": "Choisissez ce qui vous ferait venir, puis la saison qui convient. Un séjour plage, un concert et une visite culturelle dans l’arrière-pays se préparent avec des solutions de repli différentes.",
-        "planning": "Servez-vous de ce cadre pour choisir, puis confirmez séparément les dates auprès des organisateurs, des lieux et des transporteurs."
+        "planning": "Servez-vous de ce cadre pour choisir, puis confirmez séparément les dates auprès des organisateurs, des lieux et des transporteurs.",
+        "search_title": "Quand visiter la Côte d’Azur : séjour au printemps ou en été depuis Antibes ?"
       }
     }
   },
@@ -239,6 +339,14 @@
       "body": {
         "en": "If the festival dates do not fit, use the winter base alternatives.",
         "fr": "Si les dates des fêtes ne conviennent pas, consultez les alternatives pour un séjour d’hiver."
+      }
+    },
+    {
+      "owner": "grasse-expo-rose",
+      "season": "spring",
+      "body": {
+        "en": "If the rose festival dates do not fit, compare independent garden visits and a weather fallback elsewhere on the Riviera.",
+        "fr": "Si les dates de la fête des roses ne conviennent pas, comparez les jardins à visiter indépendamment et une solution de repli météo sur la Côte d’Azur."
       }
     }
   ]

@@ -34,7 +34,7 @@ class SeasonalTests(unittest.TestCase):
             after=build(stale,self.m,eligible_data(date(2027,1,13)),release_requested=True)
             build(preview,{**self.m,"travel_preview": True},eligible_data(self.d),preview=True,
                   annual_candidate=True,cannes_candidate=True,festive_candidate=True)
-            self.assertEqual(report["seasonal_stays"]["modules"],12)
+            self.assertEqual(report["seasonal_stays"]["modules"],14)
             self.assertTrue(all(not s["current"] for s in after["seasonal_stays"]["sources"].values()))
             for path in NEW:
                 live=(fresh/path).read_text()

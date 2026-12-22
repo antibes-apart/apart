@@ -6,7 +6,8 @@ from stay_decisions import anchor, text, SUPPORT
 from travel_guides import validate_climate
 
 HOSTS={"www.data.gouv.fr","www.ville-grasse.fr","www.antibes-juanlespins.com",
-       "www.marathon06.com","jazzajuan.com","meteofrance.com","www.ter.sncf.com"}
+       "www.marathon06.com","jazzajuan.com","meteofrance.com","www.ter.sncf.com",
+       "www.mnhn.fr","villa-ephrussi.com","www.musee-matisse-nice.org","jardin-thuret.hub.inrae.fr"}
 SEASONS={
  "spring":(3,4,5),"summer":(6,7,8),"autumn":(9,10,11),"winter":(12,1,2)
 }
@@ -44,14 +45,38 @@ def generate(config, climate, selected, as_of):
         return anchor(d["route"],d["title"])
     def li(items):
         return "<ul>"+"".join(f"<li>{x}</li>" for x in items)+"</ul>"
+    for season,row in config["seasons"].items():
+        choices = row.get("regional_choices", [])
+        check(not choices or (season == "spring" and len(choices) >= 3), "Regional spring choices must be distinct")
+        check(len({choice["owner"] for choice in choices}) == len(choices) and
+              len({choice["source"] for choice in choices}) == len(choices), "Duplicate spring decision evidence")
+        for choice in choices:
+            check(set(choice) == {"owner","source","label","decision"} and choice["source"] in report and
+                  ID.fullmatch(choice["owner"]), "Unverified spring decision")
+            for field in ("label","decision"):
+                check(choice[field]["en"] != choice[field]["fr"], "Missing spring translation")
+                for lang in LOCALES:
+                    text(choice[field],lang)
     html={}
     for lang in LOCALES:
         rows=[]
         for key,row in config["seasons"].items():
             check(set(row["sources"])<=report.keys() and len(row["guides"])>=2,"Unverified season choice")
+            choices=[]
+            choice_owners = set()
+            for choice in row.get("regional_choices", []):
+                if choice["owner"] not in owners:
+                    continue
+                choice_owners.add(choice["owner"])
+                choices.append(f'<li><h4>{text(choice["label"],lang)}</h4><p>{text(choice["decision"],lang)}</p>'
+                               f'<p>{guide(choice["owner"],lang)} · {source(choice["source"],lang)}</p></li>')
+            extra = ""
+            if choices:
+                name = "Choisir une seule sortie selon la météo et vos envies" if lang == "fr" else "Choose one outing for the weather and your interests"
+                extra = f'<h4>{name}</h4><ul class="spring-regional-choices">' + "".join(choices) + "</ul>"
             rows.append(f'<section class="annual-season" id="{key}"><h3>{LABELS[lang][key]}</h3>'
                         f'<p>{text(row["decision"],lang)}</p><p>{text(row["fallback"],lang)}</p>'
-                        +li([guide(g,lang) for g in row["guides"]]+[source(k,lang) for k in row["sources"]])+"</section>")
+                        +li([guide(g,lang) for g in row["guides"] if g not in choice_owners]+[source(k,lang) for k in row["sources"]])+extra+"</section>")
         planner,planner_label,inquiry,inquiry_label=SUPPORT[lang]
         html[lang]=(f'<section class="annual-stay"><h2>{text(p["heading"],lang)}</h2><p>{text(p["climate"],lang)} '
                     + source("climate",lang)+"</p>"
