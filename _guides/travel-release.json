@@ -152,6 +152,10 @@
     "riviera-transport-pass": {
       "en": "/guides/french-riviera-transport-pass.html",
       "fr": "/fr/guides/pass-transports-cote-azur.html"
+    },
+    "riviera-hilltop-villages": {
+      "en": "/guides/french-riviera-hilltop-villages-without-car.html",
+      "fr": "/fr/guides/villages-perches-cote-azur-sans-voiture.html"
     }
   }
 }
