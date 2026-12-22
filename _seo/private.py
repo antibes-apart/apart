@@ -91,7 +91,7 @@ class Storage:
                 path,
             )
             or re.fullmatch(
-                r"/contents/paid-research/apart/[0-9-]{10}/r[123]-reconciliation-[1-9][0-9]{0,19}[.]json([?]ref=[0-9a-f]{40})?",
+                r"/contents/paid-research/apart/[0-9-]{10}/r[123]-reconciliation-[1-9][0-9]{0,19}(-provider)?[.]json([?]ref=[0-9a-f]{40})?",
                 path,
             )
             or (
