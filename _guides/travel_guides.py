@@ -11,6 +11,7 @@ from stay_comparisons import comparison_section, validate_comparison
 from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
+    "museephotographie.nice.fr",
     "www.comune.ventimiglia.im.it", "ventimiglia.it",
     "www.menton.fr", "cannes.com",
     "www.trans-cote-azur.com", "www.riviera-lines.com", "www.anthea-antibes.fr",
