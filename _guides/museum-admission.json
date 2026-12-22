@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "sources": {
+    "antibes-picasso-ticket": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins — Musée Picasso",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "antibes-fort-ticket": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins — Fort Carré",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-municipal-ticket": {
+      "url": "https://museephotographie.nice.fr/tarifs/",
+      "publisher": "Musée de la Photographie Charles Nègre — Ville de Nice",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "national-joint-ticket": {
+      "url": "https://musees-nationaux-alpesmaritimes.fr/chagall/informations-pratiques",
+      "publisher": "Musée national Marc Chagall",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "modules": [
+    {
+      "owner": "five-day-cultural-stay",
+      "title": {
+        "en": "Decide which admissions fit the days you keep",
+        "fr": "Choisir les billets adaptés aux journées retenues"
+      },
+      "claims": [
+        {
+          "source": "antibes-fort-ticket",
+          "text": {
+            "en": "If you retain Picasso on the first day and the Fort Carré or another municipal museum as a later alternative, Antibes lists a combined admission valid for seven consecutive days. Compare it with the visits you actually want; the fort also has separate access conditions. Do not treat the combined ticket as a reserved fort tour.",
+            "fr": "Si vous retenez Picasso le premier jour et le Fort Carré ou un autre musée municipal en option ultérieure, Antibes propose un billet combiné valable sept jours consécutifs. Comparez-le avec les visites réellement prévues ; le fort conserve ses conditions propres d’accès. Le billet combiné ne vaut pas réservation d’une visite du fort."
+          },
+          "fallback": {
+            "en": "Check the current combined admission and separate venue access before purchasing.",
+            "fr": "Vérifiez le billet combiné en vigueur et les accès propres aux lieux avant l’achat."
+          }
+        },
+        {
+          "source": "nice-municipal-ticket",
+          "text": {
+            "en": "For a Nice museum day, the city photography museum labels its multi-museum ticket as a four-day pass and describes 72 hours of access to the participating municipal collections. It may make sense if you retain several municipal visits; the resident pass is a separate scheme. Check activation and participating venues before moving other itinerary days.",
+            "fr": "Pour une journée des musées à Nice, le musée municipal de la photographie présente un pass de quatre jours et indique un accès de 72 heures aux collections municipales participantes. Il peut être pertinent si vous retenez plusieurs visites municipales ; le pass des résidents relève d’un dispositif distinct. Vérifiez l’activation et les lieux participants avant de déplacer vos autres journées."
+          },
+          "fallback": {
+            "en": "Check the current visitor-pass coverage, activation and eligibility before arranging your Nice museum days.",
+            "fr": "Vérifiez le périmètre, l’activation et les conditions du pass visiteurs en vigueur avant d’organiser vos journées de musées à Nice."
+          }
+        },
+        {
+          "source": "national-joint-ticket",
+          "text": {
+            "en": "If you change your cultural itinerary to include both the national Marc Chagall museum in Nice and the national Fernand Léger museum in Biot, their own joint ticket is listed as valid for 30 days from issue. This is a separate pair of museums and not a regional transport ticket or a reason to squeeze both into one day. Confirm each venue’s admission and exhibitions before buying.",
+            "fr": "Si vous adaptez votre itinéraire culturel pour visiter à la fois le musée national Marc Chagall à Nice et le musée national Fernand Léger à Biot, leur billet jumelé est annoncé valable 30 jours à compter de son émission. Il concerne deux musées distincts, pas les transports régionaux, et ne vous oblige pas à les visiter le même jour. Confirmez les entrées et expositions de chaque lieu avant l’achat."
+          },
+          "fallback": {
+            "en": "Check current joint-admission terms and individual venue information for the national museums.",
+            "fr": "Vérifiez les conditions actuelles du billet jumelé et les informations propres aux musées nationaux."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "picasso-museum-antibes",
+      "title": {
+        "en": "One museum or a combined municipal ticket?",
+        "fr": "Un musée ou un billet municipal combiné ?"
+      },
+      "claims": [
+        {
+          "source": "antibes-picasso-ticket",
+          "text": {
+            "en": "The Picasso museum’s municipal admission page distinguishes a ticket for its permanent collection and temporary exhibitions from a combined ticket for municipal museums valid for seven consecutive days. For a single Picasso visit compare the ordinary admission and current eligibility conditions; for several visits compare the combined option.",
+            "fr": "La page municipale du musée Picasso distingue le billet pour la collection permanente et les expositions temporaires d’un billet combiné des musées municipaux valable sept jours consécutifs. Pour une seule visite, comparez le billet ordinaire et les conditions tarifaires actuelles ; pour plusieurs visites, comparez l’option combinée."
+          },
+          "fallback": {
+            "en": "Check current individual admission, any reduction conditions and the combined municipal ticket.",
+            "fr": "Vérifiez le billet individuel, les conditions éventuelles de réduction et le billet municipal combiné."
+          }
+        },
+        {
+          "source": "antibes-fort-ticket",
+          "text": {
+            "en": "Fort Carré’s own visitor information explicitly includes the monument in the municipal combined admission. It also asks visitors to check whether the fort is open for independent or guided entry; buying a Picasso museum ticket does not by itself establish the monument’s access or reserve a tour.",
+            "fr": "Les informations de visite du Fort Carré incluent expressément le monument dans le billet municipal combiné. Elles demandent aussi de vérifier si le fort se visite librement ou en visite guidée ; l’achat d’un billet du musée Picasso ne suffit pas à confirmer l’accès au monument ni à réserver une visite."
+          },
+          "fallback": {
+            "en": "Check the fort’s admission and current access conditions independently.",
+            "fr": "Vérifiez séparément le droit d’entrée et les conditions d’accès actuelles du fort."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "nice-cimiez-museums",
+      "title": {
+        "en": "Municipal or national museum tickets?",
+        "fr": "Billets des musées municipaux ou nationaux ?"
+      },
+      "claims": [
+        {
+          "source": "nice-municipal-ticket",
+          "text": {
+            "en": "Nice’s municipal multi-museum visitor pass includes the Matisse and Cimiez archaeology museums among its listed venues and is described as 72 hours of access in the four-day pass offer. The free pass for residents of the metropolitan area is a distinct scheme requiring eligibility. Compare the visitor pass with individual tickets for the museums you choose, and check the actual opening and activation terms.",
+            "fr": "Le pass visiteurs des musées municipaux de Nice inclut notamment les musées Matisse et d’Archéologie de Cimiez ; l’offre de quatre jours est décrite comme donnant accès pendant 72 heures. Le pass gratuit des résidents métropolitains relève d’un autre dispositif soumis à conditions. Comparez le pass visiteurs avec les billets individuels des musées choisis, puis vérifiez leurs ouvertures et les conditions d’activation."
+          },
+          "fallback": {
+            "en": "Check the current municipal museum ticket coverage, activation, reductions and venue openings.",
+            "fr": "Vérifiez le périmètre actuel des billets municipaux, l’activation, les réductions et les ouvertures."
+          }
+        },
+        {
+          "source": "national-joint-ticket",
+          "text": {
+            "en": "Marc Chagall is a national museum with its own admission information. The joint ticket it lists with the national Fernand Léger museum is separate from the Nice municipal museum pass and has a stated 30-day validity from issue. Do not assume one of these ticket schemes grants access under the other.",
+            "fr": "Marc Chagall est un musée national qui publie ses propres conditions d’entrée. Le billet jumelé annoncé avec le musée national Fernand Léger est distinct du pass des musées municipaux de Nice et sa validité annoncée est de 30 jours après émission. Ne présumez pas qu’un de ces titres donne accès aux lieux de l’autre."
+          },
+          "fallback": {
+            "en": "Consult the national museum’s current admission and joint-ticket terms separately.",
+            "fr": "Consultez séparément les conditions actuelles d’entrée et de billet jumelé du musée national."
+          }
+        }
+      ]
+    }
+  ]
+}

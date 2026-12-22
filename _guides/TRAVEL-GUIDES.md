@@ -109,3 +109,22 @@ Cohort V owns a new independent visitor decision: an Italian day trip from a Riv
 - Ventimiglia's municipal public market regulation (page 6) locates the usual Friday street market, specifies the Christmas and New Year exceptions, and identifies Via Repubblica separately for the covered market. The shorter date-specific 2026–27 claim expires after 1 January. The 2026–28 municipal planning document identifies fire-safety improvement of the covered market; no alternate venue, current availability or opening guarantee inferred, and do not assume replacement.
 - The [municipal notice](https://www.comune.ventimiglia.im.it/it-it/novita/avvisi/2024/cultura-eventi-e-manifestazioni/online-il-nuovo-portale-turistico-ventimiglia-it-320234-1-b24425cd7950a6b608eabfee03bc9c0d) verifies the destination portal's municipal commissioning. Its Ventimiglia Alta guide describes uphill lanes and steep steps. The municipal Piazza della Cattedrale record supports the outdoor reference; no church hours or accessibility promise.
 - Seven ordinary claims have 12 January review expiry, one precise festive claim expires 1 January independently. Verify native reciprocal links, source expiry and inquiry journey without submission. No provider spend or other public byte changes; no accommodation rate, availability, planner or inquiry edits.
+
+## Museum admission choices for existing cultural owners — 22 December 2026
+
+No new canonical. Enrich the five-day cultural itinerary and its independent Picasso and Nice Cimiez museum guides (six localized existing pages). The itinerary compares the three distinct admission schemes against the actual visits retained, while venue owners explain the particular choices. The existing five-day sequence, tools, rates, inquiry and all other public files are unchanged.
+
+- The Antibes municipal Picasso page lists a combined seven-consecutive-day museum ticket; the Fort Carré page explicitly includes the monument and distinguishes guided versus independent access, so admission is not a reservation. No prices copied or discount promised.
+- Nice's municipal photography museum describes the four-day visitor offer as 72 hours of access and lists Matisse and the Cimiez archaeology museum; the residents' pass is distinct. Check activation and participating venue conditions rather than assume four full calendar days.
+- The national Marc Chagall museum lists a separate 30-day joint admission with the national Fernand Léger museum (from issue). Do not assume this ticket, a Nice municipal pass or a regional transport pass covers the others. The 2026 regional attraction bundle has no verified 2027 terms here; do not carry it forward.
+- Scoped sources and fallbacks in the admission register expire on 12 January 2027. Preserve 173 sitemap entries. Exact Pages build and native no-script journeys test the new advice, expiry, original itinerary tools and existing inquiry without submission; no paid calls.
+
+### Regional production gate checkpoint — 22 December 2026
+
+| Cohort | Integrated commit | Pages run and exact artifact | Verified | Remaining |
+|---|---|---|---|---|
+| T hilltop | `3718859a2e42d5b13ffcf10d94d60c3563579170` | 51005842335 / 17525335055 | Build and deployment succeed; artifact SHA matches, 169 sitemap, 2 new pages + 8 reciprocal links rendered | Direct page origin check not established; indexation/traffic unknown |
+| U markets | `32a9d238202bbfd21771b3b5f039e84c52df4b2c` | 51006837975 / 17525690717 | Build/deploy green; artifact SHA matches, 171 sitemap, 2 new pages + 8 reciprocal links; live custom-domain sitemap HTTP 200 exactly matches this deployed artifact | Direct page checks timed out; indexation/traffic unknown |
+| V Ventimiglia | `98f0ab5f9b519881ab5f760c3c19a3be0245c232` | 51007936060 / 17525585969 | Build/deploy green; artifact SHA matches, 173 sitemap, 2 new pages + 8 reciprocal links rendered | New live sitemap request timed out; direct page origin and indexation/traffic unknown |
+
+These are separate gates, not evidence that pages are indexed or generating traffic. The live sitemap includes the hilltop and market pair; the earlier 171 sitemap observation does not prove subsequent 173 origin verification.

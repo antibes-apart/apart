@@ -591,6 +591,13 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             from post_research_links import inject
             for route, block in inject(manifest["post_research_links"], selected, details).items():
                 details[route] = details.get(route, "") + block
+        if manifest.get("museum_admission") and (release_requested or manifest.get("travel_preview")):
+            from museum_admission import inject
+            additions, facts = inject(manifest["museum_admission"], selected, parse_date(data["as_of"]),
+                                      pages_source=release_requested and not render_pages)
+            for route, block in additions.items():
+                details[route] = details.get(route, "") + block
+            report["museum_admission"] = facts
         if inventory is not None:
             check(not preview and release_requested, "Canonical inventory requires a real release")
             inventory.extend(family for family, _ in selected)
@@ -710,6 +717,7 @@ def site_manifest():
     manifest["travel_release"] = read_json(ROOT / "travel-release.json")
     manifest["semantic_navigation"] = read_json(ROOT / "semantic-navigation.json")
     manifest["stay_itineraries"] = read_json(ROOT / "stay-itineraries.json")
+    manifest["museum_admission"] = read_json(ROOT / "museum-admission.json")
     manifest["stay_options"] = read_json(ROOT / "stay-options.json")
     manifest["post_research_links"] = read_json(ROOT / "post-research-links.json")
     manifest["stay_decisions"] = read_json(ROOT / "stay-decisions.json")
