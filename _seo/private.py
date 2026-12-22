@@ -90,6 +90,10 @@ class Storage:
                 r"/contents/(reports|paid-research)/apart/[0-9-]{10}/(?:r[123]-(?:task-[1-8]|plan|receipt|claim|result)|[a-z-]+)[.]json([?]ref=[0-9a-f]{40})?",
                 path,
             )
+            or re.fullmatch(
+                r"/contents/paid-research/apart/[0-9-]{10}/r[123]-reconciliation-[1-9][0-9]{0,19}[.]json([?]ref=[0-9a-f]{40})?",
+                path,
+            )
             or (
                 body is None
                 and re.fullmatch(
