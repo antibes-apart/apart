@@ -114,6 +114,48 @@
       "publisher": "Ville de Roquebrune-Cap-Martin",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "market-antibes-local": {
+      "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "market-antibes-holiday": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/les-marches-durant-les-fetes-de-fin-dannee",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-01"
+    },
+    "market-nice-saleya": {
+      "url": "https://www.explorenicecotedazur.com/culture/cours-saleya/",
+      "publisher": "Office de Tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "market-nice-liberation": {
+      "url": "https://www.explorenicecotedazur.com/evenement/marche-aux-fruits-et-legumes-de-la-liberation/",
+      "publisher": "Office de Tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "market-cannes-west": {
+      "url": "https://cannes.com/fr/index/actualites/annee-2026/decembre/marche-forville-le-carreau-ouest-retrouve-ses-commercants.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "market-cannes-works": {
+      "url": "https://www.cannes.com/fr/cadre-de-vie/travaux-en-cours/marche-forville.html",
+      "publisher": "Ville de Cannes",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "market-menton": {
+      "url": "https://www.menton.fr/Marche-des-Halles-Municipales.html",
+      "publisher": "Ville de Menton",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -591,6 +633,163 @@
         "roquebrune-castle-cap-moderne": {
           "en": "Considering other hilltop destinations? Compare the village approaches and interests.",
           "fr": "Vous envisagez d’autres destinations perchées ? Comparez les approches et les centres d’intérêt."
+        }
+      }
+    },
+    "riviera-market-choice": {
+      "cohort": "U",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-market-day-trips.html",
+          "title": "French Riviera market days: which market to visit?",
+          "description": "Choose a fresh-food, flower or antiques market in Antibes, Nice, Cannes and Menton. Compare local shopping with a regional day trip and verify market changes.",
+          "intro": "A market beside your accommodation is useful for everyday cooking; a market in another town is a different kind of outing. Pick what you want to buy or experience, then check whether the market type matches your visit day.",
+          "planning": "Choose one market and a nearby outing rather than carrying a full shopping bag all day. Compare actual transport and opening information for that day; a published usual schedule does not guarantee holiday operation."
+        },
+        "fr": {
+          "route": "/fr/guides/marches-cote-azur-excursions.html",
+          "title": "Marchés sur la Côte d’Azur : lequel choisir pour une excursion ?",
+          "description": "Choisissez un marché alimentaire, aux fleurs ou à la brocante entre Antibes, Nice, Cannes et Menton. Comparez les courses locales, une excursion et les changements de marché.",
+          "intro": "Un marché proche de votre hébergement sert aux courses quotidiennes ; celui d’une autre ville constitue une sortie différente. Choisissez ce que vous souhaitez acheter ou découvrir, puis vérifiez que le type de marché correspond à votre jour de visite.",
+          "planning": "Retenez un marché et une sortie à proximité plutôt que de transporter des courses toute la journée. Vérifiez les transports et les ouvertures pour ce jour précis ; un horaire habituel ne garantit pas une ouverture les jours fériés."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Antibes: groceries close to a self-catering stay",
+            "fr": "Antibes : courses près d’un logement avec cuisine"
+          },
+          "claims": [
+            {
+              "source": "market-antibes-local",
+              "text": {
+                "en": "The municipal food market is held under the Cours Masséna hall. The usual municipal calendar excludes Mondays from September through May; summer follows different conditions. The afternoon flowers and craft activity is a separate market, not a second daily grocery session. Use the local food market for ingredients to take straight back to your kitchen.",
+                "fr": "Le marché alimentaire municipal se tient sous la halle du Cours Masséna. Le calendrier municipal habituel exclut le lundi de septembre à mai ; la période estivale suit d’autres modalités. Le marché des fleurs et artisans de l’après-midi est distinct et ne constitue pas un second marché alimentaire quotidien. Utilisez le marché local pour rapporter directement les ingrédients à votre cuisine."
+              },
+              "fallback": {
+                "en": "Check the current municipal food and artisan market calendars separately before planning groceries.",
+                "fr": "Vérifiez séparément le calendrier des marchés alimentaires et artisanaux de la ville avant les courses."
+              }
+            },
+            {
+              "source": "market-antibes-holiday",
+              "text": {
+                "en": "For the current festive period, the city explicitly announces that the Provençal food market is closed on 25 December 2026 and 1 January 2027. Do not treat other markets as automatically open on those dates; check the current notice and plan groceries beforehand.",
+                "fr": "Pour les fêtes en cours, la ville annonce expressément la fermeture du marché provençal les 25 décembre 2026 et 1er janvier 2027. Ne présumez pas de l’ouverture des autres marchés à ces dates ; consultez l’avis actuel et prévoyez les courses à l’avance."
+              },
+              "fallback": {
+                "en": "Check the latest municipal announcement for exceptional holiday closures and market changes.",
+                "fr": "Consultez la dernière annonce municipale concernant les fermetures exceptionnelles et changements de marchés."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Nice: choose the Old Town or a neighbourhood food market",
+            "fr": "Nice : choisir le Vieux-Nice ou un marché alimentaire de quartier"
+          },
+          "claims": [
+            {
+              "source": "market-nice-saleya",
+              "text": {
+                "en": "The tourist office describes food, flowers and local crafts at Cours Saleya, but Monday is normally reserved for antiques. Pick that day for browsing old objects, not for assuming the same food and flower stalls. Check the listing of the exact market category before travelling.",
+                "fr": "L’office de tourisme décrit l’alimentation, les fleurs et l’artisanat local au Cours Saleya, mais le lundi est habituellement consacré à la brocante. Choisissez ce jour pour chiner et non en supposant retrouver les mêmes étals alimentaires ou floraux. Vérifiez la fiche du type de marché précis avant de partir."
+              },
+              "fallback": {
+                "en": "Consult the current Cours Saleya listings for the market category you want and the visit day.",
+                "fr": "Consultez les fiches à jour du Cours Saleya selon le type de marché recherché et le jour de visite."
+              }
+            },
+            {
+              "source": "market-nice-liberation",
+              "text": {
+                "en": "For a food-first outing away from the Old Town, the tourist office identifies a separate fruit and vegetable market in the Libération district. Choose this neighbourhood when your purpose is fresh food and its local surroundings rather than an antiques or flower-market visit.",
+                "fr": "Pour une sortie avant tout alimentaire hors du Vieux-Nice, l’office de tourisme présente un marché de fruits et légumes distinct dans le quartier de la Libération. Retenez ce quartier pour les produits frais et son environnement local plutôt que pour une visite de brocante ou de marché aux fleurs."
+              },
+              "fallback": {
+                "en": "Check the current Libération market listing and its location before departure.",
+                "fr": "Vérifiez la fiche actuelle du marché de la Libération et son emplacement avant le départ."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Cannes: the Forville market during phased works",
+            "fr": "Cannes : le marché Forville pendant les travaux par phases"
+          },
+          "claims": [
+            {
+              "source": "market-cannes-west",
+              "text": {
+                "en": "Cannes reported on 4 December 2026 that traders had returned to the renovated western section of Forville. This was the first completed section, not a full reopening of the building or the future roof garden. Use the confirmed market section as the starting point and check the latest merchant locations before your visit.",
+                "fr": "Cannes a indiqué le 4 décembre 2026 que les commerçants avaient réintégré la partie ouest rénovée du marché Forville. Il s’agit de la première partie achevée, et non d’une réouverture complète du bâtiment ou du futur jardin sur le toit. Prenez ce secteur comme point de départ et vérifiez les emplacements récents des commerçants avant la visite."
+              },
+              "fallback": {
+                "en": "Check the municipal works update for the sections currently in use and merchant locations.",
+                "fr": "Consultez la dernière information municipale des travaux concernant les parties ouvertes et les emplacements des commerçants."
+              }
+            },
+            {
+              "source": "market-cannes-works",
+              "text": {
+                "en": "The municipal project page announces the next eastern works phase from 4 January 2027 and says merchants under the temporary marquee on Allées de la Liberté will remain there during the works. Treat that as the announced arrangement, not proof of completion or a guarantee of any individual trader’s presence. Check the directory and works page together.",
+                "fr": "La page du projet municipal annonce la prochaine phase de travaux à l’est à partir du 4 janvier 2027 et indique que les commerçants installés sous le chapiteau des Allées de la Liberté y resteront pendant les travaux. Il s’agit de l’organisation annoncée, pas d’une preuve d’achèvement ni d’une garantie de présence de chaque commerçant. Consultez ensemble l’annuaire et la page des travaux."
+              },
+              "fallback": {
+                "en": "Check the current Forville works and market directory before choosing where to go; do not assume the temporary or renovated arrangements still apply.",
+                "fr": "Vérifiez les travaux actuels de Forville et l’annuaire du marché avant de choisir où aller ; ne supposez pas que les aménagements temporaires ou rénovés sont toujours en vigueur."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Menton: a covered food market near the old town",
+            "fr": "Menton : un marché couvert près de la vieille ville"
+          },
+          "claims": [
+            {
+              "source": "market-menton",
+              "text": {
+                "en": "Menton’s municipal directory identifies the covered market at Quai de Monléon with food traders and a separate Careï neighbourhood market. The covered hall is a good starting point for an eastern Riviera food outing; its normal schedule is daily, but check exceptional changes before making a special trip.",
+                "fr": "L’annuaire municipal de Menton identifie le marché couvert du quai de Monléon et ses commerçants alimentaires, distinct du marché de quartier du Careï. La halle constitue un bon point de départ pour une sortie alimentaire sur l’est de la Côte d’Azur ; son calendrier habituel est quotidien, mais vérifiez les changements exceptionnels avant une excursion dédiée."
+              },
+              "fallback": {
+                "en": "Check Menton’s municipal market directory for current location, market day and exceptional closures.",
+                "fr": "Consultez l’annuaire municipal des marchés de Menton pour le lieu, le jour de marché et les fermetures exceptionnelles."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "antibes-provencal-market",
+        "cannes-suquet-vieux-port",
+        "antibes-vs-nice",
+        "antibes-vs-menton",
+        "week",
+        "rail",
+        "budget"
+      ],
+      "links_from": {
+        "antibes-provencal-market": {
+          "en": "Planning a market outing in another town? Compare the regional food, flower and antiques markets.",
+          "fr": "Vous prévoyez un marché dans une autre ville ? Comparez les marchés alimentaires, aux fleurs et à la brocante de la région."
+        },
+        "cannes-suquet-vieux-port": {
+          "en": "A market stop during your Cannes visit? Compare current Forville arrangements and other regional market choices.",
+          "fr": "Une halte au marché pendant votre visite de Cannes ? Comparez les dispositions actuelles de Forville et les autres marchés de la région."
+        },
+        "antibes-vs-nice": {
+          "en": "If visiting markets matters for your stay, compare the different types of market and visit days.",
+          "fr": "Si les marchés comptent pour votre séjour, comparez les différents types de marché et jours de visite."
+        },
+        "antibes-vs-menton": {
+          "en": "If you want a food-market outing, compare local groceries and regional market destinations.",
+          "fr": "Pour une sortie au marché alimentaire, comparez les courses locales et les marchés de la région."
         }
       }
     }
