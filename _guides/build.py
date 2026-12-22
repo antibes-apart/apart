@@ -392,7 +392,7 @@ def add_guide_block(source, anchor, content):
 
 
 def build(output, manifest, data, *, preview=False, release_requested=False, festive_candidate=False, render_pages=False,
-          cannes_candidate=False, annual_candidate=False, winter_candidate=False):
+          cannes_candidate=False, annual_candidate=False, winter_candidate=False, inventory=None):
     check(not annual_candidate or preview, "Annual events candidate requires preview")
     check(not cannes_candidate or preview, "Cannes candidate is preview-only")
     check(not (preview and release_requested), "Choose preview or release")
@@ -583,6 +583,13 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             for route, module in modules.items():
                 details[route] = details.get(route, "") + module
             report["seasonal_stays"] = {"pages": len(visits), "modules": len(modules), "sources": facts}
+        if manifest.get("post_research_links") and (release_requested or manifest.get("travel_preview")):
+            from post_research_links import inject
+            for route, block in inject(manifest["post_research_links"], selected, details).items():
+                details[route] = details.get(route, "") + block
+        if inventory is not None:
+            check(not preview and release_requested, "Canonical inventory requires a real release")
+            inventory.extend(family for family, _ in selected)
         write_site(staging, selected, preview, details, festive_pages_source=pages_source, cannes_pages_source=cannes_source,
                    annual_pages_source=annual_source, winter_pages_source=winter_source)
         staging.rename(output)
@@ -700,6 +707,7 @@ def site_manifest():
     manifest["semantic_navigation"] = read_json(ROOT / "semantic-navigation.json")
     manifest["stay_itineraries"] = read_json(ROOT / "stay-itineraries.json")
     manifest["stay_options"] = read_json(ROOT / "stay-options.json")
+    manifest["post_research_links"] = read_json(ROOT / "post-research-links.json")
     manifest["stay_decisions"] = read_json(ROOT / "stay-decisions.json")
     manifest["transport_decisions"] = read_json(ROOT / "transport-decisions.json")
     routes = read_json(ROOT / "car-free.json")

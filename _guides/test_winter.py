@@ -37,10 +37,26 @@ class WinterTests(unittest.TestCase):
         build(baseline, without_winter, eligible_data(AS_OF), release_requested=True)
         old, new = tree(baseline), tree(target)
         self.assertEqual(new.keys() - old.keys(), self.routes)
-        self.assertEqual({path for path in old if old[path] != new[path]}, {"about.html", "sitemap.xml"})
+        # February's exact link appears only when the approved Mimosa owner is selected.
+        from post_research_links import render_link
+        entry = next(item for item in self.manifest["post_research_links"]["links"]
+                     if item["source"] == "antibes-month-2")
+        links = {
+            self.manifest["travel_release"]["routes"]["antibes-month-2"][lang][1:]:
+            render_link(entry, lang, self.manifest["winter_release"]["routes"][entry["target"]][lang]).encode()
+            for lang in ("en", "fr")
+        }
+        self.assertEqual({path for path in old if old[path] != new[path]}, {"about.html", "sitemap.xml", *links})
         for path, contents in old.items():
             if path not in {"about.html", "sitemap.xml"}:
-                self.assertEqual(contents, (SITE / path).read_bytes(), path)
+                current = (SITE / path).read_bytes()
+                if path in links:
+                    block = links[path]
+                    self.assertEqual(new[path].count(block), 1)
+                    self.assertEqual(new[path].replace(block, b""), contents)
+                    self.assertEqual(current.count(block), 1)
+                    current = current.replace(block, b"")
+                self.assertEqual(contents, current, path)
         old_urls = [node.text for node in XML.fromstring(old["sitemap.xml"]).findall(".//{*}loc")]
         new_urls = [node.text for node in XML.fromstring(new["sitemap.xml"]).findall(".//{*}loc")]
         self.assertCountEqual(new_urls, old_urls + [f"{ORIGIN}/{path}" for path in self.routes])

@@ -79,6 +79,15 @@ class FestiveTests(unittest.TestCase):
                         block = f'<p class="trip-option"><a href="{target}">{label}</a></p>'.encode()
                         self.assertEqual(current.count(block), 1)
                         current = current.replace(block, b"")
+                        # This historical release has neither the later island nor week owner.
+                        from post_research_links import render_link
+                        entry = next(item for item in self.manifest["post_research_links"]["links"]
+                                     if item["source"] == "riviera-ter-day-trips")
+                        week = next(item for item in self.manifest["stay_itineraries"]["plans"]
+                                    if item["id"] == entry["target"])
+                        block = render_link(entry, lang, week["locales"][lang]["route"]).encode()
+                        self.assertEqual(current.count(block), 1)
+                        current = current.replace(block, b"")
                 self.assertEqual(data, current, file)
 
     def test_scope_and_dates(self):
