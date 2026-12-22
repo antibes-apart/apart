@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "sources": {
+    "airport-request": {
+      "url": "https://www.nice.aeroport.fr/guide/passagers-mobilite-reduite",
+      "publisher": "Nice Côte d’Azur Airport",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "airport-arrival": {
+      "url": "https://www.nice.aeroport.fr/guide/passagers-mobilite-reduite/j-atterris",
+      "publisher": "Nice Côte d’Azur Airport — Arrivals",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "station-approach": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/nice-saint-augustin/intermodalites",
+      "publisher": "SNCF Gares & Connexions — Nice Saint-Augustin",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "rail-assistance": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/services-contacts/assistance-et-accessibilite/service-assistance-gare",
+      "publisher": "SNCF TER Sud — Assist’enGare",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "antibes-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes/accessibilite",
+      "publisher": "SNCF Gares & Connexions — Antibes",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "juan-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/juan-pins/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions — Juan-les-Pins",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "modules": [
+    {
+      "owner": "nice-airport-antibes-train",
+      "title": {
+        "en": "Arrange airport and rail assistance separately",
+        "fr": "Organiser séparément l’assistance aéroportuaire et ferroviaire"
+      },
+      "claims": [
+        {
+          "source": "airport-request",
+          "text": {
+            "en": "For reduced-mobility airport assistance, notify your airline or travel agent when booking and at least 48 hours before departure, as advised by Nice Airport. Confirm your needs directly with the airline.",
+            "fr": "Pour une assistance aéroportuaire à mobilité réduite, prévenez votre compagnie aérienne ou agence lors de la réservation et au moins 48 heures avant le départ, selon l’aéroport de Nice. Confirmez directement vos besoins auprès de la compagnie."
+          },
+          "fallback": {
+            "en": "Check current airport assistance booking conditions with the airline.",
+            "fr": "Vérifiez les conditions actuelles de réservation de l’assistance auprès de la compagnie."
+          }
+        },
+        {
+          "source": "airport-arrival",
+          "text": {
+            "en": "The airport describes arrival assistance through baggage reclaim to a requested terminal exit, such as taxi or tram/bus access. This does not establish assistance to or through the railway station: arrange the next stage separately and leave time for the handover.",
+            "fr": "L’aéroport décrit une assistance à l’arrivée jusqu’à la récupération des bagages puis à la sortie du terminal demandée, par exemple vers les taxis ou le tram/bus. Cela ne confirme pas une assistance jusqu’à la gare ou dans celle-ci : organisez séparément la suite et prévoyez du temps pour la transition."
+          },
+          "fallback": {
+            "en": "Confirm where airport assistance ends and who will assist with the next stage.",
+            "fr": "Confirmez où se termine l’assistance aéroportuaire et qui assure la suite."
+          }
+        },
+        {
+          "source": "station-approach",
+          "text": {
+            "en": "The SNCF station page displays a notice that platform access has moved across Avenue Maître Maurice Slama. Follow the current station directions at Nice Saint-Augustin and check lift operation; the notice alone is not a guarantee of step-free access.",
+            "fr": "La page SNCF de la gare affiche un avis indiquant que l’accès aux quais a été déplacé de l’autre côté de l’avenue Maître Maurice Slama. Suivez les indications actuelles de la gare de Nice Saint-Augustin et vérifiez le fonctionnement de l’ascenseur ; l’avis seul ne garantit pas un accès sans marches."
+          },
+          "fallback": {
+            "en": "Check current station access directions and lift operation before the transfer.",
+            "fr": "Vérifiez les indications d’accès à la gare et le fonctionnement de l’ascenseur avant le transfert."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "riviera-ter-day-trips",
+      "title": {
+        "en": "Check train assistance before choosing a day trip",
+        "fr": "Vérifier l’assistance ferroviaire avant de choisir une excursion"
+      },
+      "claims": [
+        {
+          "source": "rail-assistance",
+          "text": {
+            "en": "For eligible travellers with disabilities or mobility difficulties, the regional SNCF Assist’enGare page asks for an assistance reservation at least 24 hours before the journey, a valid rail ticket and arrival at the agreed meeting point 30 minutes before departure. It is not a general porter or stroller service. Check the operator’s current conditions for the actual train and both stations.",
+            "fr": "Pour les voyageurs en situation de handicap ou ayant des difficultés de mobilité éligibles, la page régionale SNCF Assist’enGare demande une réservation de l’assistance au moins 24 heures avant le trajet, un billet valide et une présence au point de rendez-vous convenu 30 minutes avant le départ. Ce n’est pas un service général de portage ou pour poussette. Vérifiez les conditions actuelles pour le train et les deux gares concernés."
+          },
+          "fallback": {
+            "en": "Check current rail assistance eligibility, reservation deadlines and meeting points independently of the ticket.",
+            "fr": "Vérifiez les conditions actuelles d’éligibilité, les délais de réservation et les points de rendez-vous indépendamment du billet."
+          }
+        },
+        {
+          "source": "rail-assistance",
+          "text": {
+            "en": "Plan the outward and return legs separately, including any connection and the route beyond the station. A station listed by the operator is not proof that a particular train, lift or onward route is accessible.",
+            "fr": "Organisez séparément l’aller et le retour, y compris les correspondances et le trajet au-delà de la gare. Une gare répertoriée par l’opérateur ne prouve pas l’accessibilité d’un train, d’un ascenseur ou d’un trajet ultérieur précis."
+          },
+          "fallback": {
+            "en": "Confirm the outward and return train, connections and onward route with the appropriate operators.",
+            "fr": "Confirmez l’aller, le retour, les correspondances et la suite du trajet auprès des opérateurs concernés."
+          }
+        }
+      ]
+    },
+    {
+      "owner": "antibes-car-free",
+      "title": {
+        "en": "Plan the station-to-destination leg",
+        "fr": "Préparer le trajet entre la gare et la destination"
+      },
+      "claims": [
+        {
+          "source": "antibes-station",
+          "text": {
+            "en": "If Antibes is your arrival station, use SNCF’s station accessibility information to check current lift operation and assistance before travel. Confirm the last leg to your chosen destination separately.",
+            "fr": "Si vous arrivez à la gare d’Antibes, consultez les informations d’accessibilité de la SNCF pour vérifier le fonctionnement actuel des ascenseurs et l’assistance avant le trajet. Confirmez séparément le dernier tronçon jusqu’à votre destination."
+          },
+          "fallback": {
+            "en": "Check current Antibes station accessibility and your exact onward route.",
+            "fr": "Vérifiez l’accessibilité actuelle de la gare d’Antibes et la suite précise de votre trajet."
+          }
+        },
+        {
+          "source": "juan-station",
+          "text": {
+            "en": "If Juan-les-Pins is closer to your destination, check its own station information rather than assuming it has the same access arrangements as Antibes. An accessible station or bus does not establish accessibility of streets, entrances or accommodation. Confirm each necessary feature directly before committing.",
+            "fr": "Si Juan-les-Pins est plus proche de votre destination, vérifiez les informations de cette gare plutôt que de présumer les mêmes modalités d’accès qu’à Antibes. L’accessibilité d’une gare ou d’un bus ne confirme pas celle des rues, entrées ou logements. Confirmez directement chaque caractéristique nécessaire avant de vous engager."
+          },
+          "fallback": {
+            "en": "Check Juan-les-Pins station arrangements and independently confirm all access needs for the last leg and accommodation.",
+            "fr": "Vérifiez les modalités de la gare de Juan-les-Pins et confirmez indépendamment tous les besoins d’accessibilité du dernier trajet et du logement."
+          }
+        }
+      ]
+    }
+  ]
+}
