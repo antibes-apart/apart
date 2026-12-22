@@ -131,6 +131,10 @@ class TravelGuideTests(unittest.TestCase):
         self.assertNotIn("31 May 2027", (renewed_review_ended / coast).read_text())
         self.assertIn("works order for circulation", (after_works / fort).read_text())
         self.assertNotIn("works order for circulation", (after_review / fort).read_text())
+        self.assertIn("order 3417/26", (after_review / fort).read_text())
+        self.assertNotIn("order 3417/26", (renewed_review_ended / fort).read_text())
+        self.assertIn("31 May 2027", (after_review / "guides/antibes-in-april.html").read_text())
+        self.assertNotIn("31 May 2027", (renewed_review_ended / "guides/antibes-in-april.html").read_text())
         self.assertIn("regular Monday closure", (after_review / fort).read_text())
 
     def test_source_change_affects_only_two_language_owners(self):
