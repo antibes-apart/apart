@@ -45,7 +45,7 @@ class CoastalAccess(TestCase):
                     self.assertIn("www.anthea-antibes.fr", html)
                     self.assertIn('href="' + coast + '"', html)
                     self.assertIn('no on-site parking' if lang == "en" else 'pas de place de stationnement', html)
-    
+
     def test_canonical_pair_and_no_new_owner(self):
         locations = [x.text for x in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")]
         self.assertEqual((len(locations), len(set(locations))), (163, 163))
