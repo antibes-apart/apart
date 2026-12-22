@@ -156,6 +156,48 @@
       "publisher": "Ville de Menton",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "ventimiglia-outbound": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/vintimille",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/vintimille/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-pass": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/tarifs-cartes/bons-plans/pass-sudazur-explore",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-market-rule": {
+      "url": "https://www.comune.ventimiglia.im.it/it-it/download/nuovo-regolamento-aree-pubbliche-approvato-con-d-c-c-n-10-del-24-02-2025-9162-72-1508-fa96af70dd266acc819111837bd3f463#page=6",
+      "publisher": "Comune di Ventimiglia",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-covered-review": {
+      "url": "https://www.comune.ventimiglia.im.it/it-it/download/piao-2026-2028-488930-31-1508-0462d934eeb1f571b51de65c03adb056#page=25",
+      "publisher": "Comune di Ventimiglia — PIAO 2026–2028",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-old-town": {
+      "url": "https://ventimiglia.it/esplora/storia-e-cultura/ventimiglia-alta/",
+      "publisher": "Ventimiglia.it — Portale turistico comunale",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-cathedral": {
+      "url": "https://www.comune.ventimiglia.im.it/it-it/vivere-il-comune/cosa-vedere/piazza-della-cattedrale-53665-1-937dd7a62ae816a83591558424c1bdca",
+      "publisher": "Comune di Ventimiglia",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -790,6 +832,166 @@
         "antibes-vs-menton": {
           "en": "If you want a food-market outing, compare local groceries and regional market destinations.",
           "fr": "Pour une sortie au marché alimentaire, comparez les courses locales et les marchés de la région."
+        }
+      }
+    },
+    "ventimiglia-day-trip": {
+      "cohort": "V",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-ventimiglia-from-antibes.html",
+          "title": "Ventimiglia from Antibes by train: market or old town?",
+          "description": "Plan an independent day trip from the French Riviera to Ventimiglia, Italy. Compare the Friday market and the upper old town, check both rail journeys and ticket coverage.",
+          "intro": "Ventimiglia (Vintimille in French) is an Italian border-town outing rather than another stop in Menton. Choose the market if shopping is your main purpose, or the historic upper town if you want a cultural visit. Your train arrival and hilltop destination are different decisions.",
+          "planning": "Check the outward and return journeys separately, reserve or buy the correct tickets where needed, and verify any current documentation requirements with the relevant authorities. Do not assume a French regional transport pass covers the Italian destination."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-vintimille-depuis-antibes.html",
+          "title": "Vintimille depuis Antibes en train : marché ou vieille ville ?",
+          "description": "Préparez une excursion indépendante de la Côte d’Azur vers Vintimille, en Italie. Comparez le marché du vendredi et la vieille ville haute, vérifiez l’aller-retour et les titres de transport.",
+          "intro": "Vintimille (Ventimiglia en italien) est une excursion dans une ville frontalière italienne, distincte d’une visite à Menton. Choisissez le marché pour une sortie surtout consacrée aux achats, ou la vieille ville haute pour une visite culturelle. L’arrivée en gare et le quartier perché sont deux choix distincts.",
+          "planning": "Vérifiez séparément l’aller et le retour, réservez ou achetez les titres adaptés si nécessaire et vérifiez les éventuelles formalités actuelles auprès des autorités compétentes. Ne supposez pas qu’un pass de transports régional français couvre la destination italienne."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Check the cross-border rail journey",
+            "fr": "Vérifier le trajet ferroviaire transfrontalier"
+          },
+          "claims": [
+            {
+              "source": "ventimiglia-outbound",
+              "text": {
+                "en": "SNCF Connect offers a separate Antibes–Ventimiglia timetable lookup, with Ventimiglia as the arrival station. Search for the exact date and distinguish direct trains from itineraries requiring a change. Do not rely on a previous day’s departure listing.",
+                "fr": "SNCF Connect propose une recherche d’horaires spécifique Antibes–Vintimille, avec Vintimille comme gare d’arrivée. Recherchez votre date précise et distinguez les trains directs des trajets avec correspondance. Ne vous fiez pas aux départs affichés pour un autre jour."
+              },
+              "fallback": {
+                "en": "Look up your current outward journey and check any transfer.",
+                "fr": "Recherchez votre trajet aller actuel et vérifiez les éventuelles correspondances."
+              }
+            },
+            {
+              "source": "ventimiglia-return",
+              "text": {
+                "en": "The return route is separately searchable from Ventimiglia to Antibes. Select a workable return before deciding how much time to spend at the market or in the old town, leaving room to get back to the station.",
+                "fr": "Le retour de Vintimille à Antibes fait l’objet d’une recherche distincte. Choisissez un retour adapté avant de décider du temps consacré au marché ou à la vieille ville, en gardant une marge pour rejoindre la gare."
+              },
+              "fallback": {
+                "en": "Check the current exact return before setting the visit plan.",
+                "fr": "Vérifiez le retour exact en vigueur avant de fixer le programme."
+              }
+            },
+            {
+              "source": "ventimiglia-pass",
+              "text": {
+                "en": "The operator describes the SudAzur Explore coastal train coverage as ending at Menton-Garavan. Ventimiglia is not among those named coastal endpoints; confirm the ticket needed for the full cross-border journey rather than extending the pass by assumption.",
+                "fr": "L’opérateur décrit le périmètre ferroviaire littoral de SudAzur Explore jusqu’à Menton-Garavan. Vintimille ne fait pas partie des terminus littoraux cités ; vérifiez le titre nécessaire pour le trajet transfrontalier complet au lieu de présumer de l’extension du pass."
+              },
+              "fallback": {
+                "en": "Check the current pass network and obtain the appropriate ticket for every cross-border leg.",
+                "fr": "Vérifiez le périmètre du pass en vigueur et les titres nécessaires pour chaque trajet transfrontalier."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose the Friday market only on the right date",
+            "fr": "Choisir le marché du vendredi au bon moment"
+          },
+          "claims": [
+            {
+              "source": "ventimiglia-market-rule",
+              "text": {
+                "en": "The municipal public-market regulation identifies a weekly Friday street market in the centre and along streets including Via Repubblica and the Passeggiata Oberdan. The covered market in Via Repubblica is a separate venue under its own arrangements. Choose the Friday outing for the street market, and verify current notices before travelling.",
+                "fr": "Le règlement municipal des marchés identifie un marché hebdomadaire de plein air le vendredi dans le centre, notamment via Repubblica et sur la Passeggiata Oberdan. Le marché couvert de via Repubblica est distinct et suit ses propres modalités. Retenez une sortie le vendredi pour le marché de plein air et consultez les annonces actuelles avant le départ."
+              },
+              "fallback": {
+                "en": "Check the municipality’s current street-market date, location and special notices.",
+                "fr": "Vérifiez la date, l’emplacement et les annonces particulières du marché de plein air auprès de la commune."
+              }
+            },
+            {
+              "source": "ventimiglia-market-rule",
+              "text": {
+                "en": "The regulation specifically excludes 25 December and 1 January from its usual Friday-market rule. Those dates fall on Friday in the current festive period (25 December 2026 and 1 January 2027). Do not plan the weekly market for those two Fridays or assume a replacement market date or venue.",
+                "fr": "Le règlement exclut expressément les 25 décembre et 1er janvier de la règle habituelle du marché du vendredi. Ces dates tombent un vendredi pour les fêtes en cours (25 décembre 2026 et 1er janvier 2027). Ne programmez pas le marché hebdomadaire ces deux vendredis et ne présumez pas d’un report de date ou de lieu."
+              },
+              "fallback": {
+                "en": "Check the municipal holiday and exceptional market information for the exact Friday you intend to visit.",
+                "fr": "Consultez les informations municipales relatives aux jours fériés et exceptions pour le vendredi précis de votre visite."
+              },
+              "through": "2027-01-01"
+            },
+            {
+              "source": "ventimiglia-covered-review",
+              "text": {
+                "en": "The municipal planning document for 2026–2028 identifies the covered market for improvement and fire-safety compliance work. It does not establish a current replacement venue or opening arrangement for a missed Friday street market. Check the latest municipal notices if a covered-market visit is part of your plan.",
+                "fr": "Le document municipal de planification 2026–2028 identifie des travaux de réaménagement et de mise en conformité incendie du marché couvert. Il n’établit pas le lieu de remplacement ni les modalités d’ouverture actuelles en cas de marché du vendredi manqué. Consultez les dernières annonces municipales si une visite du marché couvert fait partie de votre programme."
+              },
+              "fallback": {
+                "en": "Check whether the covered market is operating and its current arrangements; do not assume it replaces a missed street market.",
+                "fr": "Vérifiez si le marché couvert fonctionne et selon quelles modalités ; ne supposez pas qu’il remplace un marché de plein air manqué."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose Ventimiglia Alta for the old town",
+            "fr": "Choisir Ventimiglia Alta pour la vieille ville"
+          },
+          "claims": [
+            {
+              "source": "ventimiglia-old-town",
+              "text": {
+                "en": "The municipal tourism portal describes Ventimiglia Alta as the old town on the hill above the Roja river, with uphill lanes and steep steps. Choose it for the old streets and architecture rather than treating it as a level walk beside the market. Ask about access appropriate to your needs and choose a turnaround before the return train.",
+                "fr": "Le portail touristique municipal présente Ventimiglia Alta, la vieille ville sur la colline au-dessus du fleuve Roja, avec des ruelles en pente et des escaliers raides. Choisissez-la pour ses ruelles et son architecture plutôt que comme une promenade de plain-pied près du marché. Renseignez-vous sur les accès adaptés à vos besoins et choisissez un point de retour avant votre train."
+              },
+              "fallback": {
+                "en": "Check current old-town approaches and terrain before planning the walk.",
+                "fr": "Vérifiez les accès actuels à la vieille ville et le terrain avant de programmer la balade."
+              }
+            },
+            {
+              "source": "ventimiglia-cathedral",
+              "text": {
+                "en": "The municipality identifies Piazza della Cattedrale in the historic core, with the cathedral and former ecclesiastical buildings around the square. Use the piazza as an outdoor visit reference; check any interior visit and its access separately.",
+                "fr": "La commune identifie la piazza della Cattedrale dans le noyau historique, avec la cathédrale et d’anciens bâtiments religieux autour de cette place. Prenez la place comme repère de visite en extérieur ; vérifiez séparément les visites intérieures et leurs accès."
+              },
+              "fallback": {
+                "en": "Check the city’s current historic-site listing for your chosen walk and any interior access.",
+                "fr": "Consultez la fiche municipale actuelle des sites historiques pour votre promenade et les éventuels accès intérieurs."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "antibes-vs-menton",
+        "menton-garavan-gardens",
+        "riviera-market-choice",
+        "riviera-transport-pass",
+        "week"
+      ],
+      "links_from": {
+        "riviera-ter-day-trips": {
+          "en": "Considering a longer rail outing into Italy? Compare the Ventimiglia market and old town.",
+          "fr": "Une excursion en train plus longue vers l’Italie ? Comparez le marché de Vintimille et sa vieille ville."
+        },
+        "antibes-vs-menton": {
+          "en": "Planning an outing beyond Menton? Check the separate rail and ticket decisions for Ventimiglia.",
+          "fr": "Une sortie au-delà de Menton ? Vérifiez séparément le trajet et les titres pour Vintimille."
+        },
+        "menton-garavan-gardens": {
+          "en": "Instead of a garden outing, choose a separate Italian town visit and check its actual return.",
+          "fr": "Au lieu d’une sortie aux jardins, choisissez une autre visite dans une ville italienne et vérifiez son retour."
+        },
+        "riviera-market-choice": {
+          "en": "For a separate cross-border outing, check the Ventimiglia Friday market’s exceptions and old-town option.",
+          "fr": "Pour une excursion transfrontalière distincte, vérifiez les exceptions du marché du vendredi à Vintimille et l’option vieille ville."
         }
       }
     }

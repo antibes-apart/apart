@@ -160,6 +160,10 @@
     "riviera-market-choice": {
       "en": "/guides/french-riviera-market-day-trips.html",
       "fr": "/fr/guides/marches-cote-azur-excursions.html"
+    },
+    "ventimiglia-day-trip": {
+      "en": "/guides/day-trip-ventimiglia-from-antibes.html",
+      "fr": "/fr/guides/excursion-vintimille-depuis-antibes.html"
     }
   }
 }
