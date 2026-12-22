@@ -176,6 +176,10 @@
     "riviera-inland-rail-choice": {
       "en": "/guides/train-des-pignes-or-merveilles-from-antibes.html",
       "fr": "/fr/guides/train-pignes-ou-merveilles-depuis-antibes.html"
+    },
+    "riviera-luggage-storage": {
+      "en": "/guides/luggage-storage-antibes-nice-airport.html",
+      "fr": "/fr/guides/consigne-bagages-antibes-nice-aeroport.html"
     }
   }
 }
