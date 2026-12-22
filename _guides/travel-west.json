@@ -198,6 +198,48 @@
       "publisher": "Comune di Ventimiglia",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "nice-centre-outbound": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-centre-return": {
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-centre-tram": {
+      "url": "https://autourdemoi.lignesdazur.com/fr/schedules/line/L1",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-centre-old-town": {
+      "url": "https://www.explorenicecotedazur.com/explorer/villes-villages/littoral/nice/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-centre-park": {
+      "url": "https://www.nice.fr/lieux/parc-de-la-colline-du-chateau/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-centre-seafront": {
+      "url": "https://www.explorenicecotedazur.com/en/culture/quai-rauba-capeu/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "nice-centre-market": {
+      "url": "https://www.explorenicecotedazur.com/culture/cours-saleya/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -992,6 +1034,164 @@
         "riviera-market-choice": {
           "en": "For a separate cross-border outing, check the Ventimiglia Friday market’s exceptions and old-town option.",
           "fr": "Pour une excursion transfrontalière distincte, vérifiez les exceptions du marché du vendredi à Vintimille et l’option vieille ville."
+        }
+      }
+    },
+    "nice-old-town-castle-hill": {
+      "cohort": "W",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-nice-old-town-from-antibes.html",
+          "title": "Nice Old Town or Castle Hill: a day trip from Antibes by train",
+          "description": "Choose a short lower-level Vieux Nice and seafront walk or a longer visit including Castle Hill. Plan the round-trip rail and tram connections, market day and hill access.",
+          "intro": "First time in central Nice? Start with a compact Old Town visit and only add Castle Hill if the climb, park access and your return train fit. You do not need to visit all of Nice in one day.",
+          "planning": "Keep the market and waterfront as a short route if the hill is unsuitable. Check the park gate, any lift arrangements and local transport separately; a rail itinerary does not guarantee a step-free day. Choose the independently confirmed return before extending the walk."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-vieux-nice-depuis-antibes.html",
+          "title": "Vieux-Nice ou colline du Château : excursion depuis Antibes en train",
+          "description": "Choisissez une promenade courte dans le Vieux-Nice et le front de mer ou une visite plus longue avec la colline du Château. Préparez l’aller-retour, le tram, le marché et l’accès à la colline.",
+          "intro": "Première visite du centre de Nice ? Commencez par un parcours compact dans le Vieux-Nice et ajoutez la colline du Château seulement si la montée, l’accès au parc et le train retour conviennent. Inutile de visiter tout Nice en une journée.",
+          "planning": "Gardez le marché et le front de mer comme parcours court si la colline ne convient pas. Vérifiez séparément les accès du parc, l’éventuel ascenseur et les transports locaux : un itinéraire ferroviaire ne garantit pas une sortie sans marches. Choisissez un retour confirmé indépendamment avant de prolonger la promenade."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Arrive in central Nice, not at the airport station",
+            "fr": "Arriver dans Nice centre, pas à la gare de l’aéroport"
+          },
+          "claims": [
+            {
+              "source": "nice-centre-outbound",
+              "text": {
+                "en": "Choose Nice-Ville in the Antibes–Nice rail search for a central visit, not Nice Saint-Augustin near the airport. Check the actual station on each ticket and dated train.",
+                "fr": "Choisissez Nice-Ville dans la recherche ferroviaire Antibes–Nice pour une visite centrale, et non Nice Saint-Augustin près de l’aéroport. Vérifiez la gare réelle sur chaque billet et le train pour votre date."
+              },
+              "fallback": {
+                "en": "Search the current Antibes–Nice rail route and confirm the central arrival station.",
+                "fr": "Recherchez le trajet ferroviaire Antibes–Nice et confirmez la gare d’arrivée centrale."
+              }
+            },
+            {
+              "source": "nice-centre-tram",
+              "text": {
+                "en": "For a shorter walk from the main station, the Lignes d’Azur line 1 route includes Gare Thiers and Opéra–Vieille Ville or Cathédrale–Vieille Ville. Select the stop for your chosen starting point and verify current tram changes and ticket requirements.",
+                "fr": "Pour réduire la marche depuis la gare principale, le tracé de la ligne 1 de Lignes d’Azur comprend Gare Thiers et Opéra–Vieille Ville ou Cathédrale–Vieille Ville. Choisissez l’arrêt adapté à votre point de départ et vérifiez les modifications du tram et les titres nécessaires."
+              },
+              "fallback": {
+                "en": "Check the current tram route from the central railway station before relying on a particular stop.",
+                "fr": "Vérifiez le trajet actuel du tram depuis la gare centrale avant de compter sur un arrêt précis."
+              }
+            },
+            {
+              "source": "nice-centre-return",
+              "text": {
+                "en": "Search the Nice–Antibes return independently before you extend the visit. Keep time for the walk or tram back to Nice-Ville and avoid committing to the hill if that would compromise your journey.",
+                "fr": "Recherchez indépendamment le retour Nice–Antibes avant de prolonger la visite. Gardez du temps pour rejoindre Nice-Ville à pied ou en tram et renoncez à la colline si elle compromet le retour."
+              },
+              "fallback": {
+                "en": "Check the current Nice–Antibes return train and approach to its departure station.",
+                "fr": "Vérifiez le train de retour Nice–Antibes et le trajet vers sa gare de départ."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Keep a short Old Town and waterfront route",
+            "fr": "Garder un parcours court dans le Vieux-Nice et le front de mer"
+          },
+          "claims": [
+            {
+              "source": "nice-centre-old-town",
+              "text": {
+                "en": "The tourist office places Cours Saleya and Place Rossetti in the Old Town. Use them as the main walk, not a guarantee of cathedral or shop interiors. Stop when your group needs a rest rather than adding a second district.",
+                "fr": "L’office de tourisme situe le Cours Saleya et la place Rossetti dans le Vieux-Nice. Prenez-les comme principaux repères de promenade, sans garantie d’accès à la cathédrale ou aux boutiques. Arrêtez-vous quand le groupe a besoin de repos plutôt que d’ajouter un autre quartier."
+              },
+              "fallback": {
+                "en": "Use current tourist-office information for the compact Old Town walk and check interior visits separately.",
+                "fr": "Consultez les informations actuelles de l’office de tourisme pour la courte promenade dans le Vieux-Nice et vérifiez séparément les visites intérieures."
+              }
+            },
+            {
+              "source": "nice-centre-market",
+              "text": {
+                "en": "Cours Saleya’s market changes with the day of the week. Use the regional market guide for the distinction between ordinary food/flower days and the Monday brocante, then check the municipal and tourism notices for your exact date. The square is also a walk reference if the stalls do not fit your day.",
+                "fr": "Le marché du Cours Saleya varie selon le jour de la semaine. Consultez le guide des marchés régionaux pour distinguer les jours ordinaires de produits alimentaires et de fleurs de la brocante du lundi, puis vérifiez les avis municipaux et touristiques pour votre date précise. La place reste un repère de promenade si les stands ne conviennent pas ce jour-là."
+              },
+              "fallback": {
+                "en": "Check the current Cours Saleya market programme and use the square as a walk reference only if suitable.",
+                "fr": "Vérifiez le programme actuel du Cours Saleya et gardez la place comme repère de promenade seulement si elle convient."
+              }
+            },
+            {
+              "source": "nice-centre-seafront",
+              "text": {
+                "en": "Quai Rauba Capeu lies by the foot of Castle Hill and offers views across the bay. Choose this waterfront option if you do not want the climb, and turn back when needed. It is not a guaranteed step-free or all-weather passage.",
+                "fr": "Le quai Rauba Capeu longe le pied de la colline du Château et offre une vue sur la baie. Choisissez cette option du front de mer si vous ne souhaitez pas monter, et faites demi-tour au besoin. Ce n’est pas un passage garanti sans marches ni praticable par tout temps."
+              },
+              "fallback": {
+                "en": "Check the present waterfront access and choose an appropriate turnaround point.",
+                "fr": "Vérifiez l’accès actuel du front de mer et choisissez un point de demi-tour adapté."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Add Castle Hill only if park access and timing work",
+            "fr": "Ajouter la colline du Château seulement si l’accès au parc et le temps le permettent"
+          },
+          "claims": [
+            {
+              "source": "nice-centre-old-town",
+              "text": {
+                "en": "Nice tourism describes the Lesage stairs, the Old Town lanes and the rue Ségurane approach from the port, and lists a lift near rue des Ponchettes. Confirm its operation independently before planning a lift-dependent visit. Do not equate the lift with access to every path at the top.",
+                "fr": "Le tourisme niçois décrit les escaliers Lesage, les ruelles du Vieux-Nice et l’accès par la rue Ségurane côté port, ainsi qu’un ascenseur près de la rue des Ponchettes. Confirmez indépendamment son fonctionnement avant de prévoir une visite qui en dépend. Un ascenseur ne signifie pas que tous les chemins en haut sont accessibles."
+              },
+              "fallback": {
+                "en": "Check the current hill approaches, climb and lift availability before adding this leg.",
+                "fr": "Vérifiez les accès actuels à la colline, la montée et la disponibilité de l’ascenseur avant d’ajouter ce parcours."
+              }
+            },
+            {
+              "source": "nice-centre-park",
+              "text": {
+                "en": "The city park description offers Bay of Angels and port viewpoints, a waterfall and playgrounds; the former castle survives as remains rather than an intact castle visit. Choose the park for the panorama and outdoor time. Check the actual gate schedule and current restrictions, and keep the lower route as the alternative.",
+                "fr": "La fiche municipale du parc présente les vues sur la baie des Anges et le port, une cascade et des aires de jeux ; de l’ancien château subsistent des vestiges, pas un château intact à visiter. Choisissez le parc pour le panorama et les moments en plein air. Vérifiez les horaires réels des grilles et les restrictions actuelles, en gardant le parcours bas en alternative."
+              },
+              "fallback": {
+                "en": "Check the city’s current park information, access and weather before planning a hill visit.",
+                "fr": "Vérifiez les informations municipales actuelles, l’accès et la météo avant de prévoir la visite de la colline."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "antibes-vs-nice",
+        "nice-cimiez-museums",
+        "riviera-market-choice",
+        "week"
+      ],
+      "links_from": {
+        "riviera-ter-day-trips": {
+          "en": "For a compact central Nice visit, compare the Old Town waterfront with an optional Castle Hill climb.",
+          "fr": "Pour une visite courte du centre de Nice, comparez le Vieux-Nice et le front de mer avec une montée facultative à la colline du Château."
+        },
+        "antibes-vs-nice": {
+          "en": "Thinking of a day trip instead of staying in Nice? Plan the central Old Town and Castle Hill route.",
+          "fr": "Vous envisagez une excursion plutôt qu’un séjour à Nice ? Préparez le parcours du Vieux-Nice et de la colline du Château."
+        },
+        "nice-cimiez-museums": {
+          "en": "Prefer a walk in the historic centre to a museum-led day? Choose the separate Old Town and Castle Hill outing.",
+          "fr": "Vous préférez une promenade dans le centre historique à une journée de musées ? Choisissez la sortie distincte au Vieux-Nice et à la colline du Château."
+        },
+        "riviera-market-choice": {
+          "en": "If Cours Saleya is your starting point rather than the whole outing, plan the central Nice walk and hill choice separately.",
+          "fr": "Si le Cours Saleya est votre point de départ plutôt que toute la sortie, préparez séparément la promenade niçoise et le choix de la colline."
         }
       }
     }

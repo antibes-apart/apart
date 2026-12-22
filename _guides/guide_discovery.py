@@ -14,7 +14,7 @@ GROUPS = (
         "antibes-provencal-market", "antibes-rainy-day", "antibes-with-toddlers", "free-things-to-do-antibes",
     }),
     ("trips", "Day trips from Antibes", "Excursions depuis Antibes", {
-        "grasse", "biot", "saint-paul-de-vence", "lerins", "eze", "vallauris", "riviera-hilltop-villages", "riviera-market-choice", "ventimiglia-day-trip",
+        "grasse", "biot", "saint-paul-de-vence", "lerins", "eze", "vallauris", "riviera-hilltop-villages", "riviera-market-choice", "ventimiglia-day-trip", "nice-old-town-castle-hill",
         "vence", "villefranche-sur-mer", "maurice-rouvier-promenade", "mougins-museums", "haut-de-cagnes-grimaldi",
         "menton-garavan-gardens", "nice-cimiez-museums", "beaulieu-cap-ferrat-villas",
         "monaco-rocher-visits", "roquebrune-castle-cap-moderne",
