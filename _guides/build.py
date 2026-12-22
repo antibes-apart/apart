@@ -293,6 +293,15 @@ def render(family, locale, groups, related, preview, detail=""):
     extra = "\n".join(f'<li><a href="{entry["route"]}">{fmt(entry["title"])}</a></li>' for entry in related)
     label = f'<p>{t["preview"]}</p>' if preview else ""
     prefix = ""
+    choice_style = """
+.travel-choices { width: 100%; table-layout: fixed; border-collapse: collapse; overflow-wrap: anywhere; }
+.travel-choices th, .travel-choices td { text-align: left; vertical-align: top; padding: .55rem; border: 1px solid #abcaca; }
+.travel-choices th:first-child { width: 32%; hyphens: auto; }
+.travel-choices thead { background: #005e69; color: white; }
+.travel-choices tbody th { background: #eef5f5; }
+.travel-choices td { background: white; }
+.travel-choices p { margin: 0 0 .4rem; }
+.travel-choices a { display: inline-block; padding: .5rem 0; color: #005e69; }""" if family.get("choice_table") else ""
     if family.get("travel_pages_source"):
         prefix = ("---\nlayout: null\n---\n"
                   "{% assign travel_day = site.time | date: '%Y%m%d' | plus: 0 %}")
@@ -301,7 +310,7 @@ def render(family, locale, groups, related, preview, detail=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{fmt(page["title"])} | Apart Antibes</title>
+<title>{fmt(page.get("search_title", page["title"]))} | Apart Antibes</title>
 <meta name="description" content="{fmt(page["description"])}">
 {meta}
 <link rel="icon" href="/images/favicon.png">
@@ -317,7 +326,7 @@ main h1 {{ line-height: 1.2; text-wrap: balance; }}
 .comparison-cards h3 {{ margin: 0 0 .5rem; font-size: 1rem; }}
 .comparison-cards dl {{ display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; margin: 0; }}
 .comparison-cards dt {{ font-weight: 600; }}
-.comparison-cards dd {{ margin: 0; }}
+.comparison-cards dd {{ margin: 0; }}{choice_style}
 </style>
 </head>
 <body class="with-contact-dock">
@@ -478,6 +487,18 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             selected.extend(comparison)
             report["annual_comparisons"] = comparisons_report
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
+        # Only link selected owners, including in partial previews.
+        owners = {family["id"]: family["locales"] for family, _ in selected}
+        for target, _ in selected:
+            for owner, labels in target.get("links_from", {}).items():
+                if owner not in owners:
+                    continue
+                check(owner != target["id"], "Travel link cannot target itself")
+                for locale in LOCALES:
+                    route = owners[owner][locale]["route"]
+                    dest = target["locales"][locale]["route"]
+                    details[route] = details.get(route, "") + (
+                        f'<p class="trip-option"><a href="{escape(dest)}">{escape(labels[locale])}</a></p>')
         if manifest.get("semantic_navigation") and (release_requested or manifest.get("travel_preview")):
             from semantic_navigation import inject
             hubs, context_links = inject(manifest["semantic_navigation"], selected)
