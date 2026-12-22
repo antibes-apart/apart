@@ -474,6 +474,42 @@
       "publisher": "SNCF Connect — Cannes / Antibes",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "family-antibes-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes/accessibilite",
+      "publisher": "SNCF Gares & Connexions — Antibes accessibility",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "family-juan-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/juan-pins/accessibilite",
+      "publisher": "SNCF Gares & Connexions — Juan-les-Pins accessibility",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "family-bus-stops": {
+      "url": "https://www.envibus.fr/le-reseau/accessibilite",
+      "publisher": "Envibus — accessibility",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "family-monaco-exits": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions — Monaco station access",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "family-monaco-assistance": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/accessibilite",
+      "publisher": "SNCF Gares & Connexions — Monaco station accessibility",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "family-larvotto-bus": {
+      "url": "https://www.cam.mc/horaires/0-4/1",
+      "publisher": "Compagnie des Autobus de Monaco — Larvotto stop information",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -2114,16 +2150,18 @@
         "en": {
           "route": "/guides/antibes-vs-juan-les-pins-where-to-stay.html",
           "title": "Antibes or Juan-les-Pins: where to stay?",
-          "description": "Compare Antibes and Juan-les-Pins as a place to stay, with different reasons to choose each base.",
+          "description": "Choose the Antibes old-town or Juan-les-Pins beach side with a pushchair or mobility needs: real station access, onward bus stop and repeated beach walks.",
           "intro": "These are two areas of the same commune. When this guide says Antibes, it means the old-town and central area rather than the whole municipality.",
-          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline."
+          "planning": "Compare the actual accommodation address against your arrival, evening plans and desired shoreline.",
+          "search_title": "French Riviera family beach base: Antibes or Juan-les-Pins without a car?"
         },
         "fr": {
           "route": "/fr/guides/antibes-ou-juan-les-pins-ou-loger.html",
           "title": "Antibes ou Juan-les-Pins : où loger ?",
-          "description": "Comparez Antibes et Juan-les-Pins comme lieu de séjour et voyez quand chaque option convient le mieux.",
+          "description": "Choisissez le Vieil Antibes ou Juan-les-Pins avec une poussette ou des besoins de mobilité : accès réel aux gares, arrêt de bus et trajets quotidiens à la plage.",
           "intro": "Ce sont deux secteurs de la même commune. Dans ce guide, Antibes désigne le centre et le Vieil Antibes, et non toute la commune.",
-          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché."
+          "planning": "Comparez l’adresse exacte du logement avec votre arrivée, vos soirées et le bord de mer recherché.",
+          "search_title": "Séjour plage en famille sur la Côte d’Azur : Antibes ou Juan-les-Pins sans voiture ?"
         }
       },
       "sections": [
@@ -2219,12 +2257,78 @@
               }
             }
           ]
+        },
+        {
+          "axis": "regional",
+          "title": {
+            "en": "Beach trips with a pushchair or mobility needs",
+            "fr": "Plage avec poussette ou besoins de mobilité : vérifier le trajet complet"
+          },
+          "columns": [
+            {
+              "en": "Planning decision",
+              "fr": "Choix pratique"
+            },
+            {
+              "en": "What to check",
+              "fr": "À vérifier"
+            }
+          ],
+          "claims": [
+            {
+              "source": "family-antibes-station",
+              "label": {
+                "en": "Central Antibes with a pushchair or luggage",
+                "fr": "Centre d’Antibes avec poussette ou bagages"
+              },
+              "text": {
+                "en": "The Antibes station accessibility page publishes real-time lift status. Check it before relying on a particular route through the station, then check the separate walk from the exit to your actual address and beach. A station lift does not establish a step-free beach journey.",
+                "fr": "La fiche d’accessibilité de la gare d’Antibes publie l’état des ascenseurs en temps réel. Vérifiez-le avant de compter sur un passage précis dans la gare, puis contrôlez séparément la marche depuis la sortie jusqu’à votre adresse et la plage. Un ascenseur en gare ne garantit pas un trajet sans marches jusqu’à la plage."
+              },
+              "fallback": {
+                "en": "Check the railway station’s current equipment, your exit and the separate onward route before committing.",
+                "fr": "Vérifiez les équipements actuels de la gare, votre sortie et le trajet suivant avant de vous engager."
+              }
+            },
+            {
+              "source": "family-juan-station",
+              "label": {
+                "en": "Juan-les-Pins with repeated beach outings",
+                "fr": "Juan-les-Pins pour des allers-retours à la plage"
+              },
+              "text": {
+                "en": "Juan-les-Pins has its own station accessibility and lift-status page. If the beach is the daily priority, compare the actual address and return route from the shore at nap or meal times. Check the station independently; do not infer its equipment from Antibes station.",
+                "fr": "Juan-les-Pins dispose de sa propre fiche d’accessibilité et d’état des ascenseurs. Si la plage est la priorité du séjour, comparez l’adresse précise et le retour depuis le bord de mer aux heures de sieste ou de repas. Vérifiez cette gare indépendamment, sans déduire ses équipements de ceux d’Antibes."
+              },
+              "fallback": {
+                "en": "Use the operator’s station details for Juan-les-Pins and check your particular approach.",
+                "fr": "Consultez les informations de l’opérateur pour Juan-les-Pins et vérifiez votre trajet précis."
+              }
+            },
+            {
+              "source": "family-bus-stops",
+              "label": {
+                "en": "Bus alternative or specific mobility need",
+                "fr": "Alternative en bus ou besoin de mobilité précis"
+              },
+              "text": {
+                "en": "Envibus describes accessible vehicles and identified accessible stops: check both boarding and alighting stops, plus the final approach to the selected beach. For disability-related railway assistance consult the station’s separate Assist’enGare eligibility; a pushchair alone is not a promise of assistance.",
+                "fr": "Envibus décrit des véhicules adaptés et des arrêts identifiés comme accessibles : vérifiez l’arrêt de montée et de descente, puis l’accès final à la plage choisie. Pour l’assistance ferroviaire liée au handicap, consultez séparément les conditions d’Assist’enGare ; une poussette seule ne garantit pas cette assistance."
+              },
+              "fallback": {
+                "en": "Confirm the bus vehicle, both stops and local route. Ask the railway operator about assistance where required.",
+                "fr": "Confirmez le véhicule, les deux arrêts et le trajet local. Interrogez l’opérateur ferroviaire si une assistance est nécessaire."
+              }
+            }
+          ]
         }
       ],
       "related": [
         "itinerary",
         "beaches",
-        "local"
+        "local",
+        "antibes-with-toddlers",
+        "antibes-vs-monaco"
       ]
     },
     "antibes-vs-menton": {
@@ -2389,16 +2493,18 @@
         "en": {
           "route": "/guides/antibes-vs-monaco-where-to-stay.html",
           "title": "Antibes or Monaco: where to stay?",
-          "description": "Compare Monaco and Antibes as a Riviera base without assumptions about accommodation rates or train times.",
+          "description": "Compare a local Antibes waterfront routine with a Monaco Larvotto outing, including real station exits, bus stops and mobility checks.",
           "intro": "The useful difference is not a hotel ranking. It is whether you want to repeat Monaco neighbourhoods and evenings, or treat the principality as an outing from a French old-town base.",
-          "planning": "Put your repeat visits, outbound leg and return beside each address before booking."
+          "planning": "Put your repeat visits, outbound leg and return beside each address before booking.",
+          "search_title": "Antibes or Monaco: French Riviera beach access without a car"
         },
         "fr": {
           "route": "/fr/guides/antibes-ou-monaco-ou-loger.html",
           "title": "Antibes ou Monaco : où loger ?",
-          "description": "Comparez Monaco et Antibes comme points de chute sur la Riviera, sans supposer de tarifs ni d’horaires de train.",
+          "description": "Comparez le bord de mer d’Antibes et une sortie au Larvotto à Monaco : sorties réelles de gare, arrêts de bus et vérifications de mobilité.",
           "intro": "La différence utile n’est pas un classement des hébergements. Demandez-vous si vous voulez multiplier les visites et soirées à Monaco, ou faire de la principauté une sortie depuis un centre ancien côté français.",
-          "planning": "Comparez vos visites répétées et vos trajets aller et retour pour chaque adresse avant de réserver."
+          "planning": "Comparez vos visites répétées et vos trajets aller et retour pour chaque adresse avant de réserver.",
+          "search_title": "Antibes ou Monaco : accès au littoral de la Côte d’Azur sans voiture"
         }
       },
       "sections": [
@@ -2505,12 +2611,79 @@
               }
             }
           ]
+        },
+        {
+          "axis": "regional",
+          "title": {
+            "en": "Beach trips with a pushchair or mobility needs",
+            "fr": "Plage avec poussette ou besoins de mobilité : vérifier le trajet complet"
+          },
+          "columns": [
+            {
+              "en": "Planning decision",
+              "fr": "Choix pratique"
+            },
+            {
+              "en": "What to check",
+              "fr": "À vérifier"
+            }
+          ],
+          "claims": [
+            {
+              "source": "family-monaco-exits",
+              "label": {
+                "en": "Avoid assuming every station exit is step-free",
+                "fr": "Ne pas supposer que toutes les sorties de gare sont sans marches"
+              },
+              "text": {
+                "en": "At Monaco-Monte-Carlo the operator identifies the Monte-Carlo access via lifts from Avenue d’Alsace and the Condamine access via the local lifts, but describes the Port Hercule access as escalators without a lift. If this matters to your party, confirm the official access plan and lift status before choosing a station exit.",
+                "fr": "À Monaco-Monte-Carlo, l’opérateur indique l’accès Monte-Carlo par les ascenseurs de l’avenue d’Alsace et celui de la Condamine par les ascenseurs du secteur, mais décrit l’accès Port Hercule avec des escalators sans ascenseur. Si cela compte pour votre groupe, vérifiez le plan officiel et l’état des équipements avant de choisir la sortie."
+              },
+              "fallback": {
+                "en": "Use the operator’s current access plan and check each lift or alternative exit before arrival.",
+                "fr": "Consultez le plan d’accès actuel de l’opérateur et vérifiez chaque ascenseur ou sortie de secours avant l’arrivée."
+              }
+            },
+            {
+              "source": "family-larvotto-bus",
+              "label": {
+                "en": "Larvotto is a separate waterfront destination",
+                "fr": "Le Larvotto est un secteur du littoral à part"
+              },
+              "text": {
+                "en": "A Larvotto beach day requires a separate last leg after the train. Use the Monaco bus operator’s stop lookup and current service notices to choose the approach and return; do not assume a through route from Monaco-Ville or that a terminus is always served. A verified short local outing in Antibes is an alternative if the journey is too long.",
+                "fr": "Une journée au Larvotto nécessite un dernier trajet distinct après le train. Consultez les arrêts et avis de circulation de l’opérateur monégasque pour choisir l’aller et le retour ; ne présumez ni d’un trajet direct depuis Monaco-Ville ni d’un terminus toujours desservi. Une courte sortie vérifiée à Antibes constitue une alternative si le trajet est trop contraignant."
+              },
+              "fallback": {
+                "en": "Check the actual bus stop, beach entrance and return on your date, or choose a simpler local day.",
+                "fr": "Vérifiez l’arrêt réel, l’entrée de la plage et le retour à votre date, ou choisissez une journée locale plus simple."
+              }
+            },
+            {
+              "source": "family-monaco-assistance",
+              "label": {
+                "en": "Separate station assistance from beach access",
+                "fr": "Distinguer assistance en gare et accès à la plage"
+              },
+              "text": {
+                "en": "If a traveller needs disability-related assistance, use the Monaco station’s accessibility information and confirm assistance conditions independently of the beach visit. Do not treat station assistance or a bus ramp as evidence of accessible sand, toilets or water entry on the day.",
+                "fr": "Si un voyageur a besoin d’une assistance liée au handicap, consultez la fiche d’accessibilité de la gare de Monaco et confirmez les conditions d’assistance indépendamment de la visite de la plage. L’assistance en gare ou une rampe de bus ne prouvent pas que le sable, les sanitaires ou l’accès à l’eau sont adaptés ce jour-là."
+              },
+              "fallback": {
+                "en": "Ask the operator about the required station assistance and verify beach requirements separately.",
+                "fr": "Renseignez-vous auprès de l’opérateur sur l’assistance nécessaire en gare et vérifiez séparément les besoins à la plage."
+              }
+            }
+          ]
         }
       ],
       "related": [
         "itinerary",
         "rail",
-        "beaches"
+        "beaches",
+        "antibes-vs-juan-les-pins",
+        "antibes-with-toddlers",
+        "monaco-rocher-visits"
       ]
     },
     "antibes-with-toddlers": {
