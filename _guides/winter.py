@@ -102,12 +102,26 @@ def detail(event, locale, transport, as_of):
         official = festive.source_link(event.edition.parts[0].source) if event.edition.parts else ""
         programme = f'<p>{labels[state]}. {labels["next"]} {official}</p>'
         decision = ""
+    tickets = [part.booking.source for part in event.edition.parts if part.booking]
+    if tickets and event.id == "mandelieu-mimosa-festival":
+        title = "Programme et billetterie officielle" if locale == "fr" else "Official programme and ticket information"
+        general = ("Les animations de la ville et la réservation d’une place en tribune sont distinctes. "
+                   "Vérifiez les conditions de l’activité choisie auprès de l’organisateur." if locale == "fr" else
+                   "Town festivities and a reserved grandstand seat are separate choices. Check the organizer’s conditions for the activity you choose.")
+        label = "Consulter la billetterie officielle" if locale == "fr" else "Check official ticket information"
+        programme_link = festive.source_link(event.edition.parts[0].source, t["programme"])
+        programme = (f'<div class="winter-ticket-choice"><h3>{title}</h3><p>{general}</p>'
+                     f'<p>{programme_link} · {festive.source_link(tickets[0], label)}</p></div>' + programme)
     access = escape(event.access[locale]) if event.access_source.current(as_of) else t["stale"]
     source = festive.source_link(event.access_source)
     return_link = festive.source_link(transport, t["return"])
     return_status = "" if transport.current(as_of) else t["stale"] + " "
     planner_path = "/fr/outils/itineraire.html" if locale == "fr" else "/tools/itinerary.html"
     planner = festive.anchor(planner_path, t["planner"])
+    if event.id == "mandelieu-mimosa-festival":
+        week = "/fr/guides/semaine-antibes-littoral-marches-itineraire.html" if locale == "fr" else "/guides/seven-day-antibes-coast-markets-itinerary.html"
+        label = "Placer cette sortie dans une semaine souple" if locale == "fr" else "Fit this outing into a flexible week"
+        planner += " · " + festive.anchor(week, label)
     return (f'<section><h2 id="winter-programme" tabindex="-1">{t["programme"]} · {event.edition.year}</h2>{programme}</section>{decision}'
             f'<section><h2>{t["route"]}</h2><p>{access} {source}</p><p>{t["return-note"]}</p>'
             f'<p>{return_status}{return_link} · {planner}</p></section>')
@@ -139,7 +153,7 @@ def select(raw, as_of, *, preview):
     return picked, report
 
 
-def approved(raw, approval, as_of, *, pages_source=False):
+def _base_approved(raw, approval, as_of, *, pages_source=False):
     """Keep approved routes durable but never serve their outdated dated claims."""
     from datetime import timedelta
     from pipeline import parse_date
@@ -173,5 +187,95 @@ def approved(raw, approval, as_of, *, pages_source=False):
                      for loc in festive.LOCALES}
         elif not start <= as_of <= end:
             pages = fallback[k]
+        picked.append((family, pages))
+    return picked, statuses
+
+
+def approved(raw, approval, as_of, *, pages_source=False):
+    """Compile bounded per-event evidence renewals without extending other events."""
+    from copy import deepcopy
+    from datetime import timedelta
+    from pipeline import parse_date
+
+    renewals = approval.get("renewals", {})
+    if not renewals:
+        return _base_approved(raw, approval, as_of, pages_source=pages_source)
+    base_start = parse_date(approval["reviewed_on"])
+    base_end = parse_date(approval["expires_on"])
+    base, _ = _base_approved(raw, approval, base_start, pages_source=True)
+    records = {record["id"]: record for record in raw["events"]}
+
+    def owners(record):
+        references = {record["access_source"], record["return_source"]}
+        for edition in record["editions"]:
+            for part in edition["parts"]:
+                references.add(part["source"])
+                if part.get("booking"):
+                    references.add(part["booking"]["source"])
+        return references
+
+    ownership = {key: owners(record) for key, record in records.items()}
+    revised = {}
+    boundaries = {base_start, base_end + timedelta(days=1)}
+    for event_id, replacements in renewals.items():
+        check(event_id in records and replacements and
+              set(replacements) <= ownership[event_id], "Renewal must belong to an approved event")
+        for key, source in replacements.items():
+            check(key not in revised and
+                  not any(key in refs for owner, refs in ownership.items() if owner != event_id),
+                  "Renewal must not affect another event")
+            first, last = map(parse_date, (source["reviewed_on"], source["expires_on"]))
+            check(first >= base_start and first > parse_date(raw["sources"][key]["reviewed_on"])
+                  and first <= last and (last-first).days <= 30
+                  and all(last < parse_date(part["start"]) for edition in records[event_id]["editions"]
+                          for part in edition["parts"]), "Unsafe renewal review window")
+            revised[key] = (first, last, source)
+            boundaries.update((first, last + timedelta(days=1)))
+
+    def snapshot(day):
+        variant = deepcopy(raw)
+        for key, (first, _, source) in revised.items():
+            if day >= first:
+                variant["sources"][key] = source
+        sources, events, _ = read(variant)  # all original source/host gates still apply
+        # Durable routes are always visible; individual claims depend on their own source window.
+        picked, statuses = select(variant, day, preview=True)
+        for event in events:
+            status = statuses[event.id]
+            status["release_approved"] = True
+            status["evidence_eligible"] = event.eligible(day) and sources[records[event.id]["return_source"]].current(day)
+        return {family["id"]: pages for family, pages in picked}, statuses
+
+    cuts = sorted(boundaries)
+    snapshots = [snapshot(day)[0] for day in cuts]
+    # Before the original review window, retain the original stale fallback.
+    # Preserve the existing pre-review behaviour and date-safe fallback shape.
+    old_stale, _ = _base_approved(raw, approval, base_end + timedelta(days=1), pages_source=False)
+    fallback_before = {family["id"]: pages for family, pages in old_stale}
+    index = max((i for i, date in enumerate(cuts) if date <= as_of), default=-1)
+    _, statuses = snapshot(cuts[index] if index >= 0 else base_start - timedelta(days=1))
+
+    old_pages, _ = _base_approved(raw, approval, as_of, pages_source=pages_source)
+    unchanged = {family["id"]: pages for family, pages in old_pages}
+    picked = []
+    for family, old_markup in base:
+        key = family["id"]
+        # The comparison landing may display a renewed event while its own claims are stale.
+        if key not in renewals and key != raw["landing"]:
+            picked.append((family, unchanged[key]))
+            continue
+        pages = {}
+        for lang in festive.LOCALES:
+            if not pages_source:
+                pages[lang] = (snapshots[index] if index >= 0 else fallback_before)[key][lang]
+                continue
+            sections = []
+            for i, day in enumerate(cuts):
+                lo = day.strftime("%Y%m%d")
+                hi = (cuts[i+1] - timedelta(days=1)).strftime("%Y%m%d") if i+1 < len(cuts) else None
+                condition = f"winter_day >= {lo}" + (f" and winter_day <= {hi}" if hi else "")
+                tag = "if" if i == 0 else "elsif"
+                sections.append(f"{{% {tag} {condition} %}}" + snapshots[i][key][lang])
+            pages[lang] = "".join(sections) + "{% else %}" + fallback_before[key][lang] + "{% endif %}"
         picked.append((family, pages))
     return picked, statuses

@@ -438,6 +438,12 @@
       "publisher": "Office de Tourisme d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "thuret-garden": {
+      "url": "https://jardin-thuret.hub.inrae.fr/visiter-le-jardin/horaires-et-plan-d-acces",
+      "publisher": "INRAE — jardin botanique de la Villa Thuret",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -535,16 +541,18 @@
         "en": {
           "route": "/guides/antibes-in-april.html",
           "title": "Antibes in April",
-          "description": "Plan an Antibes stay in April with month-specific activities and historical climate context.",
-          "intro": "Choose between a short walk and a longer coastal outing. Check the current access information before choosing where to turn back.",
-          "planning": "Check openings and conditions for the exact day. Historical air temperatures offer context for packing."
+          "description": "Plan an April stay based in Antibes around a garden visit, a coastal walk and a weather fallback; historical climate is context, not a forecast.",
+          "intro": "For a spring stay, choose one outdoor priority that does not depend on swimming weather, and keep an independently checked indoor option. A historical temperature average does not tell you whether the sea or coastal path will suit your date.",
+          "planning": "Check openings and conditions for the exact day. Historical air temperatures offer context for packing.",
+          "search_title": "Antibes and the French Riviera in April: spring stay ideas"
         },
         "fr": {
           "route": "/fr/guides/antibes-en-avril.html",
           "title": "Antibes en avril",
-          "description": "Préparez un séjour à Antibes en avril, selon les activités du mois et le climat historique.",
-          "intro": "Choisissez entre une promenade courte et une sortie plus longue sur le littoral. Vérifiez les accès avant de décider où faire demi-tour.",
-          "planning": "Vérifiez les ouvertures et les conditions du jour. Les températures de l’air historiques donnent un repère pour préparer vos affaires."
+          "description": "Préparez un séjour en avril à Antibes : jardin, balade sur le littoral et solution de repli météo ; le climat historique n’est pas une prévision.",
+          "intro": "Pour un séjour au printemps, retenez une priorité en extérieur qui ne dépend pas de la baignade et gardez une visite en intérieur vérifiée séparément. Une température moyenne historique ne permet pas de savoir si la mer ou le sentier seront adaptés à votre date.",
+          "planning": "Vérifiez les ouvertures et les conditions du jour. Les températures de l’air historiques donnent un repère pour préparer vos affaires.",
+          "search_title": "Antibes et la Côte d’Azur en avril : idées de séjour au printemps"
         }
       },
       "sections": [
@@ -566,11 +574,45 @@
               }
             }
           ]
+        },
+        {
+          "title": {
+            "en": "Garden or museum: choose according to conditions",
+            "fr": "Jardin ou musée : choisir selon les conditions"
+          },
+          "claims": [
+            {
+              "source": "thuret-garden",
+              "text": {
+                "en": "For a garden day, the Villa Thuret botanical garden on Cap d’Antibes is a different objective from a coastal path. Check its official seasonal opening days and entrance before setting off; do not assume weekend access.",
+                "fr": "Pour une journée dans un jardin, le jardin botanique de la Villa Thuret au Cap d’Antibes est un objectif distinct du sentier côtier. Consultez ses jours d’ouverture et l’entrée auprès de l’organisme officiel avant de partir ; ne présumez pas d’un accès le week-end."
+              },
+              "fallback": {
+                "en": "If a garden is your priority, confirm the opening and entrance directly with INRAE; otherwise keep a local town visit.",
+                "fr": "Si le jardin est votre priorité, confirmez l’ouverture et l’entrée directement auprès d’INRAE ; sinon, privilégiez une sortie en ville."
+              }
+            },
+            {
+              "source": "picasso",
+              "text": {
+                "en": "For rain or a windy coast, check the Picasso Museum visitor information before committing, including the rooms actually open. Keep a second outdoor idea optional rather than expecting both to fit.",
+                "fr": "En cas de pluie ou de vent sur le littoral, consultez les informations du musée Picasso, notamment les salles réellement ouvertes, avant de vous engager. Gardez une autre idée en extérieur en option plutôt que de prévoir systématiquement les deux."
+              },
+              "fallback": {
+                "en": "Choose a verified indoor visit or a short local outing if the museum schedule does not fit.",
+                "fr": "Choisissez une visite en intérieur vérifiée ou une courte sortie locale si les horaires du musée ne conviennent pas."
+              }
+            }
+          ]
         }
       ],
       "related": [
         "cap-antibes-coastal-path",
-        "itinerary"
+        "itinerary",
+        "picasso-museum-antibes",
+        "antibes-rainy-day",
+        "rail",
+        "week"
       ],
       "month": 4
     },

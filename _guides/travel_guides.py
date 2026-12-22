@@ -26,7 +26,7 @@ OFFICIAL_HOSTS = {
     "www.mnhn.fr", "www.menton-riviera-merveilles.fr", "boutique.menton-riviera-merveilles.fr", "www.ter.sncf.com",
     "www.musee-matisse-nice.org", "www.villakerylos.fr", "www.villa-ephrussi.com", "villa-ephrussi.com",
     "musee.oceano.org", "www.palais.mc", "www.cam.mc", "www.roquebrune-cap-martin.fr",
-    "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com",
+    "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
     "M": {"antibes-month-1", "antibes-month-2", "antibes-month-4", "antibes-month-9", "antibes-month-11"},
@@ -45,6 +45,8 @@ COHORTS = {
 ORDERS = "https://deliberations.antibes-juanlespins.com/jsp/summary_orders.jsp?role=usager"
 DATASET = "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles/"
 RELATED = {
+    "week": {"en": ("/guides/seven-day-antibes-coast-markets-itinerary.html", "Plan a flexible week on the French Riviera"),
+             "fr": ("/fr/guides/semaine-antibes-littoral-marches-itineraire.html", "Prévoir une semaine souple sur la Côte d’Azur")},
     "transport": {"en": ("/guides/antibes-car-or-public-transport.html", "Compare car and public transport choices"),
                   "fr": ("/fr/guides/antibes-voiture-ou-transports.html", "Comparer la voiture et les transports en commun")},
     "budget": {"en": ("/tools/holiday-budget.html", "Plan your holiday budget"),
