@@ -96,3 +96,19 @@ response row count and zero request cost before matching. A later matching
 failure therefore cannot erase evidence that a free provider response was
 received. Public failure logs disclose only a fixed phase label and, where
 available, an HTTP status number; no exception text or response data is shown.
+
+The private provider acknowledgment now carries bounded shape-only diagnostics:
+candidate task indices, types and equality states for documented metadata
+fields, and candidate-only provider IDs, decoded UTC timestamps and costs.
+There are no raw keywords, tags, arbitrary metadata strings or other account
+records. Documented equivalent URL/time formats and numeric status forms
+are normalized. A saved task is independently complete according to its
+original pinned successful response; missing optional metadata or completion
+timestamp in ID-list history cannot erase that evidence, but missing optional
+settings stay explicitly unreported. The exact core task key, unique provider
+ID, status and charge must agree. Any unsaved task still requires its
+non-default search option and a terminal completed provider record to report
+its charge. A rejected match writes a separate immutable
+`rN-reconciliation-<workflow-run-id>-diagnostic.json` with a fixed reason code
+and the known cumulative cost, never exception or response text. The absence
+of a next-task record still leaves the exact cost unknown.

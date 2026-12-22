@@ -107,6 +107,44 @@ class ReconcileRows(unittest.TestCase):
             self.assertEqual(reconcile.main({}, NOW),
                              "Apart cost reconciliation halted [provider-envelope]. Check private report before further action.")
 
+    def test_provider_format_and_five_saved_no_sixth(self):
+        tasks = [task(i) for i in range(1, 9)]
+        rows = [row(i, t) for i, t in enumerate(tasks[:5], 1)]
+        for r in rows:
+            r["url"] = reconcile.ENDPOINT + "/"
+            r["status"] = 20000
+            r["datetime_posted"] = START.strftime("%Y-%m-%d %H-%M-%S +00:00")
+            r["metadata"]["location_code"] = "2826"
+            r["metadata"]["limit"] = "50"
+            r["metadata"].pop("closely_variants")
+            r["metadata"]["include_serp_info"] = "false"
+            r["metadata"]["arbitrary_secret"] = "NEVER PERSIST"
+            r["metadata"]["tag"] = "PRIVATE TAG"
+        state, exact, matched = reconcile.reconcile_rows(rows, tasks, [18000] * 5, START, END)
+        self.assertEqual((state, exact, len(matched)), ("NO_PROVIDER_RECORD", None, 5))
+        self.assertEqual(matched[0]["unreported_options"], ["closely_variants"])
+        diagnostics = reconcile.candidate_diagnostics(rows, tasks)
+        self.assertEqual(len(diagnostics["rows"]), 5)
+        first = diagnostics["rows"][0]
+        self.assertEqual(first["candidate_indices"], [1])
+        self.assertEqual(first["candidate_fields"][0]["fields"]["closely_variants"], "missing")
+        self.assertEqual(first["status_code"], "20000")
+        self.assertEqual(first["cost_micro_usd"], 18000)
+        encoded = json.dumps(diagnostics)
+        for forbidden in ("NEVER PERSIST", "PRIVATE TAG", "arbitrary_secret", "synthetic seed"):
+            self.assertNotIn(forbidden, encoded)
+        # Sparse metadata is not evidence that the first unsaved request was billed.
+        extra = row(6, tasks[5])
+        extra["metadata"].pop("closely_variants")
+        with self.assertRaises(ValueError):
+            reconcile.reconcile_rows(rows + [extra], tasks, [18000] * 5, START, END)
+        # Unknown endpoint or nested metadata gets shape-only diagnostics, no raw content.
+        strange = dict(rows[0], metadata={"data": {"keywords": ["PRIVATE NESTED"]}})
+        diag = reconcile.candidate_diagnostics([strange], tasks)["rows"][0]
+        self.assertEqual(diag["metadata_data_shape"], "object")
+        self.assertNotIn("id", diag)
+        self.assertNotIn("PRIVATE NESTED", json.dumps(diag))
+
     def test_exact_free_url_envelope(self):
         task_response = dict(status_code=20000, cost=0, path=["v3", "dataforseo_labs", "id_list"],
                              result=self.rows, result_count=2)
@@ -159,6 +197,9 @@ class Sealed(fixture.Rounds):
             self.assertRaises(ValueError, reconcile.run, dict(env, GITHUB_RUN_ID="101"), NOW)
         self.assertIn(P + "r2-reconciliation-101-provider.json", self.files)
         self.assertNotIn(P + "r2-reconciliation-101.json", self.files)
+        diagnosis = self.read(P + "r2-reconciliation-101-diagnostic.json")
+        self.assertEqual(diagnosis["reason"], "unexpected later provider task")
+        self.assertEqual(diagnosis["known_cycle_actual_micro_usd"], 18000)
         with self.assertRaises(ValueError):
             reconcile.read_sealed(store, dict(cmd, source_receipt_sha256="0" * 64))
 

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError
 
@@ -168,49 +169,206 @@ def free_list(env, start, end, mark=lambda *_: None):
     return window, rows
 
 
+# Shape-only inspection of provider records. No raw metadata, keywords, arbitrary
+# strings, credentials or other account records are persisted.
+def is_keyword_ideas(value):
+    return isinstance(value, str) and value.removesuffix("/") in {
+        PROVIDER_PATH, "/" + PROVIDER_PATH, ENDPOINT
+    }
+
+
+def utc_provider(value):
+    # The documentation gives a hyphen-separated time format in the field
+    # description and colon-separated times in examples. Both represent UTC.
+    valid(isinstance(value, str), "provider timestamp")
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2} [0-9]{2})-([0-9]{2})-([0-9]{2})( \+00:00)", value)
+    if m:
+        value = f"{m[1]}:{m[2]}:{m[3]}{m[4]}"
+    return instant(value)
+
+
+def integer(value):
+    if type(value) is int:
+        return value
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{1,10}", value):
+        return int(value)
+    return None
+
+
+def boolean(value):
+    if type(value) is bool:
+        return value
+    if value in ("true", "false"):
+        return value == "true"
+    return None
+
+
+def status_code(row):
+    codes = []
+    for key in ("status", "status_code"):
+        n = integer(row.get(key))
+        if n is not None and 10000 <= n <= 60000:
+            codes.append(n)
+    valid(codes and len(set(codes)) == 1, "provider status")
+    return str(codes[0])
+
+
+def normalized_keywords(value):
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+        return None
+    return [unicodedata.normalize("NFC", v.lower()) for v in value]
+
+
+FIELDS = ("keywords", "language_code", "location_code", "limit",
+          "closely_variants", "include_clickstream_data", "include_serp_info",
+          "ignore_synonyms", "offset", "filters", "order_by", "offset_token")
+CORE = ("keywords", "language_code", "location_code", "limit")
+FLAGS = ("closely_variants", "include_clickstream_data", "include_serp_info")
+
+
+def shape(value):
+    return ("null" if value is None else "boolean" if type(value) is bool
+            else "integer" if type(value) is int else "string" if isinstance(value, str)
+            else "list" if isinstance(value, list) else "object" if isinstance(value, dict)
+            else "other")
+
+
+def field_value(key, value):
+    if key == "keywords":
+        return normalized_keywords(value)
+    if key in ("location_code", "limit", "offset"):
+        return integer(value)
+    if key in FLAGS + ("ignore_synonyms",):
+        return boolean(value)
+    if key == "language_code":
+        return value.lower() if isinstance(value, str) else None
+    return value
+
+
+def compare_fields(meta, expected):
+    return {
+        k: ("missing" if k not in meta else
+            "match" if field_value(k, meta[k]) == field_value(k, expected[k]) else "mismatch")
+        for k in CORE + FLAGS
+    }
+
+
+def candidate_diagnostics(rows, tasks):
+    out = []
+    other_endpoint_count = 0
+    truncated_count = 0
+    for pos, row in enumerate(rows, 1):
+        if not isinstance(row, dict):
+            if len(out) < 16:
+                out.append({"row": pos, "record_shape": shape(row)})
+            else:
+                truncated_count += 1
+            continue
+        endpoint = is_keyword_ideas(row.get("url"))
+        meta = row.get("metadata")
+        fields = {k: shape(meta[k]) for k in FIELDS if isinstance(meta, dict) and k in meta}
+        seed = normalized_keywords(meta.get("keywords")) if isinstance(meta, dict) else None
+        candidates = [i for i, t in enumerate(tasks, 1)
+                      if seed is not None and seed == normalized_keywords(t["keywords"])]
+        if not endpoint and not candidates:
+            other_endpoint_count += 1
+            continue
+        if len(out) >= 16:
+            truncated_count += 1
+            continue
+        info = {"row": pos, "exact_endpoint": endpoint, "metadata_shape": shape(meta),
+                "metadata_field_shapes": fields, "candidate_indices": candidates,
+                "url_shape": shape(row.get("url")),
+                "looks_like_keyword_ideas": isinstance(row.get("url"), str) and
+                    row["url"].rstrip("/").endswith("/google/keyword_ideas/live"),
+                "top_data_shape": shape(row.get("data")), "top_tag_shape": shape(row.get("tag")),
+                "metadata_data_shape": shape(meta.get("data")) if isinstance(meta, dict) else "null",
+                "metadata_tag_shape": shape(meta.get("tag")) if isinstance(meta, dict) else "null",
+                "status_shape": shape(row.get("status")),
+                "status_code_shape": shape(row.get("status_code")),
+                "posted_shape": shape(row.get("datetime_posted")),
+                "done_shape": shape(row.get("datetime_done")), "cost_shape": shape(row.get("cost")),
+                "status_code": None, "posted_utc": None, "done_utc": None, "cost_micro_usd": None}
+        # Only candidate seed records carry provider IDs, timestamps or charge values.
+        if candidates:
+            info["candidate_fields"] = [
+                {"index": i, "fields": compare_fields(meta, tasks[i - 1])}
+                for i in candidates
+            ]
+            if isinstance(row.get("id"), str) and UUID.fullmatch(row["id"]):
+                info["id"] = row["id"]
+            for field, converter in (
+                ("status_code", lambda: status_code(row)),
+                ("posted_utc", lambda: utc_provider(row["datetime_posted"]).isoformat()),
+                ("done_utc", lambda: utc_provider(row["datetime_done"]).isoformat()),
+                ("cost_micro_usd", lambda: cost_micro(row["cost"])),
+            ):
+                try:
+                    info[field] = converter()
+                except (KeyError, TypeError, ValueError):
+                    pass
+        out.append(info)
+    return {"rows": out, "other_endpoint_count": other_endpoint_count,
+            "truncated_count": truncated_count}
+
+
 def reconcile_rows(rows, tasks, saved, start, end):
     matches, seen = {}, set()
     for row in rows:
         valid(isinstance(row, dict), "provider list record")
-        if row.get("url") != PROVIDER_PATH:
+        if not is_keyword_ideas(row.get("url")):
             continue
-        posted = instant(row["datetime_posted"])
+        posted = utc_provider(row["datetime_posted"])
         valid(start - timedelta(seconds=10) <= posted <= end + timedelta(seconds=10), "provider time")
         metadata = row.get("metadata")
-        valid(isinstance(metadata, dict) and isinstance(metadata.get("keywords"), list),
+        valid(isinstance(metadata, dict) and normalized_keywords(metadata.get("keywords")) is not None,
               "missing provider metadata")
-        possible = [i for i, t in enumerate(tasks, 1)
-                    if [w.lower() for w in t["keywords"]] == metadata["keywords"]
-                    and t["language_code"] == metadata.get("language_code")
-                    and t["location_code"] == metadata.get("location_code")]
+        seeded = [i for i, t in enumerate(tasks, 1)
+                  if normalized_keywords(t["keywords"]) == normalized_keywords(metadata["keywords"])]
+        if not seeded:
+            continue
+        # A matching seed with missing locale cannot be safely ruled unrelated.
+        valid(field_value("language_code", metadata.get("language_code")) is not None
+              and integer(metadata.get("location_code")) is not None, "missing provider locale")
+        possible = [i for i in seeded
+                    if field_value("language_code", metadata["language_code"]) == tasks[i - 1]["language_code"]
+                    and integer(metadata["location_code"]) == tasks[i - 1]["location_code"]]
         if not possible:
             continue
         valid(len(possible) == 1, "ambiguous task key")
         index = possible[0]
-        # Keyword Ideas normalizes to lowercase and these two flags default to false.
-        # All other submitted settings must be present and equal. Do not ignore a
-        # contradictory non-default optional setting.
-        expected = dict(tasks[index - 1], keywords=[w.lower() for w in tasks[index - 1]["keywords"]])
-        defaults = {"include_clickstream_data": False, "include_serp_info": False}
-        valid(all(metadata.get(k, defaults.get(k)) == v for k, v in expected.items())
-              and metadata.get("ignore_synonyms", False) is False
-              and metadata.get("offset", 0) == 0
+        expected = tasks[index - 1]
+        fields = compare_fields(metadata, expected)
+        valid(all(fields[k] == "match" for k in CORE), "provider core mismatch")
+        valid(not any(fields[k] == "mismatch" for k in FLAGS), "provider option mismatch")
+        # Existing successful task parts independently prove completion and cost.
+        # ID-list metadata can omit a submitted option; do not infer its value.
+        # A new, unsaved task still needs every non-default flag reported.
+        if index > len(saved):
+            valid(fields["closely_variants"] == "match", "unsaved task option unavailable")
+        valid((metadata.get("ignore_synonyms") is None or boolean(metadata["ignore_synonyms"]) is False)
+              and (metadata.get("offset") is None or integer(metadata["offset"]) == 0)
               and all(not metadata.get(k) for k in ("filters", "order_by", "offset_token"))
               and start - timedelta(seconds=2) <= posted <= end + timedelta(seconds=2)
               and index not in matches and UUID.fullmatch(row["id"]) and row["id"] not in seen,
               "ambiguous provider match")
-        status = row["status"]
-        valid(isinstance(status, str) and re.fullmatch(r"[1-6][0-9]{4}", status), "status")
+        status = status_code(row)
         completed = row.get("datetime_done")
         if completed:
-            valid(instant(completed) >= posted, "provider completion time")
+            valid(utc_provider(completed) >= posted, "provider completion time")
         cost = cost_micro(row["cost"])
-        matches[index] = {"index": index, "id": row["id"], "posted_utc": row["datetime_posted"],
-                          "done_utc": completed, "status": status, "cost_micro_usd": cost}
+        matches[index] = {
+            "index": index, "id": row["id"], "posted_utc": posted.isoformat(),
+            "done_utc": utc_provider(completed).isoformat() if completed else None,
+            "status": status, "cost_micro_usd": cost,
+            "unreported_options": [k for k in FLAGS if fields[k] == "missing"],
+        }
         seen.add(row["id"])
     for i, cost in enumerate(saved, 1):
         row = matches.get(i)
-        valid(row and row["status"] == "20000" and row["done_utc"] and row["cost_micro_usd"] == cost,
+        valid(row and row["status"] == "20000" and row["cost_micro_usd"] == cost,
               "saved cost not corroborated")
     next_index = len(saved) + 1
     # The paid loop exited on the first failure; no later task could start.
@@ -220,7 +378,6 @@ def reconcile_rows(rows, tasks, saved, start, end):
         exact = sum(saved) + extra["cost_micro_usd"]
         state = "PROVIDER_HISTORY_COMPLETED"
     else:
-        # Missing provider history is not absolute proof of zero; preserve uncertainty.
         exact = None
         state = "PROVIDER_HISTORY_PENDING" if extra else "NO_PROVIDER_RECORD"
     return state, exact, [matches[i] for i in sorted(matches)]
@@ -246,9 +403,30 @@ def run(env, now, mark=lambda *_: None):
         "reconciliation_run": env["GITHUB_RUN_ID"], "checked_utc": now.isoformat(),
         "endpoint": FREE, "request_cost_micro_usd": 0, "window": window,
         "provider_row_count": len(rows),
+        "candidate_diagnostics": candidate_diagnostics(rows, claim["tasks"]),
     })
     mark("provider-match")
-    state, exact, matched = reconcile_rows(rows, claim["tasks"], saved, start, end)
+    try:
+        state, exact, matched = reconcile_rows(rows, claim["tasks"], saved, start, end)
+    except Exception as error:
+        # Failure diagnostics are private and use fixed local reason codes only.
+        reasons = frozenset({"provider list record", "provider timestamp", "unexpected time zone",
+                             "provider time", "missing provider metadata", "missing provider locale",
+                             "ambiguous task key", "provider core mismatch", "provider option mismatch",
+                             "unsaved task option unavailable", "ambiguous provider match",
+                             "provider status", "provider completion time",
+                             "invalid or inexact provider cost", "invalid numeric cost",
+                             "unreconcilable provider cost", "saved cost not corroborated",
+                             "unexpected later provider task"})
+        reason = error.args[0] if type(error) is ValueError and error.args and isinstance(error.args[0], str) else None
+        store.put(root + name + "-diagnostic.json", {
+            "schema": "apart-cost-match-diagnostic/1",
+            "provider_receipt": provider,
+            "reason": reason if reason in reasons else "provider-shape-invalid",
+            "original_status": "UNCERTAIN",
+            "known_cycle_actual_micro_usd": prior + sum(saved),
+        })
+        raise
     report = {
         "schema": "apart-cost-reconciliation/1", "status": state,
         "original_status": "UNCERTAIN", "original_run": identity["run"], "round": cmd["round"],
