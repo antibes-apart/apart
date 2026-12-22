@@ -49,7 +49,8 @@ with sync_playwright() as pw:
                                 page.wait_for_url(origin+path)
                             expect(page.locator("html")).to_have_attribute("lang",lang)
                             block=page.locator("main .beach-decision")
-                            expect(block.locator("article")).to_have_count(3)
+                            expect(block.locator("article")).to_have_count(4)
+                            expect(block.locator("table.travel-choices")).to_have_count(4)
                             expect(block.locator("details[open]")).to_have_count(2)
                             assert block.evaluate("el => el.scrollWidth <= el.clientWidth")
                             disclosure=block.locator("details").last

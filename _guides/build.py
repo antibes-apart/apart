@@ -555,7 +555,9 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             report["event_stay"] = {"pages": len(decisions), "modules": len(modules), "editions": editions_report}
         if manifest.get("beach_choices") and (release_requested or manifest.get("travel_preview")):
             from beach_choices import generate as beach_choices
-            decisions, modules, facts = beach_choices(manifest["beach_choices"], selected, parse_date(data["as_of"]))
+            decisions, modules, facts = beach_choices(manifest["beach_choices"], selected, parse_date(data["as_of"]),
+                                                      projection=read_json(DATA / "beaches-public.json"),
+                                                      pages_source=release_requested and not render_pages)
             validate_manifest({**manifest, "families": [*(family for family, _ in selected),
                                                         *(family for family, _ in decisions)]})
             selected.extend(decisions)
