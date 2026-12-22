@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "sources": {
+    "tropez-cruise": {
+      "url": "https://www.trans-cote-azur.com/croisieres/croisieres-cannes-saint-tropez/",
+      "publisher": "Trans Côte d’Azur — Cannes excursion",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "tropez-boat-terms": {
+      "url": "https://www.trans-cote-azur.com/conditions-generales-de-vente/",
+      "publisher": "Trans Côte d’Azur — conditions",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "tropez-rail": {
+      "url": "https://www.sncf-connect.com/train/trajet/antibes/saint-raphael",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "tropez-bus": {
+      "url": "https://zou.maregionsud.fr/fiches-horaires-des-bus-zou/var",
+      "publisher": "ZOU! regional Var timetables",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "tropez-city": {
+      "url": "https://www.saint-tropez.fr/decouvrir/transports/",
+      "publisher": "Ville de Saint-Tropez — transport",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "tropez-citadel": {
+      "url": "https://www.saint-tropez.fr/culture/citadelle/",
+      "publisher": "Ville de Saint-Tropez — Citadelle",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "tropez-annonciade": {
+      "url": "https://www.saint-tropez.fr/le-musee-de-lannonciade-se-reinvente-un-vaste-chantier-dextension-jusquen-2029/",
+      "publisher": "Ville de Saint-Tropez — museum works notice",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "saint-tropez-without-car": {
+      "cohort": "AB",
+      "locales": {
+        "en": {
+          "route": "/guides/day-trip-saint-tropez-without-car-from-antibes.html",
+          "title": "Saint-Tropez without a car from Antibes: boat or train and bus?",
+          "description": "Compare the seasonal reserved boat excursion from Cannes and the independent rail-and-bus route via Saint-Raphaël Valescure. Check the return and actual town visits before committing.",
+          "intro": "Saint-Tropez is a longer day trip, not another stop on the coastal railway. Decide first whether your date fits a seasonal boat excursion or whether a separate train and road connection is practical. Reserve no attraction or transport before confirming your complete return.",
+          "planning": "If the weather, seasonal boat or bus return is uncertain, choose a nearer confirmed day trip. Keep time for the journey from the port or bus stop, use current venue opening and leave the rest of the town for another visit. Apart Antibes does not sell transport tickets or guarantee connections."
+        },
+        "fr": {
+          "route": "/fr/guides/excursion-saint-tropez-sans-voiture-depuis-antibes.html",
+          "title": "Saint-Tropez sans voiture depuis Antibes : bateau ou train et bus ?",
+          "description": "Comparez l’excursion maritime saisonnière sur réservation depuis Cannes et le trajet indépendant en train et bus via Saint-Raphaël Valescure. Vérifiez le retour et les visites réelles avant de partir.",
+          "intro": "Saint-Tropez est une excursion plus lointaine, pas un autre arrêt de la ligne ferroviaire du littoral. Vérifiez d’abord si la date convient à une excursion maritime saisonnière ou à un trajet indépendant avec correspondance routière. Ne réservez ni activité ni transport avant d’avoir confirmé votre retour complet.",
+          "planning": "Si la météo, la sortie maritime saisonnière ou le bus du retour est incertain, préférez une sortie confirmée plus proche. Gardez du temps pour rejoindre les lieux depuis le port ou l’arrêt de bus, vérifiez les ouvertures et reportez le reste à une autre visite. Apart Antibes ne vend pas de billets de transport et ne garantit aucune correspondance."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Option 1: a reserved seasonal boat excursion from Cannes",
+            "fr": "Option 1 : une excursion maritime saisonnière sur réservation depuis Cannes"
+          },
+          "claims": [
+            {
+              "source": "tropez-cruise",
+              "text": {
+                "en": "Trans Côte d’Azur publishes a Cannes–Saint-Tropez excursion for the 2027 season from May into October, with different operating days depending on the period. Its calendar is not a year-round ferry service. It describes a same-day round trip on the booked excursion, with a timed stop in Saint-Tropez. Confirm the exact departure date, reservation and return before arranging the Antibes–Cannes train.",
+                "fr": "Trans Côte d’Azur publie une excursion Cannes–Saint-Tropez pour la saison 2027 de mai à octobre, avec des jours de circulation différents selon les périodes. Ce calendrier n’est pas une navette maritime toute l’année. Il prévoit un aller-retour le même jour sur l’excursion réservée, avec une escale à Saint-Tropez. Confirmez la date précise, la réservation et le retour avant d’organiser le train Antibes–Cannes."
+              },
+              "fallback": {
+                "en": "Check the operator’s current seasonal calendar and reservation/return conditions.",
+                "fr": "Vérifiez le calendrier saisonnier actuel et les conditions de réservation et de retour auprès de l’exploitant."
+              }
+            },
+            {
+              "source": "tropez-boat-terms",
+              "text": {
+                "en": "The operator’s published conditions allow schedule changes or cancellations, including weather and other operational reasons; it can also arrange part of the return by road. Do not rely on a tight evening train connection or assume the boat necessarily returns as first planned. Check your actual confirmed boarding point and return with the operator.",
+                "fr": "Les conditions publiées par l’exploitant prévoient des changements d’horaires ou annulations, notamment pour la météo et d’autres raisons d’exploitation ; une partie du retour peut aussi être organisée par la route. Ne comptez pas sur une correspondance ferroviaire serrée le soir ni sur un retour maritime nécessairement conforme au programme initial. Confirmez le lieu d’embarquement et le retour auprès de l’exploitant."
+              },
+              "fallback": {
+                "en": "Check current cancellation, boarding and return arrangements with the operator.",
+                "fr": "Vérifiez les dispositions actuelles d’annulation, d’embarquement et de retour auprès de l’exploitant."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Option 2: separate train and onward bus via Saint-Raphaël",
+            "fr": "Option 2 : train et bus indépendants via Saint-Raphaël"
+          },
+          "claims": [
+            {
+              "source": "tropez-rail",
+              "text": {
+                "en": "The SNCF journey from Antibes to Saint-Raphaël arrives at Saint-Raphaël Valescure. This is a separate town and station, not Saint-Tropez. Check the outward and return trains on your exact date, and identify the bus boarding point independently.",
+                "fr": "Le trajet SNCF depuis Antibes vers Saint-Raphaël arrive à Saint-Raphaël Valescure. Il s’agit d’une autre ville et d’une autre gare que Saint-Tropez. Vérifiez le train à l’aller et au retour à votre date précise, puis identifiez indépendamment l’arrêt où prendre le bus."
+              },
+              "fallback": {
+                "en": "Confirm the rail station and the separate onward connection.",
+                "fr": "Confirmez la gare ferroviaire et la correspondance indépendante."
+              }
+            },
+            {
+              "source": "tropez-bus",
+              "text": {
+                "en": "The ZOU! Var directory currently lists line 876 between Saint-Tropez and Saint-Raphaël with a timetable valid from 26 October 2026 through 30 April 2027. Do not extend that version into the summer. Check outward and return journeys, exact stops, holiday schedule and ticket conditions directly, then leave time for the walk and the train.",
+                "fr": "Le répertoire ZOU! du Var indique actuellement la ligne 876 entre Saint-Tropez et Saint-Raphaël, avec une fiche valable du 26 octobre 2026 au 30 avril 2027. Ne prolongez pas cette version à la saison estivale. Vérifiez directement les trajets aller et retour, les arrêts précis, les horaires des jours fériés et les conditions du billet, puis gardez du temps pour la marche et le train."
+              },
+              "fallback": {
+                "en": "Check the regional directory for the actual bus timetable, transfer and return on your date.",
+                "fr": "Consultez le répertoire régional pour les horaires de bus, la correspondance et le retour à votre date."
+              }
+            },
+            {
+              "source": "tropez-city",
+              "text": {
+                "en": "The municipality lists regional buses and separate maritime operators as different ways to reach the town. A train ticket or transport pass alone does not confirm the onward bus or sea leg. Verify their own conditions rather than assuming a single connected ticket, exact transfer or guaranteed return.",
+                "fr": "La municipalité indique les bus régionaux et différents transporteurs maritimes comme accès distincts à la ville. Un billet de train ou un pass seul ne confirme pas le trajet suivant en bus ou par la mer. Vérifiez leurs propres conditions plutôt que de présumer un billet commun, une correspondance précise ou un retour garanti."
+              },
+              "fallback": {
+                "en": "Check the municipality’s transport directory and the actual operator for every leg.",
+                "fr": "Consultez le répertoire des transports de la municipalité et l’exploitant effectif de chaque trajet."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose an actual visit, not an outdated attraction list",
+            "fr": "Choisir une visite réelle, pas une liste de lieux périmée"
+          },
+          "claims": [
+            {
+              "source": "tropez-citadel",
+              "text": {
+                "en": "For a maritime-history visit, the city lists the Citadelle museum on the hill above town. Check the current museum admission and the climb from your arrival point before making it the main stop. If it does not fit, keep the old port and the centre as a flexible walking plan.",
+                "fr": "Pour une visite d’histoire maritime, la Ville présente le musée de la Citadelle sur les hauteurs. Vérifiez l’entrée du musée et la montée depuis votre point d’arrivée avant d’en faire l’étape principale. Si cela ne convient pas, gardez le vieux port et le centre comme promenade flexible."
+              },
+              "fallback": {
+                "en": "Check the Citadelle’s actual opening, entry and approach before planning a museum visit.",
+                "fr": "Vérifiez l’ouverture réelle, l’entrée et l’accès à la Citadelle avant de prévoir cette visite."
+              }
+            },
+            {
+              "source": "tropez-annonciade",
+              "text": {
+                "en": "Do not count on visiting the Musée de l’Annonciade: the municipality’s dated works announcement states that it has been closed to the public since 19 October 2026 for a renovation and extension project running through 2029. That project horizon is not a confirmed reopening date. Check the city’s actual notice rather than an older attraction listing.",
+                "fr": "Ne comptez pas visiter le musée de l’Annonciade : l’annonce municipale datée indique qu’il est fermé au public depuis le 19 octobre 2026 pour un projet de rénovation et d’extension allant jusqu’en 2029. Cette échéance de chantier n’est pas une date de réouverture confirmée. Vérifiez l’avis municipal actuel plutôt qu’une ancienne fiche touristique."
+              },
+              "fallback": {
+                "en": "Check the city’s current museum works notice before planning any Annonciade visit.",
+                "fr": "Vérifiez l’avis municipal actuel sur les travaux du musée avant de prévoir une visite de l’Annonciade."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "rail",
+        "cannes-suquet-vieux-port",
+        "frejus-roman-cloister",
+        "antibes-vs-cannes"
+      ],
+      "links_from": {
+        "cannes-suquet-vieux-port": {
+          "en": "Considering a longer boat trip from Cannes? Compare the seasonal Saint-Tropez excursion with the independent rail-and-bus route.",
+          "fr": "Vous envisagez une sortie plus lointaine en bateau depuis Cannes ? Comparez l’excursion saisonnière à Saint-Tropez et le trajet indépendant en train et bus."
+        },
+        "riviera-ter-day-trips": {
+          "en": "Saint-Tropez is not a rail stop; compare the independent onward bus and seasonal Cannes boat options.",
+          "fr": "Saint-Tropez n’est pas un arrêt ferroviaire : comparez le bus après le train et le bateau saisonnier depuis Cannes."
+        },
+        "frejus-roman-cloister": {
+          "en": "For a separate Gulf of Saint-Tropez outing, plan the onward bus or boat rather than treating Saint-Tropez as another rail stop.",
+          "fr": "Pour une autre sortie dans le golfe de Saint-Tropez, préparez le bus ou le bateau au lieu de prendre Saint-Tropez pour un autre arrêt ferroviaire."
+        },
+        "antibes-vs-cannes": {
+          "en": "If Saint-Tropez is on your list, decide between the seasonal Cannes boat and a separate rail-and-bus journey.",
+          "fr": "Si Saint-Tropez figure dans votre programme, choisissez entre le bateau saisonnier depuis Cannes et le trajet indépendant en train et bus."
+        }
+      }
+    }
+  }
+}

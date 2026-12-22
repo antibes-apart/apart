@@ -11,6 +11,7 @@ from stay_comparisons import comparison_section, validate_comparison
 from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
+    "www.saint-tropez.fr",
     "www.lamediterraneeavelo.com",
     "www.cpzou.fr",
     "www.parc-phoenix.org",
@@ -35,6 +36,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "usines-parfum.fragonard.com", "www.vallaurisgolfejuan-tourisme.fr", "www.verreriebiot.com", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "AB": {"saint-tropez-without-car"},
     "AA": {"riviera-coastal-cycle-rail"},
     "Z": {"riviera-luggage-storage"},
     "Y": {"riviera-inland-rail-choice"},
