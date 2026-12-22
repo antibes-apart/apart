@@ -12,22 +12,62 @@
         "en": {
           "route": "/guides/jazz-a-juan-visit.html",
           "title": "Jazz à Juan: plan a visit from Antibes",
-          "description": "Plan your Jazz à Juan visit with official event updates and specific local access guidance.",
+          "description": "Find official programme updates, distinguish a Pinède Gould concert from other festival activities and plan the return after your event.",
           "intro": "For a concert at the Pinède Gould, use Juan-les-Pins as your arrival reference rather than assuming Antibes station is the closest. Check how you will get back after the concert before choosing accommodation.",
-          "planning": "Check the official ticketing separately for the concert you want. Festival sessions and other activities may not share the same access conditions."
+          "planning": "Check the official ticketing separately for the concert you want. Festival sessions and other activities may not share the same access conditions.",
+          "search_title": "Jazz à Juan: programme, concert tickets and local return from Antibes"
         },
         "fr": {
           "route": "/fr/guides/jazz-a-juan-depuis-antibes.html",
           "title": "Jazz à Juan : préparer une visite depuis Antibes",
-          "description": "Préparez votre visite pour Jazz à Juan avec les informations officielles et des conseils d’accès locaux.",
+          "description": "Retrouvez les mises à jour officielles du programme, distinguez les concerts à la Pinède Gould des autres animations et préparez le retour après votre soirée.",
           "intro": "Pour un concert à la Pinède Gould, prenez Juan-les-Pins comme gare de référence plutôt que de supposer que la gare d’Antibes est la plus proche. Vérifiez le retour après le concert avant de choisir votre hébergement.",
-          "planning": "Consultez la billetterie officielle pour le concert choisi. Les concerts et les animations n’ont pas forcément les mêmes conditions d’accès."
+          "planning": "Consultez la billetterie officielle pour le concert choisi. Les concerts et les animations n’ont pas forcément les mêmes conditions d’accès.",
+          "search_title": "Jazz à Juan : programme, billets et retour depuis Antibes"
         }
       },
       "lane": "K",
       "reviewed_on": "2026-12-15",
       "date_review_until": "2027-01-12",
-      "access_review_until": "2027-01-12"
+      "access_review_until": "2027-01-12",
+      "decision_support": [
+        {
+          "id": "jazz-next-programme",
+          "url": "https://jazzajuan.com/programmation-2027/",
+          "label": {
+            "en": "Official 2027 programme page",
+            "fr": "Page officielle du programme 2027"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The organiser has published a page for the 2027 programme, but the currently visible programme does not establish a complete dated edition. Check the listing for your particular concert and its ticket before choosing travel dates; do not reuse the previous year’s dates.",
+            "fr": "L’organisateur a publié une page pour le programme 2027, mais le programme actuellement visible ne permet pas de confirmer les dates complètes de l’édition. Consultez la fiche du concert et son billet avant de fixer le séjour ; ne reprenez pas les dates de l’année précédente."
+          },
+          "fallback": {
+            "en": "Use the organiser’s latest edition listing and confirm the particular concert dates before arranging travel.",
+            "fr": "Consultez la dernière édition annoncée par l’organisateur et confirmez les dates du concert choisi avant de programmer le séjour."
+          }
+        },
+        {
+          "id": "jazz-pinede-venues",
+          "url": "https://www.antibesjuanlespins.com/decouvrir/les-balades-et-jardins/les-parcs-et-jardins/la-pinede",
+          "label": {
+            "en": "Tourist office: the two parts of La Pinède",
+            "fr": "Office de tourisme : les deux parties de la Pinède"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The tourist office separates the northern park with its historic summer side sessions from the southern Pinède Gould main concert venue. Choose the exact venue in the official programme: a side activity does not establish admission to a main-stage concert, and previous summer sessions do not confirm a new edition’s access conditions.",
+            "fr": "L’office de tourisme distingue la partie nord du parc, qui a accueilli des animations estivales, de la Pinède Gould au sud, lieu principal des concerts. Choisissez le lieu exact dans le programme officiel : une animation annexe ne donne pas nécessairement accès au concert principal, et les animations des étés précédents ne confirment pas les conditions de la nouvelle édition."
+          },
+          "fallback": {
+            "en": "Check the current event venue, admission and return; do not presume admission to another activity or concert.",
+            "fr": "Vérifiez le lieu réel, les conditions d’entrée et le retour ; ne présumez pas de l’accès à une autre animation ou un autre concert."
+          }
+        }
+      ]
     },
     {
       "id": "voiles-antibes",
@@ -130,22 +170,80 @@
         "en": {
           "route": "/guides/monte-carlo-masters-from-antibes.html",
           "title": "Rolex Monte-Carlo Masters: travel and stays from Antibes",
-          "description": "Plan your Rolex Monte-Carlo Masters stay from Antibes with event access and trip guidance.",
+          "description": "Plan tickets, the temporary Country Club train stop, mobility alternatives and the return from a Monte-Carlo Masters visit.",
           "intro": "For one day of tennis, pick your ticket first, then plan the train and the final leg to the Country Club. Check whether your train serves the tournament stop for your actual travel direction and date; do not assume it works both ways.",
-          "planning": "For more than one session, compare the cost in travel time of commuting from Antibes each day with staying closer. Check the tournament schedule again before selecting return trains."
+          "planning": "For more than one session, compare the cost in travel time of commuting from Antibes each day with staying closer. Check the tournament schedule again before selecting return trains.",
+          "search_title": "Monte-Carlo Masters: tickets, entrance and travel from Antibes"
         },
         "fr": {
           "route": "/fr/guides/monte-carlo-masters-depuis-antibes.html",
           "title": "Rolex Monte-Carlo Masters : accès et séjour depuis Antibes",
-          "description": "Préparez votre séjour pour Rolex Monte-Carlo Masters depuis Antibes avec des conseils d’accès et de trajet.",
+          "description": "Préparez vos billets, la halte temporaire du Country Club, les alternatives de mobilité et le retour du tournoi depuis Antibes.",
           "intro": "Pour une journée de tennis, choisissez d’abord votre billet, puis le train et le dernier trajet jusqu’au Country Club. Vérifiez la desserte de la halte du tournoi dans votre sens et pour votre date : ne supposez pas qu’elle fonctionne dans les deux sens.",
-          "planning": "Pour plusieurs sessions, comparez le temps des allers-retours quotidiens depuis Antibes avec un séjour plus proche. Revérifiez le programme avant de choisir vos trains retour."
+          "planning": "Pour plusieurs sessions, comparez le temps des allers-retours quotidiens depuis Antibes avec un séjour plus proche. Revérifiez le programme avant de choisir vos trains retour.",
+          "search_title": "Monte-Carlo Masters : billets, entrée et accès depuis Antibes"
         }
       },
       "lane": "L",
       "reviewed_on": "2026-12-15",
       "date_review_until": "2027-01-12",
-      "access_review_until": "2027-01-12"
+      "access_review_until": "2027-01-12",
+      "decision_support": [
+        {
+          "id": "masters-ticket-format",
+          "url": "https://montecarlotennismasters.com/en/tournament/tournament-info/",
+          "label": {
+            "en": "Official ticket and venue rules",
+            "fr": "Règlement officiel des billets et du site"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "For the 2027 edition, digital tickets selected at purchase are available only in the official tournament ticket app, distinct from paper tickets. Prepare the correct ticket before travelling; the organiser also rules out re-entry once you have left the grounds, so do not plan an outside lunch and then a return to the same session.",
+            "fr": "Pour l’édition 2027, les billets numériques choisis à l’achat sont disponibles uniquement dans l’application officielle de billetterie du tournoi, distincte des billets papier. Préparez le billet choisi avant de partir ; l’organisateur exclut aussi la réadmission après la sortie de l’enceinte, donc ne prévoyez pas de déjeuner à l’extérieur puis de revenir pour la même séance."
+          },
+          "fallback": {
+            "en": "Confirm the current ticket delivery method and venue re-entry rules with the tournament before deciding what to carry or planning a break.",
+            "fr": "Confirmez auprès du tournoi le mode de présentation du billet et les règles de réadmission avant de prévoir vos affaires ou une pause."
+          }
+        },
+        {
+          "id": "masters-temp-stop",
+          "url": "https://montecarlotennismasters.com/en/practical-information/travel-options/",
+          "label": {
+            "en": "Official tournament travel options",
+            "fr": "Moyens d’accès officiels"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The organiser describes a temporary Monte-Carlo Country Club railway stop during the tournament, near Entrance 4, with directional restrictions. The detailed operation and timetable are not yet published on the travel page. Do not equate this special stop with Monaco-Monte-Carlo station or assume your return uses the same stop.",
+            "fr": "L’organisateur décrit une halte ferroviaire temporaire Monte-Carlo Country Club pendant le tournoi, près de l’entrée 4, avec des restrictions selon le sens de circulation. Les modalités détaillées et les horaires ne sont pas encore publiés sur la page d’accès. Ne confondez pas cette halte avec la gare de Monaco-Monte-Carlo et ne supposez pas que le retour utilise le même arrêt."
+          },
+          "fallback": {
+            "en": "Check the tournament’s current temporary-stop timetable and direction, then choose the actual station for your return.",
+            "fr": "Vérifiez les horaires et le sens de desserte de la halte temporaire auprès du tournoi, puis choisissez la gare réelle de votre retour."
+          }
+        },
+        {
+          "id": "masters-mobility",
+          "url": "https://montecarlotennismasters.com/en/tournament/tournament-info/",
+          "label": {
+            "en": "Official tournament mobility and admission guidance",
+            "fr": "Consignes officielles de mobilité et d’admission"
+          },
+          "reviewed_on": "2026-12-22",
+          "review_until": "2027-01-12",
+          "text": {
+            "en": "The tournament is in Roquebrune-Cap-Martin, in France. Its information states that the temporary Country Club stop is not accessible to people with reduced mobility. If you need accessible seating or an alternative arrival, contact the tournament through its official process before fixing your plans and check the whole transport connection separately.",
+            "fr": "Le tournoi se déroule à Roquebrune-Cap-Martin, en France. Ses informations précisent que la halte temporaire du Country Club n’est pas accessible aux personnes à mobilité réduite. Si vous avez besoin d’une place adaptée ou d’une autre arrivée, consultez la procédure officielle avant de fixer votre projet et vérifiez séparément le trajet complet."
+          },
+          "fallback": {
+            "en": "Confirm the actual stop, accessible arrival and seating conditions directly with the tournament and transport operators.",
+            "fr": "Confirmez directement auprès du tournoi et des transporteurs la gare réelle, l’accès et les conditions des places adaptées."
+          }
+        }
+      ]
     },
     {
       "id": "monaco-grand-prix",

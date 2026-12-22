@@ -11,6 +11,7 @@ HOSTS = {
           "www.ville-grasse.fr", "www.paysdegrassetourisme.fr"},
     "L": {"montecarlotennismasters.com", "acm.mc", "www.marathon06.com"},
 }
+DECISION_HOSTS = {**HOSTS, "K": HOSTS["K"] | {"www.antibesjuanlespins.com"}}
 RELEASE_IDS = {
     "K": {"jazz-a-juan", "voiles-antibes", "antibes-art-fair", "grasse-expo-rose"},
     "L": {"monte-carlo-masters", "monaco-grand-prix", "nice-cannes-marathon"},
@@ -22,6 +23,29 @@ def dated(active, fallback, day, first, last, jekyll):
         return (f"{{% if annual_day >= {first:%Y%m%d} and annual_day <= {last:%Y%m%d} %}}"
                 + active + "{% else %}" + fallback + "{% endif %}")
     return active if first <= day <= last else fallback
+
+
+def review_decisions(event):
+    decisions = event.get("decision_support", [])
+    check(isinstance(decisions, list) and len(decisions) <= 5, "Invalid visitor decision list")
+    seen = set()
+    for entry in decisions:
+        check(set(entry) == {"id", "url", "label", "reviewed_on", "review_until", "text", "fallback"},
+              "Invalid visitor decision record")
+        key, u = entry["id"], urlsplit(entry["url"])
+        check(ID.fullmatch(key) and key not in seen and u.scheme == "https"
+              and u.netloc in DECISION_HOSTS[event["lane"]], "Unverified or duplicate visitor decision source")
+        seen.add(key)
+        first, last = map(parse_date, (entry["reviewed_on"], entry["review_until"]))
+        check(0 <= (last-first).days <= 30, "Invalid visitor decision review window")
+        if event["dates"]:
+            check(last <= parse_date(event["dates"][-1]), "Visitor decision extends beyond edition")
+        for field in ("label", "text", "fallback"):
+            value = entry[field]
+            check(set(value) == set(LOCALES) and all(isinstance(x, str) and x.strip() for x in value.values())
+                  and value["en"] != value["fr"], "Missing visitor decision translation")
+        check(entry["text"] != entry["fallback"], "Visitor decision must have a distinct expired fallback")
+    return decisions
 
 
 def select(raw, today, *, approval=None, pages_source=False):
@@ -53,6 +77,7 @@ def select(raw, today, *, approval=None, pages_source=False):
             check(reviewed <= start <= end and (end - start).days <= 31, "Invalid future edition")
             date_until = min(date_until, end)
             access_until = min(access_until, end)
+        decisions = review_decisions(event)
         body, localized = {}, {}
         for lang in LOCALES:
             fr, page = lang == "fr", event["locales"][lang]
@@ -71,13 +96,24 @@ def select(raw, today, *, approval=None, pages_source=False):
             access = dated(access, f"<p>{later}</p>", today, reviewed, access_until, pages_source)
             official = link(event["official"], "Programme officiel" if fr else "Official programme")
             practical = link(event["access"], "Informations pratiques" if fr else "Visit information")
+            choices = ""
+            if decisions:
+                heading = "Choisir son accès et son billet" if fr else "Choose your ticket and access"
+                items = []
+                for entry in decisions:
+                    first, last = map(parse_date, (entry["reviewed_on"], entry["review_until"]))
+                    active = f'<p>{escape(entry["text"][lang])}</p>'
+                    expired = f'<p>{escape(entry["fallback"][lang])}</p>'
+                    items.append("<li>" + dated(active, expired, today, first, last, pages_source)
+                                 + f'<p>{link(entry["url"], entry["label"][lang])}</p></li>')
+                choices = f'<section class="annual-visitor-decisions"><h2>{heading}</h2><ul>' + "".join(items) + "</ul></section>"
             related = [link(x["locales"][lang]["route"], x["name"])
                        for x in events if key != x["id"] and lane == x["lane"]]
             path = "/fr/guides/antibes-sans-voiture.html" if fr else "/guides/antibes-without-car.html"
             related.append(link(path, "Antibes sans voiture" if fr else "Antibes without a car"))
             body[lang] = (
                 f'<section><h2>{"Prochaine édition" if fr else "Next edition"}</h2><p>{dates}</p>'
-                f'{access}<p>{official} · {practical}</p></section>'
+                f'{access}<p>{official} · {practical}</p></section>' + choices +
                 f'<section><h2>{"À consulter aussi" if fr else "Related planning"}</h2><ul>'
                 + "".join(f"<li>{item}</li>" for item in related) + "</ul></section>"
             )
@@ -94,4 +130,7 @@ def select(raw, today, *, approval=None, pages_source=False):
         result.append((family, body))
         statuses[key] = {"lane": lane, "dates_current": bounds is not None and reviewed <= today <= date_until,
                          "access_current": reviewed <= today <= access_until, "release_approved": approval is not None}
+        if decisions:
+            statuses[key]["decision_current"] = {entry["id"]: parse_date(entry["reviewed_on"]) <= today <= parse_date(entry["review_until"])
+                                                  for entry in decisions}
     return result, statuses
