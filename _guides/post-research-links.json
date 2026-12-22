@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "source": "riviera-ter-day-trips",
+      "target": "seven-day-antibes-coast-markets-stay",
+      "anchor": {
+        "en": "a flexible seven-day French Riviera itinerary",
+        "fr": "un itinéraire souple de sept jours sur la Côte d’Azur"
+      },
+      "before": {
+        "en": "If you are choosing just two longer trips from one base, use ",
+        "fr": "Si vous souhaitez retenir seulement deux excursions depuis un même logement, consultez "
+      },
+      "after": {
+        "en": " to leave room for return connections, local days and rest.",
+        "fr": " pour préserver les correspondances de retour, les journées locales et les pauses."
+      }
+    },
+    {
+      "source": "seven-day-antibes-coast-markets-stay",
+      "target": "antibes-month-4",
+      "anchor": {
+        "en": "April planning in Antibes",
+        "fr": "préparer un séjour à Antibes en avril"
+      },
+      "before": {
+        "en": "For a spring week, take a look at ",
+        "fr": "Pour une semaine au printemps, découvrez comment "
+      },
+      "after": {
+        "en": " to choose a garden, coastal walk or an indoor alternative without assuming swimming weather.",
+        "fr": " pour choisir un jardin, une balade littorale ou une visite à l’abri sans présumer des conditions de baignade."
+      }
+    },
+    {
+      "source": "antibes-month-2",
+      "target": "mandelieu-mimosa-festival",
+      "anchor": {
+        "en": "the Mandelieu Mimosa Festival guide",
+        "fr": "le guide de la Fête du Mimosa à Mandelieu"
+      },
+      "before": {
+        "en": "If a winter festival is the reason for your trip, check ",
+        "fr": "Si une fête d’hiver motive votre déplacement, consultez "
+      },
+      "after": {
+        "en": " for the organizer’s programme and separate ticket conditions before picking your travel dates.",
+        "fr": " pour le programme de l’organisateur et les conditions propres aux billets avant de fixer vos dates."
+      }
+    }
+  ]
+}
