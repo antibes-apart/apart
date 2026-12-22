@@ -540,6 +540,18 @@
       "publisher": "Parfumerie Fragonard — workshops",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "biot-glass-visit": {
+      "url": "https://www.verreriebiot.com/en/visit/",
+      "publisher": "La Verrerie de Biot — official visit information",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "biot-glass-collection": {
+      "url": "https://www.verreriebiot.com/contact-faq/",
+      "publisher": "La Verrerie de Biot — FAQ",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -994,6 +1006,47 @@
               "fallback": {
                 "en": "Choose one glassmaking visit and confirm demonstrations before travelling.",
                 "fr": "Choisissez une visite autour du verre et confirmez les démonstrations avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Observe glassmaking or make something yourself?",
+            "fr": "Observer le travail du verre ou créer une pièce ?"
+          },
+          "claims": [
+            {
+              "source": "biot-glass-visit",
+              "text": {
+                "en": "La Verrerie de Biot on Chemin des Combes is a separate venue from the Verrerie du Val de Pome named above. Its visit page describes the glassmaking area and ecomuseum. Choose observation when your time is limited, and verify demonstrations and actual opening before setting out. The operator lists a January annual closure as well as holiday exceptions.",
+                "fr": "La Verrerie de Biot, chemin des Combes, est un lieu distinct de la Verrerie du Val de Pome citée plus haut. Sa fiche de visite présente l’atelier verrier et l’écomusée. Si votre temps est limité, choisissez l’observation et vérifiez les démonstrations et l’ouverture réelle avant de partir. L’exploitant indique une fermeture annuelle en janvier et des exceptions les jours fériés."
+              },
+              "fallback": {
+                "en": "Check the glassmaker’s actual venue, demonstration access and annual closure.",
+                "fr": "Vérifiez le lieu exact de la verrerie, l’accès aux démonstrations et la fermeture annuelle."
+              }
+            },
+            {
+              "source": "biot-glass-collection",
+              "text": {
+                "en": "The operator describes a short individual glassblowing initiation without advance reservation, subject to the activity being available when you arrive. It also says the piece is collected after cooling, not immediately on the same day. Check the actual collection arrangement before choosing this on your last day or before a flight.",
+                "fr": "L’exploitant décrit une courte initiation individuelle au soufflage sans réservation préalable, sous réserve de la disponibilité de l’activité à votre arrivée. Il indique aussi que la pièce se récupère après refroidissement, et non immédiatement le jour même. Vérifiez les modalités réelles de récupération avant de choisir cette activité le dernier jour ou avant un vol."
+              },
+              "fallback": {
+                "en": "Check the current participation and collection terms with the glassmaker, independently of a simple visit.",
+                "fr": "Vérifiez auprès de la verrerie les modalités de participation et de récupération, indépendamment d’une simple visite."
+              }
+            },
+            {
+              "source": "biot-glass-visit",
+              "text": {
+                "en": "A fuller immersion is presented separately by the operator as a multi-day training format. Do not treat it as a walk-in short demonstration or assume it fits into the same day trip. Ask the venue about the exact appointment and eligibility.",
+                "fr": "L’exploitant présente séparément une immersion plus complète sous forme de stage sur plusieurs jours. Ne la confondez pas avec une courte démonstration accessible à l’arrivée et ne supposez pas qu’elle tient dans la même excursion. Vérifiez le rendez-vous précis et les conditions de participation auprès du site."
+              },
+              "fallback": {
+                "en": "Check the current format and duration of any extended glassmaking experience.",
+                "fr": "Vérifiez le format et la durée actuels de toute expérience verrière approfondie."
               }
             }
           ]

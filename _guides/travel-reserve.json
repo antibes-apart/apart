@@ -306,6 +306,24 @@
       "publisher": "Lignes d’Azur",
       "reviewed_on": "2026-12-17",
       "expires_on": "2027-01-12"
+    },
+    "vallauris-pottery-museum": {
+      "url": "https://www.vallaurisgolfejuan-tourisme.fr/lieux-touristique/musee-de-la-poterie/",
+      "publisher": "Vallauris Golfe-Juan Tourisme — private pottery museum",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "vallauris-maker-appointment": {
+      "url": "https://www.vallaurisgolfejuan-tourisme.fr/commerces-services/antoinette-et-gerard-crociani/",
+      "publisher": "Vallauris Golfe-Juan Tourisme — maker visit",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
+    },
+    "vallauris-creative-activity": {
+      "url": "https://www.vallaurisgolfejuan-tourisme.fr/commerces-services/espace-creartisse/",
+      "publisher": "Vallauris Golfe-Juan Tourisme — creative experiences",
+      "reviewed_on": "2026-12-22",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -437,6 +455,47 @@
               "fallback": {
                 "en": "Check the current joint-entry arrangement and the opening information for both parts of the old priory.",
                 "fr": "Vérifiez les conditions d’entrée communes et les ouvertures des deux parties de l’ancien prieuré."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Observe pottery production or take part?",
+            "fr": "Observer la fabrication des poteries ou participer ?"
+          },
+          "claims": [
+            {
+              "source": "vallauris-pottery-museum",
+              "text": {
+                "en": "The tourism office lists a private Musée de la Poterie at 21 rue Sicard, devoted to tools and stages of pottery-making as well as the local ceramics tradition. It is not the Magnelli museum. Confirm the current opening and any turning demonstration directly, because the official directory’s versions do not establish one consistent visit schedule.",
+                "fr": "L’office de tourisme présente un Musée de la Poterie privé au 21 rue Sicard, consacré aux outils et aux étapes de fabrication ainsi qu’à la tradition céramique locale. Ce n’est pas le musée Magnelli. Confirmez directement l’ouverture et une éventuelle démonstration de tournage, les différentes versions de la fiche officielle ne permettant pas de dégager un calendrier cohérent."
+              },
+              "fallback": {
+                "en": "Confirm that the private pottery museum is open and whether a demonstration is actually scheduled.",
+                "fr": "Confirmez l’ouverture du musée privé de la poterie et l’existence éventuelle d’une démonstration."
+              }
+            },
+            {
+              "source": "vallauris-maker-appointment",
+              "text": {
+                "en": "A shop admission is not necessarily a working studio visit. The tourism office describes the Crociani ceramics shop at 50 avenue Georges Clemenceau and an atelier visit by appointment. Confirm the appointment and venue, not just retail opening.",
+                "fr": "L’accès à une boutique ne signifie pas nécessairement que l’atelier se visite. L’office de tourisme décrit la boutique de céramique Crociani au 50 avenue Georges Clemenceau et la visite de l’atelier sur rendez-vous. Confirmez ce rendez-vous et son lieu, pas seulement l’ouverture de la boutique."
+              },
+              "fallback": {
+                "en": "Ask the chosen maker whether a studio visit is offered for your date.",
+                "fr": "Demandez au céramiste choisi si une visite de l’atelier est proposée à votre date."
+              }
+            },
+            {
+              "source": "vallauris-creative-activity",
+              "text": {
+                "en": "For hands-on activity, the tourism office lists creative sessions at CréARTisse, including clay modeling among various formats. Check the exact session, reservation and participant requirements before planning around it. A clay-modeling activity is not automatically a pottery-wheel class or a ceramics museum admission.",
+                "fr": "Pour pratiquer, l’office de tourisme présente les séances créatives de CréARTisse, dont le modelage de l’argile parmi plusieurs formats. Vérifiez la séance précise, la réservation et les conditions de participation avant d’organiser votre sortie. Un atelier de modelage n’est pas automatiquement un cours de tournage sur potier ni un billet de musée de la céramique."
+              },
+              "fallback": {
+                "en": "Confirm the exact activity, its reservation and participation terms.",
+                "fr": "Confirmez l’activité précise, sa réservation et les conditions de participation."
               }
             }
           ]
