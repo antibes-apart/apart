@@ -598,6 +598,10 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             for route, block in additions.items():
                 details[route] = details.get(route, "") + block
             report["museum_admission"] = facts
+        if manifest.get("culture_transport_links") and (release_requested or manifest.get("travel_preview")):
+            from post_research_links import inject
+            for route, block in inject(manifest["culture_transport_links"], selected, details).items():
+                details[route] = details.get(route, "") + block
         if manifest.get("accessibility_handover") and (release_requested or manifest.get("travel_preview")):
             from accessibility_handover import inject
             additions, facts = inject(manifest["accessibility_handover"], selected, parse_date(data["as_of"]),
@@ -725,6 +729,7 @@ def site_manifest():
     manifest["semantic_navigation"] = read_json(ROOT / "semantic-navigation.json")
     manifest["stay_itineraries"] = read_json(ROOT / "stay-itineraries.json")
     manifest["museum_admission"] = read_json(ROOT / "museum-admission.json")
+    manifest["culture_transport_links"] = read_json(ROOT / "culture-transport-links.json")
     manifest["accessibility_handover"] = read_json(ROOT / "accessibility-handover.json")
     manifest["stay_options"] = read_json(ROOT / "stay-options.json")
     manifest["post_research_links"] = read_json(ROOT / "post-research-links.json")

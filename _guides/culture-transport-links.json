@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "source": "five-day-cultural-stay",
+      "target": "riviera-transport-pass",
+      "anchor": {
+        "en": "compare regional transport tickets",
+        "fr": "comparer les titres de transport régionaux"
+      },
+      "before": {
+        "en": "Before arranging separate museum admission, ",
+        "fr": "Avant d’organiser séparément les entrées aux musées, "
+      },
+      "after": {
+        "en": " for the actual train and local journeys you retain. A transport ticket is not a museum admission.",
+        "fr": " pour les trajets ferroviaires et locaux réellement retenus. Un titre de transport ne vaut pas entrée au musée."
+      }
+    },
+    {
+      "source": "nice-cimiez-museums",
+      "target": "riviera-transport-pass",
+      "anchor": {
+        "en": "regional transport-pass options",
+        "fr": "les options de pass de transports régionaux"
+      },
+      "before": {
+        "en": "For the journey to Nice rather than entry to its museums, check ",
+        "fr": "Pour le trajet vers Nice, et non l’entrée dans ses musées, vérifiez "
+      },
+      "after": {
+        "en": " against your exact outbound, return and local connections.",
+        "fr": " selon votre aller, votre retour et vos correspondances locales exacts."
+      }
+    },
+    {
+      "source": "riviera-transport-pass",
+      "target": "five-day-cultural-stay",
+      "anchor": {
+        "en": "the five-day cultural itinerary’s admission choices",
+        "fr": "les choix de billets de l’itinéraire culturel de cinq jours"
+      },
+      "before": {
+        "en": "If several museums are part of your stay, use ",
+        "fr": "Si plusieurs musées font partie de votre séjour, consultez "
+      },
+      "after": {
+        "en": " to plan admissions independently of your regional rail and bus ticket.",
+        "fr": " pour préparer les entrées indépendamment de votre titre de train et de bus régional."
+      }
+    },
+    {
+      "source": "riviera-transport-pass",
+      "target": "nice-cimiez-museums",
+      "anchor": {
+        "en": "the Nice Cimiez museum admission comparison",
+        "fr": "la comparaison des entrées aux musées de Cimiez à Nice"
+      },
+      "before": {
+        "en": "For a day centred on Nice’s museums, see ",
+        "fr": "Pour une journée consacrée aux musées de Nice, consultez "
+      },
+      "after": {
+        "en": " before buying admission; buying transport does not settle the venue ticket or reservation.",
+        "fr": " avant l’achat d’une entrée ; l’achat d’un transport ne règle ni le billet du lieu ni sa réservation."
+      }
+    }
+  ]
+}
