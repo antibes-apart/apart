@@ -60,3 +60,29 @@ Confirm the exact successful private job, comment, run ID, attempt and deploymen
 Offline checks from the implementation tree use `python3 -B -m unittest discover -s _seo`, `python3 -B -m unittest discover -s _tools` and `node --test _tools/test_model.mjs`. Synthetic events and HTTP doubles exercise the production entry point with no network or charge.
 
 The workflow runs from the main checkout. Keep all operator files under `_seo/` for Jekyll exclusion and preserve `/_seo export-ignore` in .gitattributes for preview exports. No reports are written to the checkout.
+
+### Free cost reconciliation after an uncertain expanded round
+
+The owner can issue `/apart-seo reconcile YYYY-MM-DD N <receipt SHA-256>` on
+the existing locked operator issue. The selected cycle must be at most 28
+days old, the round must have its original immutable `UNCERTAIN` receipt,
+and the SHA-256 must be computed from that receipt's exact private bytes
+(not its Git blob SHA). This does **not** retry/replay any research call.
+
+The separate workflow uses the previously configured sandbox environment and
+credentials only after offline tests. It checks the source run, failed job
+and step timestamps, then queries the [free Labs ID list](https://docs.dataforseo.com/v3/dataforseo_labs/id_list/)
+for the narrow original step window with metadata. It validates the provider's
+zero request cost, reconciles each saved task against the distinct exact task
+parameters and numeric charge, and allows at most the one immediately following
+task. It stores a new immutable private cost-only
+`rN-reconciliation-<workflow-run-id>.json`; no raw response metadata or unrelated
+account records go into the report or public log.
+
+A finished provider record produces `PROVIDER_HISTORY_COMPLETED` with the
+provider-observed charge. Missing or pending next-task history leaves exact
+cost null (`NO_PROVIDER_RECORD` or `PROVIDER_HISTORY_PENDING`); neither status
+proves a charge of zero, and an ambiguous/malformed list fails closed. Repeating
+a *new owner-issued reconciliation command* is read-only at the provider and
+does not overwrite previous evidence. The original paid result remains
+`UNCERTAIN`; no next-round authorization is opened by this workflow.

@@ -15,6 +15,7 @@ ISSUE_ID = 7150620741
 PARIS = ZoneInfo("Europe/Paris")
 GSC_REF = REPO + "/.github/workflows/apart-seo-gsc.yml@refs/heads/main"
 PAID_REF = REPO + "/.github/workflows/apart-seo-research.yml@refs/heads/main"
+RECONCILE_REF = REPO + "/.github/workflows/apart-seo-reconcile.yml@refs/heads/main"
 ID = re.compile(r"[1-9][0-9]{0,19}", re.ASCII)
 SHA = re.compile(r"[a-f0-9]{40}", re.ASCII)
 DIGEST = re.compile(r"[a-f0-9]{64}", re.ASCII)
@@ -36,13 +37,13 @@ def owner(value):
 def command(env, stage, *, now=None, event=None):
     now = now or datetime.now(timezone.utc)
     require(
-        stage in {"gsc", "research"}
+        stage in {"gsc", "research", "reconcile"}
         and env.get("GITHUB_REPOSITORY") == REPO
         and env.get("GITHUB_REF") == "refs/heads/main"
         and env.get("GITHUB_EVENT_NAME") == "issue_comment"
         and env.get("GITHUB_ACTOR") == OWNER
         and env.get("GITHUB_RUN_ATTEMPT") == "1"
-        and env.get("GITHUB_WORKFLOW_REF") == (GSC_REF if stage == "gsc" else PAID_REF)
+        and env.get("GITHUB_WORKFLOW_REF") == {"gsc": GSC_REF, "research": PAID_REF, "reconcile": RECONCILE_REF}.get(stage)
         and SHA.fullmatch(env.get("GITHUB_SHA", ""))
         and env.get("GITHUB_WORKFLOW_SHA") == env["GITHUB_SHA"]
         and ID.fullmatch(env.get("GITHUB_RUN_ID", ""))
@@ -79,11 +80,19 @@ def command(env, stage, *, now=None, event=None):
     )
     words = comment["body"].split(" ")
     require(
-        len(words) in ((3,) if stage == "gsc" else (5, 6))
+        len(words) in {"gsc": (3,), "research": (5, 6), "reconcile": (5,)}[stage]
         and words[:2] == ["/apart-seo", stage]
-        and words[2] == day.isoformat()
+        and (stage == "reconcile" or words[2] == day.isoformat())
     )
     result = {"cycle": words[2], "date": day.isoformat(), "comment": comment["id"]}
+    if stage == "reconcile":
+        from datetime import date
+
+        cycle = date.fromisoformat(words[2])
+        require(cycle.isoformat() == words[2] and 0 <= (day - cycle).days <= 28
+                and words[3] in ("1", "2", "3") and DIGEST.fullmatch(words[4]))
+        result["round"] = int(words[3])
+        result["source_receipt_sha256"] = words[4]
     if stage == "research":
         require(SHA.fullmatch(words[3]) and DIGEST.fullmatch(words[4]))
         result["plan_commit"], result["plan_sha256"] = words[3:5]
