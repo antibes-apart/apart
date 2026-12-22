@@ -1,0 +1,25 @@
+name: Apart private Pages render proof
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: apart-native-pages-proof
+  cancel-in-progress: true
+jobs:
+  capture:
+    if: github.repository == 'antibes-apart/apart' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    environment: seo-opportunity-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 -B _seo/capture_deployment.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
