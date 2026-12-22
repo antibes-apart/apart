@@ -55,7 +55,14 @@ class TravelGuideTests(unittest.TestCase):
             "guides/jazz-a-juan-visit.html", "fr/guides/jazz-a-juan-depuis-antibes.html",
             "guides/voiles-antibes-visit.html", "fr/guides/voiles-antibes-depuis-antibes.html",
             "guides/mipim-cannes-from-antibes.html", "fr/guides/mipim-cannes-depuis-antibes.html",
-            "guides/cannes-lions-from-antibes.html", "fr/guides/cannes-lions-depuis-antibes.html"})
+            "guides/cannes-lions-from-antibes.html", "fr/guides/cannes-lions-depuis-antibes.html",
+            "guides/grasse-expo-rose-visit.html", "fr/guides/grasse-expo-rose-depuis-antibes.html"})
+        # The historical no-travel export has no seasonal hub; only its exact link is absent.
+        from re import subn
+        for path in ("guides/grasse-expo-rose-visit.html", "fr/guides/grasse-expo-rose-depuis-antibes.html"):
+            normalized, count = subn(rb'<section class="annual-planning">.*?</section>', b"", new[path])
+            self.assertEqual(count, 1)
+            self.assertEqual(normalized, old[path])
         self.assertCountEqual(sitemap(fresh), sitemap(base) + [f"{ORIGIN}/{path}" for path in self.paths])
         self.assertCountEqual(sitemap(fresh), sitemap(stale))
         for pair in self.routes.values():

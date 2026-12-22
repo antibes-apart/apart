@@ -10,7 +10,7 @@ from stay_decisions import SUPPORT
 
 SITE=site_manifest()
 CFG=SITE["seasonal_stays"]
-ROUTES={**SITE["travel_release"]["routes"],
+ROUTES={**SITE["travel_release"]["routes"], **SITE["annual_release"]["routes"],
         SITE["beach_choices"]["page"]["id"]:{l:v["route"] for l,v in SITE["beach_choices"]["page"]["locales"].items()}}
 
 with sync_playwright() as pw:
