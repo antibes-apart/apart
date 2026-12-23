@@ -43,3 +43,23 @@ The input byte pin, receipt identity, finalized adjacent 28-day windows and cano
 Rank at most ten observed current pages with actual positive clicks, and at most fifteen weak pages with position 8–30 inclusive and at least five observed impressions. Five is a conservative screening floor, not statistical significance; there is no quota to fill. Missing, suppressed and unreturned rows are unknown, not zero. Prior period observations remain separate and missing prior values null. A positive authority signal from home or another protected route may be reported but never becomes an editorial link proposal. Only distinct same-language guide owners with shared registered concepts, exact unchanged source-page byte pins, and current scoped official-source evidence qualify as provisional pairs. Existing literal links in committed source HTML are excluded. At most three donors per target. The output deliberately leaves anchor, placement and draft sentence null: the operator must confirm actual current rendered HTML, existing dynamic links, topical relevance, source expiry and read the actual passage before proposing a descriptive anchor and one contextual sentence. No automatic editing, new URL, scheduling, sitemap submission or attribution. If no qualifying sample exists, wait for the next authorized finalized evidence; do not pad results.
 
 Synthetic tests cover null/suppressed rows, legacy receipts, threshold and cap behavior, exact current owner/source bytes, expiry, duplicate literal-link avoidance, cross-language/owner and protected exclusions, and incomplete page-window rejection. The existing page-only operator fixture also exercises the exact private receipt/CLI join. This is a private review aid, not a measured improvement or authority claim. Run once with an appropriate existing consented review cadence; no extra GSC or DataForSEO requests.
+
+
+## Deployment delta and time-dependent rendering (offline)
+
+Compare two previously captured exact private Pages render proofs using their independently verified commit, attempt, run and byte digest. This is separate from GSC measurement and does not issue network requests, renew sources, change pages or start workflows.
+
+```sh
+python3 -B _seo/compare_deployments.py \
+  --before /private/previous-render.json --before-sha256 PREVIOUS_SHA256 \
+  --before-commit PREVIOUS_MAIN_COMMIT --before-run PREVIOUS_RUN --before-attempt PREVIOUS_ATTEMPT \
+  --after /private/current-render.json --after-sha256 CURRENT_SHA256 \
+  --after-commit CURRENT_MAIN_COMMIT --after-run CURRENT_RUN --after-attempt CURRENT_ATTEMPT \
+  --output /private/deployment-delta.json
+```
+
+Obtain the two manifests only from the approved private deployment capture and verify the corresponding successful native Pages run/build/artifact and storage provenance before trusting the pins. Offline checks validate exact bytes, identity, manifest schema, artifact/build ordering, canonical inventory and locale/source metadata; they cannot establish remote provenance independently. Output is create-only mode 0600 outside this public checkout.
+
+Interpret categories separately: added/removed canonical, source-changed (with rendered changes reported independently), render-only (same committed source hash but different rendered bytes), metadata-only, and unchanged. Render-only is **not** an automatic source-expiry diagnosis; examine dates, approved renderer and exact source validity separately. A same-source deployment can change the rendered site when the Paris day crosses an existing expiry boundary. Distinguish exact deployment proof from current origin response, protected-feature behavior, source freshness and later traffic/Google outcomes.
+
+Focused tests cover byte and identity mismatch, exact schema, artifact time boundary, locale/source scope, duplicate JSON keys, reverse comparisons, all delta classes and non-attribution. Verified against two existing, independently pinned real captures: unchanged canonical count and sitemap, no source changes, 10 render-only guide changes and 175 unchanged routes. Further explanation belongs in the private project ledger, not the public report. No new paid or GSC request, no revision of the existing festive review.
