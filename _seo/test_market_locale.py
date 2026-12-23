@@ -78,7 +78,7 @@ class MarketLocaleTests(unittest.TestCase):
 
     def test_new_canonical_owners_from_release_not_historical_fallback_slug(self):
         pages=evidence.inventory(NOW.date())
-        self.assertEqual(len(pages),185)
+        self.assertEqual(len(pages),187)
         for route in ("guides/day-trip-saint-tropez-without-car-from-antibes.html",
                       "fr/guides/excursion-saint-tropez-sans-voiture-depuis-antibes.html"):
             page=pages[evidence.SITE+route]
