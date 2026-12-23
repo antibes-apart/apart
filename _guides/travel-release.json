@@ -200,6 +200,10 @@
     "riviera-coastal-walk-choice": {
       "en": "/guides/french-riviera-coastal-walks.html",
       "fr": "/fr/guides/balades-bord-de-mer-cote-azur.html"
+    },
+    "riviera-boat-trip-choice": {
+      "en": "/guides/french-riviera-boat-trips.html",
+      "fr": "/fr/guides/excursions-bateau-cote-azur.html"
     }
   }
 }
