@@ -70,9 +70,22 @@ class Source:
     publisher: str
     reviewed_on: date
     expires_on: date
+    renewal: tuple[date, date] | None = None
+
+    def review_window(self, today):
+        if self.renewal and today >= self.renewal[0]:
+            return self.renewal
+        return self.reviewed_on, self.expires_on
 
     def current(self, today):
-        return self.reviewed_on <= today <= self.expires_on
+        reviewed, expires = self.review_window(today)
+        return reviewed <= today <= expires
+
+    def boundaries(self):
+        periods = [(self.reviewed_on, self.expires_on)]
+        if self.renewal:
+            periods.append(self.renewal)
+        return {day for start, end in periods for day in (start, end + timedelta(days=1))}
 
 
 @dataclass(frozen=True)
@@ -123,6 +136,7 @@ class Event:
     decision: dict
     locales: dict | None
     fallback: dict | None
+    advisories: tuple[tuple[Source, dict], ...] = ()
 
     def eligible(self, as_of):
         return self.edition.state(as_of) in {"running", "upcoming"} and self.access_source.current(as_of)
@@ -144,7 +158,14 @@ def load(raw):
         reviewed, expires = (parse_date(record[key]) for key in ("reviewed_on", "expires_on"))
         check(reviewed <= expires and (expires - reviewed).days <= 30 and record["publisher"].strip(),
               f"Invalid event source review window: {key}")
-        sources[key] = Source(url, record["publisher"], reviewed, expires)
+        renewal = None
+        if "renewal" in record:
+            fresh = record["renewal"]
+            check(set(fresh) == {"reviewed_on", "expires_on"}, f"Invalid renewal fields: {key}")
+            begin, end = (parse_date(fresh[field]) for field in ("reviewed_on", "expires_on"))
+            check(expires < begin <= end and (end - begin).days <= 30, f"Invalid source renewal: {key}")
+            renewal = (begin, end)
+        sources[key] = Source(url, record["publisher"], reviewed, expires, renewal)
     events = []
     seen = set()
     for record in raw["events"]:
@@ -176,9 +197,13 @@ def load(raw):
             check(status != "unannounced" or not parts, f"Unannounced edition has dates: {key}")
             editions[year] = Edition(year, status, tuple(parts))
         check(editions, f"Missing edition: {key}")
+        notes = []
+        for advisory in record.get("advisories", []):
+            check(set(advisory) == {"source", "text"}, f"Invalid independent event advisory: {key}")
+            notes.append((sources[advisory["source"]], localized(advisory["text"])))
         events.append(Event(key, record["city"], editions[max(editions)], sources[record["access_source"]],
                             localized(record["access"]), localized(record["decision"]), record["locales"],
-                            localized(record["fallback"]) if "fallback" in record else None))
+                            localized(record["fallback"]) if "fallback" in record else None, tuple(notes)))
     return sources, events
 
 
@@ -211,6 +236,7 @@ def time(day, locale):
 def card(part, locale, state, *, summarize=False, approved=False, as_of=None):
     t = COPY[locale]
     heading = t[part.scope] + " · " + part.title[locale]
+    reviewed, expires = part.source.review_window(as_of) if as_of else (part.source.reviewed_on, part.source.expires_on)
     dates = ""
     if state in {"upcoming", "running"}:
         dates = (f'<p>{time(part.start, locale)} – {time(part.end, locale)} · {escape(part.venue)}</p>'
@@ -223,10 +249,10 @@ def card(part, locale, state, *, summarize=False, approved=False, as_of=None):
                 label = booking.option[locale] + " · " + label
             dates += f'<p>{source_link(booking.source, label)} · {t["checked"]} {time(booking.source.reviewed_on, locale)}</p>'
     if dates and approved:
-        dates += f'<p>{t["cutoff"]} {time(part.source.expires_on, locale)}.</p>'
+        dates += f'<p>{t["cutoff"]} {time(expires, locale)}.</p>'
     tag = "h3" if not summarize else "p"
     return (f'<{tag}>{escape(heading)}</{tag}><p>{t[state]}</p>{dates}'
-            f'<p>{source_link(part.source)} · {t["checked"]} {time(part.source.reviewed_on, locale)}</p>')
+            f'<p>{source_link(part.source)} · {t["checked"]} {time(reviewed, locale)}</p>')
 
 
 def locale_content(key, locale, raw, sources, events, visible, as_of, *, approved=False):
@@ -242,7 +268,7 @@ def locale_content(key, locale, raw, sources, events, visible, as_of, *, approve
         for event in events:
             edition = event.edition
             state = edition.state(as_of)
-            primary = card(edition.parts[0], locale, state, summarize=True, approved=approved) if edition.parts else t[state]
+            primary = card(edition.parts[0], locale, state, summarize=True, approved=approved, as_of=as_of) if edition.parts else t[state]
             detail = ""
             if event.locales and event.id in visible:
                 detail = "<p>" + anchor(event.locales[locale]["route"], t["more"] + " · " + event.city) + "</p>"
@@ -254,7 +280,7 @@ def locale_content(key, locale, raw, sources, events, visible, as_of, *, approve
     edition = event.edition
     state = edition.state(as_of)
     if state in {"running", "upcoming"}:
-        parts = "".join(f'<li>{card(part, locale, part.state(as_of), approved=approved)}</li>' for part in edition.parts)
+        parts = "".join(f'<li>{card(part, locale, part.state(as_of), approved=approved, as_of=as_of)}</li>' for part in edition.parts)
         schedule = f'<ul class="comparison-cards">{parts}</ul>'
         decision = f'<section><h2>{t["choose"]}</h2><p>{escape(event.decision[locale])}</p></section>'
     else:
@@ -262,10 +288,15 @@ def locale_content(key, locale, raw, sources, events, visible, as_of, *, approve
         schedule = f'<p>{t[state]}. {t["next"]} {authority}</p>'
         decision = (f'<section><h2>{t["choose"]}</h2><p>{escape(event.fallback[locale])}</p></section>'
                     if approved and event.fallback else "")
+    notes = "".join(
+        f'<p>{escape(copy[locale])} {source_link(source)} · {t["checked"]} {time(source.review_window(as_of)[0], locale)}.</p>'
+        for source, copy in event.advisories if source.current(as_of)
+    )
+    advisory = f'<section><h2>{"Practical alerts" if locale == "en" else "Informations pratiques"}</h2>{notes}</section>' if notes else ""
     access = escape(event.access[locale]) if event.access_source.current(as_of) else t["stale"]
     hub = anchor(raw["hub"][locale]["route"], t["hub"]) if "riviera-christmas-markets" in visible else ""
     return (f'<section><h2>{t["official"]} · {edition.year}</h2><p>{t["scope"]}</p>{schedule}</section>'
-            f'{decision}<section><h2>{t["access"]}</h2><p>{access} {source_link(event.access_source)}</p>'
+            f'{decision}{advisory}<section><h2>{t["access"]}</h2><p>{access} {source_link(event.access_source)}</p>'
             f'{links}<p>{hub}</p></section>')
 
 
@@ -303,7 +334,7 @@ def pages_timeline(render, sources, parts):
     # Each state changes only at one of these boundaries, inclusive Paris civil days.
     days = {date(1900, 1, 1)}
     for source in sources:
-        days.update((source.reviewed_on, source.expires_on + timedelta(days=1)))
+        days.update(source.boundaries())
     for part in parts:
         days.update((part.start, part.end + timedelta(days=1)))
     states = []
@@ -330,6 +361,8 @@ def approved_content(raw, families, as_of, *, pages_source):
         relevant_sources = [event.access_source for event in relevant]
         parts = [part for event in relevant for part in event.edition.parts]
         relevant_sources.extend(part.source for part in parts)
+        if key != "riviera-christmas-markets":
+            relevant_sources.extend(source for event in relevant for source, _ in event.advisories)
         pages = {}
         for locale in LOCALES:
             def render(day):
