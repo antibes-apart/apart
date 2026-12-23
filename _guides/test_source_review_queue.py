@@ -38,7 +38,7 @@ class SourceReviewQueueTests(unittest.TestCase):
         exact=next(r for r in result["rows"] if r["owner"]=="cap-antibes-coastal-path" and r["context"]=="section-1/claim-1")
         self.assertEqual((exact["state"],exact["effective_expires_on"],exact["fallback_kind"]),("stale","2026-12-21","withdraw"))
         admission=[r for r in result["rows"] if r["registry"]=="museum_admission"]
-        self.assertEqual(len(admission),7)
+        self.assertEqual(len(admission),12)
         handover=[r for r in result["rows"] if r["registry"]=="accessibility_handover"]
         self.assertEqual(len(handover),7)
         self.assertEqual(result["review_attention_count"],result["state_counts"]["current"])
