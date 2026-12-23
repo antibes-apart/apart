@@ -90,6 +90,21 @@ class PageEvidence(Harness):
         self.assertIsNone(pages[home]["previous"])
         self.assertEqual(pages[home + "about.html"]["previous"],
                          dict(clicks=2, impressions=4, ctr=0.5, position=5.5))
+        shortlist = root / "link-review.json"
+        process = subprocess.run([
+            sys.executable, "-B", "_seo/link_review.py", "--inventory", inventory,
+            "--inventory-sha256", cohorts.digest(inventory.read_bytes()),
+            "--receipt", root / "receipt.json", "--evidence", root / "evidence.json",
+            "--page-only", root / "page-only.json", "--page-storage-commit", commit,
+            "--as-of", DAY, "--output", shortlist], cwd=evidence.ROOT, capture_output=True, check=True)
+        self.assertNotIn(home.encode(), process.stdout + process.stderr)
+        reviewed = json.loads(shortlist.read_bytes())
+        self.assertEqual(reviewed["page_only_pin"], receipt["page_only"])
+        self.assertEqual(reviewed["observed_current_pages"], 1)
+        self.assertEqual(reviewed["missing_current_pages"], 184)
+        self.assertEqual(reviewed["authority"], [])
+        self.assertEqual(reviewed["weak"], [])
+        self.assertEqual(reviewed["candidate_pairs"], [])
         self.assertEqual(self.posts, 0)
 
     @patch("evidence.PAGE_LIMIT", 1)
