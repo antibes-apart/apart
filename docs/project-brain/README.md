@@ -36,3 +36,7 @@ At session start read this index, verify current repo/production state and conti
 - Web Search, 13 September–12 December 2026: 0 clicks, 78 impressions, 0% CTR, average position 35.4. The visible query `apartment antibes` accounted for 33 impressions; volume is too small to extrapolate sales or traffic gains.
 - Page indexing report dated 11 December: 3 indexed URLs and one non-indexed URL, `/index.html`, with reason “Duplicate without user-selected canonical”; Google crawled that duplicate on 6 December. These totals do not independently identify every indexed URL.
 - `/sitemap.xml`: Success, 3 discovered pages; reported last read 28 December 2025. No resubmission or indexing request. Confirm URL routing/canonicals before deployment and track the same property after releases.
+
+## Post-150 candidate execution
+
+- [Cagnes museum decision, draft #107](POST-150-CANDIDATE-CAGNES.md) — December 23, 2026: independent existing-owner improvement; exact CI and scoped publication approval remain required.
