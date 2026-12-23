@@ -188,3 +188,7 @@ Existing regional base comparison shore axes only. Juan-les-Pins municipal direc
 ## Airport Express bus alternative — 22 December 2026
 
 Existing transport-pass guide only; the rail-specific airport guide already links here. Airport French transport page identifies terminal 2 bays 3 for Antibes–Vallauris Express 82 and 2 for Cannes 81, distinct terminal 1 arrivals stop after T2/on request, advance ticket purchase. Confirm the current signed terminal map rather than assuming a service. ZOU official route and live-alert directories are separate evidence; no guaranteed timetable, late connection, exact onward stop, price or pass/rail inclusion. Four current claims with Jan12 expiry; two existing localized routes only, sitemap 185 unchanged, no protected conversion or commercial change and no spend.
+
+## Cohort AC — public beach outings by train (23 December 2026)
+
+One separate FR/EN regional decision pair: compare public beach outings in Cannes, Villefranche-sur-Mer and Menton Garavan, with the corresponding station/shore access and return decisions. The local Antibes beach comparator, Villefranche beach-or-old-town guide and generic coast TER trip owner remain independent. This is not a beach ranking, tide or timetable feed, or a safety/accessibility guarantee. Seven official claims use independent Dec23–Jan12 inclusive review windows and fail closed to current operator/municipal checks. Reciprocate with the existing regional rail, public-beach inventory and Villefranche owners; keep existing inquiry and planning tools unchanged.

@@ -44,6 +44,12 @@
       "nice-airport-antibes-train",
       "antibes-car-free",
       "antibes-vs-juan-les-pins"
+    ],
+    "public-beaches-by-rail": [
+      "riviera-public-beaches-by-train",
+      "riviera-ter-day-trips",
+      "public-beach-comparison",
+      "villefranche-sur-mer"
     ]
   },
   "context_pairs": [
