@@ -236,9 +236,9 @@ class FestiveTests(unittest.TestCase):
                                   ("ended", date(2027, 1, 4), "Edition ended")):
             with self.subTest(name=name):
                 review, _ = self.generate(name, as_of=when, preview=True)
-                body = (review / "guides/antibes-christmas-market.html").read_text()
+                body = (review / ("guides/nice-christmas-market.html" if name == "stale" else "guides/antibes-christmas-market.html")).read_text()
                 self.assertIn(text, body)
-                self.assertNotIn('datetime="2026-12-05"', body)
+                self.assertNotIn('datetime="2026-11-26"' if name == "stale" else 'datetime="2026-12-05"', body)
                 candidate, _ = self.generate(name + "-candidate", as_of=when)
                 self.assertTrue(self.routes.isdisjoint(tree(candidate)))
 
@@ -269,9 +269,9 @@ class FestiveTests(unittest.TestCase):
             output = self.root / scenario
             build(output, self.manifest, eligible_data(as_of), release_requested=True, render_pages=True)
             self.assertTrue(self.routes <= tree(output).keys())
-            body = (output / "guides/antibes-christmas-market.html").read_text()
+            body = (output / ("guides/nice-christmas-market.html" if scenario == "stale" else "guides/antibes-christmas-market.html")).read_text()
             self.assertIn(text, body)
-            self.assertNotIn('datetime="2026-12-05"', body)
+            self.assertNotIn('datetime="2026-11-26"' if scenario == "stale" else 'datetime="2026-12-05"', body)
             self.assertIn('rel="canonical"', body)
             self.assertEqual((actual / "sitemap.xml").read_bytes(), (output / "sitemap.xml").read_bytes())
 

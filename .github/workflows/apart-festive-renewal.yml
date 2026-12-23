@@ -1,0 +1,51 @@
+name: Apart scoped festive renewal checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  festive-renewal:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'apart-festive-renewal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install browser and data tests
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify the exact public delta and source validation
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          d="$RUNNER_TEMP/renewal"
+          mkdir -p "$d/base" "$d/head"
+          git archive "$APART_BASE" | tar -x -C "$d/base"
+          git archive HEAD | tar -x -C "$d/head"
+          python3 -B _guides/verify_festive_renewal_export.py "$d/base" "$d/head"
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+      - name: Verify real Paris-clock rendering and no-script visitor journeys
+        run: |
+          d="$RUNNER_TEMP/renewal"
+          mkdir -p "$d/pages"
+          image=ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          docker pull "$image"
+          for label in historical renewed year-end new-year ended; do
+            case "$label" in historical) day=2026-12-22;; renewed) day=2026-12-23;; year-end) day=2026-12-31;; new-year) day=2027-01-01;; ended) day=2027-01-04;; esac
+            printf 'time: %s 12:00:00 +0100\n' "$day" > "$d/pages/clock.yml"
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD,dst=/src,readonly" \
+              --mount "type=bind,src=$d/pages,dst=/tmp/output" \
+              --entrypoint jekyll "$image" build --safe --source /src \
+              --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
+            python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$d/$label"
+            diff -rq --exclude=_checks "$d/pages/$label" "$d/$label"
+          done
+          python3 -B _guides/browser_festive_renewal.py "$d/pages/renewed" "$d/pages/ended"

@@ -22,19 +22,31 @@
       "url": "https://www.antibes-juanlespins.com/information/agenda/evenements-ponctuels/passez-les-fetes-de-fin-dannee-a-antibes",
       "publisher": "Ville d’Antibes",
       "reviewed_on": "2026-12-15",
-      "expires_on": "2026-12-22"
+      "expires_on": "2026-12-22",
+      "renewal": {
+        "reviewed_on": "2026-12-23",
+        "expires_on": "2027-01-03"
+      }
     },
     "antibes-year": {
       "url": "https://www.antibesjuanlespins.com/a-voir-a-faire/sortir/agenda-tous-les-evenements/fetes-de-fin-d-annee-2032046",
       "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-15",
-      "expires_on": "2026-12-22"
+      "expires_on": "2026-12-22",
+      "renewal": {
+        "reviewed_on": "2026-12-23",
+        "expires_on": "2027-01-03"
+      }
     },
     "antibes-map": {
       "url": "https://www.antibesjuanlespins.com/plan-de-ville-antibes-juan-les-pins",
       "publisher": "Office de tourisme d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-15",
-      "expires_on": "2026-12-22"
+      "expires_on": "2026-12-22",
+      "renewal": {
+        "reviewed_on": "2026-12-23",
+        "expires_on": "2027-01-03"
+      }
     },
     "nice": {
       "url": "https://www.nice.fr/noel-a-nice/",
@@ -70,13 +82,21 @@
       "url": "https://www.mairie.mc/le-village-de-noel",
       "publisher": "Mairie de Monaco",
       "reviewed_on": "2026-12-15",
-      "expires_on": "2026-12-22"
+      "expires_on": "2026-12-22",
+      "renewal": {
+        "reviewed_on": "2026-12-23",
+        "expires_on": "2027-01-03"
+      }
     },
     "monaco-station": {
       "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
       "publisher": "SNCF Gares & Connexions",
       "reviewed_on": "2026-12-15",
-      "expires_on": "2026-12-22"
+      "expires_on": "2026-12-22",
+      "renewal": {
+        "reviewed_on": "2026-12-23",
+        "expires_on": "2027-01-03"
+      }
     },
     "menton": {
       "url": "https://www.noel-menton.fr/agenda.php",
@@ -101,6 +121,18 @@
       "publisher": "TER Sud · SNCF",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-22"
+    },
+    "antibes-museum-holiday": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
+      "publisher": "Ville d’Antibes — Fort Carré and municipal museums",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2026-12-31"
+    },
+    "monaco-night-works": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-azur/se-deplacer/info-trafic/travaux/travaux-entre-nice-vintimille",
+      "publisher": "SNCF TER Sud — Line 04 engineering works",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-03"
     }
   },
   "events": [
@@ -191,7 +223,16 @@
       "fallback": {
         "en": "Use the town-centre map to compare an old-town outing with a separate Juan-les-Pins stop. Check which sites will have activities before choosing a route.",
         "fr": "Utilisez le plan du centre-ville pour comparer une sortie dans le Vieil Antibes avec un déplacement distinct à Juan-les-Pins. Repérez les sites d’animation avant de choisir votre trajet."
-      }
+      },
+      "advisories": [
+        {
+          "source": "antibes-museum-holiday",
+          "text": {
+            "en": "The municipality announces exceptional closing at 16:00 for the municipal museums and Fort Carré on 24 and 31 December 2026; ticket desks close at 15:30. If you combine a museum or Fort Carré visit with a festive outing, put the cultural visit first and independently confirm its opening and access.",
+            "fr": "La Ville annonce une fermeture exceptionnelle des musées municipaux et du Fort Carré à 16 h les 24 et 31 décembre 2026, avec fermeture des caisses à 15 h 30. Si vous associez une visite culturelle à une sortie de Noël, prévoyez la visite culturelle en premier et confirmez séparément son ouverture et son accès."
+          }
+        }
+      ]
     },
     {
       "id": "nice-christmas-market",
@@ -398,7 +439,16 @@
       "fallback": {
         "en": "Confirm the harbour venue, then check the station exit and level changes for the date you travel. Choose a daytime or evening return only once the operator shows a suitable service.",
         "fr": "Confirmez le lieu au port, puis vérifiez la sortie de gare et les changements de niveau pour votre date. Choisissez un retour de jour ou de soirée après consultation de l’opérateur."
-      }
+      },
+      "advisories": [
+        {
+          "source": "monaco-night-works",
+          "text": {
+            "en": "SNCF announces an interruption in both directions between Nice and Ventimiglia from 22:00 to 06:00 on Sunday-to-Thursday nights, with works scheduled until 10 December 2027. Do not equate the Christmas village closing time with your last train. Check your actual Monaco–Nice and Nice–Antibes services, including any official road substitution, before leaving; choose an earlier return if needed.",
+            "fr": "La SNCF annonce une interruption dans les deux sens entre Nice et Vintimille de 22 h à 6 h les nuits du dimanche au jeudi, avec travaux prévus jusqu’au 10 décembre 2027. Ne confondez pas la fermeture du village de Noël avec votre dernier train. Vérifiez vos trajets réels Monaco–Nice puis Nice–Antibes, y compris les éventuels reports routiers officiels, avant le départ ; prévoyez un retour plus tôt si nécessaire."
+          }
+        }
+      ]
     },
     {
       "id": "menton-festivities",
