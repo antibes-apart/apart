@@ -50,6 +50,13 @@
       "riviera-ter-day-trips",
       "public-beach-comparison",
       "villefranche-sur-mer"
+    ],
+    "regional-garden-choice": [
+      "riviera-garden-day-trips",
+      "menton-garavan-gardens",
+      "beaulieu-cap-ferrat-villas",
+      "riviera-family-nature-science",
+      "maurice-rouvier-promenade"
     ]
   },
   "context_pairs": [

@@ -16,7 +16,7 @@ class CultureTransportLinksTests(unittest.TestCase):
                 out=Path(work)/day
                 build(base,{k:v for k,v in manifest.items() if k!="culture_transport_links"},eligible_data(parse_date(day)),release_requested=True)
                 build(out,manifest,eligible_data(parse_date(day)),release_requested=True)
-                verify(base,out,expected_count=187)
+                verify(base,out,expected_count=189)
                 for owner,pair in PAIRS.items():
                     for lang,path in pair.items():
                         html=(out/path).read_text()

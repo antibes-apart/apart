@@ -192,3 +192,10 @@ Existing transport-pass guide only; the rail-specific airport guide already link
 ## Cohort AC — public beach outings by train (23 December 2026)
 
 One separate FR/EN regional decision pair: compare public beach outings in Cannes, Villefranche-sur-Mer and Menton Garavan, with the corresponding station/shore access and return decisions. The local Antibes beach comparator, Villefranche beach-or-old-town guide and generic coast TER trip owner remain independent. This is not a beach ranking, tide or timetable feed, or a safety/accessibility guarantee. Seven official claims use independent Dec23–Jan12 inclusive review windows and fail closed to current operator/municipal checks. Reciprocate with the existing regional rail, public-beach inventory and Villefranche owners; keep existing inquiry and planning tools unchanged.
+
+
+## Regional garden decision (cohort AD)
+
+The independent decision compares the scientific botanical garden in western Nice, exotic Val Rahmeh in Menton and ornamental gardens at Villa Ephrussi on Cap Ferrat. Existing Garavan and villa-specific guides retain their exact intents; family nature and science, Maurice Rouvier and season planning remain distinct. The new comparison helps a visitor choose one garden based on interest, onward transport, admission and access. It does not claim flowering, opening guarantees, accessibility, travel time, accommodation availability or new services. Four operator source records reviewed 2026-12-23 expire 2027-01-12. The exact Villa Ephrussi and Val Rahmeh Christmas closures each have an inclusive 2026-12-25 cutoff. The following day only general opening advice remains; no stale holiday banner or old COVID guidance is reused. No paid keyword request. Source evidence is visitor-decision-based; traffic and indexation remain unknown.
+
+Private editorial QA must reconcile exactly 189 canonicals (187 + 2); six contextual guide links and two discovery links are the only existing public changes, alongside the sitemap. Inquiry and existing tools remain unchanged.

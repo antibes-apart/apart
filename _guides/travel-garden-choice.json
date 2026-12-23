@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "sources": {
+    "garden-choice-nice": {
+      "url": "https://www.nice.fr/lieux/jardin-botanique/",
+      "publisher": "Ville de Nice",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "garden-choice-rahmeh": {
+      "url": "https://www.mnhn.fr/fr/jardin-botanique-val-rahmeh-menton",
+      "publisher": "Muséum national d’histoire naturelle",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "garden-choice-ephrussi": {
+      "url": "https://villa-ephrussi.com/fr/jardins/plan-jardins",
+      "publisher": "Villa et Jardins Ephrussi de Rothschild",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "garden-choice-ephrussi-access": {
+      "url": "https://www.villa-ephrussi.com/fr/preparer-sa-visite/conditions-dacces",
+      "publisher": "Villa et Jardins Ephrussi de Rothschild — visitor access",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-garden-day-trips": {
+      "cohort": "AD",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-garden-day-trips.html",
+          "title": "Garden day trips on the French Riviera from Antibes",
+          "description": "Compare the botanical garden in western Nice, Val Rahmeh in Menton and the themed gardens of Villa Ephrussi on Cap Ferrat before choosing one outing.",
+          "intro": "Choose one garden according to what you want to see: Mediterranean plant habitats, an exotic botanical collection, or ornamental garden design around a historic villa. From Antibes these are separate day trips, not a three-garden circuit. Compare the onward transport and admission before committing.",
+          "planning": "Check the chosen venue and the outward and return journey for your particular date. The appearance of a garden depends on season and weather. Do not assume flowers will be in bloom, admission is available, or there is a step-free route. If the trip does not fit, keep a local or indoor option."
+        },
+        "fr": {
+          "route": "/fr/guides/excursions-jardins-cote-azur.html",
+          "title": "Excursions dans les jardins de la Côte d’Azur depuis Antibes",
+          "description": "Comparez le jardin botanique de Nice Ouest, Val Rahmeh à Menton et les jardins thématiques de la Villa Ephrussi au Cap Ferrat avant de choisir une sortie.",
+          "intro": "Choisissez un jardin selon ce que vous souhaitez voir : milieux végétaux méditerranéens, collection botanique exotique ou jardins d’ornement autour d’une villa historique. Depuis Antibes, ces sites sont trois excursions distinctes, pas un circuit de trois jardins. Comparez les transports complémentaires et l’entrée avant de vous décider.",
+          "planning": "Vérifiez le lieu retenu, le trajet aller et le retour pour votre date. L’aspect d’un jardin dépend de la saison et de la météo. Ne présumez ni de la floraison, ni de l’accès, ni d’un parcours sans marches. Si la sortie ne convient pas, gardez une option locale ou à l’intérieur."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Nice: botany and Mediterranean landscapes",
+            "fr": "Nice : botanique et paysages méditerranéens"
+          },
+          "claims": [
+            {
+              "source": "garden-choice-nice",
+              "text": {
+                "en": "Choose the municipal botanical garden for its scientific collections and recreated habitats. Nice describes about 40 themed plant zones illustrating natural environments. This outing is separate from Old Nice and the Promenade des Anglais.",
+                "fr": "Choisissez le jardin botanique municipal pour ses collections scientifiques et ses milieux reconstitués. La Ville présente quelque 40 espaces végétaux consacrés à des milieux naturels. Cette sortie se distingue du Vieux-Nice et de la Promenade des Anglais."
+              },
+              "fallback": {
+                "en": "Check the municipal garden presentation to decide whether its botanical collections fit your day.",
+                "fr": "Consultez la présentation du jardin municipal pour choisir une sortie adaptée à vos envies."
+              }
+            },
+            {
+              "source": "garden-choice-nice",
+              "text": {
+                "en": "The municipality lists 78 Corniche Fleurie in western Nice and links to the Lignes d’Azur journey planner. Plan the onward public-transport leg and the return from that address, rather than assuming an easy walk from Nice-Ville. The office lists accessibility as unspecified; verify your needs separately.",
+                "fr": "La Ville indique le 78 corniche Fleurie à Nice Ouest et propose le calcul d’itinéraire Lignes d’Azur. Préparez le trajet complémentaire en transports et le retour depuis cette adresse, sans supposer une marche facile depuis Nice-Ville. L’accessibilité n’est pas renseignée ; vérifiez vos besoins séparément."
+              },
+              "fallback": {
+                "en": "Confirm the garden entrance, onward transport, opening and accessibility with the municipality before leaving.",
+                "fr": "Confirmez auprès de la Ville l’entrée, les transports complémentaires, l’ouverture et l’accessibilité avant de partir."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Menton: exotic plant collections or another Garavan garden",
+            "fr": "Menton : collections exotiques ou autre jardin de Garavan"
+          },
+          "claims": [
+            {
+              "source": "garden-choice-rahmeh",
+              "text": {
+                "en": "The Muséum national d’histoire naturelle presents Val Rahmeh as an exotic botanical garden. Its own access information identifies Menton Garavan station, rather than the town-centre station, for this visit. A botanical visit is different from the timed literary visit at Fontana Rosa; use the linked Garavan comparison if you prefer the latter.",
+                "fr": "Le Muséum national d’histoire naturelle présente Val Rahmeh comme un jardin botanique exotique. Pour cette visite, ses informations d’accès indiquent la gare Menton Garavan, et non celle du centre. Une visite botanique se distingue de la visite littéraire à heure fixe de Fontana Rosa : consultez le comparatif de Garavan si vous préférez cette seconde option."
+              },
+              "fallback": {
+                "en": "Compare the garden’s own visitor information with the Garavan guide, including the correct station for your chosen visit.",
+                "fr": "Comparez les informations du jardin avec le guide de Garavan, notamment pour choisir la bonne gare."
+              }
+            },
+            {
+              "source": "garden-choice-rahmeh",
+              "text": {
+                "en": "Its calendar currently runs through 31 March 2027, with Tuesdays closed. The Muséum describes motor-disability access as difficult. Check the calendar for exceptions and the exact garden approach if mobility matters; being near a station does not resolve accessibility.",
+                "fr": "Son calendrier actuel va jusqu’au 31 mars 2027, avec fermeture le mardi. Le Muséum signale un accès difficile pour les personnes à mobilité réduite. Vérifiez les exceptions et le parcours exact si la mobilité compte ; la proximité d’une gare ne garantit pas l’accès."
+              },
+              "fallback": {
+                "en": "Check current opening and the venue’s accessibility advice before deciding on Val Rahmeh.",
+                "fr": "Vérifiez les horaires actuels et les indications d’accessibilité du jardin avant de choisir Val Rahmeh."
+              }
+            },
+            {
+              "source": "garden-choice-rahmeh",
+              "text": {
+                "en": "The current MNHN calendar lists 25 December 2026 as an exceptional closure. On that date Val Rahmeh is not an alternative to another closed garden; choose a different outing whose opening is confirmed.",
+                "fr": "Le calendrier actuel du Muséum indique une fermeture exceptionnelle le 25 décembre 2026. À cette date, Val Rahmeh ne remplace pas un autre jardin fermé ; choisissez une autre sortie dont l’ouverture est confirmée."
+              },
+              "fallback": {
+                "en": "Check Val Rahmeh’s exceptional closures before choosing a holiday visit.",
+                "fr": "Vérifiez les fermetures exceptionnelles de Val Rahmeh avant de choisir une visite pendant les fêtes."
+              },
+              "through": "2026-12-25"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Saint-Jean-Cap-Ferrat: ornamental gardens and a historic villa",
+            "fr": "Saint-Jean-Cap-Ferrat : jardins d’ornement et villa historique"
+          },
+          "claims": [
+            {
+              "source": "garden-choice-ephrussi",
+              "text": {
+                "en": "Villa Ephrussi’s own garden plan describes nine themed ornamental gardens, including the formal French garden. Choose this visit for garden design and the villa setting, rather than for a botanical collection alone. Leave enough time for the gardens without adding an obligatory second villa.",
+                "fr": "Le plan des jardins de la Villa Ephrussi présente neuf jardins d’ornement thématiques, dont le jardin à la française. Choisissez cette visite pour l’art des jardins et le cadre de la villa plutôt que pour une seule collection botanique. Gardez du temps pour les jardins sans imposer une seconde villa."
+              },
+              "fallback": {
+                "en": "Check the venue’s garden plan and visitor information, separately from any other villa visit.",
+                "fr": "Consultez le plan des jardins et les informations du lieu, indépendamment de toute autre visite de villa."
+              }
+            },
+            {
+              "source": "garden-choice-ephrussi-access",
+              "text": {
+                "en": "The villa’s visitor directions identify Beaulieu-sur-Mer as the station for the onward bus 15 journey to Passable / Rothschild. Check the current bus, last approach, admission and return. The gardens need not be combined with a beach or another Cap Ferrat outing.",
+                "fr": "Les indications du lieu orientent les voyageurs vers la gare de Beaulieu-sur-Mer, puis le bus 15 jusqu’à Passable / Rothschild. Vérifiez le bus actuel, le dernier accès, l’entrée et le retour. Les jardins n’ont pas à être associés à une plage ou à une autre sortie au Cap Ferrat."
+              },
+              "fallback": {
+                "en": "Confirm the train and onward route, garden admission and return directly using the venue’s current directions.",
+                "fr": "Confirmez le train, le trajet complémentaire, l’entrée et le retour à l’aide des indications actuelles du lieu."
+              }
+            },
+            {
+              "source": "garden-choice-ephrussi-access",
+              "text": {
+                "en": "The venue announces an exceptional closure on 25 December 2026. If that is your visit date, select another confirmed outing.",
+                "fr": "Le lieu annonce une fermeture exceptionnelle le 25 décembre 2026. Si c’est votre date de visite, choisissez une autre sortie confirmée."
+              },
+              "fallback": {
+                "en": "Check the villa’s opening and exceptional closures for your own date.",
+                "fr": "Consultez les dates d’ouverture et les fermetures exceptionnelles de la villa."
+              },
+              "through": "2026-12-25"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "menton-garavan-gardens",
+        "beaulieu-cap-ferrat-villas",
+        "riviera-family-nature-science",
+        "rail",
+        "maurice-rouvier-promenade",
+        "itinerary"
+      ],
+      "links_from": {
+        "menton-garavan-gardens": {
+          "en": "If you are choosing between gardens across the Riviera rather than within Garavan, compare the regional botanical and ornamental garden outings.",
+          "fr": "Si vous hésitez entre des jardins dans toute la Côte d’Azur plutôt qu’au seul Garavan, comparez les sorties botaniques et les jardins d’ornement."
+        },
+        "beaulieu-cap-ferrat-villas": {
+          "en": "If gardens are your main priority, compare Villa Ephrussi with two botanical outings elsewhere on the Riviera.",
+          "fr": "Si les jardins motivent votre visite, comparez la Villa Ephrussi à deux sorties botaniques ailleurs sur la Côte d’Azur."
+        },
+        "riviera-family-nature-science": {
+          "en": "For a garden-focused day rather than a broader family nature or science visit, compare the three regional garden choices.",
+          "fr": "Pour une journée consacrée aux jardins plutôt qu’à une sortie familiale de nature ou de sciences, comparez trois jardins de la région."
+        }
+      }
+    }
+  }
+}
