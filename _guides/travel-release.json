@@ -196,6 +196,10 @@
     "riviera-garden-day-trips": {
       "en": "/guides/french-riviera-garden-day-trips.html",
       "fr": "/fr/guides/excursions-jardins-cote-azur.html"
+    },
+    "riviera-coastal-walk-choice": {
+      "en": "/guides/french-riviera-coastal-walks.html",
+      "fr": "/fr/guides/balades-bord-de-mer-cote-azur.html"
     }
   }
 }

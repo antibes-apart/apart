@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "sources": {
+    "walk-choice-antibes": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/securisation-dune-partie-du-sentier-du-littoral-1",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "walk-choice-cap-ferrat": {
+      "url": "https://www.saintjeancapferrat-tourisme.fr/a-voir-a-faire/balades/",
+      "publisher": "Saint-Jean-Cap-Ferrat tourisme",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "walk-choice-nice": {
+      "url": "https://www.explorenicecotedazur.com/culture/le-quai-des-etats-unis/",
+      "publisher": "Office de tourisme Nice Côte d’Azur",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "walk-choice-menton": {
+      "url": "https://www.menton-riviera-merveilles.fr/offres/promenade-en-poussette-bord-de-mer-menton-fr-4269929/",
+      "publisher": "Office de tourisme Menton, Riviera & Merveilles",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-coastal-walk-choice": {
+      "cohort": "AE",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-coastal-walks.html",
+          "title": "French Riviera coastal walks and seafront promenades from Antibes",
+          "description": "Choose between an exposed rocky shoreline, the paved Maurice Rouvier promenade, the urban Nice waterfront and Menton’s seafront.",
+          "intro": "A coastal walk does not have to mean a cliffside hike. Pick one shoreline outing based on your group, the terrain and how you will travel back. Compare the rocky Cap d’Antibes, the short Beaulieu–Saint-Jean link and two town waterfronts. These are separate excursions, not a continuous coastal trail.",
+          "planning": "Check current access, weather, local barriers and both transport legs. For a pushchair or mobility aid, check the approach, surface changes, crossings and return independently; a paved segment is not a guarantee of an accessible door-to-door excursion. In bad weather select an independently confirmed indoor outing."
+        },
+        "fr": {
+          "route": "/fr/guides/balades-bord-de-mer-cote-azur.html",
+          "title": "Balades sur le littoral et promenades en bord de mer de la Côte d’Azur",
+          "description": "Choisissez entre le rivage rocheux du Cap d’Antibes, la promenade goudronnée Maurice Rouvier et les fronts de mer de Nice et Menton.",
+          "intro": "Une balade au bord de la mer n’impose pas une randonnée au pied des falaises. Choisissez une sortie selon votre groupe, le terrain et le trajet de retour. Comparez le Cap d’Antibes rocheux, la courte liaison Beaulieu–Saint-Jean et deux fronts de mer urbains. Il s’agit d’excursions distinctes, pas d’un sentier côtier continu.",
+          "planning": "Vérifiez les accès actuels, la météo, les barrières et les deux trajets. Avec une poussette ou une aide à la mobilité, contrôlez séparément l’approche, les changements de revêtement, les traversées et le retour. Un tronçon goudronné ne garantit pas une sortie accessible de porte à porte. Par mauvais temps, choisissez une sortie intérieure confirmée indépendamment."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Cap d’Antibes: rocky shoreline, not a guaranteed circuit",
+            "fr": "Cap d’Antibes : littoral rocheux, pas de boucle garantie"
+          },
+          "claims": [
+            {
+              "source": "walk-choice-antibes",
+              "text": {
+                "en": "The municipality’s 7 October notice identifies about 50 metres of western trail below Villa Eilenroc as closed through 31 May 2027. Do not attempt to pass a barrier or treat another path as a bypass. Use the dedicated Tirepoil guide to choose a permitted section and return the same way if necessary.",
+                "fr": "L’avis municipal du 7 octobre identifie environ 50 mètres de sentier à l’ouest, sous la villa Eilenroc, fermés jusqu’au 31 mai 2027. Ne franchissez pas les barrières et ne supposez pas qu’un autre chemin contourne la fermeture. Consultez le guide du Tirepoil pour choisir un tronçon autorisé et revenir par le même chemin si nécessaire."
+              },
+              "fallback": {
+                "en": "Read current municipal orders and consult the dedicated Cap guide; do not assume completion of previous works means reopening.",
+                "fr": "Consultez les arrêtés actuels et le guide du Cap ; la fin d’anciens travaux ne garantit pas la réouverture."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Beaulieu to Saint-Jean: a short paved connection",
+            "fr": "Beaulieu à Saint-Jean : courte liaison goudronnée"
+          },
+          "claims": [
+            {
+              "source": "walk-choice-cap-ferrat",
+              "text": {
+                "en": "The tourist office describes Maurice Rouvier as 1.3 km one way, on a paved route without stairs between the village and Beaulieu. Start from the dedicated promenade guide, and check the approach from Beaulieu station rather than assuming it is identical to the seaside segment.",
+                "fr": "L’office de tourisme décrit Maurice Rouvier sur 1,3 km à l’aller, sur une promenade goudronnée sans escalier entre le village et Beaulieu. Consultez le guide de cette promenade et vérifiez l’approche depuis la gare de Beaulieu, qui n’est pas le tronçon côtier."
+              },
+              "fallback": {
+                "en": "Confirm current Maurice Rouvier route characteristics and the approach from your chosen station.",
+                "fr": "Confirmez les caractéristiques actuelles de Maurice Rouvier et l’accès depuis la gare choisie."
+              }
+            },
+            {
+              "source": "walk-choice-cap-ferrat",
+              "text": {
+                "en": "Do not mistake this promenade for the longer Tour du Cap. Its French visitor page warns of works between the lighthouse and Passable beach, with no stated reopening date. Confirm the latest local notice and weather rather than planning a full circuit.",
+                "fr": "Ne confondez pas cette promenade avec le Tour du Cap, plus long. Sa fiche touristique française signale des travaux entre le phare et la plage de Passable, sans date de réouverture annoncée. Vérifiez le dernier avis local et la météo plutôt que de prévoir une boucle complète."
+              },
+              "fallback": {
+                "en": "Check which Cap Ferrat path you are considering, its present restrictions and weather; do not presume the longer circuit is open.",
+                "fr": "Vérifiez le sentier du Cap Ferrat choisi, ses restrictions actuelles et la météo ; ne présumez pas que la boucle longue est ouverte."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Nice: a city waterfront with an optional old-town visit",
+            "fr": "Nice : front de mer urbain et visite facultative du Vieux-Nice"
+          },
+          "claims": [
+            {
+              "source": "walk-choice-nice",
+              "text": {
+                "en": "The tourist office places the Quai des États-Unis between the Promenade des Anglais and the port, below Castle Hill. Use the waterfront for a short city walk without committing to the hill; respect the dedicated cycle area, and choose a turnaround before adding Old Nice.",
+                "fr": "L’office de tourisme situe le quai des États-Unis entre la promenade des Anglais et le port, au pied de la colline du Château. Choisissez le front de mer pour une courte balade urbaine sans vous engager dans la montée ; respectez la piste cyclable et fixez un point de demi-tour avant d’ajouter le Vieux-Nice."
+              },
+              "fallback": {
+                "en": "Check the current waterfront route and event restrictions; use the central Nice guide for the station and optional hill.",
+                "fr": "Vérifiez le parcours actuel du front de mer et les restrictions liées aux événements ; consultez le guide de Nice centre pour la gare et la colline facultative."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Menton: town seafront instead of the hill streets",
+            "fr": "Menton : front de mer plutôt que les rues en pente"
+          },
+          "claims": [
+            {
+              "source": "walk-choice-menton",
+              "text": {
+                "en": "The local tourist office describes a pushchair route on the sea side of Promenade du Soleil via the Bastion, the Sablettes esplanade and the harbour towards Promenade de la Mer. Pick a short section and turn back rather than attempting to reach the border; the listing does not establish access to every connecting street or garden.",
+                "fr": "L’office de tourisme décrit une balade en poussette côté mer de la promenade du Soleil en passant par le Bastion, l’esplanade des Sablettes et le port vers la promenade de la Mer. Choisissez un tronçon court et faites demi-tour plutôt que de chercher à atteindre la frontière ; la fiche n’établit pas l’accessibilité de toutes les rues ou jardins adjacents."
+              },
+              "fallback": {
+                "en": "Check the current local seafront route and choose the station and approach for a short outing, separately from any garden or old-town climb.",
+                "fr": "Vérifiez le parcours actuel du front de mer et choisissez la gare et l’approche pour une sortie courte, indépendamment d’un jardin ou d’une montée dans la vieille ville."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "cap-antibes-coastal-path",
+        "maurice-rouvier-promenade",
+        "nice-old-town-castle-hill",
+        "menton-garavan-gardens",
+        "rail",
+        "riviera-public-beaches-by-train"
+      ],
+      "links_from": {
+        "cap-antibes-coastal-path": {
+          "en": "If the rocky terrain or current restrictions do not fit your group, compare separate paved or urban seafront outings.",
+          "fr": "Si le relief rocheux ou les restrictions actuelles ne conviennent pas à votre groupe, comparez des promenades goudronnées ou urbaines distinctes."
+        },
+        "maurice-rouvier-promenade": {
+          "en": "Compare Maurice Rouvier with other regional shoreline outings before choosing your walk.",
+          "fr": "Comparez Maurice Rouvier à d’autres balades régionales du littoral avant de choisir votre sortie."
+        },
+        "nice-old-town-castle-hill": {
+          "en": "If a waterfront walk is the main priority, compare the Nice shoreline with other separate Riviera promenades.",
+          "fr": "Si le front de mer est votre priorité, comparez le littoral niçois à d’autres promenades distinctes de la Côte d’Azur."
+        },
+        "menton-garavan-gardens": {
+          "en": "For a seafront walk instead of climbing to gardens, compare the Menton waterfront with other Riviera shorelines.",
+          "fr": "Pour une balade au bord de mer plutôt qu’une montée vers les jardins, comparez le front de mer mentonnais à d’autres littoraux de la Côte d’Azur."
+        }
+      }
+    }
+  }
+}
