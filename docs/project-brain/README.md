@@ -40,3 +40,5 @@ At session start read this index, verify current repo/production state and conti
 ## Post-150 candidate execution
 
 - [Cagnes museum decision, draft #107](POST-150-CANDIDATE-CAGNES.md) — December 23, 2026: independent existing-owner improvement; exact CI and scoped publication approval remain required.
+
+- [Five-day cultural itinerary calendar, draft #108](POST-150-CANDIDATE-CULTURAL-CALENDAR.md) — December 23, 2026: independent existing-owner decision, exact CI and scoped publication approval remain required.
