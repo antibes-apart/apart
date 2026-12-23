@@ -1,0 +1,34 @@
+name: Apart private calendar review utility checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  calendar-review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'apart-calendar-review'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify offline utility and unchanged public bytes
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          d="$RUNNER_TEMP/calendar-review"
+          mkdir -p "$d/base" "$d/head"
+          git archive "$APART_BASE" | tar -x -C "$d/base"
+          git archive HEAD | tar -x -C "$d/head"
+          diff -rq "$d/base" "$d/head"
+          python3 -m pip install openpyxl==3.1.5
+          python3 -B -m unittest discover -s _guides -p test_calendar_review_queue.py
+          for day in 2026-12-23 2026-12-29 2027-01-06; do
+            python3 -B _guides/calendar_review_queue.py --as-of "$day" --output "$d/review-$day.json"
+          done
+          # Runner-only/private output; no artifact upload or live calls.
+          python3 -B -m unittest discover -s _guides
