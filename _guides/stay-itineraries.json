@@ -233,6 +233,104 @@
       ]
     },
     {
+      "id": "four-day-family-car-free-stay",
+      "duration": 4,
+      "theme": "family-car-free",
+      "locales": {
+        "en": {
+          "route": "/guides/four-day-family-french-riviera-without-car.html",
+          "title": "4-day French Riviera family itinerary without a car",
+          "description": "Stay in Antibes with children: keep arrival and departure flexible, choose one local coast day and one age-appropriate regional nature outing.",
+          "intro": "Four days including arrival and departure leave two full days. If you have young children, plan one local day and one separate excursion, with a choice of age-appropriate activities and a nearby replacement. This is not a promise of equipment, admission, transport or access.",
+          "planning": "Confirm the ages, opening, current weather, station or stop, return and luggage needs before committing. Do not book all the alternatives: replace an unsuitable day with one local option rather than squeezing two attractions into one outing."
+        },
+        "fr": {
+          "route": "/fr/guides/itineraire-famille-4-jours-cote-azur-sans-voiture.html",
+          "title": "4 jours en famille sur la Côte d’Azur sans voiture",
+          "description": "Séjournez à Antibes avec des enfants : arrivée et départ souples, une journée locale sur le littoral et une excursion nature adaptée aux âges.",
+          "intro": "Quatre jours incluant l’arrivée et le départ laissent deux journées entières. Avec de jeunes enfants, choisissez une journée locale et une excursion distincte, selon les âges, avec une solution de repli proche. Aucun matériel, billet, transport ou accès n’est garanti.",
+          "planning": "Vérifiez les âges, l’ouverture, la météo, la gare ou l’arrêt, le retour et les besoins liés aux bagages. Ne réservez pas toutes les alternatives : remplacez une journée inadaptée par une sortie locale plutôt que de cumuler deux sites."
+        }
+      },
+      "sequence": [
+        {
+          "phase": "arrival",
+          "guide": "antibes-with-toddlers",
+          "alternate": "antibes-car-free",
+          "label": {
+            "en": "Arrive and keep the first day short",
+            "fr": "Arriver et garder une première journée courte"
+          },
+          "decision": {
+            "en": "Choose a small local outing only after arrival; keep time for meals and rest. With a stroller, check the approach and actual steps rather than assuming a level route.",
+            "fr": "Choisissez une courte sortie locale seulement après l’arrivée ; gardez du temps pour les repas et le repos. Avec une poussette, vérifiez l’approche et les marches réelles sans supposer un trajet de plain-pied."
+          },
+          "fallback": {
+            "en": "If arrival runs late, skip the outing and use the local transport guide for the next day.",
+            "fr": "Si l’arrivée est tardive, renoncez à la sortie et utilisez le guide des transports locaux pour le lendemain."
+          }
+        },
+        {
+          "phase": "local",
+          "guide": "public-beach-comparison",
+          "alternate": "antibes-rainy-day",
+          "label": {
+            "en": "Choose one local shore outing",
+            "fr": "Choisir une seule sortie locale au bord de mer"
+          },
+          "decision": {
+            "en": "Compare the public beach facilities you actually need; select one place and a short return. A coastal visit does not require swimming and facilities may vary seasonally.",
+            "fr": "Comparez les équipements publics dont vous avez besoin ; retenez un seul lieu avec un retour court. Une sortie au bord de mer n’implique pas de se baigner et les équipements peuvent varier selon la saison."
+          },
+          "fallback": {
+            "en": "If weather or the approach is unsuitable, replace the whole outing with one verified indoor or sheltered local visit.",
+            "fr": "Si la météo ou l’accès ne convient pas, remplacez toute la sortie par une visite locale couverte ou à l’abri dont vous avez vérifié l’ouverture."
+          }
+        },
+        {
+          "phase": "outing",
+          "guide": "riviera-family-nature-science",
+          "alternate": "free-things-to-do-antibes",
+          "label": {
+            "en": "Choose a single age-appropriate nature or science day",
+            "fr": "Choisir une seule journée nature ou sciences adaptée aux âges"
+          },
+          "decision": {
+            "en": "Compare Posidonia in Antibes with Parc Phoenix in Nice and the Oceanographic Museum in Monaco using the linked family guide. Select only one. Before choosing add-on workshops or immersive experiences, verify each age and reservation rule; for the regional option, confirm the return to Antibes and separate urban leg.",
+            "fr": "Comparez Posidonia à Antibes, le parc Phoenix à Nice et le Musée océanographique de Monaco à l’aide du guide famille. Retenez un seul site. Vérifiez les conditions d’âge et de réservation de chaque atelier ou expérience immersive ; pour une excursion régionale, confirmez le retour vers Antibes et la correspondance urbaine distincte."
+          },
+          "fallback": {
+            "en": "If no venue or return works for your group, stay local and choose a short free outing after checking its conditions rather than adding another transfer.",
+            "fr": "Si aucun lieu ou retour ne convient au groupe, restez à Antibes et choisissez une courte sortie gratuite après vérification des conditions plutôt que d’ajouter un transfert."
+          }
+        },
+        {
+          "phase": "departure",
+          "guide": "nice-airport-antibes-train",
+          "alternate": "antibes-car-free",
+          "label": {
+            "en": "Leave enough time for the journey home",
+            "fr": "Garder suffisamment de temps pour le départ"
+          },
+          "decision": {
+            "en": "Protect the departure window. Verify the airport or station connection and bag arrangements separately; do not assume storage, late departure or a through-ticket.",
+            "fr": "Préservez le créneau de départ. Vérifiez séparément le trajet vers l’aéroport ou la gare et les bagages ; ne supposez ni consigne, ni départ tardif, ni billet couvrant tout le trajet."
+          },
+          "fallback": {
+            "en": "For a later departure, choose only one confirmed local stop if the actual return and luggage arrangements allow it.",
+            "fr": "Pour un départ plus tard, choisissez seulement une courte étape locale confirmée si le trajet de retour et les bagages le permettent."
+          }
+        }
+      ],
+      "regional_link": {
+        "guide": "riviera-ter-day-trips",
+        "label": {
+          "en": "Compare coastal rail routes before choosing the longer family day.",
+          "fr": "Comparez les trajets ferroviaires du littoral avant de choisir la journée famille la plus éloignée."
+        }
+      }
+    },
+    {
       "id": "seven-day-antibes-coast-markets-stay",
       "duration": 7,
       "theme": "coast-markets",

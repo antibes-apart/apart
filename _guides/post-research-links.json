@@ -80,6 +80,38 @@
         "en": " to choose the Biovès exhibition or the parade and plan the return.",
         "fr": " pour choisir l’exposition Biovès ou le corso et prévoir le retour."
       }
+    },
+    {
+      "source": "antibes-with-toddlers",
+      "target": "four-day-family-car-free-stay",
+      "anchor": {
+        "en": "a four-day family plan without a car",
+        "fr": "un itinéraire de quatre jours en famille sans voiture"
+      },
+      "before": {
+        "en": "If you are staying more than a weekend, use ",
+        "fr": "Pour un séjour plus long qu’un week-end, utilisez "
+      },
+      "after": {
+        "en": " to keep arrival, departure and one regional outing separate.",
+        "fr": " pour séparer arrivée, départ et une excursion régionale."
+      }
+    },
+    {
+      "source": "riviera-family-nature-science",
+      "target": "four-day-family-car-free-stay",
+      "anchor": {
+        "en": "the four-day French Riviera family itinerary",
+        "fr": "l’itinéraire famille de quatre jours sur la Côte d’Azur"
+      },
+      "before": {
+        "en": "Use ",
+        "fr": "Consultez "
+      },
+      "after": {
+        "en": " to fit one of these learning visits between a local day and protected travel days.",
+        "fr": " pour insérer une seule de ces visites entre une journée locale et les journées de trajet."
+      }
     }
   ]
 }

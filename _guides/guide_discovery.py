@@ -20,7 +20,7 @@ GROUPS = (
         "monaco-rocher-visits", "roquebrune-castle-cap-moderne",
         "cannes-suquet-vieux-port", "frejus-roman-cloister", "saint-tropez-without-car", "art-design-day-trips",
         "cap-dramont-coastal-choice", "valbonne-village-day-choice",
-        "three-day-car-free-stay", "five-day-cultural-stay", "weekend-antibes-local-stay", "seven-day-antibes-coast-markets-stay",
+        "three-day-car-free-stay", "four-day-family-car-free-stay", "five-day-cultural-stay", "weekend-antibes-local-stay", "seven-day-antibes-coast-markets-stay",
     }),
     ("stay", "Where to stay on the Riviera", "Où séjourner sur la Côte d’Azur ?", {
         "self-catering-holiday-antibes", "beach-old-town-stay-antibes",

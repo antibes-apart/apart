@@ -16,11 +16,11 @@ LABELS = {
     "en": ("Day","If the main plan is unsuitable","Plan and budget"),
     "fr": ("Jour","Si l’option principale ne convient pas","Préparer le trajet et le budget"),
 }
-DURATIONS = {2, 3, 5, 7}
-THEMES = {"car-free", "culture", "short-weekend", "coast-markets"}
+DURATIONS = {2, 3, 4, 5, 7}
+THEMES = {"car-free", "culture", "short-weekend", "coast-markets", "family-car-free"}
 LOCAL = {"antibes-car-free", "antibes-provencal-market", "picasso-museum-antibes", "antibes-rainy-day",
          "beach-old-town-stay-antibes", "public-beach-comparison", "nice-airport-antibes-train",
-         "self-catering-holiday-antibes"}
+         "self-catering-holiday-antibes", "antibes-with-toddlers", "free-things-to-do-antibes"}
 LOCAL_SWAPS = LOCAL | {"cap-antibes-coastal-path"}
 PHASES = {"arrival", "local", "rest", "outing", "departure"}
 HOSTS = {"meteofrance.com", "www.antibes-juanlespins.com", "www.antibesjuanlespins.com",
@@ -36,9 +36,9 @@ def select(config, selected):
         key, days, theme = plan["id"], plan["duration"], plan["theme"]
         check(type(days) is int and days in DURATIONS and theme in THEMES and len(plan["sequence"]) == days,
               f"{key}: unsupported theme or day count")
-        flexible = theme in {"short-weekend", "coast-markets"}
+        flexible = theme in {"short-weekend", "coast-markets", "family-car-free"}
         if flexible:
-            check(days == {"short-weekend":2,"coast-markets":7}[theme], f"{key}: duration does not fit the intent")
+            check(days == {"short-weekend":2,"coast-markets":7,"family-car-free":4}[theme], f"{key}: duration does not fit the intent")
             phases = [d["phase"] for d in plan["sequence"]]
             check(phases[0] == "arrival" and phases[-1] == "departure" and set(phases) <= PHASES and
                   not ({"arrival", "departure"} & set(phases[1:-1])),
@@ -48,6 +48,11 @@ def select(config, selected):
             check(days != 7 or ("rest" in phases and phases.count("outing") >= 2
                                and all(a != "outing" or b != "outing" for a,b in zip(phases, phases[1:]))),
                   f"{key}: a week needs local breaks between separate excursions")
+            if theme == "family-car-free":
+                check(phases == ["arrival", "local", "outing", "departure"] and
+                      plan["sequence"][2]["guide"] == "riviera-family-nature-science" and
+                      plan["sequence"][2]["alternate"] in LOCAL,
+                      f"{key}: family stay requires a protected local day and one age-aware outing")
         signature = tuple(day["guide"] for day in plan["sequence"])
         check(len(set(signature)) == len(signature), f"{key}: duplicate daily anchors")
         check(signature not in distinct and not any(len(prior)<len(signature) and signature[:len(prior)]==prior or
