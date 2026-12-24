@@ -35,7 +35,7 @@ class PostResearchTests(unittest.TestCase):
                     self.assertIn(origin, PATHS)
                     html = (out / origin).read_text()
                     self.assertEqual(html.count(f'href="{target}"'), 1)
-                    self.assertEqual(html.count('class="post-research-link"'), 1)
+                    self.assertEqual(html.count('class="post-research-link"'), sum(e["source"] == item["source"] for e in self.config["links"]))
                     self.assertTrue((out / target.lstrip("/")).exists())
             # The inventory must reject even one changed alternate.
             broken = out / "guides/antibes-in-february.html"

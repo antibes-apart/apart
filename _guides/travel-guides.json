@@ -588,6 +588,24 @@
       "publisher": "Ville de Nice — beach directory",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "feb-carnival-programme": {
+      "url": "https://www.nicecarnaval.com/en/2027-edition/official-programme/",
+      "publisher": "Nice Carnival — official 2027 programme",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "feb-lemon-programme": {
+      "url": "https://www.fete-du-citron.com/-programme-.html",
+      "publisher": "Fête du Citron — official 2027 programme",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "feb-lemon-access": {
+      "url": "https://www.fete-du-citron.com/-informations-generales-.html?lang=fr",
+      "publisher": "Fête du Citron — practical access information",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1885,16 +1903,16 @@
         "en": {
           "route": "/guides/antibes-in-february.html",
           "title": "Antibes in February",
-          "description": "Antibes in February: local decisions and official sources to prepare your stay.",
+          "description": "Plan February in Antibes: compare Nice Carnival and Menton Lemon Festival sessions, choose separate day trips, and keep a local weather fallback.",
           "intro": "Use Antibes as a base for one regional festival day and keep a separate flexible day in town. Two large outings on the same day make a late return harder to plan.",
-          "planning": "Use regional historical averages for packing, then check the forecast and return train on the day. A february date does not guarantee festival tickets."
+          "planning": "For a one-day stay, choose one festival programme; for a weekend or longer, place each town on a different day only once both chosen events and return journeys are confirmed. Keep a local alternative if tickets or weather change. Historical climate averages cannot forecast your day."
         },
         "fr": {
           "route": "/fr/guides/antibes-en-fevrier.html",
           "title": "Antibes en février",
-          "description": "Antibes en février : conseils pratiques et sources officielles pour préparer votre séjour.",
+          "description": "Préparez février à Antibes : comparez les séances du Carnaval de Nice et de la Fête du Citron à Menton, séparez les excursions et prévoyez une alternative locale.",
           "intro": "Prenez Antibes comme base pour une journée de festival dans la région et gardez une journée flexible sur place. Deux grandes sorties le même jour compliquent le retour.",
-          "planning": "Utilisez les moyennes régionales pour préparer vos affaires, puis vérifiez la prévision et le train retour le jour même. Un séjour en février ne garantit pas de billet de festival."
+          "planning": "Pour une seule journée, choisissez un programme de festival ; pour un week-end ou davantage, répartissez les deux villes sur des jours différents seulement après confirmation des deux manifestations et des trajets de retour. Gardez une alternative locale si les billets ou la météo changent. Les moyennes climatiques ne prévoient pas votre journée."
         }
       },
       "sections": [
@@ -1924,6 +1942,69 @@
               "fallback": {
                 "en": "Check the organiser’s current programme and conditions.",
                 "fr": "Vérifiez le programme et les conditions auprès de l’organisateur."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Compare the Nice Carnival and Menton Lemon Festival programmes",
+            "fr": "Comparer les programmes du Carnaval de Nice et de la Fête du Citron à Menton"
+          },
+          "claims": [
+            {
+              "source": "feb-carnival-programme",
+              "text": {
+                "en": "The published 2027 Nice programme includes an afternoon flower parade on Saturday 20 February and an illuminated parade that evening. A later departure brings a different return-train constraint. The programme is being updated; choose the session rather than treating the entire festival as one continuous ticket.",
+                "fr": "Le programme 2027 de Nice annonce une bataille de fleurs l’après-midi du samedi 20 février, puis un corso illuminé le soir. Une sortie en soirée implique d’autres contraintes de retour en train. Le programme est en cours de mise à jour ; choisissez une séance précise plutôt que de considérer toute la fête comme un seul billet."
+              },
+              "fallback": {
+                "en": "Choose a current afternoon or evening carnival session and check its admission and the return journey separately.",
+                "fr": "Choisissez une séance actuelle du carnaval en journée ou en soirée, puis vérifiez séparément l’entrée et le trajet de retour."
+              }
+            },
+            {
+              "source": "feb-lemon-programme",
+              "text": {
+                "en": "Menton lists its Biovès citrus exhibition throughout 13–28 February 2027, with golden-fruit parades on Sundays 14, 21 and 28 February. A plant-sculpture visit on a flexible date and a Sunday parade are different outings, not interchangeable tickets.",
+                "fr": "Menton annonce son exposition d’agrumes aux jardins Biovès du 13 au 28 février 2027, avec des corsos des fruits d’or les dimanches 14, 21 et 28 février. Une visite des sculptures végétales à date souple et un corso dominical sont deux sorties distinctes, sans billet interchangeable présumé."
+              },
+              "fallback": {
+                "en": "Check current dates and admission separately for the citrus exhibition and Sunday parades in Menton.",
+                "fr": "Vérifiez séparément les dates et conditions d’entrée actuelles de l’exposition d’agrumes et des corsos dominicaux à Menton."
+              }
+            },
+            {
+              "source": "feb-carnival-programme",
+              "text": {
+                "en": "For a midweek plan, Nice lists an afternoon flower parade on Wednesday 24 February 2027. This is a possible daytime anchor, subject to your session and current transport arrangements.",
+                "fr": "Pour un séjour en milieu de semaine, Nice annonce une bataille de fleurs l’après-midi du mercredi 24 février 2027. C’est un repère possible en journée, sous réserve de la séance et des transports en vigueur."
+              },
+              "fallback": {
+                "en": "If staying midweek, choose an officially listed daytime carnival event before fixing the itinerary.",
+                "fr": "Pour un séjour en milieu de semaine, choisissez une animation officielle du carnaval en journée avant de fixer l’itinéraire."
+              }
+            },
+            {
+              "source": "feb-lemon-programme",
+              "text": {
+                "en": "For a second, separate day, Menton lists illuminated citrus parades on Thursdays 18 and 25 February 2027. Only choose an evening visit after checking both the event ticket and the actual last return towards Antibes; an exhibition during daylight is a different fallback.",
+                "fr": "Pour une seconde journée distincte, Menton annonce des corsos nocturnes les jeudis 18 et 25 février 2027. Ne retenez une visite le soir qu’après vérification du billet et du dernier retour réel vers Antibes ; l’exposition en journée constitue une autre possibilité."
+              },
+              "fallback": {
+                "en": "If considering a Menton evening parade, verify its current day, the separate event admission and the last actual return first.",
+                "fr": "Pour envisager un corso nocturne à Menton, vérifiez d’abord sa date actuelle, l’entrée propre à la manifestation et le dernier retour réel."
+              }
+            },
+            {
+              "source": "feb-lemon-access",
+              "text": {
+                "en": "Menton’s organiser recommends rail travel because of festival traffic. Keep time for the entrance and your return even if your train ticket is already confirmed; event admission and the train are separate arrangements.",
+                "fr": "L’organisateur de Menton recommande le train en raison de la circulation pendant la fête. Prévoyez du temps pour l’accès et le retour, même avec un billet de train confirmé ; l’entrée à la manifestation et le train sont deux démarches distinctes."
+              },
+              "fallback": {
+                "en": "Check current festival access advice and leave a margin between the event and your return train.",
+                "fr": "Vérifiez les consignes actuelles d’accès à la fête et prévoyez une marge entre la manifestation et le train de retour."
               }
             }
           ]
