@@ -13,11 +13,11 @@ def verify(before, after):
     delta = {key for key in a if a[key] != b[key]}
     assert delta == PATHS, delta
     assert a["sitemap.xml"] == b["sitemap.xml"]
-    assert len(sitemap(b["sitemap.xml"])) == 191
+    assert len(sitemap(b["sitemap.xml"])) == 193
     for route in PATHS:
         assert ORIGIN + "/" + route in sitemap(b["sitemap.xml"])
         assert b[route].count(b'data-enquiry-surface="guide"') == a[route].count(b'data-enquiry-surface="guide"') == 1
-    print("Two existing museum decision routes only, 191 canonical sitemap and all other public bytes unchanged.")
+    print("Two existing museum decision routes only, 193 canonical sitemap and all other public bytes unchanged.")
 
 if __name__ == "__main__":
     verify(Path(sys.argv[1]), Path(sys.argv[2]))
