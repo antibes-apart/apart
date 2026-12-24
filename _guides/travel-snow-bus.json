@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "sources": {
+    "snow-envineige": {
+      "url": "https://www.envibus.fr/actualites/la-navette-des-neiges-est-de-retour-pour-la-saison-2026-2027",
+      "publisher": "Envibus — winter shuttle notice",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "snow-envineige-ticket": {
+      "url": "https://www.envibus.fr/acheter-un-titre/quel-titre-choisir/tarif/pass-navette-des-neiges",
+      "publisher": "Envibus — specific shuttle ticket",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "snow-nice-operator": {
+      "url": "https://www.lignesdazur.com/preparer-mon-voyage/aller-a-la-montagne/dans-les-stations-de-ski/",
+      "publisher": "Lignes d’Azur — mountain transport",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "snow-nice-tourism": {
+      "url": "https://www.explorenicecotedazur.com/en/practical-information/getting-around/ski-resorts-bus/",
+      "publisher": "Nice Côte d’Azur tourist office — winter buses",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-snow-bus-choice": {
+      "cohort": "AG",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-snow-day-trips-without-car.html",
+          "title": "French Riviera snow day trips by bus from Antibes or Nice",
+          "description": "Compare a seasonal Gréolières shuttle from Antibes with reserved mountain buses from Nice, and plan your separate return to the coast.",
+          "intro": "If you want one mountain day during a winter stay by the Mediterranean, start with the actual departure station and reservation, not the name of the ski resort. The Antibes and Nice buses are separate networks; choose one destination for the day rather than combining mountain outings.",
+          "planning": "Check the operator’s current directions, outbound and return seats, the first and last coastal connections, the destination’s current weather, activity and access decisions. Keep a confirmed local alternative. A bus timetable is not evidence that snow, lifts, trails or a particular activity are available, or that a through-ticket includes all legs."
+        },
+        "fr": {
+          "route": "/fr/guides/excursions-neige-cote-azur-sans-voiture.html",
+          "title": "Excursions à la neige en bus depuis Antibes ou Nice sur la Côte d’Azur",
+          "description": "Comparez la navette saisonnière pour Gréolières depuis Antibes et les bus de montagne sur réservation depuis Nice, avec un retour distinct vers le littoral.",
+          "intro": "Pour une journée à la montagne pendant un séjour d’hiver au bord de la Méditerranée, commencez par le lieu de départ réel et la réservation, plutôt que par le nom de la station de ski. Les bus d’Antibes et de Nice relèvent de réseaux distincts ; choisissez une destination pour la journée, sans enchaîner les stations.",
+          "planning": "Vérifiez les indications actuelles de l’opérateur, les places à l’aller et au retour, les premières et dernières correspondances vers le littoral, la météo, les activités et l’accès à destination. Gardez une alternative locale confirmée. Un horaire de bus ne garantit ni neige, ni remontées, ni sentiers, ni activité particulière, ni un billet couvrant tous les trajets."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "From Antibes: check whether Envineige runs on your day",
+            "fr": "Depuis Antibes : vérifier la circulation d’Envineige le jour choisi"
+          },
+          "claims": [
+            {
+              "source": "snow-envineige",
+              "text": {
+                "en": "The December 2026 notice lists a seasonal shuttle from the Pôle d’Échanges Antibes to Gréolières-les-Neiges (station), with Gréolières Village as a separate stop. Its announced winter calendar uses selected weekend dates and daily service during the 20 February–7 March holiday period. Check your exact date and stop before treating it as a day-trip option; it is not a daily all-winter service.",
+                "fr": "L’annonce de décembre 2026 présente une navette saisonnière du Pôle d’Échanges Antibes à Gréolières-les-Neiges (station), avec un arrêt distinct à Gréolières Village. Son calendrier hivernal annoncé prévoit des dates de week-end et un fonctionnement quotidien pendant les vacances du 20 février au 7 mars. Vérifiez la date et l’arrêt précis avant de retenir cette excursion ; la navette ne circule pas chaque jour de l’hiver."
+              },
+              "fallback": {
+                "en": "Check whether Envineige runs on your intended date and whether you need the village or station stop.",
+                "fr": "Vérifiez si Envineige circule à la date souhaitée et si votre destination est le village ou la station."
+              }
+            },
+            {
+              "source": "snow-envineige-ticket",
+              "text": {
+                "en": "Envibus treats its snow shuttle as a specific reservation-based ticket. Do not equate your usual local bus pass or a regional rail ticket with a reservation on this separate service. Confirm the valid ticket and your planned return with Envibus before travelling.",
+                "fr": "Envibus propose un titre spécifique pour sa navette des neiges, avec réservation. Ne confondez pas votre pass bus habituel ou un billet ferroviaire régional avec une réservation sur ce service distinct. Confirmez auprès d’Envibus le titre valable et le retour prévu avant le départ."
+              },
+              "fallback": {
+                "en": "Confirm the current snow-shuttle ticket, reservation and return conditions separately from local and regional tickets.",
+                "fr": "Confirmez les conditions actuelles de titre, de réservation et de retour de la navette des neiges, indépendamment des titres locaux et régionaux."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "From Nice Vauban: compare three different mountain buses",
+            "fr": "Depuis Nice Vauban : comparer trois bus de montagne distincts"
+          },
+          "claims": [
+            {
+              "source": "snow-nice-operator",
+              "text": {
+                "en": "The operator’s winter programme lists Auron and Isola 2000 daily within their respective 2026–27 seasonal windows. La Colmiane is instead listed for weekends, public holidays and daily during Zone B school holidays. Before committing, confirm both journeys on your actual date rather than inferring the same service calendar for all three resorts.",
+                "fr": "Le programme hivernal de l’opérateur indique Auron et Isola 2000 tous les jours dans leurs périodes saisonnières respectives de 2026–2027. La Colmiane est annoncée les week-ends, jours fériés et tous les jours pendant les vacances scolaires de la zone B. Avant de vous engager, confirmez les deux trajets à votre date, sans supposer un calendrier identique pour les trois stations."
+              },
+              "fallback": {
+                "en": "Verify the current service dates separately for Auron, Isola 2000 and La Colmiane and confirm the return.",
+                "fr": "Vérifiez les dates de service actuelles séparément pour Auron, Isola 2000 et La Colmiane et confirmez le retour."
+              }
+            },
+            {
+              "source": "snow-nice-tourism",
+              "text": {
+                "en": "Nice’s tourist office identifies Nice Vauban as the departure point for the three 100% Neige services, with separate resort stops. If travelling from Antibes by train, the urban transfer to Vauban is another leg; confirm it independently and allow for the return connection to the coast.",
+                "fr": "L’office de tourisme de Nice identifie Nice Vauban comme départ des trois lignes 100% Neige, avec des arrêts distincts à destination. Si vous venez d’Antibes en train, la correspondance urbaine vers Vauban constitue un trajet supplémentaire ; confirmez-la séparément et prévoyez le retour vers le littoral."
+              },
+              "fallback": {
+                "en": "Check the mountain bus departure stop, your separate arrival station and the onward and return transfer.",
+                "fr": "Vérifiez l’arrêt de départ du bus de montagne, votre gare d’arrivée distincte et les correspondances à l’aller et au retour."
+              }
+            },
+            {
+              "source": "snow-nice-operator",
+              "text": {
+                "en": "Lignes d’Azur requires online reservations for both directions and currently gives a midday deadline on the day before travel. Check current reservation and luggage conditions before taking equipment. Do not assume an unreserved return or that another bus will take you back to Nice.",
+                "fr": "Lignes d’Azur impose une réservation en ligne dans les deux sens et indique actuellement une limite à midi la veille du trajet. Vérifiez les conditions de réservation et de bagages avant d’emporter du matériel. Ne présumez pas d’un retour sans réservation ni de l’existence d’un autre bus vers Nice."
+              },
+              "fallback": {
+                "en": "Check the current reservation deadline, return-seat arrangements and equipment rules before committing to travel.",
+                "fr": "Vérifiez la limite de réservation actuelle, les conditions de place au retour et les règles concernant le matériel avant le départ."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "antibes-month-1",
+        "antibes-month-2",
+        "riviera-inland-rail-choice",
+        "antibes-vs-nice",
+        "rail",
+        "budget"
+      ],
+      "links_from": {
+        "antibes-month-1": {
+          "en": "If you want one mountain day instead of a coastal outing, compare the separate winter buses from Antibes and Nice.",
+          "fr": "Pour une journée à la montagne plutôt qu’une sortie sur le littoral, comparez les bus d’hiver distincts depuis Antibes et Nice."
+        },
+        "antibes-month-2": {
+          "en": "A snow day is a different choice from the regional festivals; verify the seasonal buses and return first.",
+          "fr": "Une journée à la neige est un choix distinct des festivals régionaux ; vérifiez d’abord les navettes saisonnières et le retour."
+        },
+        "riviera-inland-rail-choice": {
+          "en": "For a winter resort outing rather than an inland railway journey, compare the dedicated snow buses.",
+          "fr": "Pour une sortie en station d’hiver plutôt qu’une excursion ferroviaire, comparez les bus dédiés à la neige."
+        },
+        "antibes-vs-nice": {
+          "en": "If a winter mountain outing influences your base choice, compare Antibes and Nice snow-bus departure points.",
+          "fr": "Si une sortie hivernale à la montagne influence votre choix de séjour, comparez les départs des bus des neiges à Antibes et Nice."
+        }
+      }
+    }
+  }
+}

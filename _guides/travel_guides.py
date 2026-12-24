@@ -36,6 +36,7 @@ OFFICIAL_HOSTS = {
     "capmoderne.monuments-nationaux.fr", "www.frejus.fr", "www.cloitre-frejus.fr", "sillages.paysdegrasse.fr", "musees.paysdegrasse.fr", "usines-parfum.fragonard.com", "www.vallaurisgolfejuan-tourisme.fr", "www.verreriebiot.com", "deliberations.antibes-juanlespins.com", "jardin-thuret.hub.inrae.fr",
 }
 COHORTS = {
+    "AG": {"riviera-snow-bus-choice"},
     "AF": {"riviera-boat-trip-choice"},
     "AE": {"riviera-coastal-walk-choice"},
     "AD": {"riviera-garden-day-trips"},
