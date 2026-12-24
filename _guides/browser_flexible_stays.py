@@ -33,7 +33,7 @@ with sync_playwright() as pw:
                             page.wait_for_url(origin+ENTRY[lang])
                             selector=page.locator("main .stay-options")
                             expect(selector).to_have_count(1)
-                            expect(selector.locator('a[href^="/"]')).to_have_count(4)
+                            expect(selector.locator('a[href^="/"]')).to_have_count(5)
                             assert selector.evaluate("el => el.scrollWidth <= el.clientWidth")
                             selector.locator(f'a[href="{target}"]').press("Enter")
                             page.wait_for_url(origin+target)
