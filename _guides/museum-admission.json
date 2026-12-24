@@ -24,6 +24,36 @@
       "publisher": "Musée national Marc Chagall",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "calendar-picasso": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins — Musée Picasso",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "calendar-magnelli": {
+      "url": "https://www.vallauris-golfe-juan.fr/20753-le-musee-magnelli-musee-de-la-ceramique.htm",
+      "publisher": "Ville de Vallauris Golfe-Juan — Musée Magnelli",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "calendar-matisse": {
+      "url": "https://www.musee-matisse-nice.org/fr/informations-pratiques/",
+      "publisher": "Musée Matisse de Nice",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "calendar-mougins": {
+      "url": "https://centrephotographiemougins.com/informations-pratiques/",
+      "publisher": "Centre de la photographie de Mougins",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "calendar-cannes": {
+      "url": "https://cannes.com/fr/culture/musees-et-expositions/musee-des-explorations-du-monde.html",
+      "publisher": "Ville de Cannes — Musée des explorations du monde",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
     }
   },
   "modules": [
@@ -67,7 +97,100 @@
             "fr": "Vérifiez les conditions actuelles du billet jumelé et les informations propres aux musées nationaux."
           }
         }
-      ]
+      ],
+      "calendar": {
+        "title": {
+          "en": "Put the museum closures into your five-day plan first",
+          "fr": "Placer d’abord les fermetures des musées dans votre séjour de cinq jours"
+        },
+        "columns": [
+          {
+            "en": "Main visit",
+            "fr": "Visite principale"
+          },
+          {
+            "en": "Calendar decision before committing",
+            "fr": "Calendrier à vérifier avant de choisir"
+          }
+        ],
+        "claims": [
+          {
+            "source": "calendar-picasso",
+            "label": {
+              "en": "Antibes · Picasso",
+              "fr": "Antibes · Picasso"
+            },
+            "text": {
+              "en": "The municipal calendar lists the regular closure on Monday. If you arrive on Monday, keep arrival day local without depending on the collection, and move Picasso to a confirmed later slot. The numbered itinerary is a suggested order, not a calendar.",
+              "fr": "Le calendrier municipal indique la fermeture hebdomadaire le lundi. Si vous arrivez un lundi, gardez une première journée locale sans dépendre de la collection, puis décalez Picasso sur un créneau confirmé. La numérotation de l’itinéraire propose un ordre, pas un calendrier."
+            },
+            "fallback": {
+              "en": "Check the municipal Picasso calendar and keep arrival local if the visit does not fit.",
+              "fr": "Vérifiez le calendrier municipal du musée Picasso et gardez une arrivée locale si la visite ne convient pas."
+            }
+          },
+          {
+            "source": "calendar-magnelli",
+            "label": {
+              "en": "Vallauris · Magnelli",
+              "fr": "Vallauris · Magnelli"
+            },
+            "text": {
+              "en": "The municipality lists Magnelli’s regular closure on Tuesday. Do not assign the ceramics outing to Tuesday without a current exception. A Biot glass visit is a separate choice and needs its own opening and transfer check.",
+              "fr": "La mairie indique la fermeture hebdomadaire du musée Magnelli le mardi. N’affectez pas la journée céramique au mardi sans exception confirmée. Une visite autour du verre à Biot reste un choix distinct : vérifiez son ouverture et le trajet."
+            },
+            "fallback": {
+              "en": "Check the Magnelli calendar separately from those of workshops and alternative visits.",
+              "fr": "Vérifiez le calendrier de Magnelli séparément de ceux des ateliers et visites de remplacement."
+            }
+          },
+          {
+            "source": "calendar-matisse",
+            "label": {
+              "en": "Nice · Matisse",
+              "fr": "Nice · Matisse"
+            },
+            "text": {
+              "en": "The museum also lists Tuesday as its regular closing day. Moving the Vallauris day to Nice does not resolve a Tuesday closure. Keep another confirmed visit for that day and allow the separate Cimiez transfer when you reschedule.",
+              "fr": "Le musée indique également le mardi comme jour de fermeture habituel. Remplacer la sortie à Vallauris par Nice ne résout donc pas une fermeture du mardi. Gardez une autre visite confirmée pour ce jour-là et prévoyez la correspondance vers Cimiez lors du report."
+            },
+            "fallback": {
+              "en": "Check Matisse’s own calendar before choosing it as a substitute and verify the Cimiez connection.",
+              "fr": "Vérifiez le calendrier propre à Matisse avant de choisir cette alternative, puis la correspondance vers Cimiez."
+            }
+          },
+          {
+            "source": "calendar-mougins",
+            "label": {
+              "en": "Mougins · Photography",
+              "fr": "Mougins · Photographie"
+            },
+            "text": {
+              "en": "During exhibition periods, the photography centre lists Monday and Tuesday closures from October through March, and Tuesday closure from April through September. Check the actual exhibition dates as well: a Wednesday is not automatically an exhibition day. Put this outing on a verified day before planning the hilltop transfer.",
+              "fr": "Pendant les périodes d’exposition, le centre de photographie indique des fermetures le lundi et le mardi d’octobre à mars, puis le mardi d’avril à septembre. Vérifiez aussi les dates de l’exposition : un mercredi n’est pas automatiquement un jour d’exposition. Placez cette sortie sur une date vérifiée avant de prévoir le trajet vers le village."
+            },
+            "fallback": {
+              "en": "Check the current photography exhibition period and opening calendar; do not assume an exhibition between programmes.",
+              "fr": "Vérifiez la période d’exposition et le calendrier d’ouverture actuels ; ne présumez pas d’une exposition entre deux programmations."
+            }
+          },
+          {
+            "source": "calendar-cannes",
+            "label": {
+              "en": "Cannes · Suquet museum",
+              "fr": "Cannes · Musée du Suquet"
+            },
+            "text": {
+              "en": "The city lists Monday closure outside July and August at the Musée des explorations du monde. Do not treat the Cannes collections as an automatic Monday fallback for Picasso; during any season check the actual date and keep the port walk independent of admission.",
+              "fr": "La ville indique une fermeture le lundi hors juillet et août au musée des explorations du monde. Ne considérez pas les collections à Cannes comme un remplacement automatique du musée Picasso le lundi ; quelle que soit la saison, vérifiez la date et gardez la balade au port indépendante de l’entrée."
+            },
+            "fallback": {
+              "en": "Check the Cannes museum calendar and keep a port walk as a separate optional outing.",
+              "fr": "Vérifiez le calendrier du musée de Cannes et gardez la balade au port comme sortie facultative distincte."
+            }
+          }
+        ]
+      }
     },
     {
       "owner": "picasso-museum-antibes",
