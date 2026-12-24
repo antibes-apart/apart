@@ -78,13 +78,19 @@ class MarketLocaleTests(unittest.TestCase):
 
     def test_new_canonical_owners_from_release_not_historical_fallback_slug(self):
         pages=evidence.inventory(NOW.date())
-        self.assertEqual(len(pages),195)
+        self.assertEqual(len(pages),197)
         for route in ("guides/day-trip-saint-tropez-without-car-from-antibes.html",
                       "fr/guides/excursion-saint-tropez-sans-voiture-depuis-antibes.html"):
             page=pages[evidence.SITE+route]
             self.assertEqual(page["owner"],"saint-tropez-without-car")
             self.assertEqual(page["group"],"trips")
             self.assertEqual(page["publication_cohort"],"travel-ab")
+        for route in ("guides/four-day-family-french-riviera-without-car.html",
+                      "fr/guides/itineraire-famille-4-jours-cote-azur-sans-voiture.html"):
+            page=pages[evidence.SITE+route]
+            self.assertEqual(page["owner"],"four-day-family-car-free-stay")
+            self.assertEqual(page["group"],"trips")
+            self.assertEqual(page["publication_cohort"],"family-itinerary")
         pairs={}
         for page in pages.values():
             pairs.setdefault(page["owner"],[]).append(page["language"])
