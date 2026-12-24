@@ -135,8 +135,15 @@ def options(config, selected, as_of):
     check(len(by_plan) == len(config["options"]) and all(ID.fullmatch(x) for x in by_plan),
           "Duplicate canonical itinerary options")
     check(all(set(x["sources"]) <= current.keys() for x in config["options"]), "Missing itinerary option evidence")
+    check(len(set(config["surfaces"])) == len(config["surfaces"]), "Repeated itinerary option surface")
+    for option in by_plan.values():
+        fit = localized(option["fit"])
+        check(fit["en"] != fit["fr"], "Missing translated itinerary choice")
+    # Partial preview/release: do not advertise missing routes or hide every other valid plan.
+    # An itinerary chooser needs at least two available plans and a selected local fallback.
+    by_plan = {key: option for key, option in by_plan.items() if key in owners}
     result={}
-    if not set(by_plan) <= owners.keys() or config["fallback_owner"] not in owners:
+    if len(by_plan) < 2 or config["fallback_owner"] not in owners:
         return result,current
     def a(url,label):
         return f'<a href="{escape(url,quote=True)}">{escape(label)}</a>'
@@ -153,7 +160,7 @@ def options(config, selected, as_of):
                 target = owners[plan]["locales"][lang]
                 label = escape(localized(o["fit"])[lang])
                 links.append(f'<li>{a(target["route"],target["title"])}: {label}</li>' if plan!=surface
-                             else f'<li><strong>{escape(target["title"])}</strong>: {label}</li>')
+                             else f'<li><strong aria-current="page">{escape(target["title"])}</strong>: {label}</li>')
             fallback = owners[config["fallback_owner"]]["locales"][lang]
             weather = config["sources"]["weather-antibes"]
             facts = by_plan.get(surface,{}).get("sources", [])

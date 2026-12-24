@@ -7,7 +7,7 @@
       "url": "https://meteofrance.com/previsions-meteo-france/antibes/06600",
       "claim": "Live official forecast link; no static weather prediction.",
       "fallback": "Recheck local forecast nearer travel.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-24",
       "review_until": "2027-01-12"
     },
     "antibes-picasso": {
@@ -55,7 +55,7 @@
       "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic",
       "claim": "Operator route disruption and actual-date information, no published timetable from this itinerary.",
       "fallback": "Check outward and return legs separately.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-24",
       "review_until": "2027-01-12"
     },
     "grasse-centre-connection": {
@@ -88,6 +88,17 @@
       }
     },
     {
+      "plan": "four-day-family-car-free-stay",
+      "sources": [
+        "ter-actual",
+        "airport-train"
+      ],
+      "fit": {
+        "en": "Four days including arrival and departure: one local day and one age-appropriate family outing.",
+        "fr": "Quatre jours incluant l’arrivée et le départ : une journée locale et une sortie en famille adaptée aux âges."
+      }
+    },
+    {
       "plan": "five-day-cultural-stay",
       "sources": [],
       "fit": {
@@ -116,6 +127,7 @@
     "seven-day-antibes-coast-markets-stay",
     "three-day-car-free-stay",
     "five-day-cultural-stay",
-    "antibes-rainy-day"
+    "antibes-rainy-day",
+    "four-day-family-car-free-stay"
   ]
 }

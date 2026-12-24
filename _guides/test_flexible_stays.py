@@ -35,7 +35,7 @@ class FlexibleStayTests(unittest.TestCase):
             report=build(fresh,self.m,eligible_data(self.d),release_requested=True)
             after=build(stale,self.m,eligible_data(date(2027,1,13)),release_requested=True)
             build(preview,{**self.m,"travel_preview": True},eligible_data(self.d),preview=True)
-            self.assertEqual(report["stay_options"]["surfaces"],10)
+            self.assertEqual(report["stay_options"]["surfaces"],12)
             self.assertTrue(all(not x["current"] for x in after["stay_options"]["sources"].values()))
             for path in NEW:
                 live=(fresh/path).read_text()
