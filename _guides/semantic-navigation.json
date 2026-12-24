@@ -51,6 +51,13 @@
       "public-beach-comparison",
       "villefranche-sur-mer"
     ],
+    "regional-boat-trip-choice": [
+      "riviera-boat-trip-choice",
+      "lerins",
+      "monaco-rocher-visits",
+      "nice-old-town-castle-hill",
+      "villefranche-sur-mer"
+    ],
     "regional-coastal-walk-choice": [
       "riviera-coastal-walk-choice",
       "cap-antibes-coastal-path",
