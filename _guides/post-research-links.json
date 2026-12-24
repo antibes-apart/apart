@@ -48,6 +48,38 @@
         "en": " for the organizer’s programme and separate ticket conditions before picking your travel dates.",
         "fr": " pour le programme de l’organisateur et les conditions propres aux billets avant de fixer vos dates."
       }
+    },
+    {
+      "source": "antibes-month-2",
+      "target": "nice-carnival",
+      "anchor": {
+        "en": "the dedicated Nice Carnival planning guide",
+        "fr": "le guide dédié au Carnaval de Nice"
+      },
+      "before": {
+        "en": "For the Nice visit, use ",
+        "fr": "Pour la visite à Nice, consultez "
+      },
+      "after": {
+        "en": " to check the session, exact entrance and local transit.",
+        "fr": " pour vérifier la séance, l’entrée précise et les transports locaux."
+      }
+    },
+    {
+      "source": "antibes-month-2",
+      "target": "menton-lemon-festival",
+      "anchor": {
+        "en": "the detailed Lemon Festival guide",
+        "fr": "le guide détaillé de la Fête du Citron"
+      },
+      "before": {
+        "en": "For your separate Menton day, use ",
+        "fr": "Pour la journée distincte à Menton, consultez "
+      },
+      "after": {
+        "en": " to choose the Biovès exhibition or the parade and plan the return.",
+        "fr": " pour choisir l’exposition Biovès ou le corso et prévoir le retour."
+      }
     }
   ]
 }

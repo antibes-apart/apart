@@ -1,4 +1,4 @@
-"""Follow all three contextual decision links and the existing no-submit inquiry."""
+"""Follow all contextual decision links and the existing no-submit inquiry."""
 from pathlib import Path
 import shutil
 import sys
@@ -13,6 +13,8 @@ ROUTES = {
     "riviera-ter-day-trips": {"en": "/guides/french-riviera-without-car-ter.html", "fr": "/fr/guides/cote-azur-sans-voiture-ter.html"},
     "antibes-month-2": SITE["travel_release"]["routes"]["antibes-month-2"],
     "antibes-month-4": SITE["travel_release"]["routes"]["antibes-month-4"],
+    "nice-carnival": SITE["winter_release"]["routes"]["nice-carnival"],
+    "menton-lemon-festival": SITE["winter_release"]["routes"]["menton-lemon-festival"],
     "mandelieu-mimosa-festival": SITE["winter_release"]["routes"]["mandelieu-mimosa-festival"],
     "seven-day-antibes-coast-markets-stay": {lang: page["route"] for lang, page in WEEK.items()},
 }
@@ -31,8 +33,8 @@ def check(browser, origin, width, lang):
             assert page.goto(origin + "/about.html").status == 200
             guide_link(page, source).press("Enter")
             page.wait_for_url(origin + source)
-            expect(page.locator("main .post-research-link")).to_have_count(1)
-            block = page.locator("main .post-research-link")
+            block = page.locator("main .post-research-link").filter(has=page.locator(f'a[href="{target}"]'))
+            expect(block).to_have_count(1)
             assert block.evaluate("el => el.scrollWidth <= el.clientWidth")
             block.locator(f'a[href="{target}"]').press("Enter")
             page.wait_for_url(origin + target)
@@ -51,5 +53,5 @@ if __name__ == "__main__":
                 for width in (320, 390, 1280):
                     for lang in ("fr", "en"):
                         check(browser, origin, width, lang)
-                        print(f"{Path(directory).name}: {lang} {width}px, three contextual journeys passed")
+                        print(f"{Path(directory).name}: {lang} {width}px, contextual journeys passed")
         browser.close()

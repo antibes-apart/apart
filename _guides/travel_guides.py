@@ -11,6 +11,7 @@ from stay_comparisons import comparison_section, validate_comparison
 from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
+    "www.nicecarnaval.com",
     "www.saint-tropez.fr",
     "www.lamediterraneeavelo.com",
     "www.cpzou.fr",
