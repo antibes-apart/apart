@@ -67,6 +67,8 @@ def rows_for(manifest, selected, as_of, lead_days):
         for module in raw["modules"]:
             for number,claim in enumerate(module["claims"],1):
                 record(registry,module["owner"],f"claim-{number}",claim,sources)
+            for number,claim in enumerate(module.get("calendar",{}).get("claims",[]),1):
+                record(registry,module["owner"],f"calendar/claim-{number}",claim,sources)
     return sorted(rows,key=lambda row:(row["effective_expires_on"] or "",row["registry"],row["owner"],row["context"]))
 
 def report(as_of, lead_days=21):

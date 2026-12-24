@@ -324,6 +324,18 @@
       "publisher": "Vallauris Golfe-Juan Tourisme — creative experiences",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "cagnes-renoir": {
+      "url": "https://musees.cagnes.fr/musee-renoir/",
+      "publisher": "Musées de Cagnes-sur-Mer",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "cagnes-museum-hours": {
+      "url": "https://musees.cagnes.fr/acces-horaires/",
+      "publisher": "Musées de Cagnes-sur-Mer",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -1038,6 +1050,58 @@
               "fallback": {
                 "en": "Check the tourism office’s current village information before picking an outdoor alternative.",
                 "fr": "Vérifiez les informations actuelles de l’office de tourisme avant de choisir une option en extérieur."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Renoir or Grimaldi: choose before leaving the station",
+            "fr": "Renoir ou Grimaldi : choisir avant de quitter la gare"
+          },
+          "claims": [
+            {
+              "source": "cagnes-renoir",
+              "text": {
+                "en": "Choose the Musée Renoir if you want the artist’s former home, original works, garden and outdoor studio rather than the castle collections. Its separate site is at 19 Chemin des Collettes; it is not on Place du Château.",
+                "fr": "Préférez le musée Renoir si vous souhaitez découvrir l’ancienne maison du peintre, ses œuvres originales, le jardin et l’atelier extérieur plutôt que les collections du château. Il se situe au 19 chemin des Collettes, et non sur la place du Château."
+              },
+              "fallback": {
+                "en": "Use the museum’s current visitor information to decide whether the Renoir estate is a suitable alternative to the hilltop visit.",
+                "fr": "Consultez les informations actuelles du musée pour déterminer si le domaine Renoir constitue une alternative adaptée à la visite du Haut-de-Cagnes."
+              }
+            },
+            {
+              "source": "cagnes-renoir",
+              "text": {
+                "en": "The museum lists stops Chemin Renoir and Georges Pompidou for its approach. Check the actual bus route and return for this different destination, rather than automatically taking the château shuttle. The museum also describes mobility assistance within the estate and a lift inside; confirm your specific needs before setting out.",
+                "fr": "Le musée indique notamment les arrêts Chemin Renoir et Georges Pompidou. Vérifiez le trajet en bus et le retour pour cette destination distincte au lieu de prendre automatiquement la navette du château. Le musée décrit aussi une aide à la mobilité dans le domaine et un ascenseur intérieur ; confirmez vos besoins précis avant de partir."
+              },
+              "fallback": {
+                "en": "Verify the estate’s own approach, return route and any access assistance; do not assume the château shuttle serves both sites.",
+                "fr": "Vérifiez l’accès au domaine, le retour et les aides éventuelles ; ne supposez pas que la navette du château dessert les deux sites."
+              }
+            },
+            {
+              "source": "cagnes-renoir",
+              "text": {
+                "en": "A same-day combined ticket is described for Renoir and Grimaldi. It does not settle the transfer between the two: verify both admission conditions, the connection and your last return before committing to a two-museum day.",
+                "fr": "Un billet couplé pour la visite de Renoir et Grimaldi le même jour est annoncé. Il ne règle pas la correspondance entre les sites : vérifiez les deux conditions d’entrée, le trajet intermédiaire et votre dernier retour avant de prévoir cette double visite."
+              },
+              "fallback": {
+                "en": "Check the official museum information for current ticket options and plan the travel between sites separately.",
+                "fr": "Vérifiez les options de billetterie auprès des musées et préparez séparément le déplacement entre les sites."
+              }
+            },
+            {
+              "source": "cagnes-museum-hours",
+              "text": {
+                "en": "The municipal opening calendar lists Tuesday, 25 December and 1 January closures for both museums. Neither museum is an automatic indoor fallback on those dates; check the current calendar before making either the main stop.",
+                "fr": "Le calendrier municipal indique que les deux musées ferment le mardi, le 25 décembre et le 1er janvier. Aucun ne constitue alors automatiquement une solution intérieure ; vérifiez le calendrier actuel avant de choisir votre étape principale."
+              },
+              "fallback": {
+                "en": "Check both museum calendars and last admission separately before relying on one as an indoor fallback.",
+                "fr": "Vérifiez le calendrier et la dernière admission de chaque musée avant de compter sur l’un comme solution intérieure."
               }
             }
           ]

@@ -37,6 +37,7 @@ OFFICIAL_HOSTS = {
 }
 COHORTS = {
     "AG": {"riviera-snow-bus-choice"},
+    "AF": {"riviera-boat-trip-choice"},
     "AE": {"riviera-coastal-walk-choice"},
     "AD": {"riviera-garden-day-trips"},
     "AC": {"riviera-public-beaches-by-train"},
