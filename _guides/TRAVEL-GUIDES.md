@@ -203,3 +203,7 @@ Private editorial QA must reconcile exactly 189 canonicals (187 + 2); six contex
 ## Regional coastal walk decision (cohort AE)
 
 Compare a rocky coastal path, a short paved connection and two urban waterfronts. This cross-city walking decision is distinct from individual Cap d’Antibes, Maurice Rouvier, Nice old-town and Garavan owners and from beach/rail or cycle intent. Four official tourist/municipal sources reviewed December 23, 2026 through January 12, 2027; retain cautious fallbacks and do not infer reopening from differing Cap Ferrat source descriptions. Menton listing’s 2026 calendar is deliberately not copied as future access. No guarantee of accessibility, weather, admission or transport. 189→191 routes, eight contextual reciprocal links, no commercial or paid changes.
+
+## Regional boat-trip decision (cohort AF)
+
+Compare a short scenic Nice cruise, a separate Monaco-direction two-hour promenade, island round-trip ferries from Cannes and an excursion specifically including a Monaco stopover. Five operator sources reviewed December 23 through January 12; 2027 announced season and 2026–2027 winter ferry validity are not actual availability. No fares, departure times, transport or access promises or inference of inter-island service. The distinct existing destination and island owners remain unchanged except for contextual links. 191→193 exact canonicals, eight localized links, no commercial or paid changes.
