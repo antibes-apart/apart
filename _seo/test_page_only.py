@@ -85,7 +85,7 @@ class PageEvidence(Harness):
         result = json.loads(output.read_bytes())
         self.assertEqual(result["page_only_coverage"]["current"]["unmatched"], 1)
         pages = {p["canonical"]: p["page_only"] for p in result["pages"]}
-        self.assertEqual(len(pages), 195)
+        self.assertEqual(len(pages), 197)
         self.assertEqual(pages[home]["current"]["clicks"], 0)
         self.assertIsNone(pages[home]["previous"])
         self.assertEqual(pages[home + "about.html"]["previous"],
@@ -101,7 +101,7 @@ class PageEvidence(Harness):
         reviewed = json.loads(shortlist.read_bytes())
         self.assertEqual(reviewed["page_only_pin"], receipt["page_only"])
         self.assertEqual(reviewed["observed_current_pages"], 1)
-        self.assertEqual(reviewed["missing_current_pages"], 194)
+        self.assertEqual(reviewed["missing_current_pages"], 196)
         self.assertEqual(reviewed["authority"], [])
         self.assertEqual(reviewed["weak"], [])
         self.assertEqual(reviewed["candidate_pairs"], [])

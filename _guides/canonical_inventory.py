@@ -73,7 +73,8 @@ def publication_labels(manifest):
         for entry in manifest[module][collection]:
             labels[entry["id"]] = label
     for plan in manifest["stay_itineraries"]["plans"]:
-        labels[plan["id"]] = "pr46" if plan["duration"] in {3, 5} else "pr50"
+        labels[plan["id"]] = ("family-itinerary" if plan["theme"] == "family-car-free" else
+                              "pr46" if plan["duration"] in {3, 5} else "pr50")
     labels[manifest["transport_decisions"]["decision"]["id"]] = "pr49"
     labels[manifest["beach_choices"]["page"]["id"]] = "pr52"
     labels[manifest["seasonal_stays"]["page"]["id"]] = "pr54"

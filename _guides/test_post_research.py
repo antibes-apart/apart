@@ -24,15 +24,15 @@ class PostResearchTests(unittest.TestCase):
             selected = []
             build(out, self.manifest, eligible_data(self.day), release_requested=True, inventory=selected)
             rows = construct(out, self.day)
-            self.assertEqual(len(rows), 195)
-            self.assertEqual(Counter(row[1] for row in rows), {"en": 99, "fr": 96})
-            self.assertEqual(Counter(row[7] for row in rows), {"": 169, "A": 6, "B": 4, "C": 8, "D": 2, "E": 6})
+            self.assertEqual(len(rows), 197)
+            self.assertEqual(Counter(row[1] for row in rows), {"en": 100, "fr": 97})
+            self.assertEqual(Counter(row[7] for row in rows), {"": 171, "A": 6, "B": 4, "C": 8, "D": 2, "E": 6})
             by_owner = {family["id"]: family for family in selected}
             for item in self.config["links"]:
                 for lang in ("fr", "en"):
                     origin = by_owner[item["source"]]["locales"][lang]["route"].lstrip("/")
                     target = by_owner[item["target"]]["locales"][lang]["route"]
-                    self.assertIn(origin, PATHS)
+                    self.assertIn(origin, PATHS | {"guides/antibes-with-toddlers.html", "fr/guides/antibes-avec-enfants-en-bas-age.html", "guides/french-riviera-family-nature-science.html", "fr/guides/cote-azur-famille-nature-sciences.html"})
                     html = (out / origin).read_text()
                     self.assertEqual(html.count(f'href="{target}"'), 1)
                     self.assertEqual(html.count('class="post-research-link"'), sum(e["source"] == item["source"] for e in self.config["links"]))
