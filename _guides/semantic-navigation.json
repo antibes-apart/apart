@@ -1,6 +1,13 @@
 {
   "version": 1,
   "concepts": {
+    "regional-snow-bus-choice": [
+      "riviera-snow-bus-choice",
+      "antibes-month-1",
+      "antibes-month-2",
+      "riviera-inland-rail-choice",
+      "antibes-vs-nice"
+    ],
     "art-design-day-trips": [
       "vallauris",
       "biot",
