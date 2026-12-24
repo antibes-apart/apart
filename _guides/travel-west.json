@@ -258,6 +258,30 @@
       "publisher": "ZOU! Express — current service alerts",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "ticket-choice-sudazur-family": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-azur/tarifs-cartes/bons-plans/pass-sudazur-explore",
+      "publisher": "SNCF TER Sud — SudAzur Explore",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "ticket-choice-zou-single": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-azur/tarifs-cartes/billets/billet-1voyage-zou",
+      "publisher": "SNCF TER Sud — single-trip ticket",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "ticket-choice-envibus-family": {
+      "url": "https://www.envibus.fr/acheter-un-titre/gamme-tarifaire",
+      "publisher": "Envibus — ticket and passenger categories",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
+    },
+    "ticket-choice-envibus-validation": {
+      "url": "https://www.envibus.fr/acheter-un-titre/validation-et-contravention",
+      "publisher": "Envibus — ticket validation",
+      "reviewed_on": "2026-12-24",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -542,6 +566,58 @@
               "fallback": {
                 "en": "Check current airport ticket and transfer rules for the terminal, your destination and the exact service.",
                 "fr": "Vérifiez les titres et les conditions de correspondance en vigueur pour votre terminal, votre destination et le service précis."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Check tickets for each traveller and each boarding",
+            "fr": "Vérifier le titre de chaque voyageur et chaque montée"
+          },
+          "claims": [
+            {
+              "source": "ticket-choice-sudazur-family",
+              "text": {
+                "en": "For a family holiday, compare the tourist pass separately for each traveller. SNCF lists a reduced SudAzur Explore category for under-18s travelling with an adult and sells the pass on a smartcard. Confirm the card needed for each passenger and the activation date; do not assume one anonymous card covers a whole family.",
+                "fr": "Pour un séjour en famille, comparez le pass touristique pour chaque voyageur. SNCF prévoit une catégorie à tarif réduit pour les moins de 18 ans accompagnés d’un adulte et vend le pass sur carte à puce. Confirmez le support nécessaire à chaque voyageur et la date d’activation ; ne supposez pas qu’une seule carte anonyme couvre toute une famille."
+              },
+              "fallback": {
+                "en": "Check the current tourist-pass age categories, accompanying-adult conditions and smartcard requirements for each traveller.",
+                "fr": "Vérifiez les catégories d’âge du pass touristique actuel, les conditions d’accompagnement et le support nécessaire à chaque voyageur."
+              }
+            },
+            {
+              "source": "ticket-choice-zou-single",
+              "text": {
+                "en": "A single-trip ZOU! train ticket has a different scope: the operator specifies the printed travel date and direction, with connections on ZOU! trains only. It also distinguishes children under four from those aged four to under twelve. For Antibes to Nice and a separate return, check both travel directions and each passenger before purchase; a local tram or bus transfer is a different ticket question.",
+                "fr": "Le billet ferroviaire 1 voyage ZOU! a un périmètre différent : l’opérateur précise la date de voyage et le sens indiqués, avec des correspondances limitées aux trains ZOU!. Il distingue aussi les enfants de moins de quatre ans de ceux âgés de quatre à moins de douze ans. Pour un aller Antibes–Nice et un retour séparé, vérifiez les deux sens et chaque voyageur avant l’achat ; la correspondance en tram ou bus relève d’un autre titre."
+              },
+              "fallback": {
+                "en": "Verify the single-trip rail ticket's date, direction, eligible child category and permitted connections; check each additional local leg separately.",
+                "fr": "Vérifiez la date, le sens, la catégorie enfant et les correspondances autorisées par le billet ferroviaire individuel ; contrôlez séparément chaque trajet local supplémentaire."
+              }
+            },
+            {
+              "source": "ticket-choice-envibus-family",
+              "text": {
+                "en": "On the local Envibus network the published child rule is different again: under-six travel is free with a companion older than sixteen holding a valid ticket, outside school transport. Its day ticket runs to midnight on the day of first validation, not a rolling 24-hour purchase window. Compare this with the regional pass only for trips actually on that network.",
+                "fr": "Sur le réseau local Envibus, la règle enfant publiée est encore différente : les moins de six ans voyagent gratuitement avec une personne de plus de seize ans munie d’un titre valide, hors transport scolaire. Le pass journée s’arrête à minuit le jour de la première validation, et non après vingt-quatre heures glissantes. Comparez-le au pass régional uniquement pour les trajets réellement effectués sur ce réseau."
+              },
+              "fallback": {
+                "en": "Check the current local Envibus child and day-ticket conditions before comparing them with a regional product.",
+                "fr": "Vérifiez les conditions actuelles des titres enfant et journée Envibus avant de les comparer à un produit régional."
+              }
+            },
+            {
+              "source": "ticket-choice-envibus-validation",
+              "text": {
+                "en": "Envibus requires validation when boarding each bus, including a connection, even with a subscription. Its smartphone ticket also needs validation at boarding. Before changing networks, check that the next operator accepts your exact title and how to validate it there.",
+                "fr": "Envibus exige la validation à chaque montée dans un bus, y compris en correspondance, même avec un abonnement. Le billet sur smartphone nécessite également une validation à la montée. Avant de changer de réseau, vérifiez que le prochain opérateur accepte votre titre précis et comment le valider."
+              },
+              "fallback": {
+                "en": "Check the current boarding and transfer validation instructions for each operator and ticket medium.",
+                "fr": "Vérifiez les consignes actuelles de validation à la montée et en correspondance pour chaque opérateur et chaque support."
               }
             }
           ]
