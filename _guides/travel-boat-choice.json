@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "sources": {
+    "boat-choice-nice": {
+      "url": "https://www.trans-cote-azur.com/croisieres/promenade-cotiere-bateau-cap-nice-baie-villefranche/",
+      "publisher": "Trans Côte d’Azur — Promenade côtière",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "boat-choice-monaco-sightseeing": {
+      "url": "https://www.trans-cote-azur.com/croisieres/promenade-nice-monaco/",
+      "publisher": "Trans Côte d’Azur — Promenade vers Monaco",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "boat-choice-monaco-stop": {
+      "url": "https://www.trans-cote-azur.com/croisieres/croisieres-nice-monaco/",
+      "publisher": "Trans Côte d’Azur — Escale à Monaco",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "boat-choice-sainte-marguerite": {
+      "url": "https://www.trans-cote-azur.com/croisieres/iles-de-lerins-ste-marguerite-bateau-traverse-excursion/",
+      "publisher": "Trans Côte d’Azur — Sainte-Marguerite",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "boat-choice-saint-honorat": {
+      "url": "https://www.cannes-ilesdelerins.com/en/billetterie/",
+      "publisher": "Planaria — Saint-Honorat",
+      "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "riviera-boat-trip-choice": {
+      "cohort": "AF",
+      "locales": {
+        "en": {
+          "route": "/guides/french-riviera-boat-trips.html",
+          "title": "French Riviera boat trips: sightseeing, islands or a stopover?",
+          "description": "Choose a coastal sightseeing cruise from Nice, an independent island outing from Cannes or a Monaco stopover, and plan the right return.",
+          "intro": "Before booking a boat outing from your Antibes base, decide what you want the boat to do. A short scenic cruise is different from a ferry to an island, and different again from a round-trip excursion including time ashore. Compare the ports and return arrangements instead of assuming every cruise permits a visit on land.",
+          "planning": "Check the operator’s notice for your actual travel date, boarding point, reservation, accessibility and weather conditions. Independently arrange the train or local transport back to Antibes. If your boat service is cancelled or the final return cannot be confirmed, choose a land-based outing. A published seasonal programme is not evidence that seats or sailings are available today."
+        },
+        "fr": {
+          "route": "/fr/guides/excursions-bateau-cote-azur.html",
+          "title": "Excursions en bateau sur la Côte d’Azur : balade, îles ou escale ?",
+          "description": "Choisissez une promenade en mer depuis Nice, une traversée vers une île depuis Cannes ou une escale à Monaco, et préparez le bon retour.",
+          "intro": "Avant de réserver une sortie en bateau depuis votre séjour à Antibes, choisissez le rôle du bateau. Une courte promenade commentée diffère d’une traversée vers une île, et d’une excursion aller-retour avec du temps à terre. Comparez les ports et les retours plutôt que de supposer que chaque croisière permet une visite à terre.",
+          "planning": "Consultez pour votre date l’avis de la compagnie, le point d’embarquement, la réservation, l’accessibilité et la météo. Préparez séparément le train ou les transports locaux de retour vers Antibes. Si la sortie est annulée ou le dernier retour non confirmé, choisissez une sortie terrestre. Un programme saisonnier publié ne prouve ni le départ effectif ni la disponibilité des places."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Nice: see the coastline without planning a visit ashore",
+            "fr": "Nice : admirer le littoral sans prévoir de visite à terre"
+          },
+          "claims": [
+            {
+              "source": "boat-choice-nice",
+              "text": {
+                "en": "The operator describes a commented coastal cruise of about one hour from Nice, including Cap de Nice and the bay of Villefranche. Its published 2027 season is 9 March to 31 October, with separate day-of-week exceptions. Choose this for the views from the boat, not a transfer to Villefranche. Reservation is required.",
+                "fr": "La compagnie décrit une promenade commentée d’environ une heure depuis Nice, passant par le cap de Nice et la rade de Villefranche. Sa saison 2027 publiée va du 9 mars au 31 octobre, avec des exceptions selon le jour de la semaine. Choisissez-la pour les vues depuis le bateau, pas comme transfert vers Villefranche. La réservation est obligatoire."
+              },
+              "fallback": {
+                "en": "Check the current Nice coastal cruise programme, route type and reservation; do not assume a stopover or an available sailing.",
+                "fr": "Vérifiez le programme actuel de la promenade depuis Nice, le type de trajet et la réservation ; ne présumez ni escale ni départ disponible."
+              }
+            },
+            {
+              "source": "boat-choice-monaco-sightseeing",
+              "text": {
+                "en": "A different two-hour promenade towards Monaco departs from Nice and describes coastal views and commentary on the return. The operator advertises 5 April to 31 October 2027 on Tuesday, Thursday and Saturday. This is not the product labelled Monaco stopover: if visiting the city is essential, select the other excursion explicitly.",
+                "fr": "Une autre promenade de deux heures vers Monaco part de Nice et présente des vues sur le littoral avec des commentaires au retour. La compagnie annonce le 5 avril au 31 octobre 2027, les mardi, jeudi et samedi. Ce n’est pas le produit intitulé escale à Monaco : si visiter la ville est essentiel, sélectionnez explicitement l’autre excursion."
+              },
+              "fallback": {
+                "en": "Check the product name and date: a promenade towards Monaco does not establish a landing there.",
+                "fr": "Vérifiez le nom du produit et la date : une promenade vers Monaco n’établit pas un débarquement dans la principauté."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Cannes: land on one of the Lérins Islands",
+            "fr": "Cannes : débarquer sur l’une des îles de Lérins"
+          },
+          "claims": [
+            {
+              "source": "boat-choice-sainte-marguerite",
+              "text": {
+                "en": "The operator lists separate outward Cannes and return Sainte-Marguerite ferry services in its 2026–2027 programme, including a winter timetable. Choose this for time walking on the island, and confirm the last usable ferry before setting off; do not assume it also serves Saint-Honorat.",
+                "fr": "La compagnie publie des traversées distinctes à l’aller depuis Cannes et au retour de Sainte-Marguerite dans son programme 2026–2027, dont des horaires d’hiver. Choisissez cette sortie pour vous promener sur l’île et confirmez le dernier bateau utilisable avant de partir ; ne supposez pas qu’il dessert aussi Saint-Honorat."
+              },
+              "fallback": {
+                "en": "Check the current Sainte-Marguerite outward and return ferry and boarding point separately.",
+                "fr": "Vérifiez séparément le bateau aller-retour actuel de Sainte-Marguerite et son point d’embarquement."
+              }
+            },
+            {
+              "source": "boat-choice-saint-honorat",
+              "text": {
+                "en": "Planaria publishes a separate round-trip shuttle to Saint-Honorat, currently with timetable validity from 5 December 2026 to 2 April 2027 and separate holiday patterns. Its page requires a reserved return time. Check both legs with the correct ticket and use the Lérins guide for the island choice; do not plan an unverified inter-island connection.",
+                "fr": "Planaria publie une navette aller-retour distincte vers Saint-Honorat, dont les horaires sont actuellement valables du 5 décembre 2026 au 2 avril 2027 avec des modalités propres aux vacances. Sa fiche impose la réservation d’un horaire de retour. Vérifiez les deux trajets avec le bon billet et consultez le guide des îles de Lérins pour choisir l’île ; ne prévoyez pas de correspondance inter-îles non vérifiée."
+              },
+              "fallback": {
+                "en": "Check Planaria’s present outward and return requirements and correct Cannes boarding point.",
+                "fr": "Vérifiez les conditions actuelles de Planaria pour l’aller-retour et le bon embarcadère à Cannes."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Monaco: choose the excursion that actually includes a stopover",
+            "fr": "Monaco : choisir l’excursion qui comprend réellement une escale"
+          },
+          "claims": [
+            {
+              "source": "boat-choice-monaco-stop",
+              "text": {
+                "en": "The operator’s separately named Monaco stopover cruise publishes a 2027 programme from 5 April to 31 October, Tuesday, Thursday and Saturday, with an outward departure from Nice and return to Nice after time ashore in Monaco. This product requires reservation. Confirm the landing port, return rendezvous and route to your intended visit; return to Nice is not return to Antibes.",
+                "fr": "La croisière distincte avec escale à Monaco publie un programme 2027 du 5 avril au 31 octobre, les mardi, jeudi et samedi, avec un départ de Nice et un retour à Nice après du temps à terre à Monaco. Ce produit nécessite une réservation. Confirmez le port d’arrivée, le rendez-vous du retour et l’accès à votre visite ; revenir à Nice ne signifie pas revenir à Antibes."
+              },
+              "fallback": {
+                "en": "Check the current stopover excursion, time ashore, booking and return; do not infer a visit from the name of a coastal cruise.",
+                "fr": "Vérifiez l’excursion actuelle avec escale, le temps à terre, la réservation et le retour ; ne déduisez pas une visite du nom d’une promenade en mer."
+              }
+            }
+          ]
+        }
+      ],
+      "related": [
+        "lerins",
+        "monaco-rocher-visits",
+        "nice-old-town-castle-hill",
+        "villefranche-sur-mer",
+        "saint-tropez-without-car",
+        "rail"
+      ],
+      "links_from": {
+        "lerins": {
+          "en": "If you are choosing between an island ferry and a scenic trip that stays on the boat, compare the regional boat outings.",
+          "fr": "Si vous hésitez entre une traversée vers une île et une promenade qui se déroule à bord, comparez les sorties en bateau de la région."
+        },
+        "monaco-rocher-visits": {
+          "en": "If you would like to arrive by sea, compare the separately marketed Monaco sightseeing and stopover cruise options.",
+          "fr": "Si vous souhaitez arriver par la mer, comparez les offres distinctes de promenade vers Monaco et de croisière avec escale."
+        },
+        "nice-old-town-castle-hill": {
+          "en": "For a different view of Nice and the Riviera, compare short scenic cruises with full-day departures including a landing.",
+          "fr": "Pour voir Nice et la Côte d’Azur autrement, comparez les courtes promenades en mer avec les excursions comprenant un débarquement."
+        },
+        "villefranche-sur-mer": {
+          "en": "For views of the bay from the water rather than a visit on land, compare the separate regional boat-trip choices.",
+          "fr": "Pour admirer la rade depuis la mer plutôt que la visiter à terre, comparez les différentes sorties régionales en bateau."
+        }
+      }
+    }
+  }
+}
