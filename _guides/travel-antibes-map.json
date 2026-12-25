@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "sources": {
+    "map-pdf": {
+      "url": "https://www.antibesjuanlespins.com/sites/antibes/files/brochures/files/plan_carte_2024-bd.pdf",
+      "publisher": "Office de tourisme — official city map (2024 PDF / plan de ville)",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-address": {
+      "url": "https://www.antibes-juanlespins.com/plan-de-la-ville",
+      "publisher": "Ville d’Antibes Juan-les-Pins — plan de la ville / address search",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-old-town": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/antibes-juan-les-pins-ville-mediterraneenne/une-ville-3-lieux-3-entites/antibes-pas-a-pas",
+      "publisher": "Office de tourisme — Antibes pas à pas",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-juan": {
+      "url": "https://www.antibesjuanlespins.com/decouvrir/antibes-juan-les-pins-ville-mediterraneenne/une-ville-3-lieux-3-entites/juan-les-pins-la-fureur-de-vivre",
+      "publisher": "Office de tourisme — Juan-les-Pins",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-beaches": {
+      "url": "https://www.antibesjuanlespins.com/en/discover/the-must-sees/the-beaches",
+      "publisher": "Office de tourisme — beach districts / secteurs de plage",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-antibes-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/antibes/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions — Antibes, station and neighbourhood maps",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-juan-station": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/juan-pins/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions — Juan-les-Pins",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-pedestrian": {
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/bornes-et-zones-pietonnes",
+      "publisher": "Ville d’Antibes Juan-les-Pins — pedestrian zones / bornes",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-parking-rules": {
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/parkings-et-stationnement",
+      "publisher": "Ville d’Antibes Juan-les-Pins — parking rules",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "map-parking-directory": {
+      "url": "https://www.antibesjuanlespins.com/antibes-pratique/se-deplacer/les-parkings",
+      "publisher": "Office de tourisme — parking directory / liste des parkings",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    }
+  },
+  "guides": {
+    "antibes-map-orientation": {
+      "cohort": "AH",
+      "locales": {
+        "en": {
+          "route": "/guides/antibes-map.html",
+          "title": "Antibes map: old town, beaches, stations and parking",
+          "description": "Open the official Antibes city map and locate Vieil Antibes, Juan-les-Pins, rail stations and parking before planning a visit.",
+          "intro": "Antibes is easier to plan when you mark a few destinations instead of trying to fit the whole town into one walking route. Start with the official maps below, then choose a neighbourhood, an arrival point and a return route.",
+          "planning": "Use maps for orientation and confirm current destination access, beach conditions, pedestrian limits and parking signs independently. No map links here represent a live parking-space count or a booking. If your day mixes sights and a swim, decide which area takes priority, then keep the other optional."
+        },
+        "fr": {
+          "route": "/fr/guides/carte-antibes.html",
+          "title": "Carte d’Antibes : vieille ville, plages, gares et parkings",
+          "description": "Ouvrez le plan officiel d’Antibes et repérez Vieil Antibes, Juan-les-Pins, les gares et les parkings avant votre visite.",
+          "intro": "Il est plus simple de préparer une visite d’Antibes en repérant quelques destinations plutôt qu’en voulant parcourir toute la ville à pied. Commencez par les plans officiels ci-dessous, choisissez votre quartier, votre point d’arrivée et le trajet de retour.",
+          "planning": "Utilisez les plans pour vous orienter puis vérifiez indépendamment les accès actuels, l’état des plages, les zones piétonnes et les panneaux de stationnement. Aucun lien cartographique ne représente un comptage en direct des places ou une réservation. Pour une journée mêlant visites et plage, choisissez votre secteur prioritaire et gardez l’autre en option."
+        }
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Download a town map or look up an address",
+            "fr": "Télécharger le plan touristique ou rechercher une adresse"
+          },
+          "claims": [
+            {
+              "source": "map-pdf",
+              "text": {
+                "en": "Download the tourist office’s two-page town map (2024 edition) using the PDF link below. Find Vieil Antibes, Port Vauban, Juan-les-Pins and the Garoupe lighthouse before planning your day. Save it on your phone before leaving. Its edition is not evidence that a marked business, route or parking rule is still current.",
+                "fr": "Téléchargez le plan de ville de deux pages (édition 2024) de l’office de tourisme grâce au lien PDF ci-dessous. Repérez le Vieil Antibes, le port Vauban, Juan-les-Pins et le phare de la Garoupe avant de choisir vos sorties. Enregistrez-le sur votre téléphone avant le départ. Ce document daté ne garantit pas que les commerces, parcours ou règles de stationnement indiqués sont toujours d’actualité."
+              },
+              "fallback": {
+                "en": "Open the tourist office map link and check the edition before relying on it; use it for orientation, not live access or parking conditions.",
+                "fr": "Ouvrez le plan de l’office de tourisme, vérifiez son édition et utilisez-le pour vous orienter, sans en déduire les conditions actuelles d’accès ou de stationnement."
+              }
+            },
+            {
+              "source": "map-address",
+              "text": {
+                "en": "For a specific street or entrance, use the municipality’s online address lookup. Search by street name and Antibes; check the resulting location against your exact destination. A pin at the centre of a neighbourhood is not a suitable arrival point for every attraction.",
+                "fr": "Pour repérer une rue ou une entrée précise, utilisez la recherche d’adresse de la mairie. Saisissez le nom de la rue et Antibes, puis vérifiez que le résultat correspond bien à votre destination. Le centre d’un quartier n’est pas le bon point d’arrivée pour tous ses lieux de visite."
+              },
+              "fallback": {
+                "en": "Find the exact address through the municipal map, then verify access at the destination.",
+                "fr": "Recherchez l’adresse exacte sur le plan municipal, puis vérifiez les conditions d’accès à destination."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Which part of Antibes should you put on the map?",
+            "fr": "Quel secteur d’Antibes repérer sur la carte ?"
+          },
+          "claims": [
+            {
+              "source": "map-old-town",
+              "text": {
+                "en": "For the historic centre, mark Cours Masséna for the market, Place Nationale for the Peynet museum and Château Grimaldi for the Picasso museum. Use Porte Marine and Port Vauban for harbour orientation. Safranier is another district inside the old centre, around rue de la Tourraque and rue du Haut Castelet. Pick a pedestrian meeting point before adding a second area.",
+                "fr": "Pour le centre historique, repérez le cours Masséna pour le marché, la place Nationale pour le musée Peynet et le château Grimaldi pour le musée Picasso. La porte Marine et le port Vauban servent de repères du côté du port. Le Safranier est un autre secteur du vieux centre, autour de la rue de la Tourraque et de la rue du Haut Castelet. Choisissez un point de rendez-vous piéton avant d’ajouter un autre quartier."
+              },
+              "fallback": {
+                "en": "Use the tourist office’s old-town reference route to locate the market, museums, harbour and pedestrian meeting point before travelling.",
+                "fr": "Consultez le parcours de référence de l’office de tourisme pour repérer marché, musées, port et point de rendez-vous piéton avant de vous déplacer."
+              },
+              "label": {
+                "en": "Vieil Antibes / centre",
+                "fr": "Vieil Antibes / centre"
+              }
+            },
+            {
+              "source": "map-juan",
+              "text": {
+                "en": "For Juan-les-Pins, look for the Promenade du Soleil on the seafront, the Pinède Gould and the Palais des Congrès. The latter is a different reference point from Château Grimaldi in Old Antibes. If beach time or an evening event is your priority, pin Juan-les-Pins rather than just Antibes centre.",
+                "fr": "À Juan-les-Pins, prenez pour repères la promenade du Soleil en bord de mer, la Pinède Gould et le Palais des Congrès. Celui-ci n’est pas le château Grimaldi du Vieil Antibes. Pour une sortie plage ou un événement en soirée, localisez précisément Juan-les-Pins plutôt que le seul centre d’Antibes."
+              },
+              "fallback": {
+                "en": "Use the tourist office’s Juan-les-Pins page to identify the seafront and your exact venue; do not assume it is beside Old Antibes.",
+                "fr": "Repérez le front de mer et votre lieu précis sur la page Juan-les-Pins de l’office de tourisme, sans supposer qu’il jouxte le Vieil Antibes."
+              },
+              "label": {
+                "en": "Juan-les-Pins",
+                "fr": "Juan-les-Pins"
+              }
+            },
+            {
+              "source": "map-pdf",
+              "text": {
+                "en": "For a peninsula outing, locate the Garoupe lighthouse and the coastal path on the official overview. Treat them as a separate destination, not a detour through the old-town lanes. Use the coastal-path guide below for current access before choosing an entrance or return route.",
+                "fr": "Pour une sortie sur la presqu’île, situez le phare de la Garoupe et le sentier du littoral sur le plan officiel. C’est une destination distincte, pas un détour dans les ruelles du Vieil Antibes. Consultez le guide du sentier ci-dessous pour les conditions actuelles avant de choisir l’entrée ou le retour."
+              },
+              "fallback": {
+                "en": "Find the intended peninsula entrance on the latest map and check the dedicated coastal-path guide before settling on a route.",
+                "fr": "Repérez l’entrée souhaitée de la presqu’île sur le plan actuel et consultez le guide du sentier avant d’arrêter le parcours."
+              },
+              "label": {
+                "en": "Cap d’Antibes",
+                "fr": "Cap d’Antibes"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "en": "Your destination",
+              "fr": "Votre destination"
+            },
+            {
+              "en": "Reference points and checks",
+              "fr": "Repères et vérifications"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Choose a beach sector before carrying your gear",
+            "fr": "Repérer le secteur de plage avant d’emporter vos affaires"
+          },
+          "claims": [
+            {
+              "source": "map-beaches",
+              "text": {
+                "en": "Gravette is the harbour-side beach; Ponteil and Salis lie in the direction of the peninsula from Old Antibes. Public sandy beaches in Juan-les-Pins extend from its centre towards Golfe-Juan. Put the particular beach name on your map, not simply the name of the town. For water safety, facilities and access, use our separate public-beach guide and check conditions on the day.",
+                "fr": "La Gravette se situe du côté du port ; le Ponteil et la Salis sont en direction de la presqu’île depuis le Vieil Antibes. Les plages publiques de sable de Juan-les-Pins s’étendent de son centre vers Golfe-Juan. Inscrivez le nom précis de la plage sur votre carte plutôt que celui de la ville seule. Pour la sécurité de la baignade, les équipements et l’accès, consultez notre guide distinct des plages publiques et vérifiez les conditions du jour."
+              },
+              "fallback": {
+                "en": "Locate the particular beach using the tourist office beach information and the public-beach guide, then verify current access and conditions.",
+                "fr": "Repérez la plage précise à l’aide des informations de l’office de tourisme et du guide des plages publiques, puis vérifiez l’accès et les conditions du jour."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Arriving by train: check which station is on your ticket",
+            "fr": "Arrivée en train : vérifier la gare de votre billet"
+          },
+          "claims": [
+            {
+              "source": "map-antibes-station",
+              "text": {
+                "en": "Antibes station is listed at Place Pierre Sémard. SNCF also offers a station-area plan and a separate interchange plan here. Use these to identify the actual exit and bus connection; verify the station and accessibility for your journey rather than assuming a particular exit is available.",
+                "fr": "La gare d’Antibes est située place Pierre Sémard selon la SNCF. Celle-ci propose sur sa page un plan de la gare et du quartier ainsi qu’un plan distinct du pôle d’échanges. Utilisez-les pour choisir la sortie et la correspondance bus, après vérification de la gare et de l’accessibilité de votre trajet."
+              },
+              "fallback": {
+                "en": "Check the Antibes station page for the station plan, exact exit, connecting transport and access on your intended date.",
+                "fr": "Vérifiez sur la page de la gare d’Antibes son plan, la sortie précise, les correspondances et l’accès à votre date."
+              }
+            },
+            {
+              "source": "map-juan-station",
+              "text": {
+                "en": "Juan-les-Pins station is a separate rail stop; SNCF lists it on Avenue l’Estérel. Check that your chosen train stops there before selecting it for a Juan-les-Pins visit. For a day in Nice, pin your return station too and confirm the actual train on the date.",
+                "fr": "La gare de Juan-les-Pins constitue un arrêt ferroviaire distinct ; la SNCF la situe avenue l’Estérel. Vérifiez que le train choisi s’y arrête avant de la retenir pour une visite de Juan-les-Pins. Pour une journée à Nice, repérez aussi votre gare de retour et confirmez le train à votre date."
+              },
+              "fallback": {
+                "en": "Check the Juan-les-Pins station location and the stations actually served by your train, including the return.",
+                "fr": "Vérifiez la localisation de la gare de Juan-les-Pins et les gares réellement desservies par votre train, retour compris."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Parking near the old town: decide by access and length of stay",
+            "fr": "Stationnement près du Vieil Antibes : choisir selon l’accès et la durée"
+          },
+          "claims": [
+            {
+              "source": "map-pedestrian",
+              "text": {
+                "en": "The municipality restricts motor vehicles in designated pedestrian streets in Antibes and Juan-les-Pins, using controlled bollards and exceptions for authorised access. A navigation app’s final turn is not permission to enter; choose an approach outside the restricted area and check the signs before driving.",
+                "fr": "La mairie réglemente l’accès motorisé dans certaines rues piétonnes à Antibes et Juan-les-Pins, avec des bornes d’accès et des dérogations pour les personnes autorisées. Le dernier virage indiqué par un GPS ne vaut pas autorisation : choisissez un accès hors de la zone réglementée et vérifiez la signalisation avant de circuler."
+              },
+              "fallback": {
+                "en": "Consult the municipal pedestrian-zone rules before driving towards the centre; do not rely on a navigation route as authorisation.",
+                "fr": "Consultez les règles municipales des zones piétonnes avant d’approcher le centre en voiture ; un itinéraire GPS ne vaut pas autorisation."
+              },
+              "label": {
+                "en": "Approach to the centre",
+                "fr": "Accès au centre"
+              }
+            },
+            {
+              "source": "map-parking-rules",
+              "text": {
+                "en": "The municipality currently describes a one-hour free street-parking allowance at eligible meters, limited to once per day per vehicle after entering its registration number and validating. This is not a general one-hour allowance in garages or seasonal car parks. Check local signs, maximum stay and the actual meter instructions.",
+                "fr": "La ville décrit actuellement une gratuité d’une heure pour les places sur voirie concernées : une seule fois par jour et par véhicule, après saisie de l’immatriculation et validation à l’horodateur. Cela ne vaut pas dans tous les parkings en ouvrage ou saisonniers. Vérifiez la signalisation, la durée maximale et les instructions de l’horodateur."
+              },
+              "fallback": {
+                "en": "Check the current street-parking allowance, validation method and maximum stay at the actual meter. A street rule may not apply to a separate car park.",
+                "fr": "Vérifiez la gratuité éventuelle, le mode de validation et la durée maximale sur l’horodateur concerné. Une règle de voirie peut ne pas s’appliquer dans un parking distinct."
+              },
+              "label": {
+                "en": "A short street stop",
+                "fr": "Un arrêt bref sur voirie"
+              }
+            },
+            {
+              "source": "map-parking-directory",
+              "text": {
+                "en": "For a longer centre or harbour visit, the tourist office lists paid car parks such as La Poste on rue Lacan and Pré-des-Pêcheurs on avenue de Verdun. Fort Carré, on avenue du 11 Novembre, is listed among free car parks, not as a guaranteed space. Locate the entrance, then check the operator, signs, vehicle limits and actual return access.",
+                "fr": "Pour une visite plus longue au centre ou vers le port, l’office de tourisme répertorie des parkings payants comme La Poste, rue Lacan, et Pré-des-Pêcheurs, avenue de Verdun. Le Fort Carré, avenue du 11 Novembre, figure dans la liste des parkings gratuits, sans garantie de place. Repérez l’entrée puis vérifiez l’exploitant, la signalisation, les limites applicables à votre véhicule et l’accès au retour."
+              },
+              "fallback": {
+                "en": "Use the tourist office parking directory to compare the current named facilities for the centre or port; verify access, price and space locally.",
+                "fr": "Comparez les parkings actuels du centre ou du port dans l’annuaire touristique ; vérifiez sur place l’accès, le tarif et les places."
+              },
+              "label": {
+                "en": "Several hours in town",
+                "fr": "Plusieurs heures en ville"
+              }
+            },
+            {
+              "source": "map-parking-rules",
+              "text": {
+                "en": "The city states a 48-hour limit for free open-air entrance or relief car parks along the Bus-Tram route. That is not unrestricted overnight or holiday-long parking. Do not choose a multi-day car storage option from a parking symbol alone: check the exact facility’s current maximum stay and access conditions first.",
+                "fr": "La ville indique une limite de 48 heures pour les parkings aériens gratuits d’entrée de ville et de délestage sur le parcours du Bus-Tram. Il ne s’agit pas d’un stationnement de nuit ou de vacances sans limite. Ne retenez pas un parking pour plusieurs jours d’après son seul symbole : vérifiez d’abord la durée maximale et les conditions propres au lieu."
+              },
+              "fallback": {
+                "en": "For overnight or multi-day parking, verify current stay limits and access conditions directly; a free-parking symbol does not promise a space or unlimited stay.",
+                "fr": "Pour une nuit ou plusieurs jours de stationnement, vérifiez les limites de durée et d’accès directement ; le symbole de gratuité ne garantit ni place ni durée illimitée."
+              },
+              "label": {
+                "en": "Overnight or several days",
+                "fr": "Pour une nuit ou plusieurs jours"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "en": "Your destination",
+              "fr": "Votre destination"
+            },
+            {
+              "en": "Reference points and checks",
+              "fr": "Repères et vérifications"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "local",
+        "transport",
+        "antibes-provencal-market",
+        "picasso-museum-antibes",
+        "fort-carre-antibes",
+        "cap-antibes-coastal-path",
+        "beaches"
+      ],
+      "links_from": {
+        "antibes-car-free": {
+          "en": "Locate the old town, each rail station and the beach districts using the Antibes map.",
+          "fr": "Repérez le centre historique, les deux gares et les secteurs de plage sur la carte d’Antibes."
+        },
+        "antibes-provencal-market": {
+          "en": "Use the Antibes map to find the market, the old-town lanes and a suitable arrival point.",
+          "fr": "Utilisez la carte d’Antibes pour repérer le marché, les ruelles du Vieil Antibes et le point d’arrivée."
+        },
+        "fort-carre-antibes": {
+          "en": "Find the fort, harbour and old-town meeting points on the Antibes map before deciding your route.",
+          "fr": "Repérez le fort, le port et les points de rendez-vous dans le Vieil Antibes sur la carte avant de choisir le trajet."
+        },
+        "cap-antibes-coastal-path": {
+          "en": "Orient yourself on the Antibes map before choosing the separate peninsula outing.",
+          "fr": "Orientez-vous sur la carte d’Antibes avant de choisir cette sortie distincte sur la presqu’île."
+        }
+      }
+    }
+  }
+}

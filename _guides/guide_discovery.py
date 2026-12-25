@@ -11,7 +11,7 @@ GROUPS = (
     }),
     ("local", "Things to do in Antibes", "Que faire à Antibes ?", {
         "public-beach-comparison", "antibes-sand-or-pebbles", "picasso-museum-antibes", "fort-carre-antibes", "cap-antibes-coastal-path",
-        "antibes-provencal-market", "antibes-rainy-day", "antibes-with-toddlers", "free-things-to-do-antibes",
+        "antibes-map-orientation", "antibes-provencal-market", "antibes-rainy-day", "antibes-with-toddlers", "free-things-to-do-antibes",
     }),
     ("trips", "Day trips from Antibes", "Excursions depuis Antibes", {
         "grasse", "biot", "saint-paul-de-vence", "lerins", "eze", "vallauris", "riviera-hilltop-villages", "riviera-public-beaches-by-train", "riviera-garden-day-trips", "riviera-coastal-walk-choice", "riviera-boat-trip-choice", "riviera-snow-bus-choice", "riviera-market-choice", "ventimiglia-day-trip", "nice-old-town-castle-hill", "riviera-family-nature-science", "riviera-inland-rail-choice",
