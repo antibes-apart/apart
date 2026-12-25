@@ -29,7 +29,7 @@ class ReviewLegacyRouteSources(unittest.TestCase):
         last=inventory(date(2027,1,12))
         stale=inventory(date(2027,1,13))
         self.assertEqual(set(before),set(current))
-        self.assertEqual(len(current),197)
+        self.assertEqual(len(current),199)
         for route in PAIR:
             self.assertFalse(before[BASE+route]['current'],route)
             self.assertTrue(current[BASE+route]['current'],route)

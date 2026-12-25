@@ -1,0 +1,82 @@
+---
+layout: null
+---
+{% assign travel_day = site.time | date: '%Y%m%d' | plus: 0 %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibes map: old town, beaches, stations and parking | Apart Antibes</title>
+<meta name="description" content="Open the official Antibes city map and locate Vieil Antibes, Juan-les-Pins, rail stations and parking before planning a visit.">
+<link rel="canonical" href="https://www.apartantibes.com/guides/antibes-map.html">
+<link rel="alternate" hreflang="en" href="https://www.apartantibes.com/guides/antibes-map.html">
+<link rel="alternate" hreflang="fr" href="https://www.apartantibes.com/fr/guides/carte-antibes.html">
+<link rel="icon" href="/images/favicon.png">
+<link rel="stylesheet" href="/styles/menu.css?v=2">
+<link rel="stylesheet" href="/styles/style.css">
+<link rel="stylesheet" href="/styles/contact-shortcuts.css">
+<style>
+main h1 { line-height: 1.2; text-wrap: balance; }
+.group-links ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.group-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+  color: #005e69; background: #eef5f5; border: 1px solid #c9dedf; border-radius: .35rem; }
+.comparison-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem; list-style: none; padding: 0; }
+.comparison-cards > li { border: 1px solid #d5dfdf; border-radius: .4rem; background: #fff; padding: .75rem; }
+.comparison-cards h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.comparison-cards dl { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; margin: 0; }
+.comparison-cards dt { font-weight: 600; }
+.comparison-cards dd { margin: 0; }
+.travel-choices { width: 100%; table-layout: fixed; border-collapse: collapse; overflow-wrap: anywhere; }
+.travel-choices th, .travel-choices td { text-align: left; vertical-align: top; padding: .55rem; border: 1px solid #abcaca; }
+.travel-choices th:first-child { width: 32%; hyphens: auto; }
+.travel-choices thead { background: #005e69; color: white; }
+.travel-choices tbody th { background: #eef5f5; }
+.travel-choices td { background: white; }
+.travel-choices p { margin: 0 0 .4rem; }
+.travel-choices a { display: inline-block; padding: .5rem 0; color: #005e69; }
+</style>
+</head>
+<body class="with-contact-dock">
+<div class="contact-dock-page" tabindex="0" role="region" aria-label="Page content">
+<nav class="navbar">
+      <a class="logo" href="/">Antibes Apartment</a>
+      <ul class="nav-links" id="site-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/contact.html">Contact & Booking</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-controls="site-links" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </nav>
+<main class="container">
+<p><a href="/about.html">About the apartment</a> · <a lang="fr" href="/fr/guides/carte-antibes.html">Français</a></p>
+<h1>Antibes map: old town, beaches, stations and parking</h1>
+
+<p>Antibes is easier to plan when you mark a few destinations instead of trying to fit the whole town into one walking route. Start with the official maps below, then choose a neighbourhood, an arrival point and a return route.</p>
+
+<section><h2>Download a town map or look up an address</h2>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>Download the tourist office’s two-page town map (2024 edition) using the PDF link below. Find Vieil Antibes, Port Vauban, Juan-les-Pins and the Garoupe lighthouse before planning your day. Save it on your phone before leaving. Its edition is not evidence that a marked business, route or parking rule is still current.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Open the tourist office map link and check the edition before relying on it; use it for orientation, not live access or parking conditions.</p>{% endif %}<p><a href="https://www.antibesjuanlespins.com/sites/antibes/files/brochures/files/plan_carte_2024-bd.pdf">Office de tourisme — official city map (2024 PDF / plan de ville)</a></p>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>For a specific street or entrance, use the municipality’s online address lookup. Search by street name and Antibes; check the resulting location against your exact destination. A pin at the centre of a neighbourhood is not a suitable arrival point for every attraction.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Find the exact address through the municipal map, then verify access at the destination.</p>{% endif %}<p><a href="https://www.antibes-juanlespins.com/plan-de-la-ville">Ville d’Antibes Juan-les-Pins — plan de la ville / address search</a></p></section><section><h2>Which part of Antibes should you put on the map?</h2><table class="travel-choices" aria-label="Which part of Antibes should you put on the map?"><thead><tr><th scope="col">Your destination</th><th scope="col">Reference points and checks</th></tr></thead><tbody><tr><th scope="row">Vieil Antibes / centre</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>For the historic centre, mark Cours Masséna for the market, Place Nationale for the Peynet museum and Château Grimaldi for the Picasso museum. Use Porte Marine and Port Vauban for harbour orientation. Safranier is another district inside the old centre, around rue de la Tourraque and rue du Haut Castelet. Pick a pedestrian meeting point before adding a second area.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Use the tourist office’s old-town reference route to locate the market, museums, harbour and pedestrian meeting point before travelling.</p>{% endif %}<p><a href="https://www.antibesjuanlespins.com/decouvrir/antibes-juan-les-pins-ville-mediterraneenne/une-ville-3-lieux-3-entites/antibes-pas-a-pas">Office de tourisme — Antibes pas à pas</a></p></td></tr><tr><th scope="row">Juan-les-Pins</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>For Juan-les-Pins, look for the Promenade du Soleil on the seafront, the Pinède Gould and the Palais des Congrès. The latter is a different reference point from Château Grimaldi in Old Antibes. If beach time or an evening event is your priority, pin Juan-les-Pins rather than just Antibes centre.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Use the tourist office’s Juan-les-Pins page to identify the seafront and your exact venue; do not assume it is beside Old Antibes.</p>{% endif %}<p><a href="https://www.antibesjuanlespins.com/decouvrir/antibes-juan-les-pins-ville-mediterraneenne/une-ville-3-lieux-3-entites/juan-les-pins-la-fureur-de-vivre">Office de tourisme — Juan-les-Pins</a></p></td></tr><tr><th scope="row">Cap d’Antibes</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>For a peninsula outing, locate the Garoupe lighthouse and the coastal path on the official overview. Treat them as a separate destination, not a detour through the old-town lanes. Use the coastal-path guide below for current access before choosing an entrance or return route.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Find the intended peninsula entrance on the latest map and check the dedicated coastal-path guide before settling on a route.</p>{% endif %}<p><a href="https://www.antibesjuanlespins.com/sites/antibes/files/brochures/files/plan_carte_2024-bd.pdf">Office de tourisme — official city map (2024 PDF / plan de ville)</a></p></td></tr></tbody></table></section><section><h2>Choose a beach sector before carrying your gear</h2>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>Gravette is the harbour-side beach; Ponteil and Salis lie in the direction of the peninsula from Old Antibes. Public sandy beaches in Juan-les-Pins extend from its centre towards Golfe-Juan. Put the particular beach name on your map, not simply the name of the town. For water safety, facilities and access, use our separate public-beach guide and check conditions on the day.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Locate the particular beach using the tourist office beach information and the public-beach guide, then verify current access and conditions.</p>{% endif %}<p><a href="https://www.antibesjuanlespins.com/en/discover/the-must-sees/the-beaches">Office de tourisme — beach districts / secteurs de plage</a></p></section><section><h2>Arriving by train: check which station is on your ticket</h2>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>Antibes station is listed at Place Pierre Sémard. SNCF also offers a station-area plan and a separate interchange plan here. Use these to identify the actual exit and bus connection; verify the station and accessibility for your journey rather than assuming a particular exit is available.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Check the Antibes station page for the station plan, exact exit, connecting transport and access on your intended date.</p>{% endif %}<p><a href="https://www.garesetconnexions.sncf/fr/gares-services/antibes/infos-pratiques">SNCF Gares &amp; Connexions — Antibes, station and neighbourhood maps</a></p>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>Juan-les-Pins station is a separate rail stop; SNCF lists it on Avenue l’Estérel. Check that your chosen train stops there before selecting it for a Juan-les-Pins visit. For a day in Nice, pin your return station too and confirm the actual train on the date.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Check the Juan-les-Pins station location and the stations actually served by your train, including the return.</p>{% endif %}<p><a href="https://www.garesetconnexions.sncf/fr/gares-services/juan-pins/infos-pratiques">SNCF Gares &amp; Connexions — Juan-les-Pins</a></p></section><section><h2>Parking near the old town: decide by access and length of stay</h2><table class="travel-choices" aria-label="Parking near the old town: decide by access and length of stay"><thead><tr><th scope="col">Your destination</th><th scope="col">Reference points and checks</th></tr></thead><tbody><tr><th scope="row">Approach to the centre</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>The municipality restricts motor vehicles in designated pedestrian streets in Antibes and Juan-les-Pins, using controlled bollards and exceptions for authorised access. A navigation app’s final turn is not permission to enter; choose an approach outside the restricted area and check the signs before driving.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Consult the municipal pedestrian-zone rules before driving towards the centre; do not rely on a navigation route as authorisation.</p>{% endif %}<p><a href="https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/bornes-et-zones-pietonnes">Ville d’Antibes Juan-les-Pins — pedestrian zones / bornes</a></p></td></tr><tr><th scope="row">A short street stop</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>The municipality currently describes a one-hour free street-parking allowance at eligible meters, limited to once per day per vehicle after entering its registration number and validating. This is not a general one-hour allowance in garages or seasonal car parks. Check local signs, maximum stay and the actual meter instructions.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Check the current street-parking allowance, validation method and maximum stay at the actual meter. A street rule may not apply to a separate car park.</p>{% endif %}<p><a href="https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/parkings-et-stationnement">Ville d’Antibes Juan-les-Pins — parking rules</a></p></td></tr><tr><th scope="row">Several hours in town</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>For a longer centre or harbour visit, the tourist office lists paid car parks such as La Poste on rue Lacan and Pré-des-Pêcheurs on avenue de Verdun. Fort Carré, on avenue du 11 Novembre, is listed among free car parks, not as a guaranteed space. Locate the entrance, then check the operator, signs, vehicle limits and actual return access.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>Use the tourist office parking directory to compare the current named facilities for the centre or port; verify access, price and space locally.</p>{% endif %}<p><a href="https://www.antibesjuanlespins.com/antibes-pratique/se-deplacer/les-parkings">Office de tourisme — parking directory / liste des parkings</a></p></td></tr><tr><th scope="row">Overnight or several days</th><td>{% if travel_day >= 20261225 and travel_day <= 20270112 %}<p>The city states a 48-hour limit for free open-air entrance or relief car parks along the Bus-Tram route. That is not unrestricted overnight or holiday-long parking. Do not choose a multi-day car storage option from a parking symbol alone: check the exact facility’s current maximum stay and access conditions first.</p><p><small>Source review valid through <time datetime="2027-01-12">2027-01-12</time>.</small></p>{% else %}<p>For overnight or multi-day parking, verify current stay limits and access conditions directly; a free-parking symbol does not promise a space or unlimited stay.</p>{% endif %}<p><a href="https://www.antibes-juanlespins.com/vivre-a-antibes/deplacement-et-stationnement/parkings-et-stationnement">Ville d’Antibes Juan-les-Pins — parking rules</a></p></td></tr></tbody></table></section><section><h2>More for your stay</h2><ul><li><a href="/guides/antibes-without-car.html">Antibes without a car</a></li><li><a href="/guides/antibes-car-or-public-transport.html">Compare car and public transport choices</a></li><li><a href="/guides/antibes-provencal-market.html">Antibes Provençal market: plan a food shop</a></li><li><a href="/guides/picasso-museum-antibes.html">Picasso Museum: plan your visit</a></li><li><a href="/guides/fort-carre-antibes.html">Fort Carré in Antibes: plan your visit</a></li><li><a href="/guides/cap-antibes-coastal-path.html">Cap d’Antibes coastal path: plan your visit</a></li><li><a href="/guides/antibes-public-beach-facilities.html">Compare Antibes beach facilities</a></li></ul></section>
+<section>
+<h2>Before your visit</h2>
+<p>Use maps for orientation and confirm current destination access, beach conditions, pedestrian limits and parking signs independently. No map links here represent a live parking-space count or a booking. If your day mixes sights and a swim, decide which area takes priority, then keep the other optional.</p>
+</section>
+<section>
+<h2>Plan more of your stay</h2>
+<div class="enquiry-cta" data-enquiry-surface="guide"><a href="/contact.html#enquiry">Enquire to book</a></div>
+
+</section>
+</main>
+</div>
+<div class="contact-dock"><nav class="contact-shortcuts" aria-label="Contact shortcuts">
+      <a class="contact-shortcuts-enquiry" href="/contact.html#enquiry">Enquire to Book</a>
+      <a class="contact-shortcuts-social contact-shortcuts-whatsapp" href="https://wa.me/33627335434" target="_blank" rel="noopener noreferrer" aria-label="Message on WhatsApp" title="Message on WhatsApp">
+        <img src="/images/whatsapp.png" width="24" height="24" alt="">
+      </a>
+      <a class="contact-shortcuts-social contact-shortcuts-facebook" href="https://www.facebook.com/share/1Cyw8byQnk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Visit us on Facebook" title="Visit us on Facebook">
+        <img src="/images/facebook.png" width="24" height="24" alt="">
+      </a>
+    </nav></div>
+<script src="/scripts/menu.5913cfa68242.js" defer></script>
+</body>
+</html>

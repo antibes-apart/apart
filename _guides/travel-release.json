@@ -208,6 +208,10 @@
     "riviera-snow-bus-choice": {
       "en": "/guides/french-riviera-snow-day-trips-without-car.html",
       "fr": "/fr/guides/excursions-neige-cote-azur-sans-voiture.html"
+    },
+    "antibes-map-orientation": {
+      "en": "/guides/antibes-map.html",
+      "fr": "/fr/guides/carte-antibes.html"
     }
   }
 }
