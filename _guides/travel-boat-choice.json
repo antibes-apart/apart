@@ -30,6 +30,18 @@
       "publisher": "Planaria — Saint-Honorat",
       "reviewed_on": "2026-12-23",
       "expires_on": "2027-01-12"
+    },
+    "boat-choice-ticket-faq": {
+      "url": "https://www.trans-cote-azur.com/faq/",
+      "publisher": "Trans Côte d’Azur — questions / billetterie",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "boat-choice-port-conditions": {
+      "url": "https://www.trans-cote-azur.com/conditions-generales-de-vente/",
+      "publisher": "Trans Côte d’Azur — renseignements et départs",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -127,6 +139,36 @@
               "fallback": {
                 "en": "Check the current stopover excursion, time ashore, booking and return; do not infer a visit from the name of a coastal cruise.",
                 "fr": "Vérifiez l’excursion actuelle avec escale, le temps à terre, la réservation et le retour ; ne déduisez pas une visite du nom d’une promenade en mer."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Before booking: ticket collection and the correct quay",
+            "fr": "Avant de réserver : retrait des billets et choix du quai"
+          },
+          "claims": [
+            {
+              "source": "boat-choice-ticket-faq",
+              "text": {
+                "en": "Trans Côte d’Azur says an individual Cannes–Sainte-Marguerite ferry ticket can be purchased without reserving a sailing, unlike its excursions such as the Monaco stopover. Its FAQ describes collecting tickets at the ticket office. Confirm the collection deadline for your chosen product: an online confirmation alone may not be the boarding ticket.",
+                "fr": "Trans Côte d’Azur indique qu’un billet individuel pour la traversée Cannes–Sainte-Marguerite peut être acheté sans réserver un départ, contrairement à ses excursions telles que l’escale à Monaco. Sa FAQ précise le retrait des billets en billetterie. Confirmez le délai de retrait pour la sortie choisie : une confirmation en ligne ne suffit pas nécessairement pour embarquer."
+              },
+              "fallback": {
+                "en": "Check whether your chosen boat needs a reservation and how to collect the boarding ticket; confirm the actual deadline with that operator.",
+                "fr": "Vérifiez si le bateau choisi nécessite une réservation et comment retirer le billet d’embarquement ; confirmez le délai auprès de la compagnie."
+              }
+            },
+            {
+              "source": "boat-choice-port-conditions",
+              "text": {
+                "en": "The company lists Quai Lunel at the port of Nice and Quai Laubeuf or 20 Quai Saint-Pierre at Cannes for enquiries and departures. Check your actual ticket-office and embarkation point rather than going to a company address by default. Allow time between railway station, ticket collection and boarding; these references do not apply to a different operator.",
+                "fr": "La compagnie indique le quai Lunel au port de Nice et le quai Laubeuf ou le 20 quai Saint-Pierre à Cannes pour les renseignements et départs. Vérifiez le guichet et le point d’embarquement de votre sortie plutôt que de rejoindre par défaut une adresse de la compagnie. Prévoyez du temps entre la gare, le retrait du billet et l’embarquement ; ces indications ne valent pas pour un autre opérateur."
+              },
+              "fallback": {
+                "en": "Confirm the actual ticket office and departure quay for your product and date before fixing your train back to Antibes.",
+                "fr": "Confirmez le guichet et le quai de départ pour votre sortie et votre date avant de fixer le retour en train vers Antibes."
               }
             }
           ]

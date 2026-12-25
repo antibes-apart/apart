@@ -37,6 +37,10 @@ class RegionalWeekTests(unittest.TestCase):
                     self.assertEqual(html.count('class="stay-swaps"'), 2)
                     self.assertEqual(html.count('class="stay-regional"'), 1)
                     self.assertIn("sillages.paysdegrasse.fr", html)
+                    self.assertIn("https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/carte-reseau", html)
+                    self.assertIn("https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/zou-cote-d-azur", html)
+                    self.assertIn("Cannes is west of Antibes" if lang == "en" else "Cannes se trouve à l’ouest d’Antibes", html)
+                    self.assertIn("network map is not a timetable" if lang == "en" else "carte du réseau ne donne pas les horaires", html)
                     self.assertIn('rel="canonical"', html)
                     for owner in ("lerins", "cannes-suquet-vieux-port", "cap-antibes-coastal-path"):
                         uri = self.manifest["travel_release"]["routes"][owner][lang]
