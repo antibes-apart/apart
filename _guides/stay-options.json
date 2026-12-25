@@ -65,6 +65,22 @@
       "fallback": "Check the actual-date local transfer separately from your train.",
       "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
+    },
+    "ter-network-map": {
+      "issuer": "SNCF TER Sud — carte du réseau ZOU !",
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/carte-reseau",
+      "claim": "Official rail and road network map for geographical orientation; not journey timing, accessibility or service availability.",
+      "fallback": "Consult the live operator map and independently check the actual date and route.",
+      "reviewed_on": "2026-12-25",
+      "review_until": "2027-01-12"
+    },
+    "ter-coastal-lines": {
+      "issuer": "SNCF TER Sud — lignes de la Côte d’Azur",
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/zou-cote-d-azur",
+      "claim": "Published line groupings distinguish the coastal corridor via Cannes, Antibes and Nice and the Grasse route via Cannes; no frequency or timetable copied.",
+      "fallback": "Confirm your selected train, station calls and current disruptions.",
+      "reviewed_on": "2026-12-25",
+      "review_until": "2027-01-12"
     }
   },
   "options": [
@@ -114,7 +130,9 @@
         "grasse-perfume",
         "airport-train",
         "ter-actual",
-        "grasse-centre-connection"
+        "grasse-centre-connection",
+        "ter-network-map",
+        "ter-coastal-lines"
       ],
       "fit": {
         "en": "Beach and food time, two separated outings and deliberate rest.",
