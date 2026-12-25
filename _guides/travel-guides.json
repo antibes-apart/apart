@@ -618,6 +618,18 @@
       "publisher": "Communauté d’Agglomération Sophia Antipolis",
       "reviewed_on": "2026-12-25",
       "expires_on": "2027-01-12"
+    },
+    "feb-lemon-parade-admission": {
+      "url": "https://www.fete-du-citron.com/corsos-des-fruits-dor.html",
+      "publisher": "Fête du Citron — official parade admission",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "feb-lemon-exhibit-admission": {
+      "url": "https://www.fete-du-citron.com/Exposition-de-motifs-d-agrumes.html",
+      "publisher": "Fête du Citron — official exhibition admission",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -2047,6 +2059,36 @@
               "fallback": {
                 "en": "Check current festival access advice and leave a margin between the event and your return train.",
                 "fr": "Vérifiez les consignes actuelles d’accès à la fête et prévoyez une marge entre la manifestation et le train de retour."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "With children: compare seating, standing and exhibition tickets",
+            "fr": "Avec des enfants : comparer tribune, promenoir et exposition"
+          },
+          "claims": [
+            {
+              "source": "feb-lemon-parade-admission",
+              "text": {
+                "en": "Menton’s Sunday parade has two different spectator choices: seated grandstands and a standing area. The organiser’s 2027 ticket rules distinguish children under six, who need a ticket even for free standing admission, from seated places, which have a separate charge. If you need seats, check current grandstand availability before fixing your trip; the organiser listed all three Sunday grandstands as full at the 25 December review. Do not treat standing tickets or a future change in availability as guaranteed.",
+                "fr": "Le corso dominical de Menton propose deux types de places : tribune assise et promenoir debout. Les conditions 2027 de l’organisateur distinguent les enfants de moins de six ans, qui doivent avoir un billet même pour l’entrée gratuite en promenoir, des places assises payantes. Si vous avez besoin de sièges, vérifiez les disponibilités en tribune avant de fixer votre sortie ; lors de la vérification du 25 décembre, l’organisateur annonçait les trois dimanches complets en tribune. Ne supposez ni place debout disponible ni évolution garantie."
+              },
+              "fallback": {
+                "en": "Check current seated and standing parade options and the required children’s tickets before fixing your visit.",
+                "fr": "Vérifiez les places actuelles en tribune ou en promenoir et les billets nécessaires pour les enfants avant de fixer votre visite."
+              }
+            },
+            {
+              "source": "feb-lemon-exhibit-admission",
+              "text": {
+                "en": "For a flexible family outing, the organiser states that under-six children enter the Biovès citrus exhibition free but still need an admission ticket. The exhibition ticket also includes the orchid show and winter garden. Confirm the valid ticket and your chosen date with the organiser; the exhibition is a separate alternative to the parade and not an implied parade reservation.",
+                "fr": "Pour une sortie familiale souple, l’organisateur indique que les enfants de moins de six ans entrent gratuitement à l’exposition d’agrumes des jardins Biovès, mais doivent posséder un billet. Le billet de l’exposition comprend aussi le salon des orchidées et le jardin d’hiver. Confirmez le titre valable et votre date auprès de l’organisateur ; cette exposition constitue une alternative distincte au corso, sans réservation de corso présumée."
+              },
+              "fallback": {
+                "en": "Check current exhibition admission rules for children and any included visits independently of parade tickets.",
+                "fr": "Vérifiez les conditions actuelles de l’exposition pour les enfants et les visites éventuellement comprises, indépendamment des billets de corso."
               }
             }
           ]
