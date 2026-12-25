@@ -43,6 +43,23 @@ class AccessibilityHandoverTests(unittest.TestCase):
                         for link in LINKS[owner]:
                             self.assertIn(link, html)
 
+    def test_airport_fare_and_walking_choice_has_its_own_date_window(self):
+        manifest=site_manifest()
+        pair=PAIR["nice-airport-antibes-train"]
+        with TemporaryDirectory() as work:
+            for day, live in (("2026-12-24",False),("2026-12-25",True),("2027-01-12",True),("2027-01-13",False)):
+                out=Path(work)/day
+                report=build(out,manifest,eligible_data(parse_date(day)),release_requested=True,render_pages=True)
+                self.assertEqual(report["accessibility_handover"]["nice-airport-antibes-train"]["current_claims"],
+                                 (4 if live else 3) if day!="2027-01-13" else 0)
+                for lang,route in pair.items():
+                    html=(out/route[1:]).read_text()
+                    self.assertEqual("A0" in html,live)
+                    self.assertEqual(("free tram segment" if lang=="en" else "tronçon gratuit") in html,live)
+                    self.assertIn("/acces/trains",html)
+                    if not live:
+                        self.assertIn("tram fare boundaries" if lang=="en" else "limites tarifaires",html)
+
     def test_protected_or_unknown_owner_rejected(self):
         manifest=site_manifest()["accessibility_handover"]
         self.assertEqual(inject(manifest, [], date(2026,12,22),pages_source=False),({},{}))
