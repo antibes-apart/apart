@@ -25,6 +25,8 @@ def check(browser, origin, width, lang, live, js):
         body=page.locator("main").inner_text()
         for en,fr in MARKERS:
             assert ((fr if lang=="fr" else en) in body)==live
+        assert (("23–24 January" if lang=="en" else "23 et 24 janvier") in body)==live
+        assert ("Breil-sur-Roya" in body)==live
         assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth")
         for peer in LINKS:
             if peer.startswith("fr/") != (lang=="fr"): continue
