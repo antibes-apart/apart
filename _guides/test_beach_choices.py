@@ -43,6 +43,40 @@ class BeachChoicesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"distinguish facts"):
             generate(bad,[],self.d,projection=self.projection)
 
+    def test_named_beach_supervision_is_dated_and_only_on_facilities_owner(self):
+        path_by_lang={"en":"guides/antibes-public-beach-facilities.html",
+                      "fr":"fr/guides/plages-publiques-antibes-equipements.html"}
+        markers={"en":("bathing as unsupervised","also listed as unsupervised","distinct seasonal patterns"),
+                 "fr":("baignade non surveillée","aussi une baignade non surveillée","périodes saisonnières différentes")}
+        sources=("plage-des-ondes","plage-du-crouton-1","grande-plage-de-juan-les-pins")
+        with TemporaryDirectory() as tmp:
+            for day,active in [(date(2026,12,24),False),(date(2026,12,25),True),
+                               (date(2027,1,12),True),(date(2027,1,13),False)]:
+                output=Path(tmp)/day.isoformat()
+                report=build(output,self.m,eligible_data(day),release_requested=True,render_pages=True)
+                for lang,path in path_by_lang.items():
+                    html=(output/path).read_text()
+                    block=html.split('<div class="beach-supervision">',1)[1].split('</div>',1)[0]
+                    self.assertTrue(all(source in block for source in sources))
+                    self.assertEqual('2027-01-12' in block,active)
+                    # Wording differs slightly between locale; all three named records retained.
+                    self.assertEqual(markers[lang][0] in block,active)
+                    self.assertEqual(markers[lang][1] in block,active)
+                    if active:
+                        self.assertIn("Dulys I",block)
+                        self.assertIn("Dulys II",block)
+                    else:
+                        self.assertNotIn("Dulys II",block)
+                self.assertEqual(report["beach_choices"]["sources"]["ondes-supervision"]["current"],active)
+                self.assertTrue(report["beach_choices"]["sources"]["ondes-supervision"]["dated_public_claim"])
+                for path in NEW | (MODULES-set(path_by_lang.values())):
+                    self.assertNotIn('class="beach-supervision"',(output/path).read_text())
+        bad=deepcopy(self.m)
+        bad["beach_choices"]["modules"][0]["dated_decision"]["claims"][0]["source"]="imaginary"
+        with TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError,"registered source and explicit fallback"):
+                build(Path(tmp)/"bad",bad,eligible_data(self.d),release_requested=True)
+
     def test_fresh_stale_public_output_and_noindex_journeys(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)

@@ -140,10 +140,24 @@ def generate(config, selected, as_of, *, projection=None, pages_source=False):
     modules={}
     for m in config["modules"]:
         if m["owner"] not in owners:continue
+        decision=m.get("dated_decision")
+        if decision:
+            check(set(decision)=={"heading","claims"} and decision["claims"],"Missing dated beach decision evidence")
+            for claim in decision["claims"]:
+                check(set(claim)=={"source","text","fallback"} and claim["source"] in report,
+                      "Dated beach decision needs a registered source and explicit fallback")
+                report[claim["source"]]["dated_public_claim"]=True
+            if pages_source:
+                owners[m["owner"]]["travel_pages_source"]=True
         for lang in LOCALES:
             route=owners[m["owner"]]["locales"][lang]["route"]
             check(route not in modules,"Duplicate beach planning module")
             target=p["locales"][lang]
+            extra=""
+            if decision:
+                extra=(f'<div class="beach-supervision"><h3>{text(decision["heading"],lang)}</h3>'
+                       +"".join(render_claim(c,live_sources,lang,as_of,pages_source) for c in decision["claims"])
+                       +"</div>")
             modules[route]=(f'<section class="beach-planning"><h2>{text(m["heading"],lang)}</h2><p>{text(m["body"],lang)}</p>'
-                            +links(m,lang)+f'<p>{anchor(target["route"],target["title"])}</p></section>')
+                            +extra+links(m,lang)+f'<p>{anchor(target["route"],target["title"])}</p></section>')
     return [(owner,html)],modules,report

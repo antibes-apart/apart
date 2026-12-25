@@ -72,6 +72,13 @@ class FestiveTests(unittest.TestCase):
             if file not in {"about.html", "sitemap.xml"}:
                 from re import sub
                 current = sub(rb'<section class="(?:stay-planning|transport-resolution|beach-planning)">.*?</section>', b"", (SITE / file).read_bytes())
+                # The public facilities comparison acquired a dated beach advisory
+                # after this historical release. Its module is removed above; only
+                # these two routes need the corresponding Pages front matter stripped.
+                from verify_beach_supervision_export import PATHS,PREFIX
+                if file in PATHS:
+                    self.assertTrue(current.startswith(PREFIX))
+                    current=current[len(PREFIX):]
                 for lang, (route, _) in RELATED["rail"].items():
                     if file == route[1:]:
                         target = island["locales"][lang]["route"]
