@@ -96,6 +96,24 @@
       "publisher": "Chemins de Fer de Provence",
       "reviewed_on": "2026-12-25",
       "expires_on": "2027-01-12"
+    },
+    "inland-breil-museum": {
+      "url": "https://traindesmerveilles.info/fr/ecomusee",
+      "publisher": "Écomusée du Train des Merveilles",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "inland-tende-museum-hours": {
+      "url": "https://museedesmerveilles.departement06.fr/informations-pratiques",
+      "publisher": "Musée départemental des Merveilles",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "inland-tende-museum-visit": {
+      "url": "https://museedesmerveilles.departement06.fr/tarifs-et-services",
+      "publisher": "Musée départemental des Merveilles",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -196,6 +214,47 @@
               "fallback": {
                 "en": "Check the official works and timetable information for both dated legs.",
                 "fr": "Vérifiez les travaux et les horaires officiels pour les deux trajets datés."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Breil or Tende: choose a museum stop that actually fits",
+            "fr": "Breil ou Tende : choisir une visite de musée adaptée"
+          },
+          "claims": [
+            {
+              "source": "inland-breil-museum",
+              "text": {
+                "en": "The Breil-sur-Roya railway ecomuseum presents historic locomotives, other transport collections and a model railway near the station. Its published opening information concerns the 2026 season through October; it does not establish a winter or 2027 visit. If you choose Breil for the railway heritage, verify the next opening before relying on the museum.",
+                "fr": "L’écomusée ferroviaire de Breil-sur-Roya présente des locomotives historiques, d’autres collections de transport et une maquette ferroviaire près de la gare. Ses informations d’ouverture publiées concernent la saison 2026 jusqu’en octobre ; elles n’établissent pas une visite en hiver ou en 2027. Si vous choisissez Breil pour le patrimoine ferroviaire, vérifiez la prochaine ouverture avant de compter sur le musée."
+              },
+              "fallback": {
+                "en": "Check the Breil railway ecomuseum’s current opening before making it the reason for your trip.",
+                "fr": "Vérifiez l’ouverture actuelle de l’écomusée ferroviaire de Breil avant d’en faire le motif de votre sortie."
+              }
+            },
+            {
+              "source": "inland-tende-museum-hours",
+              "text": {
+                "en": "At Tende, the departmental Musée des Merveilles publishes winter opening hours of 10:00–17:00, with a regular Tuesday closure and holiday closures including 1 January. This can be an indoor objective on another day if the two trains leave time for the visit. Check the museum calendar for your actual date rather than assuming it opens whenever trains run.",
+                "fr": "À Tende, le Musée départemental des Merveilles publie des horaires d’hiver de 10 h à 17 h, avec fermeture habituelle le mardi et certains jours fériés, dont le 1er janvier. Il peut constituer une visite intérieure un autre jour si les deux trains laissent assez de temps. Vérifiez le calendrier du musée à votre date, sans supposer qu’il ouvre dès que les trains circulent."
+              },
+              "fallback": {
+                "en": "Check the Tende museum’s current hours and closure dates against both train journeys.",
+                "fr": "Vérifiez les horaires actuels et les jours de fermeture du musée de Tende par rapport aux deux trajets ferroviaires."
+              }
+            },
+            {
+              "source": "inland-tende-museum-visit",
+              "text": {
+                "en": "The departmental museum’s individual admission rules distinguish free self-guided visits for adults and children from arranged guided visits and workshops. It lists a permanent-gallery trail for children aged 4–10 with parental supervision. The museum is a practical alternative to an outdoor heritage visit, not an assurance that mountain trails are open.",
+                "fr": "Les conditions individuelles du musée départemental distinguent les visites libres gratuites pour adultes et enfants des visites guidées sur rendez-vous et des ateliers. Le musée indique un parcours pour les enfants de 4 à 10 ans dans la galerie permanente, sous la surveillance des parents. Cette visite peut remplacer une sortie patrimoniale en plein air, sans garantir l’ouverture des sentiers de montagne."
+              },
+              "fallback": {
+                "en": "Check current museum admission, family activities and any required reservation independently of the train ticket.",
+                "fr": "Vérifiez les conditions d’entrée du musée, les activités familiales et toute réservation nécessaire, indépendamment du billet de train."
               }
             }
           ]
