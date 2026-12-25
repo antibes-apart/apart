@@ -36,6 +36,15 @@ def check(browser, origin, width, lang, live, use_js):
         assert (FALLBACK[lang] in body) != live
         for url in URLS:
             assert page.locator(f'main a[href="{url}"]').count()
+        family=page.locator("main section").filter(has=page.get_by_role("heading",name="Avec des enfants : comparer tribune, promenoir et exposition" if lang=="fr" else "With children: compare seating, standing and exhibition tickets",exact=True))
+        expect(family).to_have_count(1)
+        for url in ("https://www.fete-du-citron.com/corsos-des-fruits-dor.html","https://www.fete-du-citron.com/Exposition-de-motifs-d-agrumes.html"):
+            expect(family.locator(f'a[href="{url}"]')).to_have_count(1)
+        body_ticket=family.inner_text()
+        assert (("trois dimanches complets en tribune" if lang=="fr" else "all three Sunday grandstands as full") in body_ticket)==live
+        assert (("salon des orchidées" if lang=="fr" else "orchid show") in body_ticket)==live
+        if not live:
+            assert ("Vérifiez les places actuelles" if lang=="fr" else "Check current seated and standing") in body_ticket
         assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth")
         from build import site_manifest
         for key in ("nice-carnival", "menton-lemon-festival"):
