@@ -192,6 +192,42 @@
       "fallback": "Check current CCAS programme, requirements and booking before relying on assistance.",
       "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
+    },
+    "ondes-supervision": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-des-ondes",
+      "label": {
+        "en": "Municipality: Ondes",
+        "fr": "Ville : Ondes"
+      },
+      "claim": "Municipal listing explicitly describes unsupervised bathing and an emergency call point connected to the fire and rescue service.",
+      "fallback": "Recheck the named section and actual local flags before choosing a beach.",
+      "reviewed_on": "2026-12-25",
+      "review_until": "2027-01-12"
+    },
+    "crouton-supervision": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/plage-du-crouton-1",
+      "label": {
+        "en": "Municipality: Crouton",
+        "fr": "Ville : Crouton"
+      },
+      "claim": "Municipal listing explicitly describes unsupervised bathing and an emergency call point connected to the fire and rescue service.",
+      "fallback": "Recheck the named section and actual local flags before choosing a beach.",
+      "reviewed_on": "2026-12-25",
+      "review_until": "2027-01-12"
+    },
+    "dulys-supervision": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/annuaire-des-associations-1-1/grande-plage-de-juan-les-pins",
+      "label": {
+        "en": "Municipality: Grande Plage / Dulys",
+        "fr": "Ville : Grande Plage / Dulys"
+      },
+      "claim": "Municipal listing describes distinct seasonal patterns for the Dulys I and Dulys II aid posts; it does not establish a staffed post on any chosen date.",
+      "fallback": "Recheck the named section and actual local flags before choosing a beach.",
+      "reviewed_on": "2026-12-25",
+      "review_until": "2027-01-12"
     }
   },
   "beaches": [
@@ -414,7 +450,48 @@
       ],
       "guides": [
         "beach-old-town-stay-antibes"
-      ]
+      ],
+      "dated_decision": {
+        "heading": {
+          "en": "Facilities are not bathing supervision",
+          "fr": "Équipements et surveillance de la baignade : deux critères distincts"
+        },
+        "claims": [
+          {
+            "source": "ondes-supervision",
+            "text": {
+              "en": "At Ondes, the municipal directory describes bathing as unsupervised. It lists an emergency call point connected to the fire and rescue service, not a lifeguard post.",
+              "fr": "Aux Ondes, la fiche municipale indique une baignade non surveillée. Elle recense une borne d’urgence reliée aux services de secours, qui ne constitue pas un poste de surveillance."
+            },
+            "fallback": {
+              "en": "Check the municipal Ondes listing before relying on bathing supervision or emergency equipment.",
+              "fr": "Consultez la fiche municipale des Ondes avant de compter sur une surveillance ou un équipement de secours."
+            }
+          },
+          {
+            "source": "crouton-supervision",
+            "text": {
+              "en": "Crouton is also listed as unsupervised, even though the directory identifies an emergency call point. An equipment count alone does not establish supervised swimming.",
+              "fr": "La fiche du Crouton indique aussi une baignade non surveillée, malgré la présence d’une borne d’urgence. Le nombre d’équipements ne suffit pas à établir une baignade surveillée."
+            },
+            "fallback": {
+              "en": "Check the municipal Crouton listing and the supervision arrangements separately from facilities.",
+              "fr": "Consultez la fiche municipale du Crouton et vérifiez la surveillance séparément des équipements."
+            }
+          },
+          {
+            "source": "dulys-supervision",
+            "text": {
+              "en": "For Grande Plage, the city lists separate aid posts at Dulys I and Dulys II with different seasonal patterns. If supervision matters, check the exact section and your date, then the flags on site; do not assume coverage along the whole shore.",
+              "fr": "Pour la Grande Plage, la Ville distingue les postes de secours de Dulys I et Dulys II, avec des périodes saisonnières différentes. Si la surveillance compte pour vous, vérifiez la section précise, votre date, puis les drapeaux sur place : ne présumez pas une couverture de tout le littoral."
+            },
+            "fallback": {
+              "en": "Check the municipal Grande Plage listing, the named section, your date and posted flags before relying on supervision.",
+              "fr": "Consultez la fiche municipale de la Grande Plage, la section, votre date et les drapeaux sur place avant de compter sur la surveillance."
+            }
+          }
+        ]
+      }
     },
     {
       "owner": "antibes-with-toddlers",
