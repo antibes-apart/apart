@@ -36,6 +36,12 @@
       "publisher": "SNCF Gares & Connexions — Juan-les-Pins",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "airport-transfer": {
+      "url": "https://www.nice.aeroport.fr/acces/trains",
+      "publisher": "Nice Côte d’Azur Airport — train access",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "modules": [
@@ -66,6 +72,17 @@
           "fallback": {
             "en": "Confirm where airport assistance ends and who will assist with the next stage.",
             "fr": "Confirmez où se termine l’assistance aéroportuaire et qui assure la suite."
+          }
+        },
+        {
+          "source": "airport-transfer",
+          "text": {
+            "en": "The airport identifies a free tram segment on lines 2 and B linking terminals 1 and 2 with Grand-Arénas. Do not treat that as a free trip into Nice or a rail ticket. If you prefer to walk from Terminal 1, use exit A0 and the pedestrian signs towards the station. With luggage, check the route and fare for your actual arrival date.",
+            "fr": "L’aéroport indique un tronçon gratuit des lignes 2 et B du tramway, limité à la liaison entre les terminaux 1 et 2 et Grand-Arénas. Cela ne vaut ni trajet gratuit jusqu’au centre de Nice ni billet de train. Si vous préférez rejoindre la gare à pied depuis le terminal 1, prenez la sortie A0 et suivez le cheminement piéton. Avec des bagages, vérifiez le trajet et le tarif à votre date d’arrivée."
+          },
+          "fallback": {
+            "en": "Before arrival, check the airport’s current terminal-to-station directions and tram fare boundaries; allow time for luggage.",
+            "fr": "Avant l’arrivée, vérifiez les indications actuelles de l’aéroport vers la gare et les limites tarifaires du tramway ; prévoyez du temps pour les bagages."
           }
         },
         {

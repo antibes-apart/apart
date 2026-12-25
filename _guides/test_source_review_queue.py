@@ -40,7 +40,7 @@ class SourceReviewQueueTests(unittest.TestCase):
         admission=[r for r in result["rows"] if r["registry"]=="museum_admission"]
         self.assertEqual(len(admission),12)
         handover=[r for r in result["rows"] if r["registry"]=="accessibility_handover"]
-        self.assertEqual(len(handover),7)
+        self.assertEqual(len(handover),8)
         self.assertEqual(result["review_attention_count"],result["state_counts"]["current"])
 
     def test_future_and_expired_current_claims_match_engine(self):

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "scope": "Exact current official source rechecks for unchanged geographic and station claims in the pre-existing car-free route cards. Original route-card review timestamps are preserved; these independent reviews expire on the next scheduled January source check. Do not infer opening, timetable, service availability, step-free access or a festive programme from these reviews.",
+  "sources": {
+    "antibes-station": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/gares/antibes-87757674",
+      "publisher": "TER Sud",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12",
+      "reviewed_fact": "Gare de Antibes, Place Pierre Semard; operator provides service, onward transport, journey search and assistance information. No opening-time, equipment-status or access guarantee."
+    },
+    "nice-tourism": {
+      "url": "https://www.explorenicecotedazur.com/en/explore/towns-villages/coastal-area/nice/",
+      "publisher": "Nice Côte d’Azur tourism office",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12",
+      "reviewed_fact": "Tourism page identifies Cours Saleya, Old Nice and the Promenade des Anglais as distinct visitor settings. No seasonal event or opening-hour claim."
+    },
+    "nice-ville": {
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/nice/infos-pratiques",
+      "publisher": "SNCF Gares & Connexions",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12",
+      "reviewed_fact": "Official practical page identifies Nice-Ville station plans and neighbourhood map; no inference that station equipment is operating on a future trip."
+    },
+    "menton-tourism": {
+      "url": "https://www.menton-riviera-merveilles.fr/offres/plage-des-sablettes-menton-fr-3051695/",
+      "publisher": "Menton Riviera & Merveilles tourism office",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12",
+      "reviewed_fact": "Sablettes at the esplanade between the old and Garavan ports, beside the old town, supports the geographic area of the existing outing. No service, supervision, opening or facility guarantee."
+    },
+    "cannes-palais": {
+      "url": "https://www.palaisdesfestivals.com/informations-pratiques/acces-deplacement/",
+      "publisher": "Palais des Festivals",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12",
+      "reviewed_fact": "Official access page places the Palais at the beginning of the Croisette beside the Mediterranean. No claim that visitors may enter the building."
+    }
+  }
+}
