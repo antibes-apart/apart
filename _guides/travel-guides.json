@@ -606,6 +606,18 @@
       "publisher": "Fête du Citron — practical access information",
       "reviewed_on": "2026-12-24",
       "expires_on": "2027-01-12"
+    },
+    "albert-camus-visitor": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/20-ans-de-belles-histoire-a-la-mediatheque-camus",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "albert-camus-network": {
+      "url": "https://www.agglo-sophiaantipolis.fr/sortir-et-decouvrir/la-culture-pour-tous/le-reseau-des-mediatheques/le-reseau-des-mediatheques",
+      "publisher": "Communauté d’Agglomération Sophia Antipolis",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1613,7 +1625,7 @@
           "title": "What to do in Antibes when it rains",
           "description": "What to do in Antibes when it rains: local decisions and official sources to prepare your stay.",
           "intro": "Choose one indoor stop first: the shorter the available window, the less sense it makes to cross town between visits.",
-          "planning": "If neither place suits your day, keep the indoor block flexible rather than relying on an outdoor cliff path as your fallback."
+          "planning": "If none of these places suits your day, keep the indoor block flexible rather than relying on an outdoor cliff path as your fallback."
         },
         "fr": {
           "route": "/fr/guides/antibes-quand-il-pleut.html",
@@ -1639,6 +1651,36 @@
               "fallback": {
                 "en": "Use the museum’s current page to confirm whether an indoor visit fits your date.",
                 "fr": "Consultez la page du musée pour confirmer qu’une visite au sec est possible ce jour-là."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "A quiet reading break in central Antibes",
+            "fr": "Une pause lecture tranquille dans le centre"
+          },
+          "claims": [
+            {
+              "source": "albert-camus-visitor",
+              "text": {
+                "en": "For a quiet, free indoor reading stop, consider the Médiathèque Albert Camus, on boulevard Chancel. The city describes families and passing visitors among the people who use the library. Check the opening for your date, especially on public holidays.",
+                "fr": "Pour une pause lecture tranquille et gratuite à l’abri, pensez à la médiathèque Albert Camus, boulevard Chancel. La Ville indique qu’elle accueille notamment les familles et les visiteurs de passage. Vérifiez l’ouverture le jour de votre visite, notamment les jours fériés."
+              },
+              "fallback": {
+                "en": "Check the library’s current visitor access and opening before choosing this indoor stop.",
+                "fr": "Vérifiez les conditions d’accès des visiteurs et l’ouverture de la médiathèque avant de prévoir cette pause à l’abri."
+              }
+            },
+            {
+              "source": "albert-camus-network",
+              "text": {
+                "en": "Reading on site is different from borrowing books to take away. The library network has separate registration and subscription conditions. Check these directly if you want to borrow items rather than just read quietly inside.",
+                "fr": "Consulter des livres sur place n’est pas la même chose que les emprunter. Le réseau des médiathèques prévoit des conditions d’inscription et d’abonnement distinctes. Vérifiez-les directement si vous souhaitez emporter des documents plutôt que lire tranquillement sur place."
+              },
+              "fallback": {
+                "en": "Check the network’s current rules for reading on site and for borrowing documents.",
+                "fr": "Consultez les règles à jour du réseau pour la lecture sur place et l’emprunt des documents."
               }
             }
           ]
@@ -3177,6 +3219,36 @@
       "sections": [
         {
           "title": {
+            "en": "An indoor reading option",
+            "fr": "Une option de lecture à l’abri"
+          },
+          "claims": [
+            {
+              "source": "albert-camus-visitor",
+              "text": {
+                "en": "For a quiet, free indoor reading stop, consider the Médiathèque Albert Camus, on boulevard Chancel. The city describes families and passing visitors among the people who use the library. Check the opening for your date, especially on public holidays.",
+                "fr": "Pour une pause lecture tranquille et gratuite à l’abri, pensez à la médiathèque Albert Camus, boulevard Chancel. La Ville indique qu’elle accueille notamment les familles et les visiteurs de passage. Vérifiez l’ouverture le jour de votre visite, notamment les jours fériés."
+              },
+              "fallback": {
+                "en": "Check the library’s current visitor access and opening before choosing this indoor stop.",
+                "fr": "Vérifiez les conditions d’accès des visiteurs et l’ouverture de la médiathèque avant de prévoir cette pause à l’abri."
+              }
+            },
+            {
+              "source": "albert-camus-network",
+              "text": {
+                "en": "Reading on site is different from borrowing books to take away. The library network has separate registration and subscription conditions. Check these directly if you want to borrow items rather than just read quietly inside.",
+                "fr": "Consulter des livres sur place n’est pas la même chose que les emprunter. Le réseau des médiathèques prévoit des conditions d’inscription et d’abonnement distinctes. Vérifiez-les directement si vous souhaitez emporter des documents plutôt que lire tranquillement sur place."
+              },
+              "fallback": {
+                "en": "Check the network’s current rules for reading on site and for borrowing documents.",
+                "fr": "Consultez les règles à jour du réseau pour la lecture sur place et l’emprunt des documents."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
             "en": "Do not count extras as free",
             "fr": "Les dépenses à prévoir séparément"
           },
@@ -3184,8 +3256,8 @@
             {
               "source": "fort-exterior",
               "text": {
-                "en": "The tourist office distinguishes the public outdoor walk around Fort Carré from limited access within its walls. Do not include an interior visit, transport, parking or refreshments in the no-admission plan. There is no verified free indoor stop in this itinerary.",
-                "fr": "L’office de tourisme distingue la balade publique extérieure du Fort Carré de l’accès limité à l’intérieur des remparts. Ne comptez ni la visite intérieure, ni le transport, ni le parking, ni les consommations dans ce parcours sans billet. Cet itinéraire ne propose pas de lieu intérieur dont la gratuité ait été vérifiée."
+                "en": "The tourist office distinguishes the public outdoor walk around Fort Carré from limited access within its walls. Do not include an interior visit, transport, parking or refreshments in the no-admission plan.",
+                "fr": "L’office de tourisme distingue la balade publique extérieure du Fort Carré de l’accès limité à l’intérieur des remparts. Ne comptez ni la visite intérieure, ni le transport, ni le parking, ni les consommations dans ce parcours sans billet."
               },
               "fallback": {
                 "en": "Look up the outside walk separately; check any fees for indoor visits and getting there before you leave.",

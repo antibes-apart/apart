@@ -22,6 +22,7 @@ OFFICIAL_HOSTS = {
     "www.trans-cote-azur.com", "www.riviera-lines.com", "www.anthea-antibes.fr",
     "www.antibes-juanlespins.com", "www.sncf-connect.com", "www.paysdegrassetourisme.fr",
     "www.envibus.fr", "www.biot-tourisme.com", "zou.maregionsud.fr", "www.saint-pauldevence.com",
+    "www.agglo-sophiaantipolis.fr",
     "www.cannes.com", "www.cannes-ilesdelerins.com", "www.explorenicecotedazur.com",
     "autourdemoi.lignesdazur.com", "www.nice.fr", "www.fete-du-citron.com",
     "www.antibesjuanlespins.com", "www.nice.aeroport.fr", "www.garesetconnexions.sncf",

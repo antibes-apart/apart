@@ -20,7 +20,7 @@ class TravelerProfiles(unittest.TestCase):
         cases = (
             ("antibes-with-toddlers", "age two", "partir de deux ans", "changing table"),
             ("free-things-to-do-antibes", "free admission for individual visits",
-             "entrée libre pour les visites individuelles", "no verified free indoor stop"),
+             "entrée libre pour les visites individuelles", "Do not include an interior visit"),
         )
         for key, en, fr, qualification in cases:
             fresh = self.render(key, "2026-12-16")
