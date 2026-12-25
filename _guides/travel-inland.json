@@ -72,6 +72,30 @@
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-22",
       "expires_on": "2027-01-12"
+    },
+    "inland-ticket-ter": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/services-contacts/questions-reponses",
+      "publisher": "SNCF TER Sud",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "inland-ticket-cp-shop": {
+      "url": "https://www.cpzou.fr/boutique-en-ligne/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "inland-ticket-cp-fare": {
+      "url": "https://www.cpzou.fr/infos/tarif/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "inland-ticket-cp-counter": {
+      "url": "https://www.cpzou.fr/actualites/cp-zou-avec-lignes-dazur/",
+      "publisher": "Chemins de Fer de Provence",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -235,6 +259,58 @@
               "fallback": {
                 "en": "Check the exact CP return and the transfer back to Nice-Ville.",
                 "fr": "Vérifiez le retour CP exact et le transfert jusqu’à Nice-Ville."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Tickets and fares: use the right operator",
+            "fr": "Billets et tarifs : choisir le bon exploitant"
+          },
+          "claims": [
+            {
+              "source": "inland-ticket-ter",
+              "text": {
+                "en": "For a regular Train des Merveilles journey, use the SNCF TER Sud ticket search or its station ticket machines. Check the date and direction on the ticket before boarding; the operator accepts digital tickets on a phone or printed, while other tickets need validation where applicable. Keep the guided programme separate from the transport purchase.",
+                "fr": "Pour un trajet régulier sur le Train des Merveilles, utilisez la recherche de billets TER Sud ou les distributeurs en gare SNCF. Vérifiez la date et le sens du billet avant de monter ; l’exploitant accepte les titres numériques sur téléphone ou imprimés, tandis que les autres titres doivent être validés le cas échéant. Distinguez le programme commenté de l’achat du trajet."
+              },
+              "fallback": {
+                "en": "Check current SNCF ticket purchase and validation rules before boarding.",
+                "fr": "Vérifiez les modalités actuelles d’achat et de validation SNCF avant de monter."
+              }
+            },
+            {
+              "source": "inland-ticket-cp-shop",
+              "text": {
+                "en": "For the ordinary Train des Pignes, CP’s online shop sells individual journey tickets; travel cards and subscription renewals use other sales channels. Use the CP shop rather than assuming a SNCF coastal ticket covers this inland operator.",
+                "fr": "Pour le Train des Pignes régulier, la boutique en ligne CP propose des billets unitaires ; les cartes et renouvellements d’abonnement passent par d’autres canaux. Utilisez la boutique CP plutôt que de présumer que le billet SNCF du littoral couvre cet exploitant intérieur."
+              },
+              "fallback": {
+                "en": "Consult the CP shop for the ticket types currently sold online.",
+                "fr": "Consultez la boutique CP pour connaître les titres actuellement vendus en ligne."
+              }
+            },
+            {
+              "source": "inland-ticket-cp-fare",
+              "text": {
+                "en": "Use the CP fare calculator for your actual stations and compare the total outward and return with the SNCF coastal legs. Do not copy a group or heritage excursion price into an ordinary individual journey budget.",
+                "fr": "Utilisez le calculateur tarifaire CP pour vos gares réelles et comparez le total aller-retour avec les trajets SNCF du littoral. Ne reprenez pas un tarif de groupe ou d’excursion patrimoniale pour le budget d’un trajet régulier individuel."
+              },
+              "fallback": {
+                "en": "Check the applicable fare for your chosen journey with CP.",
+                "fr": "Vérifiez auprès de CP le tarif applicable au trajet choisi."
+              }
+            },
+            {
+              "source": "inland-ticket-cp-counter",
+              "text": {
+                "en": "If a CP ticket counter is closed, the operator also lists sales of regional ZOU tickets by the conductor aboard its regular trains. Check your return ticket in advance; this rail rule does not establish a ticketing option aboard a replacement coach or a steam excursion.",
+                "fr": "Si un guichet CP est fermé, l’exploitant indique également la vente de titres régionaux ZOU auprès du chef de train à bord de ses trains réguliers. Vérifiez votre billet de retour à l’avance ; cette règle ferroviaire ne prouve pas une possibilité d’achat à bord d’un autocar de substitution ou d’une excursion à vapeur."
+              },
+              "fallback": {
+                "en": "Confirm the ticket arrangement for your actual CP train or replacement coach before departure.",
+                "fr": "Confirmez les modalités de titres pour votre train CP réel ou l’autocar de substitution avant le départ."
               }
             }
           ]
