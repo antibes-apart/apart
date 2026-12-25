@@ -1,0 +1,55 @@
+name: Apart Castérino snow-day choice checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  casterino:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'apart-casterino-choice'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install existing test dependencies
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify precise public delta and source build
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          python3 -B - "$RUNNER_TEMP/base" "$RUNNER_TEMP/head" <<'PY'
+          import sys
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          a,b=(Path(p) for p in sys.argv[1:])
+          def files(root):
+              return {str(p.relative_to(root)):p.read_bytes() for p in root.rglob('*') if p.is_file()}
+          old,new=files(a),files(b)
+          assert old.keys()==new.keys()
+          assert {p for p in old if old[p]!=new[p]}=={'about.html','guides/french-riviera-snow-day-trips-without-car.html','fr/guides/excursions-neige-cote-azur-sans-voiture.html'}
+          assert len(ET.fromstring(new['sitemap.xml']))==199
+          expected=old['about.html'].decode().replace('French Riviera snow day trips by bus from Antibes or Nice','French Riviera snow day trips without a car from Antibes or Nice').replace('Excursions à la neige en bus depuis Antibes ou Nice sur la Côte d’Azur','Excursions à la neige sans voiture depuis Antibes ou Nice sur la Côte d’Azur')
+          assert expected.encode()==new['about.html']
+          PY
+          python3 -B _guides/build.py --as-of 2026-12-25 --release --output "$RUNNER_TEMP/source"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/source"
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+          python3 -B -m unittest discover -s _tourism
+          python3 -B -m unittest discover -s _tools
+          node --test _tools/test_model.mjs
+      - name: Verify Pages clock and current/pre-effective/stale snow journeys
+        run: |
+          docker pull ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          bash _guides/verify_travel_pages.sh "$RUNNER_TEMP/jekyll"
+          python3 -B _guides/browser_snow_bus.py "$RUNNER_TEMP/jekyll/fresh" "$RUNNER_TEMP/jekyll/holiday" "$RUNNER_TEMP/jekyll/stale"

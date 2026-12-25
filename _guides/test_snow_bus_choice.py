@@ -15,10 +15,10 @@ class SnowBusChoiceTests(unittest.TestCase):
     def test_exact_owners_and_safe_source_windows(self):
         manifest = site_manifest()
         with TemporaryDirectory() as work:
-            for day, live in (("2026-12-23", False), ("2026-12-24", True), ("2027-01-12", True), ("2027-01-13", False)):
+            for day, live in (("2026-12-23", False), ("2026-12-24", True), ("2026-12-25", True), ("2027-01-12", True), ("2027-01-13", False)):
                 out = Path(work)/day
                 report = build(out, manifest, eligible_data(parse_date(day)), release_requested=True, render_pages=True)
-                self.assertEqual(report["riviera-snow-bus-choice"]["current_claims"], 5*live)
+                self.assertEqual(report["riviera-snow-bus-choice"]["current_claims"], 5*live + 2*("2026-12-25" <= day <= "2027-01-12"))
                 for path in NEW:
                     fr = path.startswith("fr/")
                     locale = "fr" if fr else "en"
@@ -32,7 +32,8 @@ class SnowBusChoiceTests(unittest.TestCase):
                     for section in manifest["travel_guides"]["guides"]["riviera-snow-bus-choice"]["sections"]:
                         for claim in section["claims"]:
                             url = manifest["travel_guides"]["sources"][claim["source"]]["url"]
-                            fresh = live
+                            source = manifest["travel_guides"]["sources"][claim["source"]]
+                            fresh = source["reviewed_on"] <= day <= source["expires_on"]
                             self.assertIn(url, html)
                             self.assertIn(claim["text" if fresh else "fallback"][locale], html)
                     self.assertIn(f'href="/{path}"', (out/"about.html").read_text())

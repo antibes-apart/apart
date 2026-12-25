@@ -24,6 +24,18 @@
       "publisher": "Nice Côte d’Azur tourist office — winter buses",
       "reviewed_on": "2026-12-24",
       "expires_on": "2027-01-12"
+    },
+    "snow-casterino-region": {
+      "url": "https://zou.maregionsud.fr/zou-neige-2026",
+      "publisher": "Région Sud ZOU — winter service programme",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
+    },
+    "snow-casterino-ter": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/tarifs-cartes/bons-plans/train-neiges-casterino",
+      "publisher": "SNCF TER Sud — Castérino package",
+      "reviewed_on": "2026-12-25",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -32,15 +44,15 @@
       "locales": {
         "en": {
           "route": "/guides/french-riviera-snow-day-trips-without-car.html",
-          "title": "French Riviera snow day trips by bus from Antibes or Nice",
-          "description": "Compare a seasonal Gréolières shuttle from Antibes with reserved mountain buses from Nice, and plan your separate return to the coast.",
+          "title": "French Riviera snow day trips without a car from Antibes or Nice",
+          "description": "Compare mountain buses and the seasonal Castérino train and bus package from Nice, with separate coastal connections from Antibes.",
           "intro": "If you want one mountain day during a winter stay by the Mediterranean, start with the actual departure station and reservation, not the name of the ski resort. The Antibes and Nice buses are separate networks; choose one destination for the day rather than combining mountain outings.",
           "planning": "Check the operator’s current directions, outbound and return seats, the first and last coastal connections, the destination’s current weather, activity and access decisions. Keep a confirmed local alternative. A bus timetable is not evidence that snow, lifts, trails or a particular activity are available, or that a through-ticket includes all legs."
         },
         "fr": {
           "route": "/fr/guides/excursions-neige-cote-azur-sans-voiture.html",
-          "title": "Excursions à la neige en bus depuis Antibes ou Nice sur la Côte d’Azur",
-          "description": "Comparez la navette saisonnière pour Gréolières depuis Antibes et les bus de montagne sur réservation depuis Nice, avec un retour distinct vers le littoral.",
+          "title": "Excursions à la neige sans voiture depuis Antibes ou Nice sur la Côte d’Azur",
+          "description": "Comparez les bus de montagne et le forfait saisonnier train et bus pour Castérino depuis Nice, avec des correspondances distinctes depuis Antibes.",
           "intro": "Pour une journée à la montagne pendant un séjour d’hiver au bord de la Méditerranée, commencez par le lieu de départ réel et la réservation, plutôt que par le nom de la station de ski. Les bus d’Antibes et de Nice relèvent de réseaux distincts ; choisissez une destination pour la journée, sans enchaîner les stations.",
           "planning": "Vérifiez les indications actuelles de l’opérateur, les places à l’aller et au retour, les premières et dernières correspondances vers le littoral, la météo, les activités et l’accès à destination. Gardez une alternative locale confirmée. Un horaire de bus ne garantit ni neige, ni remontées, ni sentiers, ni activité particulière, ni un billet couvrant tous les trajets."
         }
@@ -113,6 +125,36 @@
               "fallback": {
                 "en": "Check the current reservation deadline, return-seat arrangements and equipment rules before committing to travel.",
                 "fr": "Vérifiez la limite de réservation actuelle, les conditions de place au retour et les règles concernant le matériel avant le départ."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "From Nice-Ville: the seasonal Castérino train and bus package",
+            "fr": "Depuis Nice-Ville : le forfait saisonnier train et bus pour Castérino"
+          },
+          "claims": [
+            {
+              "source": "snow-casterino-region",
+              "text": {
+                "en": "The regional winter programme announces a combined return train and bus outing for Castérino from 9 January to 14 March 2027, on weekends and during Zone B school holidays. The 23–24 January weekend is excluded because of railway works. This is a separate option from the Nice Vauban ski buses; confirm the dates and availability for your intended outing.",
+                "fr": "Le programme régional hivernal annonce une excursion aller-retour combinant train et bus pour Castérino du 9 janvier au 14 mars 2027, les week-ends et pendant les vacances scolaires de la zone B. Le week-end des 23 et 24 janvier est exclu en raison de travaux ferroviaires. Cette offre est distincte des bus de ski de Nice Vauban ; vérifiez la date et les places pour votre sortie."
+              },
+              "fallback": {
+                "en": "Check the current regional programme for Castérino, including dates excluded by works.",
+                "fr": "Vérifiez le programme régional actuel pour Castérino, y compris les dates exclues en raison de travaux."
+              }
+            },
+            {
+              "source": "snow-casterino-ter",
+              "text": {
+                "en": "The TER package specifies Nice-Ville as the rail departure, with a bus transfer at Breil-sur-Roya and a return via the same interchange. It is valid for a same-day return and places are limited; the operator accepts reservations up to the preceding day. From Antibes, independently confirm the coastal connection to Nice-Ville and the onward return from Nice before reserving.",
+                "fr": "Le forfait TER indique un départ ferroviaire de Nice-Ville, avec correspondance en bus à Breil-sur-Roya et retour par la même correspondance. Il est valable pour un aller-retour dans la journée, avec un nombre de places limité ; l’opérateur accepte les réservations jusqu’à la veille. Depuis Antibes, confirmez séparément le trajet du littoral vers Nice-Ville et le retour depuis Nice avant de réserver."
+              },
+              "fallback": {
+                "en": "Check the current TER package, exact transfer station, reservation and return conditions, plus the separate coastal train.",
+                "fr": "Vérifiez le forfait TER actuel, la gare de correspondance précise, la réservation et les conditions du retour, ainsi que le train littoral distinct."
               }
             }
           ]
