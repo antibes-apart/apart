@@ -9,10 +9,10 @@ class InlandRailTests(unittest.TestCase):
     def test_scoped_evidence_and_links(self):
         manifest=site_manifest()
         with TemporaryDirectory() as work:
-            for day, live in (("2026-12-22",True),("2027-01-12",True),("2026-12-21",False),("2027-01-13",False)):
+            for day, live, tickets in (("2026-12-21",False,False),("2026-12-22",True,False),("2026-12-24",True,False),("2026-12-25",True,True),("2027-01-12",True,True),("2027-01-13",False,False)):
                 out=Path(work)/day
                 report=build(out,manifest,eligible_data(parse_date(day)),release_requested=True,render_pages=True)
-                self.assertEqual(report["riviera-inland-rail-choice"]["current_claims"],12 if live else 0)
+                self.assertEqual(report["riviera-inland-rail-choice"]["current_claims"],(12 if live else 0)+(4 if tickets else 0))
                 for path in NEW:
                     html=(out/path).read_text()
                     self.assertIn(f'rel="canonical" href="{ORIGIN}/{path}"',html)
@@ -24,6 +24,18 @@ class InlandRailTests(unittest.TestCase):
                                   ("Specific 2027 steam dates are not established","Les dates précises de vapeur pour 2027 ne sont pas établies"),
                                   ("substituted by coach","substituée en autocar")):
                         self.assertEqual((fr if path.startswith("fr/") else en) in html,live)
+                    for en,fr in (("station ticket machines","distributeurs en gare SNCF"),
+                                  ("individual journey tickets","billets unitaires"),
+                                  ("CP fare calculator for your actual stations","calculateur tarifaire CP pour vos gares réelles"),
+                                  ("by the conductor aboard its regular trains","auprès du chef de train à bord de ses trains réguliers")):
+                        self.assertEqual((fr if path.startswith("fr/") else en) in html,tickets)
+                    for url in ("https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/services-contacts/questions-reponses",
+                                "https://www.cpzou.fr/boutique-en-ligne/",
+                                "https://www.cpzou.fr/infos/tarif/",
+                                "https://www.cpzou.fr/actualites/cp-zou-avec-lignes-dazur/"):
+                        self.assertEqual(html.count(f'href="{url}"'),1)
+                    if not tickets:
+                        self.assertIn("modalités actuelles d’achat et de validation SNCF" if path.startswith("fr/") else "current SNCF ticket purchase and validation rules",html)
                     self.assertIn("sncf-connect.com/train/horaires/antibes/nice",html)
                     self.assertIn("sncf-connect.com/train/horaires/nice/antibes",html)
                     self.assertIn('href="/'+path+'"',(out/"about.html").read_text())
