@@ -47,7 +47,12 @@ class SourceReviewQueueTests(unittest.TestCase):
         prior=report(date(2026,12,21),7)
         self.assertGreater(prior["state_counts"]["future"],0)
         after=report(date(2027,1,13),7)
-        self.assertEqual(after["state_counts"]["current"],0)
-        self.assertEqual(after["state_counts"]["stale"],after["claim_count"])
+        active = [r for r in after["rows"] if r["state"] == "current"]
+        self.assertEqual({(r["owner"], r["source_id"]) for r in active}, {
+            ("antibes-month-1", "picasso-january-takedown-2027"),
+            ("picasso-museum-antibes", "picasso-january-takedown-2027"),
+        })
+        self.assertEqual(len(active), 2)
+        self.assertEqual(after["state_counts"]["stale"], after["claim_count"] - 2)
         self.assertGreater(after["review_attention_count"],0)
         self.assertLess(after["review_attention_count"],after["claim_count"])

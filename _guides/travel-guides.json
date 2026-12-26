@@ -7,6 +7,18 @@
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
     },
+    "picasso-claude-exhibition-2027": {
+      "url": "https://www.antibes-juanlespins.com/information/agenda/exposition-claude-picasso-une-vie-en-marges-musee-picasso-1",
+      "publisher": "Ville d’Antibes Juan-les-Pins · Claude Picasso exhibition",
+      "reviewed_on": "2026-12-26",
+      "expires_on": "2027-01-10"
+    },
+    "picasso-january-takedown-2027": {
+      "url": "https://billetterie-picasso.antibes-juanlespins.com/cgi-bin/ProgATS/eCommerce?licence=06MUS_PICASSO01",
+      "publisher": "Musée Picasso · Billetterie officielle",
+      "reviewed_on": "2026-12-26",
+      "expires_on": "2027-01-24"
+    },
     "fort-carre": {
       "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
       "publisher": "Ville d’Antibes Juan-les-Pins",
@@ -699,6 +711,18 @@
                 "en": "For 1 January 2027, the town announced temporary pedestrianisation of Boulevard Édouard Baudoin and Avenue Gallice, affecting access to the Juan-les-Pins seafront. Check the municipal notice, and verify your own return before leaving central Antibes. If you do not have a workable return, keep the old-town waterfront option above when conditions allow.",
                 "fr": "Pour le 1er janvier 2027, la Ville annonce une piétonnisation temporaire du boulevard Édouard-Baudoin et de l’avenue Gallice, qui modifie l’accès au front de mer de Juan-les-Pins. Consultez l’avis municipal et vérifiez votre retour avant de quitter le centre d’Antibes. Si le retour ne convient pas, gardez la balade près du port mentionnée ci-dessus si les conditions le permettent."
               }
+            },
+            {
+              "source": "picasso-january-takedown-2027",
+              "through": "2027-01-24",
+              "text": {
+                "en": "For a visit from 12 to 24 January 2027 inclusive, the Picasso Museum ticket office announces partial access. Consult the dedicated museum guide under More for your stay for the rooms listed, and verify your exact date before booking.",
+                "fr": "Pour une visite du 12 au 24 janvier 2027 inclus, la billetterie du musée Picasso annonce un accès partiel. Consultez le guide du musée dans la rubrique Pour compléter votre séjour pour les espaces annoncés, puis vérifiez votre date avant de réserver."
+              },
+              "fallback": {
+                "en": "Before choosing a museum outing, check the current ticket-office notice and the dedicated museum guide for access to galleries and temporary exhibitions.",
+                "fr": "Avant de choisir une sortie au musée, vérifiez l’avis de la billetterie et le guide dédié pour les espaces accessibles et les expositions temporaires."
+              }
             }
           ]
         }
@@ -1269,6 +1293,35 @@
               "fallback": {
                 "en": "Check current opening and ticket terms before assigning the museum a slot. Keep a short old-town alternative if weather permits.",
                 "fr": "Vérifiez les ouvertures et la billetterie avant de fixer la visite. Gardez une promenade dans le Vieil Antibes si la météo le permet."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "January exhibition change and gallery access",
+            "fr": "Changement d’exposition et accès aux salles en janvier"
+          },
+          "claims": [
+            {
+              "source": "picasso-claude-exhibition-2027",
+              "through": "2027-01-10",
+              "withdraw": true,
+              "text": {
+                "en": "The town lists the Claude Picasso photography exhibition, Une vie en marges, through 10 January 2027. If that exhibition is your reason to visit, choose a date within its announced run and check admission before travelling.",
+                "fr": "La Ville annonce l’exposition de photographies Claude Picasso, Une vie en marges, jusqu’au 10 janvier 2027. Si cette exposition motive votre visite, choisissez une date pendant la période annoncée et vérifiez les conditions d’entrée avant de vous déplacer."
+              }
+            },
+            {
+              "source": "picasso-january-takedown-2027",
+              "through": "2027-01-24",
+              "text": {
+                "en": "The official ticket office announces reduced museum access from 12 to 24 January 2027 inclusive while the temporary exhibition is taken down. It lists works by Picasso on the second floor, Hans Hartung and Anna-Eva Bergman on the ground floor, and the terrace as accessible. This is partial access, not a full closure. Check the current ticket-office notice for your chosen date before booking.",
+                "fr": "La billetterie officielle annonce un accès partiel au musée du 12 au 24 janvier 2027 inclus pendant le décrochage de l’exposition temporaire. Elle indique que les œuvres de Picasso au deuxième étage, celles de Hans Hartung et Anna-Eva Bergman au rez-de-chaussée et la terrasse restent accessibles. Il ne s’agit pas d’une fermeture totale. Vérifiez l’avis en vigueur pour votre date avant de réserver."
+              },
+              "fallback": {
+                "en": "Check current gallery access and temporary exhibitions in the official ticket office before booking. Keep another outing in mind if the rooms that interest you are unavailable.",
+                "fr": "Vérifiez les espaces accessibles et les expositions temporaires auprès de la billetterie officielle avant de réserver. Gardez une autre idée de sortie si les salles qui vous intéressent ne sont pas accessibles."
               }
             }
           ]
