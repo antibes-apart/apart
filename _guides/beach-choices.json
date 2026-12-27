@@ -181,6 +181,30 @@
       "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
     },
+    "municipal-bathing-monitoring": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/actualites/des-eaux-de-baignade-de-grande-qualite",
+      "label": {
+        "en": "City: 2026 bathing-water monitoring and rain advice",
+        "fr": "Ville : suivi des eaux de baignade en 2026 et conseil après la pluie"
+      },
+      "claim": "Municipal 2026 announcement describes seasonal daily monitoring from June to September and recommends avoiding bathing for 24 hours after heavy rain. These are historical source statements, not today's water quality, monitoring or reopening status.",
+      "fallback": "Check current municipal notices and posted instructions for the chosen beach.",
+      "reviewed_on": "2026-12-27",
+      "review_until": "2027-01-12"
+    },
+    "municipal-bathing-season-result": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/actualites/tres-belle-saison-pour-nos-eaux-de-baignade",
+      "label": {
+        "en": "City: published 2026 season results",
+        "fr": "Ville : bilan publié de la saison 2026"
+      },
+      "claim": "The city's 2026 season report lists 23 excellent-quality bathing sites and Gravette as good. Results describe the season, not current permission or suitability.",
+      "fallback": "Look up current results and local restrictions.",
+      "reviewed_on": "2026-12-27",
+      "review_until": "2027-01-12"
+    },
     "handiplage": {
       "issuer": "CCAS d’Antibes Juan-les-Pins",
       "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/le-centre-communal-daction-sociale/la-handiplage-dantibes",
@@ -407,11 +431,13 @@
       "public-beaches",
       "tourism-beaches",
       "line-fourteen",
-      "water-quality"
+      "water-quality",
+      "municipal-bathing-monitoring",
+      "municipal-bathing-season-result"
     ],
     "decision": {
-      "en": "These are documented public beach options around Antibes, not a ranking across the French Riviera. Choose the surface and setting first, then check the current route, posted flags and official bathing-water observations. The east-side pebble coast can be deep close to shore according to the tourism office; no beach surface guarantees an easy water entry.",
-      "fr": "Ce sont des plages publiques documentées autour d’Antibes, pas un classement de toute la Côte d’Azur. Choisissez d’abord le sol et le cadre, puis vérifiez l’accès, les drapeaux et les relevés officiels des eaux de baignade. Selon l’office de tourisme, le littoral est de galets peut être profond près du bord ; aucun type de sol ne garantit une entrée facile dans l’eau."
+      "en": "These are documented public beach options around Antibes, not a ranking across the French Riviera. Choose the surface and setting first, then check the current route, posted flags and official bathing-water observations. The east-side pebble coast can be deep close to shore according to the tourism office; no beach surface guarantees an easy water entry. A seasonal water-quality rating is not a same-day swimming clearance: the city’s 2026 report recorded good quality at Gravette and excellent at 23 other sites, while its 2026 monitoring notice advised staying out of the water for 24 hours following heavy rainfall. For your own visit, consult the latest results on the official map, check municipal notices and follow on-site flags or closures. Neither the past rating nor elapsed time since rain establishes that a closed beach has reopened.",
+      "fr": "Ce sont des plages publiques documentées autour d’Antibes, pas un classement de toute la Côte d’Azur. Choisissez d’abord le sol et le cadre, puis vérifiez l’accès, les drapeaux et les relevés officiels des eaux de baignade. Selon l’office de tourisme, le littoral est de galets peut être profond près du bord ; aucun type de sol ne garantit une entrée facile dans l’eau. Le classement d’une saison ne vaut pas autorisation de baignade le jour même : le bilan municipal 2026 indique une bonne qualité à la Gravette et une excellente qualité sur 23 autres sites ; l’information municipale de 2026 conseillait d’éviter la baignade pendant 24 heures après de fortes pluies. Pour votre visite, consultez les derniers résultats sur la carte officielle, vérifiez les avis municipaux et respectez les drapeaux et fermetures sur place. Ni le classement passé ni le temps écoulé depuis la pluie ne prouvent la réouverture d’une plage fermée."
     },
     "locales": {
       "en": {
