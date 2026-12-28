@@ -277,6 +277,18 @@
       "reviewed_on": "2026-12-24",
       "expires_on": "2027-01-12"
     },
+    "envibus-year-end-sales-notice": {
+      "url": "https://www.envibus.fr/actualites/ventes-en-agences-commerciales-et-dat-impossibles-du-31-12-au-04-01",
+      "publisher": "Envibus — holiday ticket-sales notice",
+      "reviewed_on": "2026-12-28",
+      "expires_on": "2027-01-04"
+    },
+    "envibus-year-end-mobile-purchase": {
+      "url": "https://www.envibus.fr/acheter-un-titre/acheter-mon-titre-en-ligne",
+      "publisher": "Envibus — mobile ticket purchase",
+      "reviewed_on": "2026-12-28",
+      "expires_on": "2027-01-04"
+    },
     "ticket-choice-envibus-validation": {
       "url": "https://www.envibus.fr/acheter-un-titre/validation-et-contravention",
       "publisher": "Envibus — ticket validation",
@@ -556,6 +568,24 @@
                 "en": "Ask the operator where to buy the current pass, which card is required and how to activate it. Do not assume a vending machine can issue a new card.",
                 "fr": "Vérifiez auprès de l’opérateur où acheter le pass, quel support est nécessaire et comment l’activer. Un distributeur ne délivre pas nécessairement une carte neuve."
               }
+            },
+            {
+              "source": "envibus-year-end-sales-notice",
+              "text": {
+                "en": "From 31 December 2026 to 4 January 2027 inclusive, Envibus announces an IT maintenance interruption to ticket sales at its sales agencies and automatic ticket machines. Do not rely on buying a pass at the Antibes Envibus hub on those dates. This notice concerns ticket sales, not a suspension of bus services. Check actual service alerts separately, and plan another verified purchase location or buy in advance.",
+                "fr": "Du 31 décembre 2026 au 4 janvier 2027 inclus, Envibus annonce une interruption informatique des ventes de titres dans ses agences commerciales et ses distributeurs automatiques. Ne comptez pas acheter le pass au pôle d’échanges Envibus d’Antibes pendant ces dates. Cet avis concerne la vente des titres, pas une suspension des bus. Vérifiez séparément les alertes de circulation et prévoyez un autre point de vente vérifié ou achetez à l’avance."
+              },
+              "through": "2027-01-04",
+              "withdraw": true
+            },
+            {
+              "source": "envibus-year-end-mobile-purchase",
+              "text": {
+                "en": "Envibus lists its CAP AZUR app for local mobile tickets; a network ticket must be validated on boarding. The operator currently flags the web shop as unavailable. Check whether the app works during maintenance before relying on it, and do not assume it sells the regional SudAzur Explore pass.",
+                "fr": "Envibus propose son application CAP AZUR pour les titres locaux sur smartphone ; il faut valider le titre à la montée. L’opérateur indique actuellement que sa boutique en ligne est indisponible. Vérifiez le fonctionnement de l’application pendant la maintenance avant de compter sur elle, et ne supposez pas qu’elle vend le pass régional SudAzur Explore."
+              },
+              "through": "2027-01-04",
+              "withdraw": true
             },
             {
               "source": "airport-pass",
