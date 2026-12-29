@@ -1,0 +1,55 @@
+name: Apart Municipal market order checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  market-order:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'fix/apart-market-municipal-order-dec29'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify the exact two-page notice, release build and all offline tests
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          python3 -B _guides/verify_market_order_export.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          python3 -B _guides/build.py --as-of 2026-12-29 --release --output "$RUNNER_TEMP/source"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/source"
+          python3 -B _guides/canonical_inventory.py "$RUNNER_TEMP/head" "$RUNNER_TEMP/canonical-inventory.csv" --as-of 2026-12-29
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+          python3 -B -m unittest discover -s _tourism
+          python3 -B -m unittest discover -s _tools
+          node --test _tools/test_model.mjs
+      - name: Validate reviewed and expired municipal notice
+        run: |
+          d="$RUNNER_TEMP/market"
+          mkdir -p "$d/pages"
+          image=ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          docker pull "$image"
+          for label in before current last-day stale; do
+            case "$label" in before) day=2026-12-28;; current) day=2026-12-29;; last-day) day=2027-01-12;; stale) day=2027-01-13;; esac
+            printf 'time: %s 12:00:00 +0100\n' "$day" > "$d/pages/clock.yml"
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD,dst=/src,readonly" \
+              --mount "type=bind,src=$d/pages,dst=/tmp/output" \
+              --entrypoint jekyll "$image" build --safe --source /src \
+              --destination "/tmp/output/$label" --config /src/_config.yml,/tmp/output/clock.yml
+            python3 -B _guides/build.py --as-of "$day" --release --render-pages --output "$d/$label"
+            diff -rq --exclude=_checks "$d/pages/$label" "$d/$label"
+          done
+          python3 -B _guides/browser_market_order.py "$d/pages/before" "$d/pages/current" "$d/pages/last-day" "$d/pages/stale"
