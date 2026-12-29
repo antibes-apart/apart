@@ -3,23 +3,27 @@ from urllib.parse import urlsplit
 from pipeline import check, parse_date
 from routes import ID, LOCALES
 from stay_decisions import anchor, text, SUPPORT
+from festive import Source
+from travel_guides import render_section
 
 HOSTS={"www.saint-raphael.com","www.esterel-cotedazur.com","www.ter.sncf.com","www.var.gouv.fr",
        "www.ville-valbonne.fr","www.envibus.fr","www.menton-riviera-merveilles.fr","www.villa-ephrussi.com",
        "www.mnhn.fr","www.antibes-juanlespins.com"}
 
 
-def generate(config, selected, as_of):
+def generate(config, selected, as_of, *, pages_source=False):
     check(set(config)=={"version","sources","destinations","modules"} and config["version"]==1,
           "Unknown destination-choice schema")
     owners={family["id"]:family for family,_ in selected}
     report={}
+    dated_sources={}
     for key,s in config["sources"].items():
         first,last=map(parse_date,(s["reviewed_on"],s["review_until"]))
         u=urlsplit(s["url"])
         check(ID.fullmatch(key) and 0 <= (last-first).days <= 30 and u.scheme=="https" and u.netloc in HOSTS
               and s["issuer"] and s["claim"] and s["fallback"],"Unverified destination source record")
         report[key]={"current":first<=as_of<=last,"review_until":s["review_until"],"dated_public_claim":False}
+        dated_sources[key]=Source(s["url"],s["issuer"],first,last)
 
     def links(x,lang):
         planner,planner_label,inquiry,inquiry_label=SUPPORT[lang]
@@ -43,6 +47,15 @@ def generate(config, selected, as_of):
         if set(p["guides"])-owners.keys():continue
         family={"id":key,"intent":f"{key}-destination-visit-and-last-mile","template":"travel","parent":"/about.html",
                 "locales":p["locales"],"approval":{"content_reviewed":True,"index_release":False}}
+        notice=p.get("dated_notice")
+        if notice:
+            check(key=="cap-dramont-coastal-choice" and set(notice)=={"title","claims"} and notice["claims"]
+                  and all(set(c)=={"source","text","fallback"} and c["source"] in p["sources"] for c in notice["claims"]),
+                  "Dated route notice requires an explicit approved destination and reviewed source")
+            for claim in notice["claims"]:
+                report[claim["source"]]["dated_public_claim"]=True
+            if pages_source:
+                family["travel_pages_source"]=True
         owners[key]=family
         copy={}
         for lang in LOCALES:
@@ -51,6 +64,8 @@ def generate(config, selected, as_of):
             parts="".join(f"<h3>{label}</h3><p>{text(p['decision'][field],lang)}</p>"
                           for field,label in zip(("place","last_mile","fallback"),headings))
             copy[lang]=f'<section class="destination-choice"><h2>{text(p["heading"],lang)}</h2>{parts}'+links(p,lang)+"</section>"
+            if notice:
+                copy[lang]+=render_section(notice,dated_sources,lang,as_of,pages_source)
         pages.append((family,copy))
     blocks={}
     for m in config["modules"]:
