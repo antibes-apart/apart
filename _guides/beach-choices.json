@@ -276,6 +276,42 @@
       "fallback": "Check current municipal flag guidance and the instructions at the beach.",
       "reviewed_on": "2026-12-29",
       "review_until": "2027-01-12"
+    },
+    "beach-order-3537-26": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — arrêté 3537/26, art. 2",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKxYk8hj%2F6X%2BLCLNWNT94F6X2PXZrQbwUXeOlQD2VnUFL7WtdYYIMu2FtMIX3E%2BCxKi#page=3",
+      "label": {
+        "en": "Municipal order 3537/26",
+        "fr": "Arrêté municipal 3537/26"
+      },
+      "claim": "Article 2 specifies public access, staying, bathing and beach-craft restrictions at Plage Baudoin between the Courbet and Garden Beach pontoons from notification through 16 April 2027 inclusive; possible two-week postponement, not confirmed.",
+      "fallback": "Check the latest municipal order and posted restrictions for the exact beach section.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-order-3535-26": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — arrêté 3535/26, art. 2",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKxYk8hj%2F6X%2BLCLNWNT94F6X2PXZrQbwUXeIuSfV%2Fv6H2Xrx3G0WviOAtMIX3E%2BCxKi#page=2",
+      "label": {
+        "en": "Municipal order 3535/26",
+        "fr": "Arrêté municipal 3535/26"
+      },
+      "claim": "Article 2 specifies public access, staying, bathing and beach-craft restrictions at Plage Lutétia and the area around groyne 2 (épi 2) from notification through 16 April 2027 inclusive; possible two-week postponement, not confirmed.",
+      "fallback": "Check the latest municipal order and posted restrictions for the exact beach section.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-order-3536-26": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — arrêté 3536/26, art. 2",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKxYk8hj%2F6X%2BLCLNWNT94F6X2PXZrQbwUXexq7befidInSQ%2FDeAKmG%2Bo9MIX3E%2BCxKi#page=2",
+      "label": {
+        "en": "Municipal order 3536/26",
+        "fr": "Arrêté municipal 3536/26"
+      },
+      "claim": "Article 2 specifies public access, staying, bathing and beach-craft restrictions at Plage Lutétia and the area around groyne 4 (épi 4) from notification through 16 April 2027 inclusive; possible two-week postponement, not confirmed.",
+      "fallback": "Check the latest municipal order and posted restrictions for the exact beach section.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
     }
   },
   "beaches": [
@@ -560,6 +596,39 @@
             "fallback": {
               "en": "Check current municipal rules and the flags at your chosen beach. If the beach is closed for swimming, respect the prohibition; the absence of an alert here is not a clearance.",
               "fr": "Vérifiez le règlement municipal en vigueur et les drapeaux de la plage choisie. Respectez une interdiction de baignade ; l’absence d’alerte sur ce guide ne vaut pas autorisation."
+            }
+          },
+          {
+            "source": "beach-order-3537-26",
+            "text": {
+              "en": "Municipal order 3537/26, published 22 December, prohibits public access, staying, boarding or landing passengers, bathing and navigation by beach craft or unregistered craft at Plage Baudoin between the Courbet and Garden Beach pontoons from notification through 16 April 2027 inclusive. The notification date is not shown in the published document. A two-week postponement may be possible if works or weather require it; check the posted perimeter and latest municipal order, not a blanket closure of Juan-les-Pins.",
+              "fr": "L’arrêté municipal 3537/26, publié le 22 décembre, interdit l’accès et le stationnement du public, l’embarquement et le débarquement de passagers, la baignade et la navigation des engins de plage ou non immatriculés sur la plage Baudoin du ponton Courbet au ponton Garden Beach, dès notification et jusqu’au 16 avril 2027 inclus. La date de notification ne figure pas sur le document publié. Un report de deux semaines reste possible selon les aléas techniques ou météorologiques ; vérifiez le périmètre affiché et le dernier arrêté, sans conclure à une fermeture de tout Juan-les-Pins."
+            },
+            "fallback": {
+              "en": "For Plage Baudoin between the Courbet and Garden Beach pontoons, check the current municipal order and on-site perimeter before going. An expired source review is not evidence that access has reopened.",
+              "fr": "Pour la plage Baudoin du ponton Courbet au ponton Garden Beach, vérifiez l’arrêté municipal en vigueur et le périmètre sur place avant de partir. Une vérification de source arrivée à échéance ne confirme pas la réouverture."
+            }
+          },
+          {
+            "source": "beach-order-3535-26",
+            "text": {
+              "en": "Municipal order 3535/26, published 22 December, prohibits public access, staying, boarding or landing passengers, bathing and navigation by beach craft or unregistered craft at Plage Lutétia and the area around groyne 2 (épi 2) from notification through 16 April 2027 inclusive. The notification date is not shown in the published document. A two-week postponement may be possible if works or weather require it; check the posted perimeter and latest municipal order, not a blanket closure of Juan-les-Pins.",
+              "fr": "L’arrêté municipal 3535/26, publié le 22 décembre, interdit l’accès et le stationnement du public, l’embarquement et le débarquement de passagers, la baignade et la navigation des engins de plage ou non immatriculés sur la plage Lutétia et les abords de l’épi 2, dès notification et jusqu’au 16 avril 2027 inclus. La date de notification ne figure pas sur le document publié. Un report de deux semaines reste possible selon les aléas techniques ou météorologiques ; vérifiez le périmètre affiché et le dernier arrêté, sans conclure à une fermeture de tout Juan-les-Pins."
+            },
+            "fallback": {
+              "en": "For Plage Lutétia and the area around groyne 2 (épi 2), check the current municipal order and on-site perimeter before going. An expired source review is not evidence that access has reopened.",
+              "fr": "Pour la plage Lutétia et les abords de l’épi 2, vérifiez l’arrêté municipal en vigueur et le périmètre sur place avant de partir. Une vérification de source arrivée à échéance ne confirme pas la réouverture."
+            }
+          },
+          {
+            "source": "beach-order-3536-26",
+            "text": {
+              "en": "Municipal order 3536/26, published 22 December, prohibits public access, staying, boarding or landing passengers, bathing and navigation by beach craft or unregistered craft at Plage Lutétia and the area around groyne 4 (épi 4) from notification through 16 April 2027 inclusive. The notification date is not shown in the published document. A two-week postponement may be possible if works or weather require it; check the posted perimeter and latest municipal order, not a blanket closure of Juan-les-Pins.",
+              "fr": "L’arrêté municipal 3536/26, publié le 22 décembre, interdit l’accès et le stationnement du public, l’embarquement et le débarquement de passagers, la baignade et la navigation des engins de plage ou non immatriculés sur la plage Lutétia et les abords de l’épi 4, dès notification et jusqu’au 16 avril 2027 inclus. La date de notification ne figure pas sur le document publié. Un report de deux semaines reste possible selon les aléas techniques ou météorologiques ; vérifiez le périmètre affiché et le dernier arrêté, sans conclure à une fermeture de tout Juan-les-Pins."
+            },
+            "fallback": {
+              "en": "For Plage Lutétia and the area around groyne 4 (épi 4), check the current municipal order and on-site perimeter before going. An expired source review is not evidence that access has reopened.",
+              "fr": "Pour la plage Lutétia et les abords de l’épi 4, vérifiez l’arrêté municipal en vigueur et le périmètre sur place avant de partir. Une vérification de source arrivée à échéance ne confirme pas la réouverture."
             }
           }
         ]
