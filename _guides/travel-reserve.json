@@ -336,6 +336,12 @@
       "publisher": "Musées de Cagnes-sur-Mer",
       "reviewed_on": "2026-12-23",
       "expires_on": "2027-01-12"
+    },
+    "vence-chapel-visitor-sessions": {
+      "url": "https://www.explorenicecotedazur.com/culture/chapelle-du-rosaire/",
+      "publisher": "Office de tourisme Nice Côte d’Azur — Chapelle du Rosaire",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -584,6 +590,17 @@
               "fallback": {
                 "en": "Confirm visitor admission for your day directly with the chapel before planning around an interior visit. If you cannot confirm, start with the old town.",
                 "fr": "Confirmez auprès de la chapelle l’accès aux visiteurs à votre date avant de prévoir une visite intérieure. À défaut, commencez par la vieille ville."
+              }
+            },
+            {
+              "source": "vence-chapel-visitor-sessions",
+              "text": {
+                "en": "The metropolitan tourist office’s dated visitor table lists two winter sessions, 10:00–11:30 and 14:00–16:30, from Tuesday to Saturday. Its seasonal notes also mention Monday, so confirm Monday separately and check any holiday changes with the chapel before travelling. Plan around the midday break. The office also describes an adjoining display of Matisse’s preparatory works and liturgical vestments; this is not the separate Musée de Vence.",
+                "fr": "Le tableau de visite daté de l’office de tourisme métropolitain indique deux créneaux d’hiver, de 10 h à 11 h 30 et de 14 h à 16 h 30, du mardi au samedi. Le texte saisonnier mentionne aussi le lundi : confirmez donc ce jour séparément et vérifiez les éventuelles modifications les jours fériés auprès de la chapelle avant de partir. Tenez compte de la pause de midi. L’office présente aussi un espace attenant consacré aux travaux préparatoires de Matisse et aux vêtements liturgiques ; ce n’est pas le musée de Vence."
+              },
+              "fallback": {
+                "en": "Confirm the chapel’s current visitor sessions, midday closure, holiday changes and adjoining display before fixing your trip; do not assume the museum or a religious service is an alternative interior visit.",
+                "fr": "Confirmez auprès de la chapelle les créneaux de visite actuels, la pause de midi, les changements éventuels les jours fériés et l’accès à l’espace attenant ; ne supposez pas que le musée ou un office religieux remplace la visite intérieure."
               }
             },
             {

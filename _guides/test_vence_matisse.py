@@ -21,3 +21,19 @@ class VenceMatisse(unittest.TestCase):
             self.assertIn("autourdemoi.lignesdazur.com", stale[locale])
             self.assertIn("day-trip-saint-paul-de-vence" if locale == "en" else "excursion-saint-paul-de-vence",
                           stale[locale])
+
+    def test_chapel_sessions_are_scoped_and_monday_remains_uncertain(self):
+        for day, live in (("2026-12-28", False), ("2026-12-29", True),
+                          ("2027-01-12", True), ("2027-01-13", False)):
+            pages = self.render(day)
+            for locale in ("en", "fr"):
+                with self.subTest(day=day, locale=locale):
+                    html = pages[locale]
+                    time = "10:00–11:30" if locale == "en" else "10 h à 11 h 30"
+                    conflict = "mention Monday" if locale == "en" else "mentionne aussi le lundi"
+                    fallback = ("Confirm the chapel’s current visitor sessions" if locale == "en"
+                                else "Confirmez auprès de la chapelle les créneaux de visite actuels")
+                    self.assertEqual(time in html, live)
+                    self.assertEqual(conflict in html, live)
+                    self.assertEqual(fallback in html, not live)
+                    self.assertIn("https://www.explorenicecotedazur.com/culture/chapelle-du-rosaire/", html)
