@@ -252,6 +252,30 @@
       "fallback": "Recheck the named section and actual local flags before choosing a beach.",
       "reviewed_on": "2026-12-25",
       "review_until": "2027-01-12"
+    },
+    "jellyfish-municipal-notices": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — plan méduses",
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/lenvironnement/la-protection-des-milieux-naturels/les-actions-de-lutte",
+      "label": {
+        "en": "Municipality: jellyfish plan",
+        "fr": "Ville : plan méduses"
+      },
+      "claim": "The municipality describes a jellyfish management plan and signals major arrivals at beach rescue posts, without establishing current conditions at any specific beach.",
+      "fallback": "Check the municipal information and posted instructions for the chosen beach.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-flag-regulations": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — règlement des plages, art. 15 et 23",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=27%2F06%2F2024&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijoF%2FABE9ma77fSw7LGM3GqeZgg1hgyTjKx7B%2BflV7DjwXCiyOgRZ43AJtwCHS3bsnQDHRB6DTZHBmxnCc0Kh82W9woFQY5oyLn#page=6",
+      "label": {
+        "en": "Municipal beach regulations: posted swimming flags",
+        "fr": "Règlement municipal des plages : signalisation"
+      },
+      "claim": "Municipal beach regulation arts. 15 and 23 distinguishes a purple warning (including dangerous aquatic species) from red swimming prohibition; no flag means no supervised bathing, not clearance.",
+      "fallback": "Check current municipal flag guidance and the instructions at the beach.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
     }
   },
   "beaches": [
@@ -514,6 +538,28 @@
             "fallback": {
               "en": "Check the municipal Grande Plage listing, the named section, your date and posted flags before relying on supervision.",
               "fr": "Consultez la fiche municipale de la Grande Plage, la section, votre date et les drapeaux sur place avant de compter sur la surveillance."
+            }
+          },
+          {
+            "source": "jellyfish-municipal-notices",
+            "text": {
+              "en": "Jellyfish in Antibes and Juan-les-Pins: the municipal jellyfish plan says large arrivals are reported at beach rescue posts. Check the latest information for your chosen beach and ask the staff at a staffed post. A facility listing or a good seasonal water-quality rating does not tell you whether jellyfish are present today. This guide has no live sightings.",
+              "fr": "Méduses à Antibes et Juan-les-Pins : le plan municipal indique que les arrivées importantes sont signalées auprès des postes de secours. Vérifiez les informations de la plage choisie et renseignez-vous auprès des sauveteurs présents. Une fiche d’équipements ou un bon classement saisonnier des eaux ne renseigne pas sur la présence de méduses le jour même. Ce guide ne diffuse pas d’observations en direct."
+            },
+            "fallback": {
+              "en": "For jellyfish, consult the municipality and current on-site beach notices before deciding whether to swim. This guide has no live sightings.",
+              "fr": "Pour les méduses, consultez la commune et les avis affichés sur la plage avant de décider de vous baigner. Ce guide ne diffuse pas d’observations en direct."
+            }
+          },
+          {
+            "source": "beach-flag-regulations",
+            "text": {
+              "en": "The municipal beach rules identify a purple warning flag for serious pollution, dangerous aquatic species such as jellyfish, or a protected marine area. Purple is not a jellyfish-specific alert; a red swimming flag prohibits bathing. An absent flag indicates no supervision, not permission to swim. Follow posted restrictions and the instructions of beach staff.",
+              "fr": "Le règlement municipal prévoit un drapeau violet en cas de pollution importante, d’espèces aquatiques dangereuses comme les méduses ou de zone marine protégée. Le violet ne signale donc pas exclusivement les méduses ; un drapeau rouge de baignade interdit de se baigner. L’absence de drapeau indique une absence de surveillance, pas une autorisation de baignade. Respectez les restrictions affichées et les consignes des sauveteurs."
+            },
+            "fallback": {
+              "en": "Check current municipal rules and the flags at your chosen beach. If the beach is closed for swimming, respect the prohibition; the absence of an alert here is not a clearance.",
+              "fr": "Vérifiez le règlement municipal en vigueur et les drapeaux de la plage choisie. Respectez une interdiction de baignade ; l’absence d’alerte sur ce guide ne vaut pas autorisation."
             }
           }
         ]
