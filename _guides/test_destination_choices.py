@@ -44,13 +44,37 @@ class DestinationChoicesTests(unittest.TestCase):
                 self.assertEqual(live.count('<h3>'),3)
                 for source in (("le-dramont-87757542","www.var.gouv.fr") if "dramont" in path else ("www.envibus.fr/le-reseau/ligne/ligne-10","www.ville-valbonne.fr")):
                     self.assertIn(source,live)
-                self.assertNotRegex(live,r"2027|datetime=|€|\b\d+\s*(?:min|km)")
+                static_block=live.split('<section class="destination-choice">',1)[1].split("</section>",1)[0]
+                self.assertNotRegex(static_block,r"2027|datetime=|€|\b\d+\s*(?:min|km)")
+                if "dramont" not in path:
+                    self.assertNotRegex(live,r"2027|datetime=|€|\b\d+\s*(?:min|km)")
                 self.assertIn("noindex,follow",(preview/path).read_text())
             for path in MODULES:
                 html=(fresh/path).read_text()
                 self.assertEqual(html.count('<section class="destination-planning">'),1)
                 self.assertIn('class="destination-planning"',(preview/path).read_text())
                 self.assertIn('class="destination-planning"',(stale/path).read_text())
+
+
+    def test_dramont_notice_has_its_own_inclusive_review_window(self):
+        routes=[path for path in NEW if "dramont" in path]
+        with TemporaryDirectory() as work:
+            for day, live in (("2026-12-28",False),("2026-12-29",True),
+                              ("2027-01-12",True),("2027-01-13",False)):
+                out=Path(work)/day
+                report=build(out,self.m,eligible_data(date.fromisoformat(day)),release_requested=True,render_pages=True)
+                for key in ("dramont-tourism","dramont-access"):
+                    self.assertEqual(report["destination_choices"]["sources"][key]["current"],live)
+                    self.assertTrue(report["destination_choices"]["sources"][key]["dated_public_claim"])
+                for route in routes:
+                    html=(out/route).read_text()
+                    fr=route.startswith("fr/")
+                    marker=("650 mètres" if fr else "650 metres")
+                    fallback=("Vérifiez le dernier avis de Saint-Raphaël" if fr else "Check the latest Saint-Raphaël trail notice")
+                    self.assertEqual(marker in html,live)
+                    self.assertEqual(fallback in html,not live)
+                    self.assertIn("randonnee-le-sentier-du-littoral",html)
+                    self.assertIn("randonnee-cap-dramont",html)
 
 if __name__=="__main__":
     unittest.main()
