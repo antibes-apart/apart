@@ -48,7 +48,8 @@ class SeasonalRefreshTests(unittest.TestCase):
                     self.assertEqual('datetime="2027-02-10"' in nice, mimosa_live)
                     self.assertEqual('datetime="2027-02-09"' in nice, nice_live)
                     self.assertEqual('datetime="2027-02-13"' in read("menton-lemon-festival"), nice_live)
-                    self.assertEqual("horaires/mandelieu-la-napoule/antibes" in mimosa, renewed)
+                    self.assertIn("horaires/mandelieu-la-napoule/antibes", mimosa)
+                    self.assertNotIn("horaires/antibes/mandelieu-la-napoule", mimosa)
                     self.assertIn('class="winter-ticket-choice"', mimosa)
                     self.assertIn('href="https://boutique.mandelieu-tourisme.com/fete-mimosa.html"', mimosa)
                     week = "/guides/seven-day-antibes-coast-markets-itinerary.html" if lang == "en" else "/fr/guides/semaine-antibes-littoral-marches-itineraire.html"
