@@ -51,5 +51,67 @@
         "expires_on": "2027-01-05"
       }
     }
+  },
+  "rally_spectator_decision": {
+    "owner": "monte-carlo-rally",
+    "sources": {
+      "wrc-maps": {
+        "url": "https://acm.mc/les-cartes-spectateurs-sont-disponibles-2/",
+        "publisher": "Automobile Club de Monaco — WRC spectator information",
+        "reviewed_on": "2026-12-29",
+        "expires_on": "2027-01-12"
+      },
+      "wrc-road-access": {
+        "url": "https://acm.mc/epreuves/rallye-automobile-monte-carlo/espace-spectateurs/inforoute/",
+        "publisher": "Automobile Club de Monaco — WRC road access",
+        "reviewed_on": "2026-12-29",
+        "expires_on": "2027-01-12"
+      },
+      "historic-edition": {
+        "url": "https://acm.mc/epreuves/rallye-monte-carlo-historique/evenement/presentation-de-lepreuve/",
+        "publisher": "Automobile Club de Monaco — Rallye Monte-Carlo Historique",
+        "reviewed_on": "2026-12-29",
+        "expires_on": "2027-01-12"
+      }
+    },
+    "title": {
+      "en": "Choose the rally edition and spectator access",
+      "fr": "Choisir l’épreuve et l’accès spectateurs"
+    },
+    "claims": [
+      {
+        "source": "wrc-maps",
+        "text": {
+          "en": "The Automobile Club de Monaco announces the WRC rally for 21–24 January 2027. Its 21 December spectator notice links to the official maps of each special stage, designated public areas and safety instructions. Choose your stage using this material; watch only from permitted spectator areas and follow the marshals.",
+          "fr": "L’Automobile Club de Monaco annonce le rallye WRC du 21 au 24 janvier 2027. Son annonce aux spectateurs du 21 décembre renvoie aux cartes officielles des spéciales, aux emplacements autorisés et aux consignes de sécurité. Choisissez votre spéciale à partir de ces informations ; restez dans les zones autorisées et respectez les commissaires."
+        },
+        "fallback": {
+          "en": "Before choosing a WRC visit, check the current edition dates and latest official spectator maps and safety instructions.",
+          "fr": "Avant de choisir une visite du WRC, vérifiez les dates de l’édition, les cartes spectateurs et les consignes officielles en vigueur."
+        }
+      },
+      {
+        "source": "wrc-road-access",
+        "text": {
+          "en": "For a mountain stage, use the organizer’s road-access information in addition to the course: check the permitted approach, closure and reopening times for the stage, and whether your return fits. Unlike a harbour-ceremony plan, this is a separate access decision. A marked viewing zone does not confirm transport, parking availability or admission.",
+          "fr": "Pour une spéciale en montagne, complétez le parcours par l’information routière de l’organisateur : vérifiez l’itinéraire autorisé, les horaires de fermeture et de réouverture et la possibilité de rentrer. Ce choix d’accès est distinct d’une cérémonie au port. Une zone spectateurs indiquée ne confirme ni transport, ni place de stationnement, ni admission."
+        },
+        "fallback": {
+          "en": "Check the latest official road-access information and the full return separately. Do not rely on an earlier closure time or an unconfirmed approach.",
+          "fr": "Consultez les informations routières officielles en vigueur et vérifiez le retour complet. Ne vous fiez pas à un ancien horaire de fermeture ou à un accès non confirmé."
+        }
+      },
+      {
+        "source": "historic-edition",
+        "text": {
+          "en": "The Rallye Monte-Carlo Historique is a different event, announced for 27 January–3 February 2027, with historic cars and regularity stages. If you want this event, consult its own programme and spectator arrangements rather than using the WRC dates or maps.",
+          "fr": "Le Rallye Monte-Carlo Historique est une épreuve différente, annoncée du 27 janvier au 3 février 2027, avec des voitures historiques et des spéciales de régularité. Si c’est cette épreuve qui vous intéresse, consultez son programme et ses consignes spectateurs, et non les dates ou les cartes du WRC."
+        },
+        "fallback": {
+          "en": "Check the separate current Rallye Monte-Carlo Historique programme; it is not the WRC event.",
+          "fr": "Consultez le programme actuel du Rallye Monte-Carlo Historique, distinct de l’épreuve WRC."
+        }
+      }
+    ]
   }
 }
