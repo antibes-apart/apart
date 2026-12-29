@@ -672,6 +672,12 @@
       "publisher": "Ville d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-29",
       "expires_on": "2027-01-01"
+    },
+    "antibes-market-order-3520-26": {
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKx6PYkcBlfbQupqu%2FSlPZ6USIwaR1obRhzw28TyVSwOL0lNLm4U78GyFWYZZ2MLsB4#page=2",
+      "publisher": "Ville d’Antibes Juan-les-Pins — arrêté 3520/26, art. 1–8",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
     }
   },
   "climate": {
@@ -1740,6 +1746,27 @@
                 "fr": "Consultez l’avis à jour avant de prévoir des courses un jour de fête."
               },
               "through": "2027-01-01"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "January–March works around the food market",
+            "fr": "Travaux de janvier à mars autour du marché alimentaire"
+          },
+          "claims": [
+            {
+              "source": "antibes-market-order-3520-26",
+              "text": {
+                "en": "From 4 January to 12 March 2027, municipal order 3520/26 specifies partial restrictions at the Provençal market, and parking beside it on Cours Masséna reserved for the works firms. This is not a notice that the entire market will close. Vehicle access to Place Audiberti is prohibited under the order; parts of Rue Aubernon and the pavement opposite 2 Rue de la Tourraque are affected. Check the actual stalls and follow signed pedestrian access for your grocery visit.",
+                "fr": "Du 4 janvier au 12 mars 2027, l’arrêté municipal 3520/26 prévoit une restriction partielle au marché provençal ; le stationnement du cours Masséna au droit du marché est réservé aux entreprises du chantier. Cet arrêté n’annonce pas la fermeture de tout le marché. Il interdit la circulation des véhicules place Audiberti ; des tronçons de la rue Aubernon et le trottoir en face du 2 rue de la Tourraque sont concernés. Vérifiez les étals présents et suivez le cheminement piéton indiqué pour vos courses."
+              },
+              "fallback": {
+                "en": "Before visiting the food market, check the current municipal works and access notices, actual stalls and signed pedestrian route. An older works notice does not establish a present market closure or reopening.",
+                "fr": "Avant d’aller au marché alimentaire, consultez les arrêtés de travaux et d’accès à jour, les étals présents et le cheminement piéton indiqué. Un ancien arrêté ne confirme ni une fermeture actuelle ni une réouverture du marché."
+              },
+              "orders": true,
+              "through": "2027-03-12"
             }
           ]
         },
