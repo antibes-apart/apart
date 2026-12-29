@@ -115,6 +115,24 @@
       "reviewed_on": "2026-12-16",
       "expires_on": "2026-12-22"
     },
+    "antibes-brocante-directory": {
+      "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
+      "publisher": "Ville d’Antibes Juan-les-Pins — marchés",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
+    "antibes-brocante-holiday": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/les-marches-durant-les-fetes-de-fin-dannee",
+      "publisher": "Ville d’Antibes Juan-les-Pins — déplacements festifs",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-15"
+    },
+    "antibes-one-off-market-agenda": {
+      "url": "https://www.antibesjuanlespins.com/a-voir-a-faire/sortir/agenda-tous-les-evenements",
+      "publisher": "Office de tourisme — agenda",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
     "halles": {
       "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
       "publisher": "Ville d’Antibes Juan-les-Pins",
@@ -1662,6 +1680,54 @@
                 "fr": "Consultez l’avis à jour avant de prévoir des courses un jour de fête."
               },
               "through": "2027-01-01"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Antiques stalls or a one-off flea market?",
+            "fr": "Brocante ou vide-grenier ponctuel ?"
+          },
+          "claims": [
+            {
+              "source": "antibes-brocante-directory",
+              "text": {
+                "en": "For second-hand objects rather than groceries, the city lists a regular brocante with antiques, books and tableware on Place Nationale, normally Thursdays and Saturdays, 07:30–18:00. Check the temporary holiday relocation before relying on that normal pattern. The separate Wednesday morning mixed market at Place Jean Aude in Fontonne also lists second-hand stalls alongside other goods and food.",
+                "fr": "Pour chiner plutôt que faire vos courses, la Ville recense une brocante régulière, avec objets anciens, livres et arts de la table, habituellement les jeudis et samedis sur la place Nationale de 7 h 30 à 18 h. Vérifiez le déplacement temporaire des fêtes avant de retenir cet horaire habituel. Le marché mixte du mercredi matin, place Jean Aude à la Fontonne, comprend aussi des stands de brocante, de produits divers et alimentaires."
+              },
+              "fallback": {
+                "en": "Consult the current municipal market directory for the regular antiques stalls and the separate Fontonne mixed market; check any temporary relocation.",
+                "fr": "Consultez la liste municipale à jour pour la brocante régulière et le marché mixte distinct de la Fontonne ; vérifiez les déplacements temporaires."
+              }
+            },
+            {
+              "source": "antibes-brocante-holiday",
+              "text": {
+                "en": "Holiday relocation: the city moved the usual Thursday brocante to Wednesday at Place des Martyrs de la Résistance, 08:00–18:00. The notice schedules its return to Place Nationale on Thursday 14 January 2027. Verify the actual date and location before travelling.",
+                "fr": "Déplacement pendant les fêtes : la brocante habituellement le jeudi passe au mercredi sur la place des Martyrs de la Résistance, de 8 h à 18 h. L’avis prévoit son retour place Nationale le jeudi 14 janvier 2027. Vérifiez la date et le lieu effectifs avant le déplacement."
+              },
+              "through": "2027-01-13",
+              "withdraw": true
+            },
+            {
+              "source": "antibes-brocante-holiday",
+              "text": {
+                "en": "The Saturday brocante is also temporarily at Place des Martyrs de la Résistance, 08:00–18:00, with a scheduled return to Place Nationale on Saturday 16 January 2027. Confirm the latest notice before choosing your weekend route.",
+                "fr": "La brocante du samedi est également déplacée place des Martyrs de la Résistance, de 8 h à 18 h ; son retour place Nationale est prévu le samedi 16 janvier 2027. Consultez le dernier avis avant de choisir votre parcours du week-end."
+              },
+              "through": "2027-01-15",
+              "withdraw": true
+            },
+            {
+              "source": "antibes-one-off-market-agenda",
+              "text": {
+                "en": "A separately organised vide-grenier may have its own venue, date and organiser: the weekly municipal brocante is not confirmation of a one-off sale. Use the tourist office event diary for your exact visit dates and check the organiser’s details. This guide gives no confirmed one-off vide-grenier date.",
+                "fr": "Un vide-grenier ponctuel peut avoir son propre lieu, sa date et son organisateur : la brocante municipale régulière ne confirme pas la tenue d’une vente ponctuelle. Consultez l’agenda de l’office de tourisme pour vos dates, puis les précisions de l’organisateur. Ce guide n’annonce aucune date confirmée de vide-grenier ponctuel."
+              },
+              "fallback": {
+                "en": "Check the event diary and the actual organiser for a dated one-off flea market; the regular municipal brocante is a different listing.",
+                "fr": "Vérifiez l’agenda et l’organisateur pour un vide-grenier ponctuel daté ; la brocante municipale régulière est une autre offre."
+              }
             }
           ]
         }
