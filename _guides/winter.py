@@ -153,6 +153,26 @@ def select(raw, as_of, *, preview):
     return picked, report
 
 
+def violet_visit_decision(raw, as_of, pages_source):
+    """Render a separate reviewed festival-or-weekday decision for the existing Violet owner."""
+    module = raw.get("violet_visit_decision")
+    if not module:
+        return None
+    from travel_guides import read_sources, render_section
+    check(set(module) == {"owner", "festival_sources", "museum_sources", "title", "claims"} and
+          module["owner"] == "violet-festival-tourrettes" and module["claims"],
+          "Violet decision must belong to the existing owner")
+    festival, _ = festive.load({"version": 1, "sources": module["festival_sources"], "events": []})
+    museum = read_sources(module["museum_sources"])
+    check(not (set(festival) & set(museum)), "Duplicate violet decision source")
+    sources = {**festival, **museum}
+    check(all(set(claim) == {"source", "text", "fallback"} and claim["source"] in sources
+              for claim in module["claims"]), "Violet claims require a source and explicit fallback")
+    return {lang: render_section(module, sources, lang, as_of, pages_source).replace(
+                "<section>", '<section class="violet-visit-decision">', 1).replace("travel_day", "winter_day")
+            for lang in festive.LOCALES}
+
+
 def _base_approved(raw, approval, as_of, *, pages_source=False):
     """Keep approved routes durable but never serve their outdated dated claims."""
     from datetime import timedelta
@@ -187,6 +207,14 @@ def _base_approved(raw, approval, as_of, *, pages_source=False):
                      for loc in festive.LOCALES}
         elif not start <= as_of <= end:
             pages = fallback[k]
+        if k == "violet-festival-tourrettes":
+            decision = violet_visit_decision(raw, as_of, pages_source)
+            if decision:
+                pages = {loc: decision[loc] + pages[loc].replace(
+                    f'{festive.COPY[loc]["stale"]}. {festive.COPY[loc]["next"]}',
+                    ("Le programme détaillé et les conditions d’accès sont à revérifier."
+                     if loc == "fr" else "Individual programme and access details need rechecking."), 1)
+                         for loc in festive.LOCALES}
         picked.append((family, pages))
     return picked, statuses
 
