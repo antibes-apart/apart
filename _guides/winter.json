@@ -33,7 +33,7 @@
       "expires_on": "2026-12-29"
     },
     "nice-rail": {
-      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
@@ -69,7 +69,7 @@
       "expires_on": "2026-12-29"
     },
     "menton-rail": {
-      "url": "https://www.sncf-connect.com/train/horaires/antibes/menton",
+      "url": "https://www.sncf-connect.com/train/horaires/menton/antibes",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
@@ -135,7 +135,7 @@
       "expires_on": "2026-12-29"
     },
     "monaco-rail": {
-      "url": "https://www.sncf-connect.com/train/horaires/antibes/monaco",
+      "url": "https://www.sncf-connect.com/train/horaires/monaco/antibes",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
