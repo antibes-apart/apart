@@ -294,6 +294,24 @@
       "publisher": "Envibus — ticket validation",
       "reviewed_on": "2026-12-24",
       "expires_on": "2027-01-12"
+    },
+    "ventimiglia-market-hours": {
+      "url": "https://www.comune.ventimiglia.im.it/en-us/novita/avvisi/2025/commercio-e-mercati/modifica-agli-orari-del-mercato-del-venerdi-371479-1-cbc61761b6c7c4c11660e028faeec514",
+      "publisher": "Comune di Ventimiglia — 20 November 2025",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-market-location": {
+      "url": "https://www.comune.ventimiglia.im.it/it-it/download/allegato-1-nuovo-regolamento-aree-pubbliche-9160-72-1508-c300095a9469289d125a3f95d3d947f5#page=1",
+      "publisher": "Comune di Ventimiglia — Allegato 1",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
+    },
+    "ventimiglia-market-parking": {
+      "url": "https://www.comune.ventimiglia.im.it/it-it/download/ordinanza-n-59-391450-4-1508-d1ffc10fa41f1161a97a52da94206575#page=2",
+      "publisher": "Comune di Ventimiglia — Ordinanza 59 (2024)",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
     }
   },
   "guides": {
@@ -1151,6 +1169,47 @@
               "fallback": {
                 "en": "Check whether the covered market is operating and its current arrangements; do not assume it replaces a missed street market.",
                 "fr": "Vérifiez si le marché couvert fonctionne et selon quelles modalités ; ne supposez pas qu’il remplace un marché de plein air manqué."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Market hours, location and parking",
+            "fr": "Horaires, emplacement et stationnement du marché"
+          },
+          "claims": [
+            {
+              "source": "ventimiglia-market-hours",
+              "text": {
+                "en": "When the Friday street market takes place, the municipality’s notice of 20 November 2025 gives selling hours of 08:00–16:00 from October to March and 08:00–17:00 from April to September. These are sales hours, not the later stall-clearing deadline. Authorities can shorten, suspend or regroup the market in poor weather. Check notices for your actual Friday and plan your return train accordingly.",
+                "fr": "Lorsque le marché de plein air du vendredi a lieu, l’avis municipal du 20 novembre 2025 fixe les horaires de vente de 8 h à 16 h d’octobre à mars et de 8 h à 17 h d’avril à septembre. Il s’agit des heures de vente, pas de l’heure limite de démontage des stands qui est plus tardive. Par mauvais temps, les autorités peuvent écourter, suspendre ou regrouper le marché. Vérifiez les annonces pour le vendredi choisi et prévoyez votre train de retour en conséquence."
+              },
+              "fallback": {
+                "en": "Check the municipality’s current selling hours and exceptional notices; the end of stall dismantling is not the closing time for shopping.",
+                "fr": "Vérifiez les horaires de vente et les exceptions auprès de la commune ; la fin du démontage des stands ne correspond pas à la fermeture des ventes."
+              }
+            },
+            {
+              "source": "ventimiglia-market-location",
+              "text": {
+                "en": "The regulation’s location annex places the street-market area across six named streets: Via G. Rossi, Via Repubblica, Via Vittorio Veneto, Via Milite Ignoto, Passeggiata Oberdan and Passeggiata Felice Cavallotti. Use the centre and seafront as orientation points rather than expecting a single market address. Temporary notices may change the actual stall layout.",
+                "fr": "L’annexe du règlement situe le marché de plein air sur six voies : via G. Rossi, via Repubblica, via Vittorio Veneto, via Milite Ignoto, Passeggiata Oberdan et Passeggiata Felice Cavallotti. Prenez le centre et le front de mer comme repères plutôt que de rechercher une adresse unique du marché. Des annonces temporaires peuvent modifier l’implantation effective des stands."
+              },
+              "fallback": {
+                "en": "Use the municipality’s current market-location information and check temporary relocations before walking to the seafront.",
+                "fr": "Consultez les emplacements du marché indiqués par la commune et vérifiez les déplacements temporaires avant de rejoindre le front de mer."
+              }
+            },
+            {
+              "source": "ventimiglia-market-parking",
+              "text": {
+                "en": "If coming by car instead of rail, the municipal parking order of 2024 names Piazza della Libertà among paid parking areas. Before driving there, check current posted charges, access and temporary street restrictions. This is not a guarantee of available spaces on market day. Avoid relying on street parking inside the market area.",
+                "fr": "Si vous venez en voiture plutôt qu’en train, l’arrêté municipal de stationnement de 2024 cite la Piazza della Libertà parmi les zones payantes. Avant de vous y rendre, vérifiez les tarifs affichés, les accès et les restrictions temporaires de circulation. Cela ne garantit pas de place disponible le jour du marché. Ne comptez pas sur le stationnement dans les rues occupées par le marché."
+              },
+              "fallback": {
+                "en": "Check current municipal parking notices and street signs before driving to the market; no space or rate is guaranteed.",
+                "fr": "Consultez les informations municipales et les panneaux de stationnement avant de venir au marché en voiture ; aucune place ni aucun tarif n’est garanti."
               }
             }
           ]
