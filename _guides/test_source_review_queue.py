@@ -46,7 +46,9 @@ class SourceReviewQueueTests(unittest.TestCase):
     def test_future_and_expired_current_claims_match_engine(self):
         prior=report(date(2026,12,21),7)
         self.assertGreater(prior["state_counts"]["future"],0)
-        after=report(date(2027,1,13),7)
+        # After the Dec 29 market and venue review windows have ended,
+        # the two Picasso takedown claims are still current through Jan 24.
+        after=report(date(2027,1,20),7)
         active = [r for r in after["rows"] if r["state"] == "current"]
         self.assertEqual({(r["owner"], r["source_id"]) for r in active}, {
             ("antibes-month-1", "picasso-january-takedown-2027"),
