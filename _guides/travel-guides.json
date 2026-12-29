@@ -630,6 +630,30 @@
       "publisher": "Communauté d’Agglomération Sophia Antipolis",
       "reviewed_on": "2026-12-25",
       "expires_on": "2027-01-12"
+    },
+    "municipal-museums-dec31-2026": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/fermeture-intemperies-du-fort-carre",
+      "publisher": "Ville d’Antibes Juan-les-Pins · exceptional closing notice",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2026-12-31"
+    },
+    "peynet-jan1-2027": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-peynet-et-du-dessin-humoristique/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-01"
+    },
+    "picasso-jan1-2027": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-01"
+    },
+    "fort-carre-jan1-2027": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-01"
     }
   },
   "climate": {
@@ -1294,6 +1318,24 @@
                 "en": "Check current opening and ticket terms before assigning the museum a slot. Keep a short old-town alternative if weather permits.",
                 "fr": "Vérifiez les ouvertures et la billetterie avant de fixer la visite. Gardez une promenade dans le Vieil Antibes si la météo le permet."
               }
+            },
+            {
+              "source": "municipal-museums-dec31-2026",
+              "text": {
+                "en": "The Picasso Museum is due to close early on 31 December 2026 at 16:00; ticket desks close at 15:30. Allow time for the visit before closing; verify the terms for your ticket.",
+                "fr": "Le musée Picasso doit fermer exceptionnellement le 31 décembre 2026 à 16 h ; les caisses ferment à 15 h 30. Gardez assez de temps pour la visite avant la fermeture et vérifiez les modalités de votre billet."
+              },
+              "through": "2026-12-31",
+              "withdraw": true
+            },
+            {
+              "source": "picasso-jan1-2027",
+              "text": {
+                "en": "The Picasso Museum is listed as closed on 1 January 2027. Choose a different date for the museum.",
+                "fr": "Le musée Picasso est indiqué fermé le 1er janvier 2027. Choisissez une autre date pour cette visite."
+              },
+              "through": "2027-01-01",
+              "withdraw": true
             }
           ]
         },
@@ -1387,6 +1429,24 @@
                 "en": "Check the local orders and posted signs for your approach.",
                 "fr": "Vérifiez les arrêtés locaux et la signalisation pour votre accès."
               }
+            },
+            {
+              "source": "municipal-museums-dec31-2026",
+              "text": {
+                "en": "Fort Carré is due to close early on 31 December 2026 at 16:00; ticket desks close at 15:30. Do not plan the usual late visit; the monument and the surrounding park have separate access checks.",
+                "fr": "Le Fort Carré doit fermer exceptionnellement le 31 décembre 2026 à 16 h ; les caisses ferment à 15 h 30. Ne prévoyez pas la visite tardive habituelle : les accès au monument et au parc se vérifient séparément."
+              },
+              "through": "2026-12-31",
+              "withdraw": true
+            },
+            {
+              "source": "fort-carre-jan1-2027",
+              "text": {
+                "en": "The Fort Carré monument is listed as closed on 1 January 2027. Do not infer the surrounding park is closed: confirm its access separately.",
+                "fr": "Le monument du Fort Carré est indiqué fermé le 1er janvier 2027. N’en déduisez pas la fermeture du parc alentour : vérifiez séparément ses accès."
+              },
+              "through": "2027-01-01",
+              "withdraw": true
             }
           ]
         }
@@ -1705,6 +1765,24 @@
                 "en": "Use the museum’s current page to confirm whether an indoor visit fits your date.",
                 "fr": "Consultez la page du musée pour confirmer qu’une visite au sec est possible ce jour-là."
               }
+            },
+            {
+              "source": "municipal-museums-dec31-2026",
+              "text": {
+                "en": "Musée Peynet is due to close early on 31 December 2026 at 16:00; ticket desks close at 15:30. Plan this indoor visit earlier rather than late afternoon.",
+                "fr": "Le musée Peynet doit fermer exceptionnellement le 31 décembre 2026 à 16 h ; les caisses ferment à 15 h 30. Prévoyez cette visite au sec plus tôt dans la journée."
+              },
+              "through": "2026-12-31",
+              "withdraw": true
+            },
+            {
+              "source": "peynet-jan1-2027",
+              "text": {
+                "en": "Musée Peynet is listed as closed on 1 January 2027. Choose another indoor stop only after checking its own opening.",
+                "fr": "Le musée Peynet est indiqué fermé le 1er janvier 2027. Choisissez un autre lieu à l’abri en vérifiant son ouverture."
+              },
+              "through": "2027-01-01",
+              "withdraw": true
             }
           ]
         },
