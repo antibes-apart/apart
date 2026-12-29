@@ -33,7 +33,7 @@
       "expires_on": "2026-12-29"
     },
     "nice-rail": {
-      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/nice",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
@@ -69,7 +69,7 @@
       "expires_on": "2026-12-29"
     },
     "menton-rail": {
-      "url": "https://www.sncf-connect.com/train/horaires/menton/antibes",
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/menton",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
@@ -135,6 +135,24 @@
       "expires_on": "2026-12-29"
     },
     "monaco-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/antibes/monaco",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-return-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-return-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/menton/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "monaco-return-rail": {
       "url": "https://www.sncf-connect.com/train/horaires/monaco/antibes",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
@@ -199,7 +217,7 @@
         }
       ],
       "access_source": "nice-transit",
-      "return_source": "nice-rail",
+      "return_source": "nice-return-rail",
       "access": {
         "en": "Choose Nice-Ville for central Nice. From the station, use the city tram map towards Masséna and check temporary stop changes and the entrance for your ticket zone.",
         "fr": "Choisissez Nice-Ville pour le centre. Depuis la gare, consultez le plan du tram vers Masséna, les éventuels arrêts déplacés et l’entrée de votre secteur."
@@ -326,7 +344,7 @@
         }
       ],
       "access_source": "menton-station",
-      "return_source": "menton-rail",
+      "return_source": "menton-return-rail",
       "access": {
         "en": "Use Menton station for the town centre. Keep Jardins Biovès and the Promenade du Soleil parade entrance as separate destinations, and check event controls before leaving.",
         "fr": "Choisissez la gare de Menton pour le centre-ville. Repérez séparément les jardins Biovès et l’entrée du corso sur la promenade du Soleil. Vérifiez les restrictions avant de partir."
@@ -519,7 +537,7 @@
         }
       ],
       "access_source": "monaco-station",
-      "return_source": "monaco-rail",
+      "return_source": "monaco-return-rail",
       "access": {
         "en": "For the harbour ceremonies, use Monaco–Monte-Carlo station as your rail reference and confirm the approach to Quai Albert 1er. A mountain stage needs its own confirmed spectator access plan.",
         "fr": "Pour les cérémonies du port, repérez la gare de Monaco–Monte-Carlo et vérifiez l’accès au quai Albert 1er. Une spéciale en montagne exige un plan d’accès spectateurs confirmé à part."
