@@ -28,6 +28,7 @@ OFFICIAL_HOSTS = {
     "autourdemoi.lignesdazur.com", "www.nice.fr", "www.fete-du-citron.com",
     "www.antibesjuanlespins.com", "www.nice.aeroport.fr", "www.garesetconnexions.sncf",
     "www.menton-riviera-merveilles.fr", "www.visitmonaco.com", "monservicepublic.gouv.mc",
+    "www.antipolis-events.com",
     "www.monacoyachtshow.com", "acm.mc",
     "www.vallauris-golfe-juan.fr", "musees-nationaux-alpesmaritimes.fr", "vence.fr",
     "www.villefranche-sur-mer.fr", "www.saintjeancapferrat-tourisme.fr",
