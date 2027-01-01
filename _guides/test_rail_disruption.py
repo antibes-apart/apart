@@ -13,7 +13,7 @@ class RailDisruptionTests(unittest.TestCase):
         manifest = site_manifest()
         with TemporaryDirectory() as tmp:
             for day, live in ((date(2026, 12, 29), False), (date(2026, 12, 30), True),
-                              (date(2027, 1, 24), True), (date(2027, 1, 25), False)):
+                              (date(2027, 1, 12), True), (date(2027, 1, 13), False)):
                 target = Path(tmp) / day.isoformat()
                 build(target, manifest, eligible_data(day), release_requested=True, render_pages=True)
                 for route in ROUTES:
