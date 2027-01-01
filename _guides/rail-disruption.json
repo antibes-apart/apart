@@ -6,13 +6,13 @@
       "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic/travaux/les-arcs-vintimille-nice-tende-janvier",
       "publisher": "SNCF TER Sud — works and replacement buses",
       "reviewed_on": "2026-12-30",
-      "expires_on": "2027-01-24"
+      "expires_on": "2027-01-12"
     },
     "zou-timetables": {
       "url": "https://zou.maregionsud.fr/fiches-horaires-des-bus-zou/alpes-maritimes",
       "publisher": "ZOU! timetables",
       "reviewed_on": "2026-12-30",
-      "expires_on": "2027-01-24"
+      "expires_on": "2027-01-12"
     }
   },
   "title": {"en": "Airport rail transfer during works", "fr": "Correspondance aéroport pendant les travaux"},
