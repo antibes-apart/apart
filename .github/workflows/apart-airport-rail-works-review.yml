@@ -6,7 +6,7 @@ on:
       - "_guides/rail-disruption.json"
       - "_guides/rail_disruption.py"
       - "_guides/build.py"
-      - "_guides/browser_rail_disruption.py""
+      - "_guides/browser_rail_disruption.py"
       - "_guides/test_rail_disruption.py"
       - ".github/workflows/apart-airport-rail-works-review.yml"
       - "guides/nice-airport-to-antibes-by-train.html"
