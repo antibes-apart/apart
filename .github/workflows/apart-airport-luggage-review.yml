@@ -1,0 +1,38 @@
+name: Apart airport luggage review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "_guides/travel-luggage.json"
+      - "_guides/test_luggage.py"
+      - ".github/workflows/apart-airport-luggage-review.yml"
+      - "guides/luggage-storage-antibes-nice-airport.html"
+      - "fr/guides/consigne-bagages-antibes-nice-aeroport.html"
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'draft/nice-airport-storage-hours-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30ef803803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify offline contracts and release rendering
+        run: |
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+          python3 -B _guides/build.py --as-of 2027-01-01 --release --render-pages --output "$RUNNER_TEMP/luggage"
+          python3 -B _guides/browser_luggage.py "$RUNNER_TEMP/luggage"
+      - name: Check exact public scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --check "$BASE" HEAD
+          git diff --name-only "$BASE" HEAD | sort
