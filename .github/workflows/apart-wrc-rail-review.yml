@@ -1,0 +1,38 @@
+name: Apart WRC rail review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "_guides/winter-release.json"
+      - "_guides/test_rally_spectators.py"
+      - ".github/workflows/apart-wrc-rail-review.yml"
+      - "guides/monte-carlo-rally.html"
+      - "fr/guides/rallye-monte-carlo-depuis-antibes.html"
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'draft/wrc-jan-2027-ter-disruption'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30ef803803
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify offline contracts and release rendering
+        run: |
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+          python3 -B _guides/build.py --as-of 2027-01-01 --release --render-pages --output "$RUNNER_TEMP/rally"
+          python3 -B _guides/browser_rally_spectators.py "$RUNNER_TEMP/rally"
+      - name: Check exact public scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --check "$BASE" HEAD
+          git diff --name-only "$BASE" HEAD | sort
