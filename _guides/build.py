@@ -487,6 +487,11 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             selected.extend(comparison)
             report["annual_comparisons"] = comparisons_report
         details = station_details(manifest, selected, data, preview=preview, release_requested=release_requested)
+        if manifest.get("rail_disruption") and release_requested:
+            from rail_disruption import inject
+            for route, block in inject(manifest["rail_disruption"], selected, parse_date(data["as_of"]),
+                                       pages_source=not render_pages).items():
+                details[route] = details.get(route, "") + block
         # Only link selected owners, including in partial previews.
         owners = {family["id"]: family["locales"] for family, _ in selected}
         for target, _ in selected:
@@ -740,6 +745,8 @@ def site_manifest():
     check(routes["version"] == 1, "Unknown car-free route schema")
     manifest["families"].extend(routes["families"])
     manifest["route_sources"] = routes["sources"]
+    if (ROOT / "rail-disruption.json").is_file():
+        manifest["rail_disruption"] = read_json(ROOT / "rail-disruption.json")
     manifest["beach_stations"] = read_json(ROOT / "beach-stations.json")
     manifest["beach_choices"] = read_json(ROOT / "beach-choices.json")
     manifest["destination_choices"] = read_json(ROOT / "destination-choices.json")
