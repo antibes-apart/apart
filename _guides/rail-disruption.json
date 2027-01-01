@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "owner": "nice-airport-antibes-train",
+  "sources": {
+    "sncf-works": {
+      "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic/travaux/les-arcs-vintimille-nice-tende-janvier",
+      "publisher": "SNCF TER Sud — works and replacement buses",
+      "reviewed_on": "2026-12-30",
+      "expires_on": "2027-01-24"
+    },
+    "zou-timetables": {
+      "url": "https://zou.maregionsud.fr/fiches-horaires-des-bus-zou/alpes-maritimes",
+      "publisher": "ZOU! timetables",
+      "reviewed_on": "2026-12-30",
+      "expires_on": "2027-01-24"
+    }
+  },
+  "title": {"en": "Airport rail transfer during works", "fr": "Correspondance aéroport pendant les travaux"},
+  "claims": [
+    {
+      "source": "sncf-works",
+      "text": {
+        "en": "SNCF announces no trains between Cagnes-sur-Mer and Nice-Ville on 21–24 January 2027. Services west of Cagnes are adapted: do not assume every Antibes–Nice TER is cancelled. SNCF lists ZOU! 650 between Cagnes station and Grand-Arénas, and 620 between Cannes and Parc Phoenix. Check stops, direction, timetables and fares for your flight and the return to the airport; Parc Phoenix and Grand-Arénas are different stops.",
+        "fr": "La SNCF annonce une interruption entre Cagnes-sur-Mer et Nice-Ville du 21 au 24 janvier 2027. Les trains à l’ouest de Cagnes sont adaptés : ne supposez pas que tous les TER Antibes–Nice sont supprimés. La SNCF indique le ZOU! 650 entre la gare de Cagnes et Grand-Arénas, et le 620 entre Cannes et Parc Phoenix. Vérifiez les arrêts, le sens, les horaires et les tarifs pour votre vol et le retour à l’aéroport ; Parc Phoenix et Grand-Arénas sont deux arrêts différents."
+      },
+      "fallback": {
+        "en": "Check the current SNCF works calendar and replacement buses in both directions before choosing an airport transfer.",
+        "fr": "Consultez le calendrier actuel des travaux SNCF et les bus de remplacement dans les deux sens avant de choisir une correspondance à l’aéroport."
+      }
+    },
+    {
+      "source": "zou-timetables",
+      "text": {"en": "Check the dated ZOU! timetable separately for each leg.", "fr": "Vérifiez séparément les horaires ZOU! à la date choisie pour chaque trajet."},
+      "fallback": {"en": "Check current ZOU! timetables before travelling.", "fr": "Vérifiez les horaires ZOU! en vigueur avant le départ."}
+    }
+  ]
+}
