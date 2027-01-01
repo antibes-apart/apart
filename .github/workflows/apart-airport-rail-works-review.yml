@@ -1,0 +1,42 @@
+name: Apart airport rail review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "_guides/rail-disruption.json"
+      - "_guides/rail_disruption.py"
+      - "_guides/build.py"
+      - "_guides/browser_rail_disruption.py""
+      - "_guides/test_rail_disruption.py"
+      - ".github/workflows/apart-airport-rail-works-review.yml"
+      - "guides/nice-airport-to-antibes-by-train.html"
+      - "fr/guides/aeroport-nice-antibes-en-train.html"
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'draft/airport-january-2027-rail-works'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify offline contracts and release rendering
+        run: |
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+          python3 -B _guides/build.py --as-of 2027-01-01 --release --render-pages --output "$RUNNER_TEMP/active"
+          python3 -B _guides/build.py --as-of 2027-01-25 --release --render-pages --output "$RUNNER_TEMP/stale"
+          python3 -B _guides/browser_rail_disruption.py "$RUNNER_TEMP/active" "$RUNNER_TEMP/stale"
+      - name: Check exact public scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --check "$BASE" HEAD
+          git diff --name-only "$BASE" HEAD | sort
