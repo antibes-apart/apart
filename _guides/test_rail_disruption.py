@@ -19,7 +19,7 @@ class RailDisruptionTests(unittest.TestCase):
                 for route in ROUTES:
                     body = (target / route).read_text()
                     self.assertEqual(("21–24 January 2027" if not route.startswith("fr/")
-                                      else "21–24 janvier 2027") in body, live)
+                                      else "21 au 24 janvier 2027") in body, live)
                     self.assertIn("les-arcs-vintimille-nice-tende-janvier", body)
                     self.assertIn('rel="canonical"', body)
                     self.assertIn("#enquiry", body)
