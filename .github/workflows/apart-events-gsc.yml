@@ -1,0 +1,43 @@
+name: Apart on-demand event GSC audit
+on:
+  issue_comment:
+    types: [created]
+  pull_request:
+    paths:
+      - "_seo/events_gsc.py"
+      - "_seo/test_events_gsc.py"
+      - ".github/workflows/apart-events-gsc.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name == 'pull_request' || (github.event.issue.number == 57 && github.event.issue.locked == true && github.event.comment.user.id == 214817199 && startsWith(github.event.comment.body, '/apart-events-gsc '))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s _seo -p test_events_gsc.py
+  audit:
+    needs: test
+    if: >-
+      github.event_name == 'issue_comment' && github.repository == 'antibes-apart/apart' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.actor == 'antibes-apart' && github.event.issue.number == 57 &&
+      github.event.issue.id == 7150620741 && github.event.issue.locked == true &&
+      github.event.comment.user.id == 214817199 && startsWith(github.event.comment.body, '/apart-events-gsc ')
+    environment: seo-opportunity-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 -B _seo/events_gsc.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SEO_OPS_STORAGE_TOKEN: ${{ secrets.SEO_OPS_STORAGE_TOKEN }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
