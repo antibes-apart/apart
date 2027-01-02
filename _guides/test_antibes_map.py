@@ -17,12 +17,15 @@ class AntibesMapTests(unittest.TestCase):
         manifest=site_manifest()
         g=manifest["travel_guides"]["guides"]["antibes-map-orientation"]
         claims=[claim for section in g["sections"] for claim in section["claims"]]
-        self.assertEqual(len(claims),12)
+        added={"map-antipolis-congress","map-antipolis-access","map-anthea-theatre","map-sophia-technopole","map-sophia-bus-a"}
+        original=[claim for claim in claims if claim["source"] not in added]
+        self.assertEqual(len(original),12)
+        self.assertEqual(len(claims)-len(original),5)
         with TemporaryDirectory() as work:
             for day, live in (("2026-12-24",False),("2026-12-25",True),("2027-01-12",True),("2027-01-13",False)):
                 out=Path(work)/day
                 report=build(out,manifest,eligible_data(parse_date(day)),release_requested=True,render_pages=True)
-                self.assertEqual(report["antibes-map-orientation"]["current_claims"],len(claims)*live)
+                self.assertEqual(report["antibes-map-orientation"]["current_claims"],len(original)*live + 5*("2026-12-29" <= day <= "2027-01-19"))
                 for path in NEW:
                     locale="fr" if path.startswith("fr/") else "en"
                     html=(out/path).read_text()
@@ -33,7 +36,7 @@ class AntibesMapTests(unittest.TestCase):
                     for en,fr in MARKERS:
                         self.assertEqual((fr if locale=="fr" else en) in html,live)
                     from html import escape
-                    for claim in claims:
+                    for claim in original:
                         source=manifest["travel_guides"]["sources"][claim["source"]]["url"]
                         self.assertIn(source,html)
                         self.assertIn(escape(claim["text" if live else "fallback"][locale]),html)

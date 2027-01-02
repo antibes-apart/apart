@@ -8,9 +8,9 @@
         "en": "Cap Dramont route: tourism office",
         "fr": "Itinéraire du Cap Dramont : office de tourisme"
       },
-      "claim": "Cap Dramont official route describes the coastal landscape and a Poussaï option; not proof of present access.",
+      "claim": "Tourism office describes the Cap Dramont itinerary from Camp Long; separate trailhead from the rail stop; not proof of present access.",
       "fallback": "Check updated local restrictions and do not assume announced variant is open.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-29",
       "review_until": "2027-01-12"
     },
     "dramont-access": {
@@ -20,9 +20,9 @@
         "en": "Saint-Raphaël: current coastal route information",
         "fr": "Saint-Raphaël : état du sentier littoral"
       },
-      "claim": "Office notice distinguishes coastal trail sectors and Port du Poussaï works; no dated route reproduced.",
+      "claim": "Saint-Raphaël coastal trail operator page posts a winter 2026–27 Port du Poussaï works notice and an indicated diversion; not proof of actual-day access.",
       "fallback": "Follow indicated current closures or choose town fallback.",
-      "reviewed_on": "2026-12-19",
+      "reviewed_on": "2026-12-29",
       "review_until": "2027-01-12"
     },
     "dramont-rail": {
@@ -183,6 +183,36 @@
           "en": "If the route, its return or access is uncertain, do not improvise around a closure. Consider the separate Fréjus heritage outing only after checking its own venues and rail stops, or keep a local day in Antibes.",
           "fr": "Si le parcours, le retour ou l’accès reste incertain, n’improvisez pas de détour autour d’une fermeture. Envisagez la sortie patrimoniale distincte à Fréjus après vérification de ses lieux et arrêts, ou gardez une journée locale à Antibes."
         }
+      },
+      "dated_notice": {
+        "title": {
+          "en": "Check the trailhead and temporary Port du Poussaï works",
+          "fr": "Vérifier le départ du sentier et les travaux temporaires du port du Poussaï"
+        },
+        "claims": [
+          {
+            "source": "dramont-tourism",
+            "text": {
+              "en": "The tourism office gives Plage du Camp Long as the starting point of its Cap Dramont itinerary. Treat that beach and Le Dramont railway station as separate points: locate the signed trailhead and confirm your route between them for your travel date.",
+              "fr": "L’office de tourisme indique la plage du Camp Long comme point de départ de son itinéraire du Cap Dramont. Distinguez la plage de la gare du Dramont : repérez le départ balisé et vérifiez le trajet entre les deux à votre date."
+            },
+            "fallback": {
+              "en": "Check the current official Cap Dramont trailhead and the signed access from your chosen rail or road arrival point.",
+              "fr": "Vérifiez le départ actuel de l’itinéraire officiel du Cap Dramont et l’accès balisé depuis votre point d’arrivée en train ou par la route."
+            }
+          },
+          {
+            "source": "dramont-access",
+            "text": {
+              "en": "Saint-Raphaël’s coastal-trail notice for winter 2026–27 says works prevent the usual descent to Port du Poussaï. It indicates a diversion of around 650 metres via Boulevard du Sémaphore and provides an updated GPX track. Check the latest notice and local signs before entering; the published diversion does not confirm that the entire loop is open today.",
+              "fr": "L’avis de Saint-Raphaël concernant le sentier du littoral pour l’hiver 2026–2027 signale des travaux empêchant la descente habituelle au port du Poussaï. Il indique un détour d’environ 650 mètres par le boulevard du Sémaphore et un tracé GPX mis à jour. Consultez le dernier avis et la signalisation sur place avant de vous engager : ce détour ne confirme pas l’ouverture de la boucle entière aujourd’hui."
+            },
+            "fallback": {
+              "en": "Check the latest Saint-Raphaël trail notice and actual access to Port du Poussaï; if the route is closed or uncertain, do not attempt an improvised diversion.",
+              "fr": "Vérifiez le dernier avis de Saint-Raphaël sur le sentier et l’accès réel au port du Poussaï ; si le trajet est fermé ou incertain, n’improvisez pas de détour."
+            }
+          }
+        ]
       }
     },
     {

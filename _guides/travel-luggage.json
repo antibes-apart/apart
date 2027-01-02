@@ -49,8 +49,8 @@
             {
               "source": "luggage-airport",
               "text": {
-                "en": "Nice Airport specifies dedicated luggage storage at the service centres in Terminals 1 and 2, on the public side before security. Its storage page, rather than the general service-centre information, gives the relevant opening window. Check the exact terminal, storage hours and retrieval before arranging another stop.",
-                "fr": "L’aéroport de Nice indique un service de consigne dans les centres de services des terminaux 1 et 2, côté public avant le contrôle de sûreté. La page propre à la consigne, plutôt que celle du centre de services en général, fournit le créneau d’ouverture pertinent. Vérifiez le terminal exact, les horaires de consigne et le retrait avant de prévoir un autre arrêt."
+                "en": "Nice Airport specifies dedicated luggage storage at the service centres in Terminals 1 and 2, on the public side before security. Its storage page, rather than the general service-centre information, gives the relevant opening window. The airport lists daily storage from 08:00 to 21:00 and €19 per standard bag per 24 hours (or part thereof); oversized items are listed at €21 per 24 hours. Check the exact terminal and retrieval time before arranging another stop.",
+                "fr": "L’aéroport de Nice indique un service de consigne dans les centres de services des terminaux 1 et 2, côté public avant le contrôle de sûreté. La page propre à la consigne, plutôt que celle du centre de services en général, fournit le créneau d’ouverture pertinent. L’aéroport indique 8 h à 21 h tous les jours et 19 € par bagage standard pour 24 h (puis par tranche de 24 h supplémentaire), ou 21 € par 24 h pour un bagage hors format. Vérifiez le terminal et l’heure de retrait avant de prévoir un autre arrêt."
               },
               "fallback": {
                 "en": "Check the airport’s current terminal storage address and dedicated service hours, not the general terminal hours.",

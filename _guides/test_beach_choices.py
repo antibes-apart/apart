@@ -16,6 +16,20 @@ class BeachChoicesTests(unittest.TestCase):
         self.d=date(2026,12,22)
         self.projection=read_json(DATA / "beaches-public.json")
 
+    def test_water_quality_season_is_not_live_clearance(self):
+        for day in (date(2026,12,27), date(2027,1,18)):
+            with TemporaryDirectory() as tmp:
+                out=Path(tmp)/"candidate"
+                build(out,self.m,eligible_data(day),release_requested=True)
+                for lang,marker in (("en","not a same-day swimming clearance"),("fr","ne vaut pas autorisation de baignade le jour même")):
+                    page=self.c["page"]["locales"][lang]
+                    body=(out/page["route"].lstrip("/")).read_text()
+                    self.assertIn(marker,body)
+                    self.assertIn("24",body)
+                    self.assertIn("2026",body)
+                    for key in ("water-quality","municipal-bathing-monitoring","municipal-bathing-season-result"):
+                        self.assertIn(self.c["sources"][key]["url"],body)
+
     def test_explicit_unknowns_and_false_sources_are_not_silently_rendered(self):
         # Unknown values still render as unknown, never as absent; actual
         # Fontonne now has separate reviewed municipal aid-post evidence.

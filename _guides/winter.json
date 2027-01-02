@@ -93,7 +93,7 @@
       "expires_on": "2026-12-29"
     },
     "mimosa-rail": {
-      "url": "https://www.sncf-connect.com/train/horaires/antibes/mandelieu-la-napoule",
+      "url": "https://www.sncf-connect.com/train/horaires/mandelieu-la-napoule/antibes",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
@@ -136,6 +136,24 @@
     },
     "monaco-rail": {
       "url": "https://www.sncf-connect.com/train/horaires/antibes/monaco",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "nice-return-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/nice/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "menton-return-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/menton/antibes",
+      "publisher": "SNCF Connect",
+      "reviewed_on": "2026-12-15",
+      "expires_on": "2026-12-29"
+    },
+    "monaco-return-rail": {
+      "url": "https://www.sncf-connect.com/train/horaires/monaco/antibes",
       "publisher": "SNCF Connect",
       "reviewed_on": "2026-12-15",
       "expires_on": "2026-12-29"
@@ -199,7 +217,7 @@
         }
       ],
       "access_source": "nice-transit",
-      "return_source": "nice-rail",
+      "return_source": "nice-return-rail",
       "access": {
         "en": "Choose Nice-Ville for central Nice. From the station, use the city tram map towards Masséna and check temporary stop changes and the entrance for your ticket zone.",
         "fr": "Choisissez Nice-Ville pour le centre. Depuis la gare, consultez le plan du tram vers Masséna, les éventuels arrêts déplacés et l’entrée de votre secteur."
@@ -326,7 +344,7 @@
         }
       ],
       "access_source": "menton-station",
-      "return_source": "menton-rail",
+      "return_source": "menton-return-rail",
       "access": {
         "en": "Use Menton station for the town centre. Keep Jardins Biovès and the Promenade du Soleil parade entrance as separate destinations, and check event controls before leaving.",
         "fr": "Choisissez la gare de Menton pour le centre-ville. Repérez séparément les jardins Biovès et l’entrée du corso sur la promenade du Soleil. Vérifiez les restrictions avant de partir."
@@ -519,7 +537,7 @@
         }
       ],
       "access_source": "monaco-station",
-      "return_source": "monaco-rail",
+      "return_source": "monaco-return-rail",
       "access": {
         "en": "For the harbour ceremonies, use Monaco–Monte-Carlo station as your rail reference and confirm the approach to Quai Albert 1er. A mountain stage needs its own confirmed spectator access plan.",
         "fr": "Pour les cérémonies du port, repérez la gare de Monaco–Monte-Carlo et vérifiez l’accès au quai Albert 1er. Une spéciale en montagne exige un plan d’accès spectateurs confirmé à part."
@@ -545,5 +563,52 @@
         }
       }
     }
-  ]
+  ],
+  "violet_visit_decision": {
+    "owner": "violet-festival-tourrettes",
+    "festival_sources": {
+      "violet-2027-programme": {
+        "url": "https://cotedazurfrance.fr/offres/fete-des-violettes-tourrettes-sur-loup-fr-2945918/",
+        "publisher": "Côte d’Azur France Tourisme — festival programme",
+        "reviewed_on": "2026-12-29",
+        "expires_on": "2027-01-12"
+      }
+    },
+    "museum_sources": {
+      "bastide-weekdays": {
+        "url": "https://www.paysdegrassetourisme.fr/musee-la-bastide-aux-violettes-2993640/",
+        "publisher": "Pays de Grasse Tourisme — La Bastide aux Violettes",
+        "reviewed_on": "2026-12-29",
+        "expires_on": "2027-01-12"
+      }
+    },
+    "title": {
+      "en": "Festival weekend or a weekday visit to the Bastide?",
+      "fr": "Week-end de fête ou visite de la Bastide en semaine ?"
+    },
+    "claims": [
+      {
+        "source": "violet-2027-programme",
+        "text": {
+          "en": "The official Côte d’Azur tourism listing still announces the Violet Festival in the village centre on 6–7 March 2027, but the detailed 2027 programme is pending. Do not copy previous editions’ parade, shuttle, parking or return arrangements. Check the new programme and access plan before fixing your trip.",
+          "fr": "La fiche officielle du tourisme azuréen annonce toujours la Fête des Violettes au centre du village les 6 et 7 mars 2027, mais le programme détaillé 2027 reste à paraître. Ne reprenez pas les dispositions de corso, navettes, stationnement ou retour des éditions antérieures. Vérifiez le nouveau programme et le plan d’accès avant de fixer votre sortie."
+        },
+        "fallback": {
+          "en": "Consult the official festival listing for the current edition and detailed programme and access plan. Do not assume previous years’ arrangements are in force.",
+          "fr": "Consultez la fiche officielle pour l’édition en cours, le programme détaillé et le plan d’accès. Ne supposez pas que les dispositions des années précédentes s’appliquent."
+        }
+      },
+      {
+        "source": "bastide-weekdays",
+        "text": {
+          "en": "If the festival dates or access do not fit your stay, choose a separate weekday visit to La Bastide aux Violettes to learn about cultivation and see its greenhouse. The tourism listing describes the November–March flowering season, not a guarantee of flowers on a particular date. Its ordinary hours are Monday to Friday, 10:00–12:30 and 13:30–17:30, excluding public holidays and the listed annual closure on 31 December. Guided tours require a separate reservation. This ordinary timetable does not establish an exceptional festival-weekend opening; recheck the museum and your return before travel.",
+          "fr": "Si les dates de la fête ou son accès ne conviennent pas à votre séjour, choisissez une visite distincte en semaine de la Bastide aux Violettes pour découvrir la culture de la fleur et sa serre. La fiche touristique décrit une floraison de novembre à mars, sans garantie de fleurs à une date précise. Les horaires habituels sont du lundi au vendredi de 10 h à 12 h 30 et de 13 h 30 à 17 h 30, hors jours fériés et fermeture annuelle indiquée le 31 décembre. Les visites guidées nécessitent une réservation distincte. Ces horaires habituels ne prouvent pas une ouverture exceptionnelle le week-end de la fête ; revérifiez le musée et votre retour avant le départ."
+        },
+        "fallback": {
+          "en": "The Bastide aux Violettes is a separate visit idea. Verify the current ordinary hours, closure days, season and any reservation requirement; do not rely on a festival-weekend opening or previous programme.",
+          "fr": "La Bastide aux Violettes constitue une idée de visite distincte. Vérifiez les horaires habituels en vigueur, les jours de fermeture, la saison et les éventuelles réservations ; ne présumez ni une ouverture le week-end de la fête ni un ancien programme."
+        }
+      }
+    ]
+  }
 }

@@ -60,6 +60,36 @@
       "publisher": "Office de tourisme — parking directory / liste des parkings",
       "reviewed_on": "2026-12-25",
       "expires_on": "2027-01-12"
+    },
+    "map-antipolis-congress": {
+      "url": "https://www.antibes-juanlespins.com/information/annuaire-des-equipements/antipolis-palais-des-congres-dantibes",
+      "publisher": "Ville d’Antibes Juan-les-Pins — Antipolis",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
+    "map-antipolis-access": {
+      "url": "https://www.antipolis-events.com/Comment-se-rendre-a-Antipolis?lang=fr",
+      "publisher": "Antipolis — accès au Palais des Congrès",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
+    "map-anthea-theatre": {
+      "url": "https://www.anthea-antibes.fr/fr/informations-pratiques/tarifs-acces-et-horaires",
+      "publisher": "Anthéa — informations pratiques",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
+    "map-sophia-technopole": {
+      "url": "https://www.agglo-sophiaantipolis.fr/mon-agglo/1-agglo-1-technopole-24-communes/sophia-antipolis-1ere-technopole-deurope",
+      "publisher": "Communauté d’Agglomération Sophia Antipolis",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
+    "map-sophia-bus-a": {
+      "url": "https://www.envibus.fr/le-reseau/ligne/ligne-a",
+      "publisher": "Envibus — ligne A",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
     }
   },
   "guides": {
@@ -172,6 +202,69 @@
             {
               "en": "Reference points and checks",
               "fr": "Repères et vérifications"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Antipolis congress centre, Anthéa theatre or Sophia Antipolis?",
+            "fr": "Antipolis Palais des Congrès, théâtre Anthéa ou Sophia Antipolis ?"
+          },
+          "claims": [
+            {
+              "source": "map-antipolis-congress",
+              "text": {
+                "en": "Antipolis, the congress centre in Juan-les-Pins, is at 60 Chemin des Sables. Use that address from your event invitation, not a generic Antibes centre pin or the theatre.",
+                "fr": "Antipolis, le Palais des Congrès de Juan-les-Pins, se trouve au 60 chemin des Sables. Utilisez l’adresse indiquée sur votre invitation, pas un repère générique du centre d’Antibes ni celui du théâtre."
+              },
+              "fallback": {
+                "en": "Verify the congress venue address in the municipal directory and your own event invitation before travelling.",
+                "fr": "Vérifiez l’adresse du palais des congrès dans l’annuaire municipal et sur votre invitation avant de vous déplacer."
+              }
+            },
+            {
+              "source": "map-antipolis-access",
+              "text": {
+                "en": "The congress venue identifies Juan-les-Pins station as a nearby regional rail stop. Compare the train and final approach with your accommodation, then confirm the return after your event. Do not assume a train stops there because it stops in Antibes.",
+                "fr": "Le Palais des Congrès indique la gare de Juan-les-Pins comme gare TER proche. Comparez le train et le dernier trajet depuis votre hébergement, puis vérifiez le retour après votre événement. Un arrêt à Antibes ne garantit pas un arrêt à Juan-les-Pins."
+              },
+              "fallback": {
+                "en": "Check the venue’s current access instructions, train stops and evening return before choosing a congress route.",
+                "fr": "Consultez les indications d’accès du palais, les arrêts du train et le retour en soirée avant de choisir votre parcours."
+              }
+            },
+            {
+              "source": "map-anthea-theatre",
+              "text": {
+                "en": "Anthéa, Antipolis Théâtre d’Antibes, is a different destination: 260 Avenue Jules Grec. The theatre identifies Antibes railway station and the Stade nautique bus stop for access. Its rooms open thirty minutes before the performance and it says late arrivals are not admitted after the start. Check your ticket, exact performance time, outbound and return services before choosing a theatre evening.",
+                "fr": "Anthéa, Antipolis Théâtre d’Antibes, est un autre lieu : 260 avenue Jules Grec. Le théâtre cite la gare d’Antibes et l’arrêt de bus Stade nautique pour son accès. Les salles ouvrent trente minutes avant la représentation et le théâtre indique qu’aucun retardataire n’est admis après le début. Vérifiez votre billet, l’heure précise du spectacle et les transports aller-retour avant de prévoir cette soirée."
+              },
+              "fallback": {
+                "en": "Confirm Anthéa’s address and admission rules on the venue site, plus the actual train or bus and return service.",
+                "fr": "Vérifiez l’adresse d’Anthéa et les règles d’admission sur le site du théâtre, ainsi que les transports réels aller-retour."
+              }
+            },
+            {
+              "source": "map-sophia-technopole",
+              "text": {
+                "en": "Sophia Antipolis is a technology park spanning several municipalities; it is not the congress centre, the theatre or a single building. If you have a business meeting, ask for the exact campus, street address and entrance before selecting an accommodation-to-venue route.",
+                "fr": "Sophia Antipolis est une technopole répartie sur plusieurs communes : ce n’est ni le Palais des Congrès, ni le théâtre, ni un bâtiment unique. Pour un rendez-vous professionnel, demandez le campus, l’adresse et l’entrée exacts avant de choisir votre trajet depuis l’hébergement."
+              },
+              "fallback": {
+                "en": "Confirm the exact campus and building for any Sophia Antipolis appointment; do not route to a generic landmark.",
+                "fr": "Confirmez le campus et le bâtiment précis de votre rendez-vous à Sophia Antipolis plutôt que de retenir un repère générique."
+              }
+            },
+            {
+              "source": "map-sophia-bus-a",
+              "text": {
+                "en": "Envibus line A connects the Antibes interchange (Pôle d’Échanges) with the Valbonne Sophia Antipolis bus station via Weisweiller. The operator currently publishes the annual route sheet through 4 July 2027, but check the stop nearest your building, direction, current service notices and last return. The terminus is not the entrance to every campus.",
+                "fr": "La ligne A d’Envibus relie le pôle d’échanges d’Antibes à la gare routière de Valbonne Sophia Antipolis via Weisweiller. L’exploitant publie une fiche annuelle jusqu’au 4 juillet 2027 ; vérifiez néanmoins l’arrêt proche de votre bâtiment, le sens, les alertes et le dernier retour. Le terminus ne correspond pas à l’entrée de chaque campus."
+              },
+              "fallback": {
+                "en": "Use the operator’s current network page to find the stop for your exact campus and check the return before selecting a bus route.",
+                "fr": "Consultez le réseau à jour de l’exploitant pour repérer l’arrêt de votre campus et vérifier le retour avant de choisir un trajet en bus."
+              }
             }
           ]
         },

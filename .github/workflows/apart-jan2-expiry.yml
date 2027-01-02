@@ -1,0 +1,35 @@
+name: Apart Jan 2 expiry verification
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'apart-jan2-expired-juan-notice'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned workbook dependency
+        run: python3 -m pip install openpyxl==3.1.5
+      - name: Require exact reviewed base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: test "$BASE" = e6ab12a4bcaf802b7bc524d2c52ff2c9c2407e75
+      - name: Verify exact retirement and regression tests
+        run: |
+          python3 -B _guides/verify_january_expiry.py
+          python3 -B -m unittest discover -s _guides -v
+      - name: Verify pinned GitHub Pages builds across Paris dates
+        run: |
+          docker pull ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          bash _guides/verify_travel_pages.sh "$RUNNER_TEMP/jekyll"
+          for route in guides/antibes-rainy-day.html fr/guides/antibes-quand-il-pleut.html guides/fort-carre-antibes.html fr/guides/fort-carre-antibes.html guides/picasso-museum-antibes.html fr/guides/picasso-museum-antibes.html; do
+            grep -q 'fermeture-intemperies-du-fort-carre' "$route"
+            ! grep -q 'fermeture-intemperies-du-fort-carre' "$RUNNER_TEMP/jekyll/holiday-ended/$route" || exit 1
+          done

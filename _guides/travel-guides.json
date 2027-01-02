@@ -7,6 +7,18 @@
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
     },
+    "picasso-claude-exhibition-2027": {
+      "url": "https://www.antibes-juanlespins.com/information/agenda/exposition-claude-picasso-une-vie-en-marges-musee-picasso-1",
+      "publisher": "Ville d’Antibes Juan-les-Pins · Claude Picasso exhibition",
+      "reviewed_on": "2026-12-26",
+      "expires_on": "2027-01-10"
+    },
+    "picasso-january-takedown-2027": {
+      "url": "https://billetterie-picasso.antibes-juanlespins.com/cgi-bin/ProgATS/eCommerce?licence=06MUS_PICASSO01",
+      "publisher": "Musée Picasso · Billetterie officielle",
+      "reviewed_on": "2026-12-26",
+      "expires_on": "2027-01-24"
+    },
     "fort-carre": {
       "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
       "publisher": "Ville d’Antibes Juan-les-Pins",
@@ -102,6 +114,24 @@
       "publisher": "Ville d’Antibes Juan-les-Pins · Arrêtés municipaux",
       "reviewed_on": "2026-12-16",
       "expires_on": "2026-12-22"
+    },
+    "antibes-brocante-directory": {
+      "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
+      "publisher": "Ville d’Antibes Juan-les-Pins — marchés",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
+    },
+    "antibes-brocante-holiday": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/les-marches-durant-les-fetes-de-fin-dannee",
+      "publisher": "Ville d’Antibes Juan-les-Pins — déplacements festifs",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-15"
+    },
+    "antibes-one-off-market-agenda": {
+      "url": "https://www.antibesjuanlespins.com/a-voir-a-faire/sortir/agenda-tous-les-evenements",
+      "publisher": "Office de tourisme — agenda",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-19"
     },
     "halles": {
       "url": "https://www.antibes-juanlespins.com/ma-ville/commerces-et-entreprises/occupation-du-domaine-public/halles-marches",
@@ -354,12 +384,6 @@
       "publisher": "Ville d’Antibes Juan-les-Pins",
       "reviewed_on": "2026-12-16",
       "expires_on": "2027-01-12"
-    },
-    "new-year-2027-juan-access": {
-      "url": "https://www.antibes-juanlespins.com/information/actualites/infos-pratiques-feu-dartifice-du-1er-janvier",
-      "publisher": "Ville d’Antibes Juan-les-Pins",
-      "reviewed_on": "2026-12-16",
-      "expires_on": "2027-01-01"
     },
     "mys-visitor": {
       "url": "https://www.monacoyachtshow.com/en/faq",
@@ -619,6 +643,36 @@
       "reviewed_on": "2026-12-25",
       "expires_on": "2027-01-12"
     },
+    "municipal-museums-dec31-2026": {
+      "url": "https://www.antibes-juanlespins.com/information/actualites/fermeture-intemperies-du-fort-carre",
+      "publisher": "Ville d’Antibes Juan-les-Pins · exceptional closing notice",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2026-12-31"
+    },
+    "peynet-jan1-2027": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-peynet-et-du-dessin-humoristique/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-01"
+    },
+    "picasso-jan1-2027": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-musee-picasso/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-01"
+    },
+    "fort-carre-jan1-2027": {
+      "url": "https://www.antibes-juanlespins.com/sorties-loisirs/antibes-ville-de-culture/les-musees/le-fort-carre/preparer-votre-visite",
+      "publisher": "Ville d’Antibes Juan-les-Pins",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-01"
+    },
+    "antibes-market-order-3520-26": {
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKx6PYkcBlfbQupqu%2FSlPZ6USIwaR1obRhzw28TyVSwOL0lNLm4U78GyFWYZZ2MLsB4#page=2",
+      "publisher": "Ville d’Antibes Juan-les-Pins — arrêté 3520/26, art. 1–8",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
+    },
     "feb-lemon-parade-admission": {
       "url": "https://www.fete-du-citron.com/corsos-des-fruits-dor.html",
       "publisher": "Fête du Citron — official parade admission",
@@ -703,13 +757,15 @@
               }
             },
             {
-              "source": "new-year-2027-juan-access",
-              "through": "2027-01-01",
-              "withdraw": true,
-              "orders": true,
+              "source": "picasso-january-takedown-2027",
+              "through": "2027-01-24",
               "text": {
-                "en": "For 1 January 2027, the town announced temporary pedestrianisation of Boulevard Édouard Baudoin and Avenue Gallice, affecting access to the Juan-les-Pins seafront. Check the municipal notice, and verify your own return before leaving central Antibes. If you do not have a workable return, keep the old-town waterfront option above when conditions allow.",
-                "fr": "Pour le 1er janvier 2027, la Ville annonce une piétonnisation temporaire du boulevard Édouard-Baudoin et de l’avenue Gallice, qui modifie l’accès au front de mer de Juan-les-Pins. Consultez l’avis municipal et vérifiez votre retour avant de quitter le centre d’Antibes. Si le retour ne convient pas, gardez la balade près du port mentionnée ci-dessus si les conditions le permettent."
+                "en": "For a visit from 12 to 24 January 2027 inclusive, the Picasso Museum ticket office announces partial access. Consult the dedicated museum guide under More for your stay for the rooms listed, and verify your exact date before booking.",
+                "fr": "Pour une visite du 12 au 24 janvier 2027 inclus, la billetterie du musée Picasso annonce un accès partiel. Consultez le guide du musée dans la rubrique Pour compléter votre séjour pour les espaces annoncés, puis vérifiez votre date avant de réserver."
+              },
+              "fallback": {
+                "en": "Before choosing a museum outing, check the current ticket-office notice and the dedicated museum guide for access to galleries and temporary exhibitions.",
+                "fr": "Avant de choisir une sortie au musée, vérifiez l’avis de la billetterie et le guide dédié pour les espaces accessibles et les expositions temporaires."
               }
             }
           ]
@@ -1282,6 +1338,53 @@
                 "en": "Check current opening and ticket terms before assigning the museum a slot. Keep a short old-town alternative if weather permits.",
                 "fr": "Vérifiez les ouvertures et la billetterie avant de fixer la visite. Gardez une promenade dans le Vieil Antibes si la météo le permet."
               }
+            },
+            {
+              "source": "municipal-museums-dec31-2026",
+              "text": {
+                "en": "The Picasso Museum is due to close early on 31 December 2026 at 16:00; ticket desks close at 15:30. Allow time for the visit before closing; verify the terms for your ticket.",
+                "fr": "Le musée Picasso doit fermer exceptionnellement le 31 décembre 2026 à 16 h ; les caisses ferment à 15 h 30. Gardez assez de temps pour la visite avant la fermeture et vérifiez les modalités de votre billet."
+              },
+              "through": "2026-12-31",
+              "withdraw": true
+            },
+            {
+              "source": "picasso-jan1-2027",
+              "text": {
+                "en": "The Picasso Museum is listed as closed on 1 January 2027. Choose a different date for the museum.",
+                "fr": "Le musée Picasso est indiqué fermé le 1er janvier 2027. Choisissez une autre date pour cette visite."
+              },
+              "through": "2027-01-01",
+              "withdraw": true
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "January exhibition change and gallery access",
+            "fr": "Changement d’exposition et accès aux salles en janvier"
+          },
+          "claims": [
+            {
+              "source": "picasso-claude-exhibition-2027",
+              "through": "2027-01-10",
+              "withdraw": true,
+              "text": {
+                "en": "The town lists the Claude Picasso photography exhibition, Une vie en marges, through 10 January 2027. If that exhibition is your reason to visit, choose a date within its announced run and check admission before travelling.",
+                "fr": "La Ville annonce l’exposition de photographies Claude Picasso, Une vie en marges, jusqu’au 10 janvier 2027. Si cette exposition motive votre visite, choisissez une date pendant la période annoncée et vérifiez les conditions d’entrée avant de vous déplacer."
+              }
+            },
+            {
+              "source": "picasso-january-takedown-2027",
+              "through": "2027-01-24",
+              "text": {
+                "en": "The official ticket office announces reduced museum access from 12 to 24 January 2027 inclusive while the temporary exhibition is taken down. It lists works by Picasso on the second floor, Hans Hartung and Anna-Eva Bergman on the ground floor, and the terrace as accessible. This is partial access, not a full closure. Check the current ticket-office notice for your chosen date before booking.",
+                "fr": "La billetterie officielle annonce un accès partiel au musée du 12 au 24 janvier 2027 inclus pendant le décrochage de l’exposition temporaire. Elle indique que les œuvres de Picasso au deuxième étage, celles de Hans Hartung et Anna-Eva Bergman au rez-de-chaussée et la terrasse restent accessibles. Il ne s’agit pas d’une fermeture totale. Vérifiez l’avis en vigueur pour votre date avant de réserver."
+              },
+              "fallback": {
+                "en": "Check current gallery access and temporary exhibitions in the official ticket office before booking. Keep another outing in mind if the rooms that interest you are unavailable.",
+                "fr": "Vérifiez les espaces accessibles et les expositions temporaires auprès de la billetterie officielle avant de réserver. Gardez une autre idée de sortie si les salles qui vous intéressent ne sont pas accessibles."
+              }
             }
           ]
         }
@@ -1346,6 +1449,24 @@
                 "en": "Check the local orders and posted signs for your approach.",
                 "fr": "Vérifiez les arrêtés locaux et la signalisation pour votre accès."
               }
+            },
+            {
+              "source": "municipal-museums-dec31-2026",
+              "text": {
+                "en": "Fort Carré is due to close early on 31 December 2026 at 16:00; ticket desks close at 15:30. Do not plan the usual late visit; the monument and the surrounding park have separate access checks.",
+                "fr": "Le Fort Carré doit fermer exceptionnellement le 31 décembre 2026 à 16 h ; les caisses ferment à 15 h 30. Ne prévoyez pas la visite tardive habituelle : les accès au monument et au parc se vérifient séparément."
+              },
+              "through": "2026-12-31",
+              "withdraw": true
+            },
+            {
+              "source": "fort-carre-jan1-2027",
+              "text": {
+                "en": "The Fort Carré monument is listed as closed on 1 January 2027. Do not infer the surrounding park is closed: confirm its access separately.",
+                "fr": "Le monument du Fort Carré est indiqué fermé le 1er janvier 2027. N’en déduisez pas la fermeture du parc alentour : vérifiez séparément ses accès."
+              },
+              "through": "2027-01-01",
+              "withdraw": true
             }
           ]
         }
@@ -1623,6 +1744,75 @@
               "through": "2027-01-01"
             }
           ]
+        },
+        {
+          "title": {
+            "en": "January–March works around the food market",
+            "fr": "Travaux de janvier à mars autour du marché alimentaire"
+          },
+          "claims": [
+            {
+              "source": "antibes-market-order-3520-26",
+              "text": {
+                "en": "From 4 January to 12 March 2027, municipal order 3520/26 specifies partial restrictions at the Provençal market, and parking beside it on Cours Masséna reserved for the works firms. This is not a notice that the entire market will close. Vehicle access to Place Audiberti is prohibited under the order; parts of Rue Aubernon and the pavement opposite 2 Rue de la Tourraque are affected. Check the actual stalls and follow signed pedestrian access for your grocery visit.",
+                "fr": "Du 4 janvier au 12 mars 2027, l’arrêté municipal 3520/26 prévoit une restriction partielle au marché provençal ; le stationnement du cours Masséna au droit du marché est réservé aux entreprises du chantier. Cet arrêté n’annonce pas la fermeture de tout le marché. Il interdit la circulation des véhicules place Audiberti ; des tronçons de la rue Aubernon et le trottoir en face du 2 rue de la Tourraque sont concernés. Vérifiez les étals présents et suivez le cheminement piéton indiqué pour vos courses."
+              },
+              "fallback": {
+                "en": "Before visiting the food market, check the current municipal works and access notices, actual stalls and signed pedestrian route. An older works notice does not establish a present market closure or reopening.",
+                "fr": "Avant d’aller au marché alimentaire, consultez les arrêtés de travaux et d’accès à jour, les étals présents et le cheminement piéton indiqué. Un ancien arrêté ne confirme ni une fermeture actuelle ni une réouverture du marché."
+              },
+              "orders": true,
+              "through": "2027-03-12"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Antiques stalls or a one-off flea market?",
+            "fr": "Brocante ou vide-grenier ponctuel ?"
+          },
+          "claims": [
+            {
+              "source": "antibes-brocante-directory",
+              "text": {
+                "en": "For second-hand objects rather than groceries, the city lists a regular brocante with antiques, books and tableware on Place Nationale, normally Thursdays and Saturdays, 07:30–18:00. Check the temporary holiday relocation before relying on that normal pattern. The separate Wednesday morning mixed market at Place Jean Aude in Fontonne also lists second-hand stalls alongside other goods and food.",
+                "fr": "Pour chiner plutôt que faire vos courses, la Ville recense une brocante régulière, avec objets anciens, livres et arts de la table, habituellement les jeudis et samedis sur la place Nationale de 7 h 30 à 18 h. Vérifiez le déplacement temporaire des fêtes avant de retenir cet horaire habituel. Le marché mixte du mercredi matin, place Jean Aude à la Fontonne, comprend aussi des stands de brocante, de produits divers et alimentaires."
+              },
+              "fallback": {
+                "en": "Consult the current municipal market directory for the regular antiques stalls and the separate Fontonne mixed market; check any temporary relocation.",
+                "fr": "Consultez la liste municipale à jour pour la brocante régulière et le marché mixte distinct de la Fontonne ; vérifiez les déplacements temporaires."
+              }
+            },
+            {
+              "source": "antibes-brocante-holiday",
+              "text": {
+                "en": "Holiday relocation: the city moved the usual Thursday brocante to Wednesday at Place des Martyrs de la Résistance, 08:00–18:00. The notice schedules its return to Place Nationale on Thursday 14 January 2027. Verify the actual date and location before travelling.",
+                "fr": "Déplacement pendant les fêtes : la brocante habituellement le jeudi passe au mercredi sur la place des Martyrs de la Résistance, de 8 h à 18 h. L’avis prévoit son retour place Nationale le jeudi 14 janvier 2027. Vérifiez la date et le lieu effectifs avant le déplacement."
+              },
+              "through": "2027-01-13",
+              "withdraw": true
+            },
+            {
+              "source": "antibes-brocante-holiday",
+              "text": {
+                "en": "The Saturday brocante is also temporarily at Place des Martyrs de la Résistance, 08:00–18:00, with a scheduled return to Place Nationale on Saturday 16 January 2027. Confirm the latest notice before choosing your weekend route.",
+                "fr": "La brocante du samedi est également déplacée place des Martyrs de la Résistance, de 8 h à 18 h ; son retour place Nationale est prévu le samedi 16 janvier 2027. Consultez le dernier avis avant de choisir votre parcours du week-end."
+              },
+              "through": "2027-01-15",
+              "withdraw": true
+            },
+            {
+              "source": "antibes-one-off-market-agenda",
+              "text": {
+                "en": "A separately organised vide-grenier may have its own venue, date and organiser: the weekly municipal brocante is not confirmation of a one-off sale. Use the tourist office event diary for your exact visit dates and check the organiser’s details. This guide gives no confirmed one-off vide-grenier date.",
+                "fr": "Un vide-grenier ponctuel peut avoir son propre lieu, sa date et son organisateur : la brocante municipale régulière ne confirme pas la tenue d’une vente ponctuelle. Consultez l’agenda de l’office de tourisme pour vos dates, puis les précisions de l’organisateur. Ce guide n’annonce aucune date confirmée de vide-grenier ponctuel."
+              },
+              "fallback": {
+                "en": "Check the event diary and the actual organiser for a dated one-off flea market; the regular municipal brocante is a different listing.",
+                "fr": "Vérifiez l’agenda et l’organisateur pour un vide-grenier ponctuel daté ; la brocante municipale régulière est une autre offre."
+              }
+            }
+          ]
         }
       ],
       "related": [
@@ -1664,6 +1854,24 @@
                 "en": "Use the museum’s current page to confirm whether an indoor visit fits your date.",
                 "fr": "Consultez la page du musée pour confirmer qu’une visite au sec est possible ce jour-là."
               }
+            },
+            {
+              "source": "municipal-museums-dec31-2026",
+              "text": {
+                "en": "Musée Peynet is due to close early on 31 December 2026 at 16:00; ticket desks close at 15:30. Plan this indoor visit earlier rather than late afternoon.",
+                "fr": "Le musée Peynet doit fermer exceptionnellement le 31 décembre 2026 à 16 h ; les caisses ferment à 15 h 30. Prévoyez cette visite au sec plus tôt dans la journée."
+              },
+              "through": "2026-12-31",
+              "withdraw": true
+            },
+            {
+              "source": "peynet-jan1-2027",
+              "text": {
+                "en": "Musée Peynet is listed as closed on 1 January 2027. Choose another indoor stop only after checking its own opening.",
+                "fr": "Le musée Peynet est indiqué fermé le 1er janvier 2027. Choisissez un autre lieu à l’abri en vérifiant son ouverture."
+              },
+              "through": "2027-01-01",
+              "withdraw": true
             }
           ]
         },
