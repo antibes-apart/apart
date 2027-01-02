@@ -42,6 +42,14 @@
     "market": [
       "Marché du Film",
       "https://www.marchedufilm.com/fr/news/the-marche-du-film-announces-greece-as-country-of-honour-for-its-2027-market-edition/"
+    ],
+    "screenings": [
+      "Festival de Cannes · screenings",
+      "https://www.festival-cannes.com/en/take-part/your-festival-experience/admission-to-screenings/"
+    ],
+    "marketreg": [
+      "Marché du Film · registration",
+      "https://www.marchedufilm.com/registration/"
     ]
   },
   "events": [
@@ -79,7 +87,9 @@
       "source": "film",
       "extra": [
         "accred",
-        "market"
+        "market",
+        "screenings",
+        "marketreg"
       ],
       "dates": [
         "2027-05-11",
@@ -92,7 +102,7 @@
           "title": "Cannes Film Festival 2027: stay in Antibes and travel by train",
           "description": "Plan your Cannes Film Festival 2027 stay in Antibes: venue, accreditation, the Marché du Film and trains to Cannes.",
           "intro": "Plan your lodging and travel for Festival de Cannes without assuming event access comes with accommodation.",
-          "access": "The professional Marché du Film runs 11–19 May 2027, within the Festival’s 11–22 May dates. Check which badge you need and the venue for each screening or meeting. Accommodation does not include accreditation or admission.",
+          "access": "The professional Marché du Film runs 11–19 May 2027, within the Festival’s 11–22 May dates. Festival badges and screening tickets serve different purposes; check your category and the current screening rules. Cinephile accreditation and public open-air screenings are separate options, subject to the organiser’s programme. A stay does not include accreditation or admission.",
           "planning": "Choose your nights around confirmed meetings or screenings, then check both train directions. For an Antibes stay, use the enquiry link to ask about your dates."
         },
         "fr": {
@@ -100,7 +110,7 @@
           "title": "Festival de Cannes 2027 : séjourner à Antibes et venir en train",
           "description": "Préparez votre séjour à Antibes pour le Festival de Cannes 2027 : accréditation, Marché du Film et trains vers Cannes.",
           "intro": "Préparez votre hébergement et vos trajets pour Festival de Cannes, sans confondre réservation du séjour et accès à l’événement.",
-          "access": "Le Marché du Film professionnel se tient du 11 au 19 mai 2027, pendant le Festival du 11 au 22 mai. Vérifiez le badge nécessaire et le lieu de chaque projection ou rendez-vous. L’hébergement ne comprend ni accréditation ni entrée.",
+          "access": "Le Marché du Film professionnel se tient du 11 au 19 mai 2027, pendant le Festival du 11 au 22 mai. Le badge et le billet de projection ont des rôles différents : vérifiez votre catégorie et les règles en vigueur. L’accréditation cinéphile et les séances en plein air ouvertes au public sont des options distinctes, selon le programme officiel. Le séjour ne comprend ni accréditation ni entrée.",
           "planning": "Choisissez vos nuitées selon vos rendez-vous ou projections confirmés, puis vérifiez les deux trajets en train. Pour séjourner à Antibes, demandez vos dates via le lien de contact."
         }
       },
