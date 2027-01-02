@@ -103,7 +103,8 @@
           "access": "Le Marché du Film professionnel se tient du 11 au 19 mai 2027, pendant le Festival du 11 au 22 mai. Vérifiez le badge nécessaire et le lieu de chaque projection ou rendez-vous. L’hébergement ne comprend ni accréditation ni entrée.",
           "planning": "Choisissez vos nuitées selon vos rendez-vous ou projections confirmés, puis vérifiez les deux trajets en train. Pour séjourner à Antibes, demandez vos dates via le lien de contact."
         }
-      }
+      },
+      "suggest_enquiry": true
     },
     {
       "id": "lions",

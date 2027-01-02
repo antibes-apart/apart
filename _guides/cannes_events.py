@@ -37,6 +37,18 @@ def link(url, label):
     return f'<a href="{escape(url)}">{escape(label)}</a>'
 
 
+def enquiry_link(start, end, locale):
+    """Offer editable whole-event dates, never an availability or booking claim."""
+    from urllib.parse import urlencode
+    departure = end + timedelta(days=1)
+    query = {"arrival": start.isoformat(), "departure": departure.isoformat()}
+    if locale == "fr":
+        query = {"lang": "fr", **query}
+    label = ("Utiliser ces dates comme point de départ" if locale == "fr"
+             else "Use these event dates as a starting point")
+    return f'<p><a data-event-enquiry href="{escape("/contact.html?" + urlencode(query) + "#enquiry")}">{label}</a></p>'
+
+
 def date_label(day, locale):
     label = day.isoformat() if locale == "en" else day.strftime("%d/%m/%Y")
     return f'<time datetime="{day.isoformat()}">{label}</time>'
@@ -108,9 +120,11 @@ def select(raw, as_of, *, approval=None, pages_source=False):
                     schedule = t["unconfirmed"] if active else t["stale"]
                 venue = f'{escape(event["venue"])}. ' if active else ""
                 access = escape(page["access"]) if active else t["stale"]
+                enquiry = (enquiry_link(start, end, locale)
+                           if active and bounds and event.get("suggest_enquiry") is True else "")
                 return (f'<section><h2>{t["venue"]}</h2><p>{venue}{schedule}</p>'
                         f'<p>{official}</p></section>'
-                        f'<section><h2>{t["access"]}</h2><p>{access}</p></section>')
+                        f'<section><h2>{t["access"]}</h2><p>{access}</p>{enquiry}</section>')
 
             if pages_source:
                 active = edition_html(windows[-1][0])

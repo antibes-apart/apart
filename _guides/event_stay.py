@@ -3,6 +3,7 @@ from html import escape
 from urllib.parse import urlsplit
 from pipeline import check, parse_date
 from routes import ID, LOCALES
+from cannes_events import enquiry_link
 from stay_decisions import anchor, text, SUPPORT
 
 HOSTS={"www.mipim.com","en.palaisdesfestivals.com","www.palaisdesfestivals.com",
@@ -126,7 +127,12 @@ def generate(config, selected, as_of, *, pages_source=False):
                 f'<p>{escape(observations[urls[i]]["issuer"])+": " if scope=="organizer-and-venue" else ""}'
                 f'<time datetime="{start}">{start}</time> – <time datetime="{end}">{end}</time></p>'
                 for i,(start,end) in enumerate(spans))
-            body=(dates+f'<p>{note}</p>') if active else f'<p>{fallback}</p>' 
+            if active:
+                from pipeline import parse_date
+                suggested=enquiry_link(parse_date(spans[0][0]),parse_date(spans[0][1]),lang)
+                body=dates+f'<p>{note}</p>'+suggested
+            else:
+                body=f'<p>{fallback}</p>' 
             return f'<section class="event-edition-review"><h2>{heading}</h2>{body}<p>{links}</p></section>'
         if pages_source:
             return ("{% assign event_review_day = site.time | date: '%Y%m%d' | plus: 0 %}"

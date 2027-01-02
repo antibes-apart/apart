@@ -22,6 +22,7 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Replay preview and test unchanged production
         run: |
+          node --check scripts/enquiry.js
           python3 -B -m unittest discover -s _guides -v
           python3 -B _guides/build.py --as-of 2026-12-15 --preview --cannes-candidate --output "$RUNNER_TEMP/cannes"
           python3 -B _guides/build.py --as-of 2026-12-15 --preview --cannes-candidate --output "$RUNNER_TEMP/cannes-replay"
@@ -73,6 +74,7 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Verify reviewed events and generated source
         run: |
+          node --check scripts/enquiry.js
           python3 -B -m unittest discover -s _guides -v
           python3 -B _guides/build.py --as-of 2027-01-02 --release --output "$RUNNER_TEMP/events-source"
           for path in guides/mipim-cannes-from-antibes.html fr/guides/mipim-cannes-depuis-antibes.html guides/canneseries-screening-from-antibes.html fr/guides/canneseries-projection-depuis-antibes.html guides/cannes-games-festival-from-antibes.html fr/guides/festival-des-jeux-cannes-depuis-antibes.html guides/cannes-film-festival-from-antibes.html fr/guides/festival-cannes-depuis-antibes.html guides/nice-carnival.html fr/guides/carnaval-nice-depuis-antibes.html guides/menton-lemon-festival.html fr/guides/fete-citron-menton-depuis-antibes.html guides/mandelieu-mimosa-festival.html fr/guides/fete-mimosa-mandelieu.html; do

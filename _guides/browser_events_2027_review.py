@@ -4,6 +4,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sys
 import threading
+from urllib.parse import urlparse, parse_qs
+from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 
 ROUTES = [
@@ -28,6 +30,9 @@ def main(fresh, stale):
             try:
                 for width, height in ((1440, 900), (375, 812)):
                     page = browser.new_page(viewport={"width": width, "height": height})
+                    page.clock.install(time=datetime(2027, 1, 2, 12, tzinfo=timezone.utc))
+                    posts = []
+                    page.on("request", lambda request: posts.append(request.url) if request.method == "POST" else None)
                     page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
                     for en, fr, date in ROUTES:
                         for path, alternate in ((en, "fr"), (fr, "en")):
@@ -39,6 +44,20 @@ def main(fresh, stale):
                             assert (page.locator(f'time[datetime="{date}"]').count() > 0) == active, (path, active)
                             assert page.locator('a[href*="contact.html"]').count() > 0, path
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+                            links = page.locator("a[data-event-enquiry]")
+                            has_suggestion = active and date in ("2027-05-11", "2027-02-12", "2027-02-26", "2027-03-16")
+                            assert links.count() == int(has_suggestion), (path, active)
+                            if has_suggestion:
+                                query = parse_qs(urlparse(links.get_attribute("href")).query)
+                                links.click()
+                                page.locator('input[name="arrival"]').wait_for()
+                                assert page.locator('input[name="arrival"]').input_value() == query["arrival"][0]
+                                assert page.locator('input[name="departure"]').input_value() == query["departure"][0]
+                                assert page.locator("#suggested-event-dates").count() == 1
+                    page.goto(base + "/contact.html?arrival=2027-02-30&departure=2027-03-05#enquiry")
+                    page.locator('input[name="arrival"]').wait_for()
+                    assert page.locator('input[name="arrival"]').input_value() == ""
+                    assert not posts, posts
                     page.close()
             finally:
                 server.shutdown()
