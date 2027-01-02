@@ -192,3 +192,9 @@ Mission B started in the same dedicated Apart Cloud configuration at Standard sp
 - Coverage is partial: 90-day/device extraction and booking attribution are unavailable in the current workflow; broader clusters and production validation remain open. See ledger for precise statuses and source limitations.
 
 - Approved #144 squash: [c34b3ab3138f542c9f47d553faa306dbd1fdbfb7](https://github.com/antibes-apart/apart/commit/c34b3ab3138f542c9f47d553faa306dbd1fdbfb7). [Native Pages render proof](https://github.com/antibes-apart/apart/actions/runs/53269926568) succeeded. Custom-domain HTTP remains unverified due to 403. Remaining research and uncertain DataForSEO billing are recorded in the private sprint ledger.
+
+## Events 2027 follow-up review
+
+- Static audit of the published #144 commit: 199/199 sitemap sources, no broken internal HTML links or orphan pages, 196 reciprocal hreflang pages and three root pages without alternates. This is not a custom-domain HTTP check.
+- [Draft #145](https://github.com/antibes-apart/apart/pull/145) features the existing Cannes guide on Home, clarifies official accreditation and screenings, and renews scoped Monte-Carlo Rally sources through 16 January. [Exact-head CI](https://github.com/antibes-apart/apart/actions/runs/53271483626) passed 207 tests and rendered browser checks. No merge or deployment authorized for #145.
+- The [private 120-step ledger](https://github.com/antibes-apart/seo-ops-private/blob/main/reports/apart/2027-01-02/events-2027-sprint.json) records remaining research, GSC limitations and unresolved provider billing. No extra paid calls; preserve the recurring schedule.
