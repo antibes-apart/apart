@@ -1,5 +1,7 @@
 """One-off, read-only Search Console event audit; no recurring or paid requests."""
 import json
+from calendar import monthrange
+from datetime import date
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -36,11 +38,19 @@ def validate(env, event, now):
     day = now.astimezone(PARIS).date()
     valid(sent.utcoffset() == timedelta(0) and sent.astimezone(PARIS).date() == day
           and timedelta(0) <= now.astimezone(timezone.utc) - sent <= timedelta(minutes=20)
-          and comment["body"] == "/apart-events-gsc " + day.isoformat(), "command window")
+          and comment["body"] in {"/apart-events-gsc " + day.isoformat(),
+                                     "/apart-events-history " + day.isoformat()}, "command window")
     return day
 
 
-def collect(env, day, http=request):
+def history_start(day):
+    # Stay inside the Search Console rolling 16-month retention boundary.
+    month_index = day.year * 12 + day.month - 1 - 16
+    year, month = divmod(month_index, 12)
+    return date(year, month + 1, min(day.day, monthrange(year, month + 1)[1])) + timedelta(days=1)
+
+
+def collect(env, day, http=request, *, history=False):
     data = urlencode(dict(client_id=env["GSC_OAUTH_CLIENT_ID"],
                           client_secret=env["GSC_OAUTH_CLIENT_SECRET"],
                           refresh_token=env["GSC_OAUTH_REFRESH_TOKEN"],
@@ -50,8 +60,9 @@ def collect(env, day, http=request):
           and re.fullmatch(r"[!-~]+", grant.get("access_token", "")), "read-only scope")
     headers = {"Authorization": "Bearer " + grant["access_token"], "Content-Type": "application/json"}
     out = {}
-    for days in (7, 28, 90):
-        start, end = day - timedelta(days=days + 3), day - timedelta(days=4)
+    for days in (("history",) if history else (7, 28, 90)):
+        start = history_start(day) if history else day - timedelta(days=days + 3)
+        end = day - timedelta(days=4)
         window = {"startDate": start.isoformat(), "endDate": end.isoformat(), "type": "web",
                   "dataState": "final", "rowLimit": 250}
         tables = {}
@@ -86,8 +97,10 @@ def main():
           and run["path"] == ".github/workflows/apart-events-gsc.yml"
           and run["status"] == "in_progress", "workflow identity")
     store = Storage(env["SEO_OPS_STORAGE_TOKEN"])
-    result = collect(env, day)
-    store.put(f"reports/apart/{day}/events-gsc-audit.json",
+    history = json.loads(raw)["comment"]["body"].startswith("/apart-events-history ")
+    result = collect(env, day, history=history)
+    filename = "events-gsc-history.json" if history else "events-gsc-audit.json"
+    store.put(f"reports/apart/{day}/{filename}",
               {"schema": "apart-events-gsc/1", "run": env["GITHUB_RUN_ID"],
                "commit": env["GITHUB_SHA"], "windows": result})
     print("Private event GSC audit stored and verified.")
