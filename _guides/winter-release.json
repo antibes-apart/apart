@@ -72,6 +72,32 @@
         "reviewed_on": "2027-01-02",
         "expires_on": "2027-01-16"
       }
+    },
+    "monte-carlo-rally": {
+      "rally": {
+        "url": "https://acm.mc/epreuves/rallye-automobile-monte-carlo/",
+        "publisher": "Automobile Club de Monaco",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
+      },
+      "rally-course": {
+        "url": "https://acm.mc/epreuves/rallye-automobile-monte-carlo/evenement/parcours/",
+        "publisher": "Automobile Club de Monaco",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
+      },
+      "monaco-station": {
+        "url": "https://www.garesetconnexions.sncf/fr/gares-services/monaco-monte-carlo/infos-pratiques",
+        "publisher": "SNCF Gares & Connexions",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
+      },
+      "monaco-return-rail": {
+        "url": "https://www.sncf-connect.com/train/horaires/monaco/antibes",
+        "publisher": "SNCF Connect",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
+      }
     }
   },
   "rally_spectator_decision": {

@@ -33,6 +33,14 @@ class WinterReview(unittest.TestCase):
             self.assertEqual("6 January 2027 at 10:00" in en, expected)
             self.assertIn("https://www.nicecarnaval.com/pratique/billetterie/tarifs-et-points-de-vente/", en)
 
+    def test_rally_renewal_is_scoped_and_expires_before_event(self):
+        for day, expected in ((date(2027, 1, 2), True), (date(2027, 1, 17), False)):
+            pages, _ = winter.approved(self.raw, self.approval, day, pages_source=False)
+            en = next(copy["en"] for family, copy in pages if family["id"] == "monte-carlo-rally")
+            self.assertEqual('<time datetime="2027-01-21">' in en, expected)
+        self.assertEqual(set(self.approval["renewals"]["monte-carlo-rally"]),
+                         {"rally", "rally-course", "monaco-station", "monaco-return-rail"})
+
     def test_generated_bilingual_fragments_match_existing_pages(self):
         pages, _ = winter.approved(self.raw, self.approval, date(2027, 1, 2), pages_source=True)
         for family, groups in pages:
@@ -45,3 +53,4 @@ class WinterReview(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
