@@ -198,3 +198,15 @@ Mission B started in the same dedicated Apart Cloud configuration at Standard sp
 - Static audit of the published #144 commit: 199/199 sitemap sources, no broken internal HTML links or orphan pages, 196 reciprocal hreflang pages and three root pages without alternates. This is not a custom-domain HTTP check.
 - [Draft #145](https://github.com/antibes-apart/apart/pull/145) features the existing Cannes guide on Home, clarifies official accreditation and screenings, and renews scoped Monte-Carlo Rally sources through 16 January. [Exact-head CI](https://github.com/antibes-apart/apart/actions/runs/53271483626) passed 207 tests and rendered browser checks. No merge or deployment authorized for #145.
 - The [private 120-step ledger](https://github.com/antibes-apart/seo-ops-private/blob/main/reports/apart/2027-01-02/events-2027-sprint.json) records remaining research, GSC limitations and unresolved provider billing. No extra paid calls; preserve the recurring schedule.
+
+## 2 Jan 2027 — Approved publication batch
+
+Owner approved publishing current passing Apart candidates. Squash merges and exact native Pages render proofs:
+- [#142](https://github.com/antibes-apart/apart/pull/142): `0fe7770b972660d147f346a42234c5ecd3305b02`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53272226445).
+- [#141](https://github.com/antibes-apart/apart/pull/141): `1305865cb039a2c2ea81089b2021677a0309d675`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53272663971).
+- [#140](https://github.com/antibes-apart/apart/pull/140): `2c55791812b4d3ea0f26cf81ee88fca05b206e83`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53272784507).
+- [#121](https://github.com/antibes-apart/apart/pull/121): `e680031b794ca75faad4f1b2a04d943d6f4848c0`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53273011121).
+- [#145](https://github.com/antibes-apart/apart/pull/145): `b8bb6ebb4fdb242c019a8401d3344a96fc5137b7`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53273289854).
+- [#122](https://github.com/antibes-apart/apart/pull/122): `258736eb4f80b4e0b3e829f53de8ee8c61756d69`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53273770144).
+
+Remaining old preview PRs are superseded or conflicted; do not merge them as a batch. No paid API calls or recurring SEO schedule changes. The [120-step ledger](https://github.com/antibes-apart/seo-ops-private/blob/main/reports/apart/2027-01-02/events-2027-sprint.json) remains partially open.
