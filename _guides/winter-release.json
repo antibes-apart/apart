@@ -135,5 +135,33 @@
         }
       }
     ]
+  },
+  "nice_ticket_decision": {
+    "owner": "nice-carnival",
+    "sources": {
+      "nice-ticketing": {
+        "url": "https://www.nicecarnaval.com/pratique/billetterie/tarifs-et-points-de-vente/",
+        "publisher": "Carnaval de Nice — official ticketing",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-06"
+      }
+    },
+    "title": {
+      "en": "Grandstand and standing tickets",
+      "fr": "Places en tribune et en promenoir"
+    },
+    "claims": [
+      {
+        "source": "nice-ticketing",
+        "text": {
+          "en": "The organiser announces online grandstand sales from 6 January 2027 at 10:00. Standing-area sales open in stages, generally 7–10 days before each event. Check the official calendar for your chosen session; availability is not guaranteed.",
+          "fr": "L’organisateur annonce l’ouverture en ligne des places en tribune le 6 janvier 2027 à 10 h. Les ventes en promenoir ouvrent par étapes, généralement 7 à 10 jours avant chaque manifestation. Vérifiez le calendrier officiel de la séance choisie ; les places ne sont pas garanties."
+        },
+        "fallback": {
+          "en": "Check the current official ticket calendar for the opening time and availability of each grandstand or standing session.",
+          "fr": "Consultez le calendrier officiel de billetterie pour l’ouverture et les disponibilités de chaque séance en tribune ou en promenoir."
+        }
+      }
+    ]
   }
 }

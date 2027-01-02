@@ -337,4 +337,16 @@ def approved(raw, approval, as_of, *, pages_source=False):
                 "<section>", '<section class="rally-spectator-decision">', 1).replace("travel_day", "winter_day") + page
                      for lang, page in pages.items()}
         result.append((family, pages))
+    ticket = approval.get("nice_ticket_decision")
+    if ticket:
+        check(set(ticket) == {"owner", "sources", "title", "claims"} and
+              ticket["owner"] == "nice-carnival" and ticket["claims"], "Invalid Nice ticket decision")
+        ticket_sources = read_sources(ticket["sources"])
+        check(all(set(claim) == {"source", "text", "fallback"} and claim["source"] in ticket_sources
+                  for claim in ticket["claims"]), "Ticket claims require reviewed sources")
+        for i, (family, pages) in enumerate(result):
+            if family["id"] == ticket["owner"]:
+                result[i] = (family, {lang: render_section(ticket, ticket_sources, lang, as_of, pages_source)
+                    .replace("<section>", '<section class="nice-ticket-decision">', 1)
+                    .replace("travel_day", "winter_day") + page for lang, page in pages.items()})
     return result, statuses

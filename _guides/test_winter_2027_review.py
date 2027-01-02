@@ -26,6 +26,13 @@ class WinterReview(unittest.TestCase):
             else:
                 self.assertNotIn("2027-02-09", next(g["en"] for f, g in pages if f["id"] == "nice-carnival"))
 
+    def test_nice_ticket_opening_expires_without_losing_official_link(self):
+        for day, expected in ((date(2027, 1, 2), True), (date(2027, 1, 7), False)):
+            pages, _ = winter.approved(self.raw, self.approval, day, pages_source=False)
+            en = next(copy["en"] for family, copy in pages if family["id"] == "nice-carnival")
+            self.assertEqual("6 January 2027 at 10:00" in en, expected)
+            self.assertIn("https://www.nicecarnaval.com/pratique/billetterie/tarifs-et-points-de-vente/", en)
+
     def test_generated_bilingual_fragments_match_existing_pages(self):
         pages, _ = winter.approved(self.raw, self.approval, date(2027, 1, 2), pages_source=True)
         for family, groups in pages:
