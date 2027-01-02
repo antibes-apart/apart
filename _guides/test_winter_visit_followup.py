@@ -34,6 +34,14 @@ class WinterVisitFollowup(unittest.TestCase):
                 self.assertIn('winter_day >= 20270102 and winter_day <= 20270116', pages[lang])
                 self.assertTrue((ROOT / family['locales'][lang]['route'].lstrip('/')).exists())
 
+    def test_official_links_and_no_new_routes(self):
+        decisions = self.approval['festival_visit_decisions']
+        self.assertIn('www.fete-du-citron.com', decisions['menton-lemon-festival']['sources']['menton-corso']['url'])
+        self.assertIn('www.mandelieu-tourisme.com', decisions['mandelieu-mimosa-festival']['sources']['mandelieu-programme']['url'])
+        for family, pages in winter.approved(self.raw, self.approval, date(2027, 1, 2))[0]:
+            for lang in ('en', 'fr'):
+                self.assertTrue((ROOT / family['locales'][lang]['route'].lstrip('/')).is_file())
+
     def test_unknown_owner_rejected(self):
         from copy import deepcopy
         bad = deepcopy(self.approval)

@@ -50,6 +50,10 @@
     "marketreg": [
       "Marché du Film · registration",
       "https://www.marchedufilm.com/registration/"
+    ],
+    "getting": [
+      "Festival de Cannes · getting to Cannes",
+      "https://www.festival-cannes.com/en/take-part/your-festival-experience/getting-to-cannes/"
     ]
   },
   "events": [
@@ -89,7 +93,8 @@
         "accred",
         "market",
         "screenings",
-        "marketreg"
+        "marketreg",
+        "getting"
       ],
       "dates": [
         "2027-05-11",
@@ -103,7 +108,7 @@
           "description": "Plan your Cannes Film Festival 2027 stay in Antibes: venue, accreditation, the Marché du Film and trains to Cannes.",
           "intro": "Plan your lodging and travel for Festival de Cannes without assuming event access comes with accommodation.",
           "access": "The professional Marché du Film runs 11–19 May 2027, within the Festival’s 11–22 May dates. Festival badges and screening tickets serve different purposes; check your category and the current screening rules. Cinephile accreditation and public open-air screenings are separate options, subject to the organiser’s programme. A stay does not include accreditation or admission.",
-          "planning": "Choose your nights around confirmed meetings or screenings, then check both train directions. For an Antibes stay, use the enquiry link to ask about your dates."
+          "planning": "Choose nights around confirmed meetings or screenings, then check both train directions and the last connection. For an Antibes stay, ask about your dates directly. The Festival warns about unauthorised accommodation offers using its logos; check the provider before paying."
         },
         "fr": {
           "route": "/fr/guides/festival-cannes-depuis-antibes.html",
@@ -111,7 +116,7 @@
           "description": "Préparez votre séjour à Antibes pour le Festival de Cannes 2027 : accréditation, Marché du Film et trains vers Cannes.",
           "intro": "Préparez votre hébergement et vos trajets pour Festival de Cannes, sans confondre réservation du séjour et accès à l’événement.",
           "access": "Le Marché du Film professionnel se tient du 11 au 19 mai 2027, pendant le Festival du 11 au 22 mai. Le badge et le billet de projection ont des rôles différents : vérifiez votre catégorie et les règles en vigueur. L’accréditation cinéphile et les séances en plein air ouvertes au public sont des options distinctes, selon le programme officiel. Le séjour ne comprend ni accréditation ni entrée.",
-          "planning": "Choisissez vos nuitées selon vos rendez-vous ou projections confirmés, puis vérifiez les deux trajets en train. Pour séjourner à Antibes, demandez vos dates via le lien de contact."
+          "planning": "Choisissez vos nuitées selon vos rendez-vous ou projections confirmés, puis vérifiez les deux trajets et la dernière correspondance. Pour séjourner à Antibes, demandez vos dates directement. Le Festival signale des offres d’hébergement non autorisées utilisant ses logos ; vérifiez le prestataire avant de payer."
         }
       },
       "suggest_enquiry": true
