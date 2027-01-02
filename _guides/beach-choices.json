@@ -181,6 +181,30 @@
       "reviewed_on": "2026-12-22",
       "review_until": "2027-01-12"
     },
+    "municipal-bathing-monitoring": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/actualites/des-eaux-de-baignade-de-grande-qualite",
+      "label": {
+        "en": "City: 2026 bathing-water monitoring and rain advice",
+        "fr": "Ville : suivi des eaux de baignade en 2026 et conseil après la pluie"
+      },
+      "claim": "Municipal 2026 announcement describes seasonal daily monitoring from June to September and recommends avoiding bathing for 24 hours after heavy rain. These are historical source statements, not today's water quality, monitoring or reopening status.",
+      "fallback": "Check current municipal notices and posted instructions for the chosen beach.",
+      "reviewed_on": "2026-12-27",
+      "review_until": "2027-01-12"
+    },
+    "municipal-bathing-season-result": {
+      "issuer": "Ville d’Antibes Juan-les-Pins",
+      "url": "https://www.antibes-juanlespins.com/information/actualites/tres-belle-saison-pour-nos-eaux-de-baignade",
+      "label": {
+        "en": "City: published 2026 season results",
+        "fr": "Ville : bilan publié de la saison 2026"
+      },
+      "claim": "The city's 2026 season report lists 23 excellent-quality bathing sites and Gravette as good. Results describe the season, not current permission or suitability.",
+      "fallback": "Look up current results and local restrictions.",
+      "reviewed_on": "2026-12-27",
+      "review_until": "2027-01-12"
+    },
     "handiplage": {
       "issuer": "CCAS d’Antibes Juan-les-Pins",
       "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/le-centre-communal-daction-sociale/la-handiplage-dantibes",
@@ -227,6 +251,66 @@
       "claim": "Municipal listing describes distinct seasonal patterns for the Dulys I and Dulys II aid posts; it does not establish a staffed post on any chosen date.",
       "fallback": "Recheck the named section and actual local flags before choosing a beach.",
       "reviewed_on": "2026-12-25",
+      "review_until": "2027-01-12"
+    },
+    "jellyfish-municipal-notices": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — plan méduses",
+      "url": "https://www.antibes-juanlespins.com/vivre-a-antibes/lenvironnement/la-protection-des-milieux-naturels/les-actions-de-lutte",
+      "label": {
+        "en": "Municipality: jellyfish plan",
+        "fr": "Ville : plan méduses"
+      },
+      "claim": "The municipality describes a jellyfish management plan and signals major arrivals at beach rescue posts, without establishing current conditions at any specific beach.",
+      "fallback": "Check the municipal information and posted instructions for the chosen beach.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-flag-regulations": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — règlement des plages, art. 15 et 23",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=27%2F06%2F2024&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijoF%2FABE9ma77fSw7LGM3GqeZgg1hgyTjKx7B%2BflV7DjwXCiyOgRZ43AJtwCHS3bsnQDHRB6DTZHBmxnCc0Kh82W9woFQY5oyLn#page=6",
+      "label": {
+        "en": "Municipal beach regulations: posted swimming flags",
+        "fr": "Règlement municipal des plages : signalisation"
+      },
+      "claim": "Municipal beach regulation arts. 15 and 23 distinguishes a purple warning (including dangerous aquatic species) from red swimming prohibition; no flag means no supervised bathing, not clearance.",
+      "fallback": "Check current municipal flag guidance and the instructions at the beach.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-order-3537-26": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — arrêté 3537/26, art. 2",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKxYk8hj%2F6X%2BLCLNWNT94F6X2PXZrQbwUXeOlQD2VnUFL7WtdYYIMu2FtMIX3E%2BCxKi#page=3",
+      "label": {
+        "en": "Municipal order 3537/26",
+        "fr": "Arrêté municipal 3537/26"
+      },
+      "claim": "Article 2 specifies public access, staying, bathing and beach-craft restrictions at Plage Baudoin between the Courbet and Garden Beach pontoons from notification through 16 April 2027 inclusive; possible two-week postponement, not confirmed.",
+      "fallback": "Check the latest municipal order and posted restrictions for the exact beach section.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-order-3535-26": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — arrêté 3535/26, art. 2",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKxYk8hj%2F6X%2BLCLNWNT94F6X2PXZrQbwUXeIuSfV%2Fv6H2Xrx3G0WviOAtMIX3E%2BCxKi#page=2",
+      "label": {
+        "en": "Municipal order 3535/26",
+        "fr": "Arrêté municipal 3535/26"
+      },
+      "claim": "Article 2 specifies public access, staying, bathing and beach-craft restrictions at Plage Lutétia and the area around groyne 2 (épi 2) from notification through 16 April 2027 inclusive; possible two-week postponement, not confirmed.",
+      "fallback": "Check the latest municipal order and posted restrictions for the exact beach section.",
+      "reviewed_on": "2026-12-29",
+      "review_until": "2027-01-12"
+    },
+    "beach-order-3536-26": {
+      "issuer": "Ville d’Antibes Juan-les-Pins — arrêté 3536/26, art. 2",
+      "url": "https://deliberations.antibes-juanlespins.com/jsp/showFile.jsp?datePub=22/12/2026&dateRetLega=null&pdf=CJVCLancWiZgmUj%2Ftd5SGtSN9pLIMijos%2BzCW6VmMOfSw7LGM3GqeZgg1hgyTjKxYk8hj%2F6X%2BLCLNWNT94F6X2PXZrQbwUXexq7befidInSQ%2FDeAKmG%2Bo9MIX3E%2BCxKi#page=2",
+      "label": {
+        "en": "Municipal order 3536/26",
+        "fr": "Arrêté municipal 3536/26"
+      },
+      "claim": "Article 2 specifies public access, staying, bathing and beach-craft restrictions at Plage Lutétia and the area around groyne 4 (épi 4) from notification through 16 April 2027 inclusive; possible two-week postponement, not confirmed.",
+      "fallback": "Check the latest municipal order and posted restrictions for the exact beach section.",
+      "reviewed_on": "2026-12-29",
       "review_until": "2027-01-12"
     }
   },
@@ -407,11 +491,13 @@
       "public-beaches",
       "tourism-beaches",
       "line-fourteen",
-      "water-quality"
+      "water-quality",
+      "municipal-bathing-monitoring",
+      "municipal-bathing-season-result"
     ],
     "decision": {
-      "en": "These are documented public beach options around Antibes, not a ranking across the French Riviera. Choose the surface and setting first, then check the current route, posted flags and official bathing-water observations. The east-side pebble coast can be deep close to shore according to the tourism office; no beach surface guarantees an easy water entry.",
-      "fr": "Ce sont des plages publiques documentées autour d’Antibes, pas un classement de toute la Côte d’Azur. Choisissez d’abord le sol et le cadre, puis vérifiez l’accès, les drapeaux et les relevés officiels des eaux de baignade. Selon l’office de tourisme, le littoral est de galets peut être profond près du bord ; aucun type de sol ne garantit une entrée facile dans l’eau."
+      "en": "These are documented public beach options around Antibes, not a ranking across the French Riviera. Choose the surface and setting first, then check the current route, posted flags and official bathing-water observations. The east-side pebble coast can be deep close to shore according to the tourism office; no beach surface guarantees an easy water entry. A seasonal water-quality rating is not a same-day swimming clearance: the city’s 2026 report recorded good quality at Gravette and excellent at 23 other sites, while its 2026 monitoring notice advised staying out of the water for 24 hours following heavy rainfall. For your own visit, consult the latest results on the official map, check municipal notices and follow on-site flags or closures. Neither the past rating nor elapsed time since rain establishes that a closed beach has reopened.",
+      "fr": "Ce sont des plages publiques documentées autour d’Antibes, pas un classement de toute la Côte d’Azur. Choisissez d’abord le sol et le cadre, puis vérifiez l’accès, les drapeaux et les relevés officiels des eaux de baignade. Selon l’office de tourisme, le littoral est de galets peut être profond près du bord ; aucun type de sol ne garantit une entrée facile dans l’eau. Le classement d’une saison ne vaut pas autorisation de baignade le jour même : le bilan municipal 2026 indique une bonne qualité à la Gravette et une excellente qualité sur 23 autres sites ; l’information municipale de 2026 conseillait d’éviter la baignade pendant 24 heures après de fortes pluies. Pour votre visite, consultez les derniers résultats sur la carte officielle, vérifiez les avis municipaux et respectez les drapeaux et fermetures sur place. Ni le classement passé ni le temps écoulé depuis la pluie ne prouvent la réouverture d’une plage fermée."
     },
     "locales": {
       "en": {
@@ -488,6 +574,61 @@
             "fallback": {
               "en": "Check the municipal Grande Plage listing, the named section, your date and posted flags before relying on supervision.",
               "fr": "Consultez la fiche municipale de la Grande Plage, la section, votre date et les drapeaux sur place avant de compter sur la surveillance."
+            }
+          },
+          {
+            "source": "jellyfish-municipal-notices",
+            "text": {
+              "en": "Jellyfish in Antibes and Juan-les-Pins: the municipal jellyfish plan says large arrivals are reported at beach rescue posts. Check the latest information for your chosen beach and ask the staff at a staffed post. A facility listing or a good seasonal water-quality rating does not tell you whether jellyfish are present today. This guide has no live sightings.",
+              "fr": "Méduses à Antibes et Juan-les-Pins : le plan municipal indique que les arrivées importantes sont signalées auprès des postes de secours. Vérifiez les informations de la plage choisie et renseignez-vous auprès des sauveteurs présents. Une fiche d’équipements ou un bon classement saisonnier des eaux ne renseigne pas sur la présence de méduses le jour même. Ce guide ne diffuse pas d’observations en direct."
+            },
+            "fallback": {
+              "en": "For jellyfish, consult the municipality and current on-site beach notices before deciding whether to swim. This guide has no live sightings.",
+              "fr": "Pour les méduses, consultez la commune et les avis affichés sur la plage avant de décider de vous baigner. Ce guide ne diffuse pas d’observations en direct."
+            }
+          },
+          {
+            "source": "beach-flag-regulations",
+            "text": {
+              "en": "The municipal beach rules identify a purple warning flag for serious pollution, dangerous aquatic species such as jellyfish, or a protected marine area. Purple is not a jellyfish-specific alert; a red swimming flag prohibits bathing. An absent flag indicates no supervision, not permission to swim. Follow posted restrictions and the instructions of beach staff.",
+              "fr": "Le règlement municipal prévoit un drapeau violet en cas de pollution importante, d’espèces aquatiques dangereuses comme les méduses ou de zone marine protégée. Le violet ne signale donc pas exclusivement les méduses ; un drapeau rouge de baignade interdit de se baigner. L’absence de drapeau indique une absence de surveillance, pas une autorisation de baignade. Respectez les restrictions affichées et les consignes des sauveteurs."
+            },
+            "fallback": {
+              "en": "Check current municipal rules and the flags at your chosen beach. If the beach is closed for swimming, respect the prohibition; the absence of an alert here is not a clearance.",
+              "fr": "Vérifiez le règlement municipal en vigueur et les drapeaux de la plage choisie. Respectez une interdiction de baignade ; l’absence d’alerte sur ce guide ne vaut pas autorisation."
+            }
+          },
+          {
+            "source": "beach-order-3537-26",
+            "text": {
+              "en": "Municipal order 3537/26, published 22 December, prohibits public access, staying, boarding or landing passengers, bathing and navigation by beach craft or unregistered craft at Plage Baudoin between the Courbet and Garden Beach pontoons from notification through 16 April 2027 inclusive. The notification date is not shown in the published document. A two-week postponement may be possible if works or weather require it; check the posted perimeter and latest municipal order, not a blanket closure of Juan-les-Pins.",
+              "fr": "L’arrêté municipal 3537/26, publié le 22 décembre, interdit l’accès et le stationnement du public, l’embarquement et le débarquement de passagers, la baignade et la navigation des engins de plage ou non immatriculés sur la plage Baudoin du ponton Courbet au ponton Garden Beach, dès notification et jusqu’au 16 avril 2027 inclus. La date de notification ne figure pas sur le document publié. Un report de deux semaines reste possible selon les aléas techniques ou météorologiques ; vérifiez le périmètre affiché et le dernier arrêté, sans conclure à une fermeture de tout Juan-les-Pins."
+            },
+            "fallback": {
+              "en": "For Plage Baudoin between the Courbet and Garden Beach pontoons, check the current municipal order and on-site perimeter before going. An expired source review is not evidence that access has reopened.",
+              "fr": "Pour la plage Baudoin du ponton Courbet au ponton Garden Beach, vérifiez l’arrêté municipal en vigueur et le périmètre sur place avant de partir. Une vérification de source arrivée à échéance ne confirme pas la réouverture."
+            }
+          },
+          {
+            "source": "beach-order-3535-26",
+            "text": {
+              "en": "Municipal order 3535/26, published 22 December, prohibits public access, staying, boarding or landing passengers, bathing and navigation by beach craft or unregistered craft at Plage Lutétia and the area around groyne 2 (épi 2) from notification through 16 April 2027 inclusive. The notification date is not shown in the published document. A two-week postponement may be possible if works or weather require it; check the posted perimeter and latest municipal order, not a blanket closure of Juan-les-Pins.",
+              "fr": "L’arrêté municipal 3535/26, publié le 22 décembre, interdit l’accès et le stationnement du public, l’embarquement et le débarquement de passagers, la baignade et la navigation des engins de plage ou non immatriculés sur la plage Lutétia et les abords de l’épi 2, dès notification et jusqu’au 16 avril 2027 inclus. La date de notification ne figure pas sur le document publié. Un report de deux semaines reste possible selon les aléas techniques ou météorologiques ; vérifiez le périmètre affiché et le dernier arrêté, sans conclure à une fermeture de tout Juan-les-Pins."
+            },
+            "fallback": {
+              "en": "For Plage Lutétia and the area around groyne 2 (épi 2), check the current municipal order and on-site perimeter before going. An expired source review is not evidence that access has reopened.",
+              "fr": "Pour la plage Lutétia et les abords de l’épi 2, vérifiez l’arrêté municipal en vigueur et le périmètre sur place avant de partir. Une vérification de source arrivée à échéance ne confirme pas la réouverture."
+            }
+          },
+          {
+            "source": "beach-order-3536-26",
+            "text": {
+              "en": "Municipal order 3536/26, published 22 December, prohibits public access, staying, boarding or landing passengers, bathing and navigation by beach craft or unregistered craft at Plage Lutétia and the area around groyne 4 (épi 4) from notification through 16 April 2027 inclusive. The notification date is not shown in the published document. A two-week postponement may be possible if works or weather require it; check the posted perimeter and latest municipal order, not a blanket closure of Juan-les-Pins.",
+              "fr": "L’arrêté municipal 3536/26, publié le 22 décembre, interdit l’accès et le stationnement du public, l’embarquement et le débarquement de passagers, la baignade et la navigation des engins de plage ou non immatriculés sur la plage Lutétia et les abords de l’épi 4, dès notification et jusqu’au 16 avril 2027 inclus. La date de notification ne figure pas sur le document publié. Un report de deux semaines reste possible selon les aléas techniques ou météorologiques ; vérifiez le périmètre affiché et le dernier arrêté, sans conclure à une fermeture de tout Juan-les-Pins."
+            },
+            "fallback": {
+              "en": "For Plage Lutétia and the area around groyne 4 (épi 4), check the current municipal order and on-site perimeter before going. An expired source review is not evidence that access has reopened.",
+              "fr": "Pour la plage Lutétia et les abords de l’épi 4, vérifiez l’arrêté municipal en vigueur et le périmètre sur place avant de partir. Une vérification de source arrivée à échéance ne confirme pas la réouverture."
             }
           }
         ]

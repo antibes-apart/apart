@@ -8,7 +8,7 @@ from routes import ID, LOCALES
 
 HOSTS = {"www.mipim.com", "www.palaisdesfestivals.com", "www.festival-cannes.com",
          "www.canneslions.com", "www.mipcom.com", "www.cannesyachtingfestival.com",
-         "www.sncf-connect.com"}
+         "www.sncf-connect.com", "www.marchedufilm.com"}
 COPY = {
     "en": {
         "venue": "Where and when", "access": "Event access", "travel": "From Antibes by train",
@@ -37,6 +37,18 @@ def link(url, label):
     return f'<a href="{escape(url)}">{escape(label)}</a>'
 
 
+def enquiry_link(start, end, locale):
+    """Offer editable whole-event dates, never an availability or booking claim."""
+    from urllib.parse import urlencode
+    departure = end + timedelta(days=1)
+    query = {"arrival": start.isoformat(), "departure": departure.isoformat()}
+    if locale == "fr":
+        query = {"lang": "fr", **query}
+    label = ("Utiliser ces dates comme point de départ" if locale == "fr"
+             else "Use these event dates as a starting point")
+    return f'<p><a data-event-enquiry href="{escape("/contact.html?" + urlencode(query) + "#enquiry")}">{label}</a></p>'
+
+
 def date_label(day, locale):
     label = day.isoformat() if locale == "en" else day.strftime("%d/%m/%Y")
     return f'<time datetime="{day.isoformat()}">{label}</time>'
@@ -44,9 +56,11 @@ def date_label(day, locale):
 
 def select(raw, as_of, *, approval=None, pages_source=False):
     check(raw["version"] == 1, "Unknown Cannes evidence schema")
-    reviewed, expires = (parse_date(raw[key]) for key in ("reviewed_on", "expires_on"))
-    check(0 <= (expires - reviewed).days <= 30, "Invalid Cannes source review window")
-    fresh = reviewed <= as_of <= expires
+    base_reviewed, base_expires = (parse_date(raw[key]) for key in ("reviewed_on", "expires_on"))
+    check(0 <= (base_expires - base_reviewed).days <= 30, "Invalid Cannes source review window")
+    reviews = raw.get("event_reviews", {})
+    check(isinstance(reviews, dict) and set(reviews) <= {e["id"] for e in raw["events"]},
+          "Unknown Cannes event review")
     check(not pages_source or approval is not None, "Pages source needs Cannes release approval")
     if approval is not None:
         approved_routes = {e["id"]: {lang: page["route"] for lang, page in e["locales"].items()}
@@ -65,6 +79,16 @@ def select(raw, as_of, *, approval=None, pages_source=False):
     ids, selected, report = set(), [], {}
     for event in raw["events"]:
         key = event["id"]
+        windows = [(base_reviewed, base_expires)]
+        if key in reviews:
+            review = reviews[key]
+            check(set(review) == {"reviewed_on", "expires_on"}, "Invalid event review")
+            first, last = (parse_date(review[k]) for k in ("reviewed_on", "expires_on"))
+            check(base_expires < first <= last and (last - first).days <= 30,
+                  "Invalid scoped Cannes review window")
+            windows.append((first, last))
+        reviewed, expires = next(((a, b) for a, b in reversed(windows) if a <= as_of), windows[0])
+        fresh = any(a <= as_of <= b for a, b in windows)
         check(ID.fullmatch(key) and key not in ids, f"Invalid or duplicate event: {key}")
         ids.add(key)
         check(set(event["locales"]) == set(LOCALES) and event["name"].strip() and event["venue"].strip(),
@@ -89,26 +113,33 @@ def select(raw, as_of, *, approval=None, pages_source=False):
             rail += " · " + link(t["guide"], t["compare"])
 
             def edition_html(day):
-                active = reviewed <= day <= expires and (bounds is None or day <= end)
+                active = any(a <= day <= b for a, b in windows) and (bounds is None or day <= end)
                 if active and bounds is not None:
                     schedule = f'{t["dates"]}: {date_label(start, locale)} – {date_label(end, locale)}.'
                 else:
                     schedule = t["unconfirmed"] if active else t["stale"]
                 venue = f'{escape(event["venue"])}. ' if active else ""
                 access = escape(page["access"]) if active else t["stale"]
+                enquiry = (enquiry_link(start, end, locale)
+                           if active and bounds and event.get("suggest_enquiry") is True else "")
                 return (f'<section><h2>{t["venue"]}</h2><p>{venue}{schedule}</p>'
                         f'<p>{official}</p></section>'
-                        f'<section><h2>{t["access"]}</h2><p>{access}</p></section>')
+                        f'<section><h2>{t["access"]}</h2><p>{access}</p>{enquiry}</section>')
 
             if pages_source:
-                deadline = expires if bounds is None else min(expires, end)
-                active = edition_html(reviewed)
-                stale = edition_html(expires + timedelta(days=1))
+                active = edition_html(windows[-1][0])
+                stale = edition_html(windows[-1][1] + timedelta(days=1))
                 if active == stale:
                     edition = stale
                 else:
-                    edition = (f"{{% if cannes_day >= {reviewed:%Y%m%d} and cannes_day <= {deadline:%Y%m%d} %}}"
-                               + active + "{% else %}" + stale + "{% endif %}")
+                    parts = []
+                    for first, last in windows:
+                        deadline = last if bounds is None else min(last, end)
+                        parts.append(f"{{% if cannes_day >= {first:%Y%m%d} and cannes_day <= {deadline:%Y%m%d} %}}"
+                                     if not parts else
+                                     f"{{% elsif cannes_day >= {first:%Y%m%d} and cannes_day <= {deadline:%Y%m%d} %}}")
+                        parts.append(active)
+                    edition = "".join(parts) + "{% else %}" + stale + "{% endif %}"
             else:
                 edition = edition_html(as_of)
             body[locale] = edition + f'<section><h2>{t["travel"]}</h2><p>{t["rail"]}</p><p>{rail}</p></section>'

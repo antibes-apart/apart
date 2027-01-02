@@ -96,7 +96,7 @@ class WinterTests(unittest.TestCase):
         ])
         self.assertIn("Individual sessions may differ", html)
         self.assertIn('href="/tools/itinerary.html"', html)
-        self.assertIn('href="https://www.sncf-connect.com/train/horaires/antibes/nice"', html)
+        self.assertIn('href="https://www.sncf-connect.com/train/horaires/nice/antibes"', html)
 
     def test_actual_ticket_scope_and_independent_ticket_expiry(self):
         output, _ = self.generate("fresh", preview=True)

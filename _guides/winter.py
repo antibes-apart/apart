@@ -100,7 +100,12 @@ def detail(event, locale, transport, as_of):
         programme = f'<p>{t["programme-note"]}</p><ul class="comparison-cards">{facts}</ul>'
     else:
         official = festive.source_link(event.edition.parts[0].source) if event.edition.parts else ""
-        programme = f'<p>{labels[state]}. {labels["next"]} {official}</p>'
+        if event.id == "monte-carlo-rally" and state == "stale":
+            note = ("Les détails des cérémonies sont à revérifier dans le programme officiel."
+                    if locale == "fr" else "Individual ceremony details need rechecking in the official programme.")
+            programme = f'<p>{note} {official}</p>'
+        else:
+            programme = f'<p>{labels[state]}. {labels["next"]} {official}</p>'
         decision = ""
     tickets = [part.booking.source for part in event.edition.parts if part.booking]
     if tickets and event.id == "mandelieu-mimosa-festival":
@@ -153,6 +158,26 @@ def select(raw, as_of, *, preview):
     return picked, report
 
 
+def violet_visit_decision(raw, as_of, pages_source):
+    """Render a separate reviewed festival-or-weekday decision for the existing Violet owner."""
+    module = raw.get("violet_visit_decision")
+    if not module:
+        return None
+    from travel_guides import read_sources, render_section
+    check(set(module) == {"owner", "festival_sources", "museum_sources", "title", "claims"} and
+          module["owner"] == "violet-festival-tourrettes" and module["claims"],
+          "Violet decision must belong to the existing owner")
+    festival, _ = festive.load({"version": 1, "sources": module["festival_sources"], "events": []})
+    museum = read_sources(module["museum_sources"])
+    check(not (set(festival) & set(museum)), "Duplicate violet decision source")
+    sources = {**festival, **museum}
+    check(all(set(claim) == {"source", "text", "fallback"} and claim["source"] in sources
+              for claim in module["claims"]), "Violet claims require a source and explicit fallback")
+    return {lang: render_section(module, sources, lang, as_of, pages_source).replace(
+                "<section>", '<section class="violet-visit-decision">', 1).replace("travel_day", "winter_day")
+            for lang in festive.LOCALES}
+
+
 def _base_approved(raw, approval, as_of, *, pages_source=False):
     """Keep approved routes durable but never serve their outdated dated claims."""
     from datetime import timedelta
@@ -187,11 +212,19 @@ def _base_approved(raw, approval, as_of, *, pages_source=False):
                      for loc in festive.LOCALES}
         elif not start <= as_of <= end:
             pages = fallback[k]
+        if k == "violet-festival-tourrettes":
+            decision = violet_visit_decision(raw, as_of, pages_source)
+            if decision:
+                pages = {loc: decision[loc] + pages[loc].replace(
+                    f'{festive.COPY[loc]["stale"]}. {festive.COPY[loc]["next"]}',
+                    ("Le programme détaillé et les conditions d’accès sont à revérifier."
+                     if loc == "fr" else "Individual programme and access details need rechecking."), 1)
+                         for loc in festive.LOCALES}
         picked.append((family, pages))
     return picked, statuses
 
 
-def approved(raw, approval, as_of, *, pages_source=False):
+def _approved_with_renewals(raw, approval, as_of, *, pages_source=False):
     """Compile bounded per-event evidence renewals without extending other events."""
     from copy import deepcopy
     from datetime import timedelta
@@ -279,3 +312,41 @@ def approved(raw, approval, as_of, *, pages_source=False):
             pages[lang] = "".join(sections) + "{% else %}" + fallback_before[key][lang] + "{% endif %}"
         picked.append((family, pages))
     return picked, statuses
+
+def approved(raw, approval, as_of, *, pages_source=False):
+    """Add date-bounded spectator decisions only to the already approved rally owner."""
+    picked, statuses = _approved_with_renewals(raw, approval, as_of, pages_source=pages_source)
+    module = approval.get("rally_spectator_decision")
+    if not module:
+        return picked, statuses
+    from travel_guides import read_sources, render_section
+    check(set(module) == {"owner", "sources", "title", "claims"} and
+          module["owner"] == "monte-carlo-rally" and module["claims"],
+          "Rally spectator decision must belong to the existing owner")
+    sources = read_sources(module["sources"])
+    check(all(set(claim) == {"source", "text", "fallback"} and claim["source"] in sources
+              for claim in module["claims"]), "Rally claims require sources and explicit fallback")
+    original = next(event for event in raw["events"] if event["id"] == module["owner"])
+    event_start = min(festive.parse_date(part["start"]) for edition in original["editions"] for part in edition["parts"])
+    check(all(source.expires_on < event_start for source in sources.values()),
+          "Rally spectator source review must expire before the event")
+    result = []
+    for family, pages in picked:
+        if family["id"] == module["owner"]:
+            pages = {lang: render_section(module, sources, lang, as_of, pages_source).replace(
+                "<section>", '<section class="rally-spectator-decision">', 1).replace("travel_day", "winter_day") + page
+                     for lang, page in pages.items()}
+        result.append((family, pages))
+    ticket = approval.get("nice_ticket_decision")
+    if ticket:
+        check(set(ticket) == {"owner", "sources", "title", "claims"} and
+              ticket["owner"] == "nice-carnival" and ticket["claims"], "Invalid Nice ticket decision")
+        ticket_sources = read_sources(ticket["sources"])
+        check(all(set(claim) == {"source", "text", "fallback"} and claim["source"] in ticket_sources
+                  for claim in ticket["claims"]), "Ticket claims require reviewed sources")
+        for i, (family, pages) in enumerate(result):
+            if family["id"] == ticket["owner"]:
+                result[i] = (family, {lang: render_section(ticket, ticket_sources, lang, as_of, pages_source)
+                    .replace("<section>", '<section class="nice-ticket-decision">', 1)
+                    .replace("travel_day", "winter_day") + page for lang, page in pages.items()})
+    return result, statuses

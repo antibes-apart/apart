@@ -17,7 +17,7 @@ WEEK = SITE["stay_itineraries"]["plans"][-1]["locales"]
 
 def check(browser, origin, width, lang, label):
     clock = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat() if label == "actual" else (
-        "2027-01-01" if label == "holiday" else "2027-01-13")
+        {"historical": "2026-12-18", "holiday": "2027-01-01", "stale": "2027-01-13"}[label])
     mimosa_live = "2026-12-16" <= clock <= "2027-01-05"
     nice_live = "2026-12-16" <= clock <= "2026-12-29"
     with browser.new_context(viewport={"width": width, "height": 780},
@@ -42,8 +42,8 @@ def check(browser, origin, width, lang, label):
         assert (page.locator('main time[datetime="2027-02-10"]').count() > 0) == mimosa_live
         expect(page.locator("main .winter-ticket-choice a")).to_have_count(2)
         expect(page.locator('main .winter-ticket-choice a[href="https://boutique.mandelieu-tourisme.com/fete-mimosa.html"]')).to_have_count(1)
-        if clock >= "2026-12-22":
-            expect(page.locator('main a[href*="horaires/mandelieu-la-napoule/antibes"]')).to_have_count(1)
+        expect(page.locator('main a[href*="horaires/mandelieu-la-napoule/antibes"]')).to_have_count(1)
+        expect(page.locator('main a[href*="horaires/antibes/mandelieu-la-napoule"]')).to_have_count(0)
         assert page.locator("main .winter-ticket-choice").evaluate("el => el.scrollWidth <= el.clientWidth")
         week = WEEK[lang]["route"]
         page.locator(f'main a[href="{week}"]').press("Enter")

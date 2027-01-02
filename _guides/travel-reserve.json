@@ -265,6 +265,18 @@
       "reviewed_on": "2026-12-17",
       "expires_on": "2027-01-12"
     },
+    "cimiez-chagall-visit": {
+      "url": "https://musees-nationaux-alpesmaritimes.fr/chagall/informations-pratiques",
+      "publisher": "Musée national Marc Chagall",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
+    },
+    "cimiez-chagall-bus": {
+      "url": "https://autourdemoi.lignesdazur.com/en/schedules/line/05",
+      "publisher": "Lignes d’Azur",
+      "reviewed_on": "2026-12-29",
+      "expires_on": "2027-01-12"
+    },
     "villas-kerylos-house": {
       "url": "https://www.villakerylos.fr/la-villa-kerylos/",
       "publisher": "Villa Kérylos",
@@ -335,6 +347,12 @@
       "url": "https://musees.cagnes.fr/acces-horaires/",
       "publisher": "Musées de Cagnes-sur-Mer",
       "reviewed_on": "2026-12-23",
+      "expires_on": "2027-01-12"
+    },
+    "vence-chapel-visitor-sessions": {
+      "url": "https://www.explorenicecotedazur.com/culture/chapelle-du-rosaire/",
+      "publisher": "Office de tourisme Nice Côte d’Azur — Chapelle du Rosaire",
+      "reviewed_on": "2026-12-29",
       "expires_on": "2027-01-12"
     }
   },
@@ -584,6 +602,17 @@
               "fallback": {
                 "en": "Confirm visitor admission for your day directly with the chapel before planning around an interior visit. If you cannot confirm, start with the old town.",
                 "fr": "Confirmez auprès de la chapelle l’accès aux visiteurs à votre date avant de prévoir une visite intérieure. À défaut, commencez par la vieille ville."
+              }
+            },
+            {
+              "source": "vence-chapel-visitor-sessions",
+              "text": {
+                "en": "The metropolitan tourist office’s dated visitor table lists two winter sessions, 10:00–11:30 and 14:00–16:30, from Tuesday to Saturday. Its seasonal notes also mention Monday, so confirm Monday separately and check any holiday changes with the chapel before travelling. Plan around the midday break. The office also describes an adjoining display of Matisse’s preparatory works and liturgical vestments; this is not the separate Musée de Vence.",
+                "fr": "Le tableau de visite daté de l’office de tourisme métropolitain indique deux créneaux d’hiver, de 10 h à 11 h 30 et de 14 h à 16 h 30, du mardi au samedi. Le texte saisonnier mentionne aussi le lundi : confirmez donc ce jour séparément et vérifiez les éventuelles modifications les jours fériés auprès de la chapelle avant de partir. Tenez compte de la pause de midi. L’office présente aussi un espace attenant consacré aux travaux préparatoires de Matisse et aux vêtements liturgiques ; ce n’est pas le musée de Vence."
+              },
+              "fallback": {
+                "en": "Confirm the chapel’s current visitor sessions, midday closure, holiday changes and adjoining display before fixing your trip; do not assume the museum or a religious service is an alternative interior visit.",
+                "fr": "Confirmez auprès de la chapelle les créneaux de visite actuels, la pause de midi, les changements éventuels les jours fériés et l’accès à l’espace attenant ; ne supposez pas que le musée ou un office religieux remplace la visite intérieure."
               }
             },
             {
@@ -1345,6 +1374,47 @@
               "fallback": {
                 "en": "Check the city’s advice for the museum and the outdoor site separately.",
                 "fr": "Vérifiez séparément les informations de la Ville pour le musée et pour le site extérieur."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Matisse and Chagall: plan the museum stops in order",
+            "fr": "Matisse et Chagall : organiser les visites dans le bon ordre"
+          },
+          "claims": [
+            {
+              "source": "cimiez-chagall-visit",
+              "text": {
+                "en": "Choose the national Marc Chagall Museum for the artist’s Biblical Message cycle on avenue du Docteur Ménard. Chagall also closes on Tuesdays and on New Year’s Day, so it is not a Tuesday substitute for Matisse or the archaeology museum. Check holiday exceptions and which galleries are open before travelling.",
+                "fr": "Choisissez le musée national Marc Chagall, avenue du Docteur Ménard, pour le cycle du Message Biblique. Chagall ferme aussi le mardi et le jour de l’An : il ne remplace donc ni Matisse ni le musée d’Archéologie le mardi. Vérifiez les exceptions des jours fériés et les salles accessibles avant de partir."
+              },
+              "fallback": {
+                "en": "Check the national Marc Chagall Museum’s current opening days and gallery access before choosing it as an alternative.",
+                "fr": "Vérifiez les jours d’ouverture actuels et les salles accessibles du musée national Marc Chagall avant de le choisir comme alternative."
+              }
+            },
+            {
+              "source": "cimiez-chagall-visit",
+              "text": {
+                "en": "The Chagall Museum announces a midday closure from 13:00 to 14:30 in December 2026, January and February 2027. If you want two art museums in one day, aim for Chagall before that break or after reopening; plan Matisse and a meal around it, checking both museums’ calendars and ticket-office closing times first. Do not count on fitting both visits into an afternoon.",
+                "fr": "Le musée Chagall annonce une fermeture de 13 h à 14 h 30 en décembre 2026, janvier et février 2027. Si vous souhaitez visiter les deux musées d’art le même jour, prévoyez Chagall avant cette pause ou après la réouverture ; organisez Matisse et le repas en conséquence, après avoir vérifié les deux calendriers et les heures de fermeture des billetteries. Ne comptez pas nécessairement faire les deux visites en un après-midi."
+              },
+              "fallback": {
+                "en": "Check Chagall’s current midday opening and last admission, then plan the other museum around the confirmed visit.",
+                "fr": "Vérifiez l’ouverture de Chagall à midi et la dernière admission, puis organisez l’autre musée autour de la visite confirmée."
+              }
+            },
+            {
+              "source": "cimiez-chagall-bus",
+              "text": {
+                "en": "On Lignes d’Azur bus 05 toward Rimiez, Musée Chagall is a separate stop before Arènes / Musée Matisse. Use the actual stop for your chosen visit; check the current onward journey or return rather than assuming both museums share an entrance or bus stop.",
+                "fr": "Sur la ligne 05 de Lignes d’Azur vers Rimiez, Musée Chagall est un arrêt distinct qui précède Arènes / Musée Matisse. Descendez à l’arrêt de la visite choisie ; vérifiez la suite du trajet ou le retour au lieu de supposer que les deux musées ont une entrée ou un arrêt commun."
+              },
+              "fallback": {
+                "en": "Use the city operator’s current directions for each museum and the return.",
+                "fr": "Consultez les itinéraires actuels de l’opérateur urbain pour chaque musée et le retour."
               }
             }
           ]

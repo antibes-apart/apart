@@ -82,7 +82,10 @@ class CannesPreviewTests(unittest.TestCase):
                         self.assertNotIn("noindex", html)
                         self.assertIn('data-enquiry-surface="guide"', html)
                         self.assertIn('/contact.html', html)
-                        if event["id"] == "mipim" or name in {"stale", "future-review"}:
+                        if event["id"] == "mipim" and pages_source:
+                            # The independently reviewed MIPIM module is gated until January 2.
+                            self.assertIn("event_review_day >= 20270102", html)
+                        elif event["id"] == "mipim" or name in {"stale", "future-review"}:
                             self.assertNotIn("<time", html)
                         elif not pages_source:
                             self.assertIn("<time", html)
@@ -133,3 +136,4 @@ class CannesPreviewTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
