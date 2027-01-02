@@ -354,6 +354,12 @@
       "publisher": "Office de tourisme Nice Côte d’Azur — Chapelle du Rosaire",
       "reviewed_on": "2026-12-29",
       "expires_on": "2027-01-12"
+    },
+    "villefranche-naval-2027": {
+      "url": "https://www.explorenicecotedazur.com/evenement/combat-naval-fleuri/",
+      "publisher": "Nice Côte d’Azur Tourist Office · Combat Naval Fleuri",
+      "reviewed_on": "2027-01-02",
+      "expires_on": "2027-01-16"
     }
   },
   "guides": {
@@ -789,6 +795,25 @@
               "fallback": {
                 "en": "Check the station, last usable return and your walking route on the date you travel.",
                 "fr": "Vérifiez le jour de votre trajet la gare, le dernier retour utilisable et le parcours à pied."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Combat Naval Fleuri or a normal harbour visit?",
+            "fr": "Combat Naval Fleuri ou visite du port ?"
+          },
+          "claims": [
+            {
+              "source": "villefranche-naval-2027",
+              "text": {
+                "en": "The tourist office lists the Combat Naval Fleuri on Monday 15 February 2027, with the naval event beginning at 14:00 at Port de la Santé. This is a harbour event, not the Marinières beach visit. The office recommends public transport. Check access and the return train for that date before choosing the event.",
+                "fr": "L’office de tourisme annonce le Combat Naval Fleuri le lundi 15 février 2027, avec un lancement à 14 h au port de la Santé. Il s’agit du port, et non de la plage des Marinières. L’office recommande les transports en commun. Vérifiez l’accès et le train retour à cette date avant de choisir cette sortie."
+              },
+              "fallback": {
+                "en": "Check the current event listing and date-specific return before planning a harbour festival visit.",
+                "fr": "Vérifiez le programme actuel et le retour à la date choisie avant de prévoir une visite du festival au port."
               }
             }
           ]

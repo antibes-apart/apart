@@ -349,4 +349,55 @@ def approved(raw, approval, as_of, *, pages_source=False):
                 result[i] = (family, {lang: render_section(ticket, ticket_sources, lang, as_of, pages_source)
                     .replace("<section>", '<section class="nice-ticket-decision">', 1)
                     .replace("travel_day", "winter_day") + page for lang, page in pages.items()})
+    # Additional visit decisions belong to existing guide owners, not new routes.
+    from travel_guides import read_sources, render_section
+    decisions = approval.get("festival_visit_decisions", {})
+    allowed = {"menton-lemon-festival", "mandelieu-mimosa-festival"}
+    check(set(decisions) <= allowed, "Unexpected winter visit decision owner")
+    for owner, decision in decisions.items():
+        check(set(decision) == {"owner", "sources", "title", "claims"} and decision["owner"] == owner,
+              "Invalid winter visit decision")
+        sources = read_sources(decision["sources"])
+        check(all(set(c) == {"source", "text", "fallback"} and c["source"] in sources
+                  for c in decision["claims"]), "Visit decisions need reviewed sources")
+        for i, (family, pages) in enumerate(result):
+            if family["id"] == owner:
+                result[i] = (family, {lang: render_section(decision, sources, lang, as_of, pages_source)
+                    .replace("<section>", '<section class="festival-visit-decision">', 1)
+                    .replace("travel_day", "winter_day") + page for lang, page in pages.items()})
+                break
+        else:
+            check(False, "Missing approved winter visit owner")
+    stay = approval.get("winter_stay_choices")
+    if stay:
+        check(stay["owner"] == raw["landing"] and [c["days"] for c in stay["choices"]] == [3, 5, 7],
+              "Invalid winter stay choices")
+        from festive import localized, anchor
+        sources = read_sources(stay["sources"])
+        check(sources and set(stay["routes"]) <= {f["id"] for f, _ in result},
+              "Winter stay links need existing owners")
+        routes = {f["id"]: f["locales"] for f, _ in result}
+        for i, (family, pages) in enumerate(result):
+            if family["id"] != stay["owner"]:
+                continue
+            new = {}
+            for lang in festive.LOCALES:
+                title = escape(localized(stay["title"])[lang])
+                labels = ("3 days", "5 days", "7 days") if lang == "en" else ("3 jours", "5 jours", "7 jours")
+                cards = "".join(f'<li><h3>{label}</h3><p>{escape(localized({k: c[k] for k in festive.LOCALES})[lang])}</p></li>'
+                                for label, c in zip(labels, stay["choices"]))
+                links = " · ".join(anchor(routes[k][lang]["route"], routes[k][lang]["title"]) for k in stay["routes"])
+                planner = "/fr/outils/itineraire.html" if lang == "fr" else "/tools/itinerary.html"
+                label = "Composer un itinéraire" if lang == "fr" else "Build your itinerary"
+                block = f'<section class="winter-stay-choices"><h2>{title}</h2><ul>{cards}</ul><p>{links}</p><p>{anchor(planner, label)}</p></section>'
+                start = max(x.reviewed_on for x in sources.values())
+                end = min(x.expires_on for x in sources.values())
+                check(start <= end, "Winter stay sources have no shared review window")
+                if pages_source:
+                    block = f"{{% if winter_day >= {start:%Y%m%d} and winter_day <= {end:%Y%m%d} %}}" + block + "{% endif %}"
+                elif not start <= as_of <= end:
+                    block = ""
+                new[lang] = block + pages[lang]
+            result[i] = family, new
+            break
     return result, statuses
