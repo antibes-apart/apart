@@ -24,9 +24,9 @@ for label in fresh stale holiday holiday-ended; do
   diff -rq --exclude=_checks "$apart_output/expected-$label" "$apart_output/$label"
 done
 
-# Both the claim and the dated municipal source must disappear at Paris midnight.
-for route in guides/antibes-in-january.html fr/guides/antibes-en-janvier.html; do
-  grep -q 'Gallice' "$apart_output/holiday/$route"
-  grep -q 'infos-pratiques-feu-dartifice-du-1er-janvier' "$apart_output/holiday/$route"
-  ! grep -Eq 'Gallice|infos-pratiques-feu-dartifice-du-1er-janvier' "$apart_output/holiday-ended/$route" || exit 1
+# The retired January 1 claim and its dated source are absent on every build clock.
+for label in actual fresh stale holiday holiday-ended; do
+  for route in guides/antibes-in-january.html fr/guides/antibes-en-janvier.html; do
+    ! grep -Eq 'Gallice|infos-pratiques-feu-dartifice-du-1er-janvier' "$apart_output/$label/$route" || exit 1
+  done
 done

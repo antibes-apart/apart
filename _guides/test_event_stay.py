@@ -23,9 +23,16 @@ class EventStayTests(unittest.TestCase):
             self.assertEqual(now[event]["status"],"conflict")
             self.assertIsNone(now[event]["window"])
         self.assertTrue(all(now[x]["status"]=="unconfirmed" for x in ("jazz","voiles","art-fair")))
-        self.assertEqual(now,editions(self.c,date(2027,1,12)))
+        renewed=editions(self.c,date(2027,1,12))
+        self.assertEqual(renewed["series"]["window"],["2027-02-12","2027-02-17"])
+        self.assertEqual(renewed["games"],now["games"])
+        for key in ("mipim","lions","jazz","voiles","art-fair"):
+            self.assertEqual(renewed[key],now[key])
+        renewed=editions(self.c,date(2027,1,13))
+        self.assertEqual(renewed["series"]["window"],["2027-02-12","2027-02-17"])
+        self.assertEqual(renewed["games"]["window"],["2027-02-26","2027-02-28"])
         self.assertTrue(all(x["status"]=="stale" and x["window"] is None
-                            for x in editions(self.c,date(2027,1,13)).values()))
+                            for x in editions(self.c,date(2027,1,17)).values()))
 
     def test_official_cancellation_does_not_render_new_route(self):
         c=deepcopy(self.m)
@@ -54,7 +61,11 @@ class EventStayTests(unittest.TestCase):
                 self.assertIn('rel="canonical"',live)
                 self.assertIn('hreflang="en"',live)
                 self.assertIn('hreflang="fr"',live)
-                self.assertNotRegex(live,r"2027|datetime=|€|\b\d+\s*(?:min|km)")
+                if "canneseries" in path or "games-festival" in path or "festival-des-jeux" in path or "canneseries-projection" in path:
+                    self.assertIn("event-edition-review",live)
+                    self.assertIn("event_review_day",live)
+                else:
+                    self.assertNotRegex(live,r"2027|datetime=|€|\b\d+\s*(?:min|km)")
                 self.assertIn("noindex,follow",(preview/path).read_text())
             for path in MODULES:
                 html=(fresh/path).read_text()

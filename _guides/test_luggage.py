@@ -15,6 +15,8 @@ class LuggageTests(unittest.TestCase):
                 self.assertEqual(report["riviera-luggage-storage"]["current_claims"],7 if live else 0)
                 for path in NEW:
                     html=(out/path).read_text()
+                    for marker in (("19 €", "21 €", "8 h à 21 h") if path.startswith("fr/") else ("€19", "€21", "08:00 to 21:00")):
+                        self.assertEqual(marker in html, live)
                     self.assertIn(f'rel="canonical" href="{ORIGIN}/{path}"',html)
                     for alt in NEW:
                         lang="fr" if alt.startswith("fr/") else "en"

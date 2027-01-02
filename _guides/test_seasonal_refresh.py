@@ -33,13 +33,15 @@ class SeasonalRefreshTests(unittest.TestCase):
                 (date(2026, 12, 18), True, True, False),
                 (date(2026, 12, 22), True, True, True),
                 (date(2026, 12, 30), True, False, True),
-                (date(2027, 1, 5), True, False, True),
-                (date(2027, 1, 6), False, False, True),
+                (date(2027, 1, 5), True, True, True),
+                (date(2027, 1, 6), False, True, True),
             ):
                 target = Path(tmp) / str(day)
                 report = build(target, self.manifest, eligible_data(day), release_requested=True, render_pages=True)
                 self.assertEqual(report["mandelieu-mimosa-festival"]["evidence_eligible"], mimosa_live)
-                self.assertEqual(report["nice-carnival"]["evidence_eligible"], nice_live)
+                # Programme dates are renewed, but access and return sources remain stale.
+                nice_access_current = nice_live and day <= date(2026, 12, 29)
+                self.assertEqual(report["nice-carnival"]["evidence_eligible"], nice_access_current)
                 for lang in ("en", "fr"):
                     def read(owner):
                         return (target / paths[owner][lang].lstrip("/")).read_text()
