@@ -52,6 +52,21 @@ class EventsGsc(unittest.TestCase):
         self.assertEqual(data["7"]["period"]["startDate"], "2026-12-23")
         self.assertEqual(data["90"]["period"]["endDate"], "2026-12-29")
 
+    def test_history_is_separate_and_within_retention(self):
+        self.event["comment"]["body"] = "/apart-events-history 2027-01-02"
+        self.assertEqual(str(audit.validate(self.env, self.event, self.now)), "2027-01-02")
+        calls = []
+        def http(url, headers, body):
+            if "oauth2" in url:
+                return dict(scope=audit.READONLY, token_type="Bearer", access_token="test")
+            calls.append(json.loads(body))
+            return {"rows": []}
+        data = audit.collect(dict(GSC_OAUTH_CLIENT_ID="a", GSC_OAUTH_CLIENT_SECRET="b",
+                                  GSC_OAUTH_REFRESH_TOKEN="c"), self.now.date(), http, history=True)
+        self.assertEqual(set(data), {"history"})
+        self.assertEqual(data["history"]["period"]["startDate"], "2025-09-03")
+        self.assertEqual(len(calls), 3)
+
     def test_reject_broader_oauth_scope(self):
         def http(*args):
             return dict(scope=audit.READONLY+" write", token_type="Bearer", access_token="test")

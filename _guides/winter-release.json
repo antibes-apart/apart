@@ -187,11 +187,17 @@
         "publisher": "Carnaval de Nice — official ticketing",
         "reviewed_on": "2027-01-02",
         "expires_on": "2027-01-06"
+      },
+      "nice-transport": {
+        "url": "https://www.nicecarnaval.com/pratique/preparer-sa-visite/venir-et-se-deplacer-a-nice/",
+        "publisher": "Carnaval de Nice — official transport advice",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
       }
     },
     "title": {
-      "en": "Grandstand and standing tickets",
-      "fr": "Places en tribune et en promenoir"
+      "en": "Tickets and return travel",
+      "fr": "Billets et trajet retour"
     },
     "claims": [
       {
@@ -203,6 +209,17 @@
         "fallback": {
           "en": "Check the current official ticket calendar for the opening time and availability of each grandstand or standing session.",
           "fr": "Consultez le calendrier officiel de billetterie pour l’ouverture et les disponibilités de chaque séance en tribune ou en promenoir."
+        }
+      },
+      {
+        "source": "nice-transport",
+        "text": {
+          "en": "The organiser says additional ZOU! trains are planned after 23:00 for night parades. This is not a guaranteed Nice–Antibes connection. Check the dated Nice-Ville to Antibes journey and your final walk before choosing a night session.",
+          "fr": "L’organisateur annonce des trains ZOU ! supplémentaires après 23 h pour les corsos nocturnes. Cela ne garantit pas une correspondance Nice–Antibes. Vérifiez le trajet Nice-Ville–Antibes à la date choisie et la fin du parcours avant de choisir une séance du soir."
+        },
+        "fallback": {
+          "en": "Check the current official transport notice and the dated return to Antibes.",
+          "fr": "Consultez les informations de transport officielles et le retour vers Antibes à votre date."
         }
       }
     ]
