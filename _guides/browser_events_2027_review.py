@@ -44,6 +44,11 @@ def main(fresh, stale):
                             assert (page.locator(f'time[datetime="{date}"]').count() > 0) == active, (path, active)
                             assert page.locator('a[href*="contact.html"]').count() > 0, path
                             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+                            if en == "guides/nice-carnival.html":
+                                assert (page.locator(".winter-stay-choices").count() > 0) == active, path
+                            if en in ("guides/menton-lemon-festival.html", "guides/mandelieu-mimosa-festival.html"):
+                                assert page.locator(".festival-visit-decision").count() == 1, path
+                                assert (page.locator(".festival-visit-decision small").count() > 0) == active, path
                             links = page.locator("a[data-event-enquiry]")
                             has_suggestion = active and date in ("2027-05-11", "2027-02-12", "2027-02-26", "2027-03-16")
                             assert links.count() == int(has_suggestion), (path, active)

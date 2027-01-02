@@ -206,5 +206,106 @@
         }
       }
     ]
+  },
+  "festival_visit_decisions": {
+    "menton-lemon-festival": {
+      "owner": "menton-lemon-festival",
+      "sources": {
+        "menton-corso": {
+          "url": "https://www.fete-du-citron.com/corsos-des-fruits-dor",
+          "publisher": "Fête du Citron — official corso programme",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        }
+      },
+      "title": {
+        "en": "Seafront parade or citrus exhibition?",
+        "fr": "Corso ou exposition d’agrumes ?"
+      },
+      "claims": [
+        {
+          "source": "menton-corso",
+          "text": {
+            "en": "The organiser lists the Sunday seafront corsos for 14, 21 and 28 February at 14:30 on the Promenade du Soleil. Choose a session and check its ticket and entrance. The citrus exhibition is a separate visit in the Jardins Biovès. Even free-entry categories may need a ticket; the organiser advises arriving in Menton before 11:00 on Sundays.",
+            "fr": "L’organisateur annonce les corsos du dimanche 14, 21 et 28 février à 14 h 30 sur la promenade du Soleil. Choisissez une séance et vérifiez son billet et son entrée. L’exposition d’agrumes est une visite distincte aux jardins Biovès. Un billet peut être nécessaire même pour les gratuités ; l’organisateur conseille d’arriver avant 11 h le dimanche."
+          },
+          "fallback": {
+            "en": "Check the current official corso dates, entry rules and exhibition tickets before choosing a visit.",
+            "fr": "Vérifiez les dates des corsos, les conditions d’entrée et les billets de l’exposition avant de choisir votre visite."
+          }
+        }
+      ]
+    },
+    "mandelieu-mimosa-festival": {
+      "owner": "mandelieu-mimosa-festival",
+      "sources": {
+        "mandelieu-programme": {
+          "url": "https://www.mandelieu-tourisme.com/evenementiel/mimosa-a-mandelieu-floraison-randonnees-et-fete-du-mimosa/fete-du-mimosa-2027-a-mandelieu-programme-et-billetterie/",
+          "publisher": "Destination Mandelieu — 2027 programme",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        }
+      },
+      "title": {
+        "en": "Choose the evening or daytime parade",
+        "fr": "Choisir la parade du soir ou du dimanche"
+      },
+      "claims": [
+        {
+          "source": "mandelieu-programme",
+          "text": {
+            "en": "The tourism office lists a Saturday 13 February parade at 18:30 and the Sunday 14 February Grand Corso at 14:30 on avenue Henry Clews in La Napoule. It announces free shuttles on Sunday. Check the current shuttle stops and the return to Antibes separately; the parade shuttle is not a train connection.",
+            "fr": "L’office de tourisme annonce une parade le samedi 13 février à 18 h 30 et le Grand Corso le dimanche 14 février à 14 h 30 avenue Henry Clews, à La Napoule. Des navettes gratuites sont annoncées le dimanche. Vérifiez leurs arrêts et le retour vers Antibes séparément : la navette ne garantit pas une correspondance ferroviaire."
+          },
+          "fallback": {
+            "en": "Check the official programme for parade times, ticket conditions and any shuttle stops.",
+            "fr": "Consultez le programme officiel pour les horaires, les billets et les arrêts des éventuelles navettes."
+          }
+        }
+      ]
+    }
+  },
+  "winter_stay_choices": {
+    "owner": "nice-carnival",
+    "routes": [
+      "menton-lemon-festival",
+      "mandelieu-mimosa-festival",
+      "violet-festival-tourrettes"
+    ],
+    "title": {
+      "en": "Plan a flexible winter stay",
+      "fr": "Composer un séjour hivernal souple"
+    },
+    "choices": [
+      {
+        "days": 3,
+        "en": "For a weekend, keep one day for Antibes and choose one main parade. On 14 February, Menton and Mandelieu both list afternoon parades: choose one rather than counting on both.",
+        "fr": "Pour un week-end, gardez une journée à Antibes et choisissez un corso principal. Le 14 février, Menton et Mandelieu annoncent tous deux un défilé l’après-midi : choisissez plutôt que de compter sur les deux."
+      },
+      {
+        "days": 5,
+        "en": "With five days, separate Nice and Menton into different outings. Leave a local day between evening events if the return connection is uncertain.",
+        "fr": "Sur cinq jours, prévoyez Nice et Menton sur des journées distinctes. Gardez une journée locale entre les soirées si le retour est incertain."
+      },
+      {
+        "days": 7,
+        "en": "For a week, add a separate Mandelieu or Tanneron outing and keep a flexible day for weather or rest. Check each venue and the complete return before buying tickets.",
+        "fr": "Sur une semaine, ajoutez une sortie distincte à Mandelieu ou au Tanneron et gardez une journée libre pour la météo ou le repos. Vérifiez le lieu et le retour complet avant d’acheter les billets."
+      }
+    ],
+    "sources": {
+      "menton": {
+        "url": "https://www.fete-du-citron.com/corsos-des-fruits-dor",
+        "publisher": "Fête du Citron — programme",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
+      },
+      "mandelieu": {
+        "url": "https://www.mandelieu-tourisme.com/evenementiel/mimosa-a-mandelieu-floraison-randonnees-et-fete-du-mimosa/fete-du-mimosa-2027-a-mandelieu-programme-et-billetterie/",
+        "publisher": "Destination Mandelieu — programme",
+        "reviewed_on": "2027-01-02",
+        "expires_on": "2027-01-16"
+      }
+    }
   }
 }
