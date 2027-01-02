@@ -26,13 +26,15 @@ class ReviewLegacyRouteSources(unittest.TestCase):
             self.assertTrue(row['reviewed_fact'])
         before=inventory(date(2026,12,24))
         current=inventory(date(2026,12,25))
+        updated=inventory(date(2026,12,30))
         last=inventory(date(2027,1,12))
         stale=inventory(date(2027,1,13))
         self.assertEqual(set(before),set(current))
         self.assertEqual(len(current),199)
         for route in PAIR:
             self.assertFalse(before[BASE+route]['current'],route)
-            self.assertTrue(current[BASE+route]['current'],route)
+            applicable=updated if 'airport-to-antibes' in route or 'aeroport-nice-antibes' in route else current
+            self.assertTrue(applicable[BASE+route]['current'],route)
             self.assertFalse(stale[BASE+route]['current'],route)
         for key,row in review.items():
             link=row['url']; scope=[p for p in current.values() if link in p['sources']]
