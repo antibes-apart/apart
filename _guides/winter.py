@@ -352,7 +352,7 @@ def approved(raw, approval, as_of, *, pages_source=False):
     # Additional visit decisions belong to existing guide owners, not new routes.
     from travel_guides import read_sources, render_section
     decisions = approval.get("festival_visit_decisions", {})
-    allowed = {"menton-lemon-festival", "mandelieu-mimosa-festival"}
+    allowed = {"nice-carnival", "menton-lemon-festival", "mandelieu-mimosa-festival"}
     check(set(decisions) <= allowed, "Unexpected winter visit decision owner")
     for owner, decision in decisions.items():
         check(set(decision) == {"owner", "sources", "title", "claims"} and decision["owner"] == owner,

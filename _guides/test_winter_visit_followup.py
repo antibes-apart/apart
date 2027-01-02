@@ -42,6 +42,15 @@ class WinterVisitFollowup(unittest.TestCase):
             for lang in ('en', 'fr'):
                 self.assertTrue((ROOT / family['locales'][lang]['route'].lstrip('/')).is_file())
 
+    def test_winter_stay_and_school_calendar_are_scoped(self):
+        for day, active in ((date(2027, 1, 2), True), (date(2027, 1, 17), False)):
+            selected, _ = winter.approved(self.raw, self.approval, day)
+            pages = next(p for f, p in selected if f['id'] == 'nice-carnival')
+            for lang in ('en', 'fr'):
+                self.assertEqual('www.education.gouv.fr' in pages[lang], True)
+                self.assertEqual('MIDEM lists 19–21' in pages[lang] if lang == 'en' else 'MIDEM annonce les 19–21' in pages[lang], active)
+                self.assertEqual('2027' in pages[lang] and 'zone B' in pages[lang] if lang == 'fr' else 'school zone B' in pages[lang], active)
+
     def test_unknown_owner_rejected(self):
         from copy import deepcopy
         bad = deepcopy(self.approval)
