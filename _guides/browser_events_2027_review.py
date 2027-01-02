@@ -1,0 +1,46 @@
+"""Smoke rendered Pages locally. Never submit the booking form."""
+import functools
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import sys
+import threading
+from playwright.sync_api import sync_playwright
+
+ROUTES = [
+    ("guides/cannes-film-festival-from-antibes.html", "fr/guides/festival-cannes-depuis-antibes.html", "2027-05-11"),
+    ("guides/nice-carnival.html", "fr/guides/carnaval-nice-depuis-antibes.html", "2027-02-09"),
+    ("guides/menton-lemon-festival.html", "fr/guides/fete-citron-menton-depuis-antibes.html", "2027-02-13"),
+    ("guides/mandelieu-mimosa-festival.html", "fr/guides/fete-mimosa-mandelieu.html", "2027-02-10"),
+]
+
+def main(fresh, stale):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for directory, active in ((fresh, True), (stale, False)):
+            handler = functools.partial(SimpleHTTPRequestHandler, directory=str(Path(directory).resolve()))
+            server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            base = f"http://127.0.0.1:{server.server_port}"
+            try:
+                for width, height in ((1440, 900), (375, 812)):
+                    page = browser.new_page(viewport={"width": width, "height": height})
+                    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
+                    for en, fr, date in ROUTES:
+                        for path, alternate in ((en, "fr"), (fr, "en")):
+                            response = page.goto(base + "/" + path, wait_until="domcontentloaded")
+                            assert response and response.ok, path
+                            assert page.locator("h1").count() == 1, path
+                            assert page.locator('link[rel="canonical"]').count() == 1, path
+                            assert page.locator(f'link[hreflang="{alternate}"]').count() == 1, path
+                            assert (page.locator(f'time[datetime="{date}"]').count() > 0) == active, (path, active)
+                            assert page.locator('a[href*="contact.html"]').count() > 0, path
+                            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+                    page.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+        browser.close()
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

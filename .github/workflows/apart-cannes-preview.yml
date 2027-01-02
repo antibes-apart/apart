@@ -55,3 +55,42 @@ jobs:
           path: ${{ runner.temp }}/cannes
           if-no-files-found: error
           retention-days: 7
+
+  review-events-2027:
+    if: github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'draft/events-2027-film-winter-20270102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install existing preview dependencies
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify reviewed events and generated source
+        run: |
+          python3 -B -m unittest discover -s _guides -v
+          python3 -B _guides/build.py --as-of 2027-01-02 --release --output "$RUNNER_TEMP/events-source"
+          for path in guides/cannes-film-festival-from-antibes.html fr/guides/festival-cannes-depuis-antibes.html guides/nice-carnival.html fr/guides/carnaval-nice-depuis-antibes.html guides/menton-lemon-festival.html fr/guides/fete-citron-menton-depuis-antibes.html guides/mandelieu-mimosa-festival.html fr/guides/fete-mimosa-mandelieu.html; do
+            cmp "$path" "$RUNNER_TEMP/events-source/$path"
+          done
+      - name: Render and smoke-test both review windows
+        run: |
+          set -e
+          image=ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          mkdir "$RUNNER_TEMP/events-render"
+          docker pull "$image"
+          for day in 2027-01-02 2027-01-17; do
+            printf 'time: %s 12:00:00 +0100\n' "$day" > "$RUNNER_TEMP/events-render/clock.yml"
+            docker run --rm --network none --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD,dst=/src,readonly" \
+              --mount "type=bind,src=$RUNNER_TEMP/events-render,dst=/tmp/output" \
+              --entrypoint jekyll "$image" build --safe --source /src \
+              --destination "/tmp/output/$day" --config /src/_config.yml,/tmp/output/clock.yml
+          done
+          python3 -B _guides/browser_events_2027_review.py "$RUNNER_TEMP/events-render/2027-01-02" "$RUNNER_TEMP/events-render/2027-01-17"
+
