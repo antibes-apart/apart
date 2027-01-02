@@ -550,7 +550,8 @@ def build(output, manifest, data, *, preview=False, release_requested=False, fes
             report["stay_options"] = {"surfaces": len(choices), "sources": facts}
         if manifest.get("event_stay") and (release_requested or (manifest.get("travel_preview") and cannes_candidate)):
             from event_stay import generate
-            decisions, modules, editions_report = generate(manifest["event_stay"], selected, parse_date(data["as_of"]))
+            decisions, modules, editions_report = generate(manifest["event_stay"], selected, parse_date(data["as_of"]),
+                                                                            pages_source=release_requested and not render_pages)
             validate_manifest({**manifest, "families": [*(family for family, _ in selected),
                                                         *(family for family, _ in decisions)]})
             selected.extend(decisions)
@@ -670,6 +671,8 @@ def write_site(output, selected, preview, details, *, festive_pages_source=False
             if cannes_pages_source and family["intent"] == family["id"] + "-stay-from-antibes":
                 html = ("---\nlayout: null\n---\n"
                         "{% assign cannes_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
+            elif family.get("event_review_pages_source"):
+                html = "---\nlayout: null\n---\n" + html
             elif winter_pages_source and family.get("winter"):
                 html = ("---\nlayout: null\n---\n"
                         "{% assign winter_day = site.time | date: '%Y%m%d' | plus: 0 %}" + html)
