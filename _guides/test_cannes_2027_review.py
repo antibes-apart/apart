@@ -22,6 +22,15 @@ class FilmReview(unittest.TestCase):
         _, expired = cannes_events.select(self.raw, date(2027, 1, 17), approval=self.approval)
         self.assertEqual(expired["film"]["edition_state"], "stale")
 
+    def test_film_access_uses_official_category_guidance(self):
+        selected, _ = cannes_events.select(self.raw, date(2027, 1, 2), approval=self.approval)
+        _, groups = next((f, g) for f, g in selected if f["id"] == "film")
+        for lang in ("en", "fr"):
+            self.assertIn("admission-to-screenings/", groups[lang])
+            self.assertIn("www.marchedufilm.com/registration/", groups[lang])
+        self.assertIn("separate options", groups["en"])
+        self.assertIn("options distinctes", groups["fr"])
+
     def test_bilingual_generated_fragments_and_canonicals(self):
         selected, _ = cannes_events.select(self.raw, date(2027, 1, 2),
                                          approval=self.approval, pages_source=True)
