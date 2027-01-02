@@ -210,3 +210,11 @@ Owner approved publishing current passing Apart candidates. Squash merges and ex
 - [#122](https://github.com/antibes-apart/apart/pull/122): `258736eb4f80b4e0b3e829f53de8ee8c61756d69`, [render proof](https://github.com/antibes-apart/apart/actions/runs/53273770144).
 
 Remaining old preview PRs are superseded or conflicted; do not merge them as a batch. No paid API calls or recurring SEO schedule changes. The [120-step ledger](https://github.com/antibes-apart/seo-ops-private/blob/main/reports/apart/2027-01-02/events-2027-sprint.json) remains partially open.
+
+
+## 2 Jan 2027 — Events 2027 partial-step follow-up
+
+- Published [#146](https://github.com/antibes-apart/apart/pull/146), squash `7bb7fe199193b5ec7e1def9e0710c6a702b29090`. Existing EN/FR guides now distinguish Menton and Mandelieu parade choices, winter stay options, Villefranche harbour event and Cannes accommodation cautions. [Exact-head CI](https://github.com/antibes-apart/apart/actions/runs/53276128605): 213 guide tests and rendered browser checks passed. [Native render proof](https://github.com/antibes-apart/apart/actions/runs/53276372464) verified.
+- Published [#147](https://github.com/antibes-apart/apart/pull/147), squash `770bc9d775cd66ec287fc6f09f97ea27f32083f8`: separate on-demand read-only event GSC audit, no change to recurring Tuesday/Friday workflows. [GSC run](https://github.com/antibes-apart/apart/actions/runs/53276734107) stored 7/28/90-day event-guide rows privately. One visible row per window; missing rows do not imply zero demand. [Native render proof](https://github.com/antibes-apart/apart/actions/runs/53276706403) verified.
+- [Free provider reconciliation](https://github.com/antibes-apart/apart/actions/runs/53277013475) corroborated one $0.018 R3 task. The next task had no provider record; exact charge remains unknown. Known cycle $0.306, reserved $0.432, no paid retry.
+- [120-step ledger](https://github.com/antibes-apart/seo-ops-private/blob/main/reports/apart/2027-01-02/events-2027-sprint.json): 95 scoped checks complete, 11 partial, 14 pending. Of the prior 52 partial steps, 41 now have scoped completion evidence. The remaining items require historical/dated transit, market/competitor, billing or attribution evidence. No new paid API calls or recurring schedule changes.
