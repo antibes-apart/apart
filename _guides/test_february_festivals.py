@@ -42,3 +42,16 @@ class FebruaryFestivalChoice(unittest.TestCase):
                     self.assertEqual(FALLBACK[locale] in copy[locale], not live)
                     for url in URLS:
                         self.assertIn(url, copy[locale])
+
+    def test_family_ticket_rules_with_own_review_window(self):
+        manifest=site_manifest()
+        for day, live in [("2026-12-24",False),("2026-12-25",True),("2027-01-12",True),("2027-01-13",False)]:
+            selected,_=select(manifest["travel_guides"],manifest["travel_release"],date.fromisoformat(day),pages_source=False)
+            copy=next(copy for family,copy in selected if family["id"]==KEY)
+            section=manifest["travel_guides"]["guides"][KEY]["sections"][2]
+            for locale in ("en","fr"):
+                for claim in section["claims"]:
+                    url=manifest["travel_guides"]["sources"][claim["source"]]["url"]
+                    self.assertIn(url,copy[locale])
+                    self.assertIn(claim["text" if live else "fallback"][locale],copy[locale])
+                    self.assertNotIn(claim["fallback" if live else "text"][locale],copy[locale])
