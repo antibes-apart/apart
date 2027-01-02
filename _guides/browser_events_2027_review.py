@@ -13,6 +13,7 @@ ROUTES = [
     ("guides/mandelieu-mimosa-festival.html", "fr/guides/fete-mimosa-mandelieu.html", "2027-02-10"),
     ("guides/canneseries-screening-from-antibes.html", "fr/guides/canneseries-projection-depuis-antibes.html", "2027-02-12"),
     ("guides/cannes-games-festival-from-antibes.html", "fr/guides/festival-des-jeux-cannes-depuis-antibes.html", "2027-02-26"),
+    ("guides/mipim-cannes-from-antibes.html", "fr/guides/mipim-cannes-depuis-antibes.html", "2027-03-16"),
 ]
 
 def main(fresh, stale):

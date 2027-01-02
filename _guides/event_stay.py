@@ -90,8 +90,11 @@ def generate(config, selected, as_of, *, pages_source=False):
     def review_note(event_id, owner, lang):
         review=reviews.get(event_id)
         if not review: return ""
-        check(set(review)=={"owner","reviewed_on","review_until","sources","note"} and review["owner"]==owner,
+        required={"owner","reviewed_on","review_until","sources","note"}
+        check(set(review) in (required,required|{"scope"}) and review["owner"]==owner,
               "Invalid reviewed event owner")
+        scope=review.get("scope","consensus")
+        check(scope in {"consensus","organizer-and-venue"}, "Unknown publication scope")
         first,last=map(parse_date,(review["reviewed_on"],review["review_until"]))
         check(first<=last and (last-first).days<=30, "Invalid publication review window")
         observations={o["url"]:o for o in config["editions"][event_id]["observations"]}
@@ -99,20 +102,31 @@ def generate(config, selected, as_of, *, pages_source=False):
         check(len(urls)>=2 and len(set(urls))==len(urls) and set(urls)<=observations.keys()
               and len({observations[u]["issuer"] for u in urls})>=2, "Uncorroborated publication")
         state=editions(config,first)[event_id]
-        check(state["status"]=="corroborated", "Conflicting publication evidence")
+        if scope=="consensus":
+            check(state["status"]=="corroborated", "Conflicting publication evidence")
+        else:
+            check(len(urls)==2 and all(observations[u]["state"]=="announced" for u in urls),
+                  "Missing scoped organizer and venue evidence")
         for u in urls:
             o=observations[u]; win=o.get("renewal",o)
             check(parse_date(win["reviewed_on"])<=first and parse_date(win["review_until"])>=last,
                   "Publication exceeds source review")
-        start,end=state["window"]
-        check(last < parse_date(start), "Publication review overlaps event")
+        if scope=="consensus":
+            start,end=state["window"]
+            spans=[(start,end)]
+        else:
+            spans=[(observations[u].get("renewal",{}).get("window") or observations[u]["window"]) for u in urls]
+        check(all(last < parse_date(span[0]) for span in spans), "Publication review overlaps event")
         note=text(review["note"],lang)
         heading="Dates and access" if lang=="en" else "Dates et accès"
         fallback="Recheck the edition with the organiser." if lang=="en" else "Revérifiez l’édition auprès de l’organisateur."
         links=" · ".join(anchor(u,observations[u]["issuer"]) for u in urls)
         def block(active):
-            body=(f'<p><time datetime="{start}">{start}</time> – <time datetime="{end}">{end}</time></p>'
-                  f'<p>{note}</p>') if active else f'<p>{fallback}</p>'
+            dates="".join(
+                f'<p>{escape(observations[urls[i]]["issuer"])+": " if scope=="organizer-and-venue" else ""}'
+                f'<time datetime="{start}">{start}</time> – <time datetime="{end}">{end}</time></p>'
+                for i,(start,end) in enumerate(spans))
+            body=(dates+f'<p>{note}</p>') if active else f'<p>{fallback}</p>' 
             return f'<section class="event-edition-review"><h2>{heading}</h2>{body}<p>{links}</p></section>'
         if pages_source:
             return ("{% assign event_review_day = site.time | date: '%Y%m%d' | plus: 0 %}"
@@ -141,4 +155,7 @@ def generate(config, selected, as_of, *, pages_source=False):
             route=owners[module["owner"]]["locales"][lang]["route"]
             check(route not in details,"Duplicate event stay module")
             details[route]=content(module,lang,"event-stay-planning")
+            for event_id in module["events"]:
+                if event_id in reviews:
+                    details[route]=review_note(event_id,module["owner"],lang)+details[route]
     return pages,details,states

@@ -16,7 +16,15 @@
           "scope": "Organizer event listing",
           "state": "announced",
           "reviewed_on": "2026-12-19",
-          "review_until": "2027-01-12"
+          "review_until": "2027-01-12",
+          "renewal": {
+            "reviewed_on": "2027-01-02",
+            "review_until": "2027-01-16",
+            "window": [
+              "2027-03-16",
+              "2027-03-19"
+            ]
+          }
         },
         {
           "issuer": "Palais des Festivals",
@@ -28,7 +36,15 @@
           "scope": "Venue trade show date block",
           "state": "announced",
           "reviewed_on": "2026-12-19",
-          "review_until": "2027-01-12"
+          "review_until": "2027-01-12",
+          "renewal": {
+            "reviewed_on": "2027-01-02",
+            "review_until": "2027-01-16",
+            "window": [
+              "2027-03-15",
+              "2027-03-19"
+            ]
+          }
         }
       ]
     },
@@ -561,6 +577,20 @@
       "note": {
         "en": "Choose between an open visit and a scheduled activity. Check the organiser’s ticket or registration rules for your session and verify the return train separately.",
         "fr": "Choisissez entre une visite libre et une activité programmée. Vérifiez les règles de billet ou d’inscription de votre séance auprès de l’organisateur, puis le train retour séparément."
+      }
+    },
+    "mipim": {
+      "owner": "mipim",
+      "reviewed_on": "2027-01-02",
+      "review_until": "2027-01-16",
+      "scope": "organizer-and-venue",
+      "sources": [
+        "https://www.mipim.com/",
+        "https://en.palaisdesfestivals.com/palais-events/trade-shows-and-events/mipim/"
+      ],
+      "note": {
+        "en": "The organiser lists the announced MIPIM dates as 16–19 March. The Palais venue lists a 15–19 March block. Check your own meeting and badge with the organiser; the venue block is not a public admission day.",
+        "fr": "L’organisateur annonce le MIPIM du 16 au 19 mars. Le Palais indique un bloc du 15 au 19 mars. Confirmez votre rendez-vous et votre badge auprès de l’organisateur ; le bloc du lieu ne garantit pas une entrée le 15."
       }
     }
   }

@@ -32,3 +32,17 @@ class EventEditionReview(unittest.TestCase):
                 self.assertIn("event_review_day <= 20270116",fragment)
         stale,_,_=event_stay.generate(c,selected,date(2027,1,17),pages_source=False)
         self.assertTrue(all('datetime="2027-' not in g["en"].split('<section class="event-stay-decision">',1)[0] for _,g in stale))
+
+    def test_mipim_keeps_organizer_and_venue_scopes_separate(self):
+        c=json.loads((ROOT/"_guides/event-stay.json").read_text())
+        selected=[({"id":"mipim","locales":{"en":{"route":"/guides/mipim-cannes-from-antibes.html"},
+                   "fr":{"route":"/fr/guides/mipim-cannes-depuis-antibes.html"}}},{})]
+        _,details,states=event_stay.generate(c,selected,date(2027,1,2),pages_source=True)
+        self.assertEqual(states["mipim"]["status"],"conflict")
+        for route,html in details.items():
+            if "mipim" not in route: continue
+            self.assertIn('datetime="2027-03-16"',html)
+            self.assertIn('datetime="2027-03-15"',html)
+            self.assertIn("event_review_day <= 20270116",html)
+            note=html.split('<section class="event-stay-planning">',1)[0]
+            self.assertIn(note,(ROOT/route.lstrip("/")).read_text())
