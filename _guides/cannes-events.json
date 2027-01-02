@@ -119,7 +119,11 @@
           "planning": "Choisissez vos nuitées selon vos rendez-vous ou projections confirmés, puis vérifiez les deux trajets et la dernière correspondance. Pour séjourner à Antibes, demandez vos dates directement. Le Festival signale des offres d’hébergement non autorisées utilisant ses logos ; vérifiez le prestataire avant de payer."
         }
       },
-      "suggest_enquiry": true
+      "suggest_enquiry": true,
+      "stay_comparison": {
+        "en": "For the same dates, guest count and cancellation terms, compare a Cannes stay near your venue with an Antibes stay plus return rail fares and station transfers. Nice is another base if the airport or other visits matter, but check the longer daily journey. Compare the total, including fees and any late taxi; we do not claim one city is always cheaper.",
+        "fr": "À dates, nombre de voyageurs et conditions d’annulation identiques, comparez un séjour à Cannes près du lieu de rendez-vous avec un séjour à Antibes, les trains aller-retour et les trajets vers la gare. Nice peut convenir pour l’aéroport ou d’autres visites, mais vérifiez le trajet quotidien plus long. Comparez le total avec frais et éventuel taxi tardif : aucune ville n’est toujours moins chère."
+      }
     },
     {
       "id": "lions",

@@ -280,6 +280,91 @@
           }
         }
       ]
+    },
+    "nice-carnival": {
+      "owner": "nice-carnival",
+      "title": {
+        "en": "Choose your winter stay from Antibes",
+        "fr": "Choisir son séjour hivernal depuis Antibes"
+      },
+      "sources": {
+        "rail": {
+          "url": "https://www.nicecarnaval.com/pratique/preparer-sa-visite/venir-et-se-deplacer-a-nice/",
+          "publisher": "Carnaval de Nice — transport",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        },
+        "school": {
+          "url": "https://www.education.gouv.fr/calendrier-scolaire-toutes-les-dates-des-cours-et-des-vacances-100148",
+          "publisher": "Ministère de l’Éducation nationale — calendrier scolaire",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        },
+        "midem": {
+          "url": "https://midem.com/en/informations-pratiques",
+          "publisher": "MIDEM — practical information",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        },
+        "local": {
+          "url": "https://cotedazurfrance.fr/a-faire/fetes-traditionnelles-alpes-maritimes/fetes-incontournables/",
+          "publisher": "Destination Côte d’Azur — fêtes locales",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        },
+        "spring": {
+          "url": "https://cotedazurfrance.fr/a-faire/fetes-traditionnelles-alpes-maritimes/fetes-traditionnelles-saisons/fetes-traditionnelles-printemps/",
+          "publisher": "Destination Côte d’Azur — fêtes de printemps",
+          "reviewed_on": "2027-01-02",
+          "expires_on": "2027-01-16"
+        }
+      },
+      "claims": [
+        {
+          "source": "rail",
+          "text": {
+            "en": "Antibes is a useful base if you want to combine several coastal outings. Compare your accommodation-to-station walk and both train legs with staying in central Nice for a late parade. The organiser announces extra trains after 23:00, not a guaranteed connection to your accommodation. Compare total nights plus return fares, not room prices alone.",
+            "fr": "Antibes est un point de départ pratique pour plusieurs sorties sur le littoral. Comparez la marche jusqu’à la gare et les deux trajets avec un séjour dans le centre de Nice pour un corso tardif. Des trains supplémentaires sont annoncés après 23 h, sans garantie de correspondance jusqu’à votre logement. Comparez le total des nuitées et des allers-retours, pas seulement le prix de la chambre."
+          },
+          "fallback": {
+            "en": "Check dated trains and the final walk before choosing your base.",
+            "fr": "Vérifiez les trains à votre date et la marche finale avant de choisir votre base."
+          }
+        },
+        {
+          "source": "school",
+          "text": {
+            "en": "For families, Nice is in school zone B: classes end after 20 February 2027 and resume 8 March. Other zones differ. Match your dates to the relevant academy and reserve even free carnival standing tickets; do not assume a free ticket is available.",
+            "fr": "Pour les familles, Nice relève de la zone B : les cours se terminent le 20 février 2027 après la classe et reprennent le 8 mars. Les autres zones ont d’autres dates. Vérifiez votre académie et réservez les places gratuites en promenoir : leur disponibilité n’est pas garantie."
+          },
+          "fallback": {
+            "en": "Check your academy’s school calendar and the official ticket rules.",
+            "fr": "Vérifiez le calendrier de votre académie et les règles de billetterie officielles."
+          }
+        },
+        {
+          "source": "midem",
+          "text": {
+            "en": "For a January professional trip, MIDEM lists 19–21 January 2027 at the Palais des Festivals in Cannes. It is a music-industry event, not the May film festival. Check registration and meeting locations before choosing nights or planning the Cannes return.",
+            "fr": "Pour un déplacement professionnel en janvier, MIDEM annonce les 19–21 janvier 2027 au Palais des Festivals à Cannes. Cet événement de l’industrie musicale est distinct du Festival de Cannes en mai. Vérifiez l’inscription et les lieux de rendez-vous avant de choisir vos nuitées et le retour."
+          },
+          "fallback": {
+            "en": "Check the organiser’s current dates and registration before booking travel.",
+            "fr": "Vérifiez les dates et l’inscription auprès de l’organisateur avant de réserver le trajet."
+          }
+        },
+        {
+          "source": "local",
+          "text": {
+            "en": "The destination calendar lists the Châteauneuf-Villevieille spring carnival for 27 March and Le Bar-sur-Loup’s Fête de l’Oranger for 29 March 2027. These are separate inland outings; check each town’s programme and transport before including one. Do not assume a rail connection to the village.",
+            "fr": "Le calendrier de destination indique le carnaval de printemps de Châteauneuf-Villevieille le 27 mars et la Fête de l’Oranger au Bar-sur-Loup le 29 mars 2027. Ce sont deux sorties distinctes dans l’arrière-pays : vérifiez programme communal et transports. Ne supposez pas une liaison ferroviaire jusqu’au village."
+          },
+          "fallback": {
+            "en": "Check local organisers for current dates and village access.",
+            "fr": "Vérifiez les dates et l’accès au village auprès des organisateurs locaux."
+          }
+        }
+      ]
     }
   },
   "winter_stay_choices": {
@@ -296,18 +381,18 @@
     "choices": [
       {
         "days": 3,
-        "en": "For a weekend, keep one day for Antibes and choose one main parade. On 14 February, Menton and Mandelieu both list afternoon parades: choose one rather than counting on both.",
-        "fr": "Pour un week-end, gardez une journée à Antibes et choisissez un corso principal. Le 14 février, Menton et Mandelieu annoncent tous deux un défilé l’après-midi : choisissez plutôt que de compter sur les deux."
+        "en": "Day 1: settle in and explore Antibes. Day 2: choose one main parade. Day 3: stay local or make a short outing before departure. On 14 February, Menton and Mandelieu both list afternoon parades; choose one rather than counting on both.",
+        "fr": "Jour 1 : installez-vous et découvrez Antibes. Jour 2 : choisissez un corso principal. Jour 3 : restez sur place ou faites une courte sortie avant le départ. Le 14 février, Menton et Mandelieu annoncent deux défilés l’après-midi : choisissez-en un."
       },
       {
         "days": 5,
-        "en": "With five days, separate Nice and Menton into different outings. Leave a local day between evening events if the return connection is uncertain.",
-        "fr": "Sur cinq jours, prévoyez Nice et Menton sur des journées distinctes. Gardez une journée locale entre les soirées si le retour est incertain."
+        "en": "Days 1 and 5: arrival and departure in Antibes. Day 2: Nice Carnival. Day 3: rest locally. Day 4: Menton if the exhibition or a confirmed parade fits. Move the days to match tickets and both train directions.",
+        "fr": "Jours 1 et 5 : arrivée et départ à Antibes. Jour 2 : Carnaval de Nice. Jour 3 : repos sur place. Jour 4 : Menton si l’exposition ou un corso confirmé convient. Déplacez les journées selon les billets et les trains aller-retour."
       },
       {
         "days": 7,
-        "en": "For a week, add a separate Mandelieu or Tanneron outing and keep a flexible day for weather or rest. Check each venue and the complete return before buying tickets.",
-        "fr": "Sur une semaine, ajoutez une sortie distincte à Mandelieu ou au Tanneron et gardez une journée libre pour la météo ou le repos. Vérifiez le lieu et le retour complet avant d’acheter les billets."
+        "en": "Keep arrival, departure and one local rest day flexible. Use separate days for Nice, Menton and Mandelieu; use the remaining day for Tanneron or a local family outing. Check each venue, weather and return. This is a suggested sequence, not a ticket schedule.",
+        "fr": "Gardez souples les jours d’arrivée, de départ et une journée locale. Prévoyez des journées distinctes pour Nice, Menton et Mandelieu ; utilisez la dernière pour le Tanneron ou une sortie en famille. Vérifiez lieux, météo et retour. C’est une proposition, pas un programme de billets."
       }
     ],
     "sources": {

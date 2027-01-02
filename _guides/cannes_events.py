@@ -122,9 +122,14 @@ def select(raw, as_of, *, approval=None, pages_source=False):
                 access = escape(page["access"]) if active else t["stale"]
                 enquiry = (enquiry_link(start, end, locale)
                            if active and bounds and event.get("suggest_enquiry") is True else "")
+                comparison = ""
+                if active and key == "film" and event.get("stay_comparison"):
+                    heading = "Comparer les bases de séjour" if locale == "fr" else "Compare places to stay"
+                    comparison = (f'<section class="film-stay-comparison"><h2>{heading}</h2>'
+                                  f'<p>{escape(event["stay_comparison"][locale])}</p><p>{rail}</p></section>')
                 return (f'<section><h2>{t["venue"]}</h2><p>{venue}{schedule}</p>'
                         f'<p>{official}</p></section>'
-                        f'<section><h2>{t["access"]}</h2><p>{access}</p>{enquiry}</section>')
+                        f'<section><h2>{t["access"]}</h2><p>{access}</p>{enquiry}</section>{comparison}')
 
             if pages_source:
                 active = edition_html(windows[-1][0])

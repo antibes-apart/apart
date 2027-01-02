@@ -59,7 +59,7 @@ jobs:
 
   review-events-2027:
     if: github.event.pull_request.head.repo.full_name == github.repository &&
-        (github.head_ref == 'draft/events-2027-film-winter-20270102' || github.head_ref == 'draft/events-2027-access-followup-20270102' || github.head_ref == 'draft/events-2027-winter-visit-20270102' || github.head_ref == 'draft/events-history-20270102')
+        (github.head_ref == 'draft/events-2027-film-winter-20270102' || github.head_ref == 'draft/events-2027-access-followup-20270102' || github.head_ref == 'draft/events-2027-winter-visit-20270102' || github.head_ref == 'draft/events-history-20270102' || github.head_ref == 'draft/events-complete-20270102')
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:

@@ -31,6 +31,16 @@ class FilmReview(unittest.TestCase):
         self.assertIn("separate options", groups["en"])
         self.assertIn("options distinctes", groups["fr"])
 
+    def test_stay_comparison_expires_with_film_review(self):
+        for day, active in ((date(2027, 1, 2), True), (date(2027, 1, 17), False)):
+            selected, _ = cannes_events.select(self.raw, day, approval=self.approval)
+            pages = next(p for f, p in selected if f['id'] == 'film')
+            for lang in ('en', 'fr'):
+                self.assertEqual('film-stay-comparison' in pages[lang], active)
+                if active:
+                    self.assertIn('cannes/antibes', pages[lang])
+                    self.assertIn('antibes/cannes', pages[lang])
+
     def test_bilingual_generated_fragments_and_canonicals(self):
         selected, _ = cannes_events.select(self.raw, date(2027, 1, 2),
                                          approval=self.approval, pages_source=True)

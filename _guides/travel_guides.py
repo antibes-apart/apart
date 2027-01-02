@@ -12,7 +12,7 @@ from traveler_profiles import profile_section
 
 OFFICIAL_HOSTS = {
     "traindesmerveilles.info", "museedesmerveilles.departement06.fr",  # Verified venue operator and department museum.
-    "www.nicecarnaval.com", "www.mandelieu-tourisme.com",
+    "www.nicecarnaval.com", "www.mandelieu-tourisme.com", "www.education.gouv.fr", "midem.com", "cotedazurfrance.fr",
     "www.saint-tropez.fr",
     "www.lamediterraneeavelo.com",
     "www.cpzou.fr",
