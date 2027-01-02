@@ -1,0 +1,43 @@
+name: Apart inland museum choice candidate checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  inland-museum-choice:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'apart-inland-museum-choice'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install existing guide test dependencies
+        run: |
+          python3 -m pip install openpyxl==3.1.5 playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify precise public delta and source build
+        env:
+          APART_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check "$APART_BASE" HEAD
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          git archive "$APART_BASE" | tar -x -C "$RUNNER_TEMP/base"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/head"
+          python3 -B _guides/verify_inland_museum_choice_export.py "$RUNNER_TEMP/base" "$RUNNER_TEMP/head"
+          python3 -B _guides/build.py --as-of 2026-12-25 --release --output "$RUNNER_TEMP/source"
+          diff -rq --exclude=_checks "$RUNNER_TEMP/head" "$RUNNER_TEMP/source"
+          python3 -B _guides/canonical_inventory.py "$RUNNER_TEMP/head" "$RUNNER_TEMP/canonical-inventory.csv" --as-of 2026-12-25
+          python3 -B -m unittest discover -s _guides
+          python3 -B -m unittest discover -s _seo
+          python3 -B -m unittest discover -s _tourism
+          python3 -B -m unittest discover -s _tools
+          node --test _tools/test_model.mjs
+      - name: Validate Paris clock, current and expired no-script journeys
+        run: |
+          docker pull ghcr.io/actions/jekyll-build-pages@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+          bash _guides/verify_travel_pages.sh "$RUNNER_TEMP/jekyll"
+          python3 -B _guides/browser_inland_ticket.py "$RUNNER_TEMP/jekyll/fresh" "$RUNNER_TEMP/jekyll/holiday" "$RUNNER_TEMP/jekyll/stale"

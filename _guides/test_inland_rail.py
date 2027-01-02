@@ -12,7 +12,7 @@ class InlandRailTests(unittest.TestCase):
             for day, live, tickets in (("2026-12-21",False,False),("2026-12-22",True,False),("2026-12-24",True,False),("2026-12-25",True,True),("2027-01-12",True,True),("2027-01-13",False,False)):
                 out=Path(work)/day
                 report=build(out,manifest,eligible_data(parse_date(day)),release_requested=True,render_pages=True)
-                self.assertEqual(report["riviera-inland-rail-choice"]["current_claims"],(12 if live else 0)+(4 if tickets else 0))
+                self.assertEqual(report["riviera-inland-rail-choice"]["current_claims"],(12 if live else 0)+(7 if tickets else 0))
                 for path in NEW:
                     html=(out/path).read_text()
                     self.assertIn(f'rel="canonical" href="{ORIGIN}/{path}"',html)
@@ -34,6 +34,13 @@ class InlandRailTests(unittest.TestCase):
                                 "https://www.cpzou.fr/infos/tarif/",
                                 "https://www.cpzou.fr/actualites/cp-zou-avec-lignes-dazur/"):
                         self.assertEqual(html.count(f'href="{url}"'),1)
+                    section=manifest["travel_guides"]["guides"]["riviera-inland-rail-choice"]["sections"][2]
+                    locale="fr" if path.startswith("fr/") else "en"
+                    for claim in section["claims"]:
+                        url=manifest["travel_guides"]["sources"][claim["source"]]["url"]
+                        self.assertEqual(html.count(f'href="{url}"'),1)
+                        self.assertIn(claim["text" if tickets else "fallback"][locale],html)
+                        self.assertNotIn(claim["fallback" if tickets else "text"][locale],html)
                     if not tickets:
                         self.assertIn("modalités actuelles d’achat et de validation SNCF" if path.startswith("fr/") else "current SNCF ticket purchase and validation rules",html)
                     self.assertIn("sncf-connect.com/train/horaires/antibes/nice",html)

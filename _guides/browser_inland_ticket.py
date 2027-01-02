@@ -40,6 +40,14 @@ def check(browser,origin,width,lang,js,live):
             assert ("modalités actuelles d’achat et de validation SNCF" if fr else "current SNCF ticket purchase and validation rules") in body
         for url in TICKET_URLS:
             expect(section.locator(f'a[href="{url}"]')).to_have_count(1)
+        museums=page.locator("main section").filter(has=page.get_by_role("heading",name="Breil ou Tende : choisir une visite de musée adaptée" if fr else "Breil or Tende: choose a museum stop that actually fits",exact=True))
+        expect(museums).to_have_count(1)
+        for url in ("https://traindesmerveilles.info/fr/ecomusee","https://museedesmerveilles.departement06.fr/informations-pratiques","https://museedesmerveilles.departement06.fr/tarifs-et-services"):
+            expect(museums.locator(f'a[href="{url}"]')).to_have_count(1)
+        for en,french in (("2026 season through October","saison 2026 jusqu’en octobre"),("regular Tuesday closure","fermeture habituelle le mardi"),("free self-guided","visites libres gratuites"),("children aged 4–10","enfants de 4 à 10 ans")):
+            assert ((french if fr else en) in museums.inner_text())==live
+        if not live:
+            assert ("Vérifiez les horaires actuels" if fr else "Check the Tende museum’s current hours") in museums.inner_text()
         assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth")
         page.locator(f'main a[href="{peer}"]').press("Enter");page.wait_for_url(origin+peer)
         page.locator(f'main a[href="{dest}"]').press("Enter");page.wait_for_url(origin+dest)
