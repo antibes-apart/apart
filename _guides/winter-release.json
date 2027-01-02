@@ -94,6 +94,12 @@
         "publisher": "Automobile Club de Monaco — Rallye Monte-Carlo Historique",
         "reviewed_on": "2026-12-29",
         "expires_on": "2027-01-12"
+      },
+      "rail-works": {
+        "url": "https://www.ter.sncf.com/sud-provence-alpes-cote-d-azur/se-deplacer/info-trafic/travaux/les-arcs-vintimille-nice-tende-janvier",
+        "publisher": "SNCF TER Sud — January rail works",
+        "reviewed_on": "2026-12-30",
+        "expires_on": "2027-01-12"
       }
     },
     "title": {
@@ -132,6 +138,17 @@
         "fallback": {
           "en": "Check the separate current Rallye Monte-Carlo Historique programme; it is not the WRC event.",
           "fr": "Consultez le programme actuel du Rallye Monte-Carlo Historique, distinct de l’épreuve WRC."
+        }
+      },
+      {
+        "source": "rail-works",
+        "text": {
+          "en": "SNCF announces no trains between Cagnes-sur-Mer and Nice-Ville on 21–24 January 2027, and between Nice-Ville and Monaco on 23–24 January. For the WRC start check the western leg; for the awards check both legs in both directions. SNCF lists ZOU! 620 via Parc Phoenix, 650 via Grand Arénas and 600/601 at a different Nice stop. Verify dated stops, fares and return connections.",
+          "fr": "La SNCF annonce une interruption entre Cagnes-sur-Mer et Nice-Ville du 21 au 24 janvier 2027, et entre Nice-Ville et Monaco les 23 et 24 janvier. Pour le départ WRC, vérifiez la partie ouest ; pour les récompenses, vérifiez les deux parties dans les deux sens. La SNCF indique les ZOU! 620 via Parc Phoenix, 650 via Grand Arénas et 600/601 à un autre arrêt à Nice. Vérifiez les arrêts, tarifs et correspondances aller-retour à la date choisie."
+        },
+        "fallback": {
+          "en": "Check the current SNCF works calendar and replacement buses for both directions before choosing a rally visit.",
+          "fr": "Consultez le calendrier actuel des travaux SNCF et les bus de remplacement dans les deux sens avant de choisir une visite du rallye."
         }
       }
     ]
